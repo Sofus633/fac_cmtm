@@ -1,0 +1,1 @@
+Copiez ici le veritable fichier Gson 2.10.1 et nommez cette copie gson.jar.

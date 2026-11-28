@@ -1,0 +1,160 @@
+TD4 Codage, compression, cryptographie (solutions)
+
+Exercice 1 : Équations linéaires modulo n
+Résoudre les équations linéaires suivantes (en calculant un inverse modulo):
+1.	4x = 5 (mod 11).
+2.	55x = 34 (mod 89).
+
+Comme en arithmétique sur les rationnels ou réels, pour résoudre ax=b il faut 
+multiplier les deux côtés de l’équation par l’inverse multiplicatif de a. En 
+arithmétique modulaire il en va de même. Comme les bases modulo 11, 89 et 97 
+sont des nombres premiers p, on va pouvoir inverser les coefficients a en 
+utilisant le théorème de Fermat qui dit que a^(-1) = a^(p-2) (mod p). 
+
+1. a=4, p=11, on cherche a^(-1)= a^(p-2) = a^9  (mod 11) 
+a^9 = 4^9 = (4^8)*4 = ((4^2)^2)^2)*4 (mod 11) 
+4^2 = 16 = 5 (mod 11);   
+((4^2)^2)= 5^2 = 25 = 3 (mod 11);
+((4^2)^2)^2)= 3^2 = 9 (mod 11); 
+((4^2)^2)^2)*4 = 9*4 = 36 = 36-33 (mod 11) = 3 (mod 11). 
+Donc 4^(-1)=3 (mod 11). 
+On multiplie les deux côtés de l'équation par cette valeur: 
+3*4x = 3*5
+12x = 15 soit (11+1)x = 11+4 soit x=4 (mod 11). 
+
+2. 55x = 34 (mod 89)
+a=55, p=89, on cherche a^(-1)= a^(p-2) = 55^87  (mod 89) 
+55^(-1) = 55^87 = 55^(64+16+4+2+1) 
+55^2 = 3025 = 88 (mod 89) 
+55^4 = 88^2 = 7744 = 1 (mod 89) 
+et il est inutile de calculer plus car on voit que 55^3 est l'inverse de 55. 
+Or 55^3 = 34 mod 80, 
+Ainsi 55^(-1) = 34 donc 
+55x=34 (mod 89)
+34*55x=34*34 (mod 89)
+1870x=1156 (mod 89) 
+x = 88 (mod 89). 
+
+--- 
+Exercice 2 : Addition de polynomes Z/2Z[X] 
+
+Soient les deux polynômes suivants dont les coefficients sont des entiers modulo 2 : 
+P(X)=X^4+X^3+X+1 ;        Q(X)=X^4+X^2+X+1
+         	Calculer   R(X)=P(X)+Q(X)  
+
+Soient les deux polynômes suivants dont les coefficients sont des entiers modulo 2 : 
+A(X)=X^5+X^3+X^2+1 ;        B(X)=X^6+X^4+X^2+X+1
+         	Calculer   S(X)=A(X)+B(X)  
+			
+Suggestion, on peut procéder de deux manières : 
+1° Manipulation des termes avec la variable X mais addition des coefficients 
+modulo 2. 
+2° Traduire chaque polynôme en un vecteur de coefficients binaires pour les 
+puissances de X, la dernière à droite étant la puissance 0 c-à-d la présence 
+d’un 1. Rendre les deux vecteurs de longueurs égales en ajoutant des 0 à gauche 
+du plus court. Faire une addition binaire bit-à-bit des vecteurs (xor). 
+Reconvertir le résultat en un polynôme avec variable X. 
+
+
+Méthode 1, a)
+P(X)+Q(X)=X^4+X^3+X+1 + X^4+X^2+X+1 = 
+2*X^4 + X^3 + X^2 + 2*X + 2 = X^3 + X^2 (mod 2) puisque (2=0 mod 2). 
+
+Méthode 1, b)
+A(X)+B(X) = X^5+X^3+X^2+1 + X^6+X^4+X^2+X+1 = 
+X^6 + X^5 + X^4 + X^3 + 2*X^2 + X + 2 = 
+X^6 + X^5 + X^4 + X^3 + X
+
+Méthode 2, a) vecteurs de bits pour puissances 4,3...0 de X.
+P(X) = [11011] 
+Q(X) = [10111] 
+R(X) = [01100] = X^3 + X^2 
+
+Méthode 2, b) vecteurs de bits pour puissances 6,5,...,0 de X. 
+A(X) = [0101101]
+B(X) = [1010111] 
+S(X) = [1111010] = X^6 + X^5 + X^4 + X^3 + X 
+
+--- 
+Exercice 3 : Multiplication de polynomes Z/2Z[X] 
+
+(a)	Soient les deux polynômes suivants dont les coefficients sont des entiers 
+modulo 2 :
+P(X)=X^10+X^7+X^5+X^3+1       Q(X)=X+1
+Calculer R(X)=P(X)×Q(X) modulo 2. 
+
+(b)	Soient les deux polynômes suivants dont les coefficients sont des entiers 
+modulo 2 :
+A(X)=X^9+X^6+X^4+X^2+1        B(X)=X^2+X
+Calculer S(X)=A(X)×B(X) modulo 2. 
+
+Suggestion, on peut procéder de deux manières : 
+1° Manipulation des termes avec la variable X mais addition des coefficients 
+modulo 2. 
+2° Traduire chaque polynôme en un vecteur de coefficients binaires de longueurs 
+égales pour les puissances de X. Multiplier le plus long polynôme (P ou A) par 
+chaque terme du plus court (Q ou B), additionner en xor les résultats. 
+Reconvertir le résultat en un polynôme avec variable X. 
+
+Méthode 1 (a) On utilise la distributivité sur le polynôme court. 
+P(X)*Q(X) = P(X)*(X+1) = P(X)*X + P(X) = 
+(X^11+X^8+X^6+X^4+X) + (X^10+X^7+X^5+X^3+1) 
+X^11 + X^10 + X^8 + X^7 + X^6 + X^5 + X^4 + X^3 + X + 1. 
+
+Méthode 1 (b) 
+A(X)*Q(X) = A(X)*(X^2+X) = A(X)*X^2 + A(X)*X = 
+(X^11 + X^8 + X^6 + X^4 + X^2) + (X^10 + X^7 + X^5 + X^3 + X) = 
+X^11 + X^10 + X^8 + X^7 + X^6 + X^5 + X^4 + X^3 + X^2 + X. 
+
+Méthode 2 (a) On produit des mots de 11 bits, puissances 10,9,...0
+P(X) = [10010101001] 
+Q(X) = [00000000011] 
+P(X)*Q(X) = [10010101001] shift [00000000010] 
+          + [10010101001] shift [00000000001] 
+= 			[10010101001] shift 1 (la puissance de 2)
+          + [10010101001] shift 0 (la puissance de 2) 
+= 			[100101010010]
+          + [010010101001] (on a ajouté un bit 0 à gauche) 
+=           [110111111011] 
+= X^11 + X^10 + X^8 + X^7 + X^6 + X^5 + X^4 + X^3 + X + 1. 
+
+Methode 2 (b) 
+A(X)=X^9+X^6+X^4+X^2+1        B(X)=X^2+X
+A(X) = [1001010101] 
+B(X) = [0000000110] 
+A(X)*B(X) = [1001010101] shift [0000000100]
+          + [1001010101] shift [0000000010] 
+          = [1001010101] shift 2
+          + [1001010101] shift 1
+          = [100101010100] 
+          + [010010101010] 
+		  = [110111111110] 
+= X^11 + X^10 + X^8 + X^7 + X^6 + X^5 + X^4 + X^3 + X^2 + X. 
+
+--- 
+Exercice 4: 
+  Le nombre Ox11D représente l’encodage de polynome [100011101] 
+  Soit un polynôme M(X) =  X^8 + X^4 + X^3 + X^2 + 1.
+	Soient les deux polynômes suivants: 
+ P(X)=x^5+x^2+1        Q(X)=x^4+1
+Calculer S(X)=P(X)*Q(X)  mod M(X)
+
+P(X)*Q(X) = P(X)*X^4 + P(X)  
+P(X)*Q(X) = (X^9 + X^6 + X^4) + (x^5 + x^2 + 1) 
+P(X)*Q(X) = X^9 + X^6 + x^5 + X^4 + x^2 + 1 (mod M(X)).  
+Puisque M(X)=0, modulo M, et que -1=1 (mod 2) on a: 
+X^8 = X^4 + X^3 + X^2 + 1. 
+En multipliant par X on a 
+X^9 = X^5 + X^4 + X^3 + X. 
+
+En substituant cela dans P(X)*Q(X) on a: 
+P(X)*Q(X) = (X^5 + X^4 + X^3 + X) + X^6 + x^5 + X^4 + x^2 + 1 
+dont l'addition binaire donne 
+X^6 + X^3 + X^2 + X + 1. 
+
+--- 
+
+
+
+
+  

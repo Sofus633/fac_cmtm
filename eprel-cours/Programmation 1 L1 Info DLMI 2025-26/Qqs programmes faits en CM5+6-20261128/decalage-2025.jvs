@@ -1,0 +1,24 @@
+void main() {
+        int[] tab;
+    int n = readInt("Quelle est la taille du tableau ?");
+    tab = new int[n];
+    for (int i = 0; i < tab.length; i++) {
+        tab[i] = readInt("Donne-moi le " + i + "-ième élément du tableau");
+    }
+    int tmp = tab[tab.length-1];
+    for(int i=tab.length-2 ; i>=0 ; i-- ){
+        tab[i+1]=tab[i];
+    }
+    tab[0] = tmp;
+        for (int i = 0; i < tab.length; i++) {
+        print(tab[i] + " "); //
+    }
+    println();
+    // tab[7] = tab[6];
+    // tab[6] = tab[5];
+    // tab[5] = tab[4];
+    // tab[4] = tab[3];
+    // tab[3] = tab[2];
+    // tab[2] = tab[1];
+    // tab[1] = tab[0];
+}

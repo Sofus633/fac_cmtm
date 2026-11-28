@@ -1,0 +1,136 @@
+void main() {
+    // j'ai écrit qqs fonctions
+    // je les teste
+    int[] t1 = new int[] {4, 8, 10, 13, 14, 17, 21};
+    int[] t2 = new int[] {3, 5, 8, 10, 14, 32};
+    // int seuil = 4;
+    // t2 = reduire(t1, 4);
+    // af(t2);
+
+    // test_cherche_tri();
+    int[] r;
+    r = valcom(t1, t2);
+    // j'espère que le résultat sera : 8, 10, 14
+    // println(r); ???
+    af(r);
+}
+
+void test_cherche_tri() {
+    int[] t1 = new int[] {4, 8, 10, 13, 14, 17, 21};
+    boolean b = cherche_tri(44, t1);
+    println(b);
+}
+
+void af(int[] t) {
+    for (int i = 0; i < t.length; i++) {
+        print(t[i]);
+        print(" ");
+    }
+}
+
+int[] valcom(int[] t1, int[] t2) {
+    // renvoie un tableau construit par la fonction
+    // t1 et t2 sont triés
+    // t1 = 3, 5, 10, 14, 32
+    // t2 = 1, 1, 1, 1, 1, 1, 4, 6, 8, 10, 12, 32
+    // résultat = 10, 32
+
+    // je crée le tableau résultat de dimension ??
+    int[] resultat;
+    resultat = new int[t1.length];
+    // parfois ce tableau est trop grand, il va falloir le réduire !
+
+    // je crée la variable seuil
+    int seuil = 0;
+
+    // pour chaque élément du premier tableau,
+    //     boucle for, i=0 jusqu'à t1.length
+    // je le cherche ds le 2e
+    //     je crée une fonction qui cherche un élément dans un tableau trié !
+    //
+    // s'il y est, je le mets de coté
+    //     appel à cherche_tri(??, ?? )
+    //     récupérer ce booléen, le comparer à vrai/faux
+    //     de coté = rajout dans le tableau résultat
+    //     si vrai, alors l'élément que j'ai cherché à rajouter ds resultat
+    //     fonction qui rajoute un élément dans un tableau partiellement rempli !!
+    //     rajoute(?? , resultat, seuil)
+    //     il va falloir incrémenter "seuil"
+    //     seuil++
+    // s'il n'y est pas, je fais rien de spécial
+    // en tout cas, je continue ma recherche
+    // vu que c'est un "for", l'incrément du compteur se fait automatiquement !
+    for (int i = 0; i < t1.length; i++) {
+        if (cherche_tri(t1[i], t2)) {
+            rajoute(t1[i], resultat, seuil);
+            // voir même une seule instruction
+            // resultat[seuil] = t1[i];
+            seuil++;
+        }
+    }
+
+    // il faut réduire le tableau s'il est trop grand !!
+    // on va le faire plus tard !
+    // je crée un 4e tableau de dimension seuil !
+    // où je vais recopier les valeurs jusqu'à seuil
+    // fonction qui réduit la dimension d'un tableau !
+    resultat = reduire(resultat, seuil);
+    return resultat;
+}
+
+// fonction qui réduit la dimension d'un tableau
+// arguments =  tableau à réduire, nouvelle dimension
+// crée le nouveau tableau réduit !
+
+int[] reduire(int[] t, int dim) {
+    // créer le tableau résultat de dimension dim
+    // t = 8, 10, 14, 0,0,0,0
+    // dim = 3
+    // je veux résultat = 8, 10, 14
+    int[] nv = new int[dim];
+    // copier toutes les valeurs du premier ds le résultat
+    // boucle i=0; jusqu'à dim !!
+    for (int i = 0; i < dim; i++) {
+        nv[i] = t[i];
+    }
+    return nv;
+}
+
+// fonction qui cherche un élément ds un tableau
+// le tableau en argument est trié !!
+// et renvoie oui/non
+//
+
+boolean cherche_tri(int x, int[] t) {
+    // x = 14
+    // et aussi 16 !!
+    // et aussi x = 44
+    // t = 4,8,11, 13, 14, 17, 21
+    // je parcours tout le tableau avec un compteur = indice i
+    // boucle while car je peux ne pas avoir besoin de parcourir t en entier !
+    int i = 0;
+    while (i < t.length) {
+        // si x == t[i] je sors avec vrai !!
+        if (x == t[i]) {
+            return true;
+        }
+        // si x<t[i] je vais jamais trouver x dans le reste du tableau
+        // donc je sors avec faux !
+        if (x < t[i]) {
+            return false;
+        }
+        // si x< t[i] je continue
+        i++;
+    }
+    // je n'ai pas trouvé x ds t, x est plus grand que tout le tableau
+    return false;
+}
+
+// fonction qui rajoute un élément ds un tableau partiellement rempli
+// où = seuil !!
+
+void rajoute(int x, int[] t, int seuil) {
+    // fonciton qui modifie t, donc void !
+    // et seuil ?? non !!
+    t[seuil] = x;
+}

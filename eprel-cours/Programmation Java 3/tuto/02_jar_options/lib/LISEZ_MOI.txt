@@ -1,0 +1,1 @@
+Placez ici le fichier Gson fourni par l’enseignant, sous le nom gson.jar.

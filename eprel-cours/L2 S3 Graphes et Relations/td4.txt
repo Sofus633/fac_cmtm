@@ -1,0 +1,10 @@
+L2 Graphes et relations. TD4 2026-11-18 1.1 Soient A={a,b} et B={0,1,2}. Donnez les ensembles suivants: A x B, A union B, A intersection B, et P(A).
+1.2 Soient A={n:Nat | n multiple de 2} et B={n:Nat | n multiple de 4}. Décrivez les ensembles suivants: A union B, A intersection B, B-A.
+Dites si B est fini ou infini.
+2. Un réseau social peut définir plusieurs relations sur son ensemble d'utilisateurs. Dans le réseau social Leenkeen, la relation Suivre(x,y) (x 'follower' de y, ou y influenceur de x) consiste à transmettre à x tout ce que y publie. Dites si oui ou non: Suivre(x,y) est une relation d'ordre? une relation symétrique ?
+Expliquez vos deux réponses.
+3.1 Soit A={0,1,2,3} et R une relations sur A x A: R relie des paires de A x A ainsi: (x,y)R(x',y') lorsque x-y = x'-y'. Dites si R est une relation d'équivalence ou une relation d'ordre. Si c'est une relation d'équivalence, donnez ses classes d'équivalence. Si c'est une relation d'ordre donnez ses éléments maximaux.
+3.2 Soit A={0,1,2,3} et R une relations sur A x A: R relie des paires de A x A ainsi: (x,y)R(x',y') lorsque x <= x'. Est-ce que R est une relation d'équivalence ? Expliquez. Est-ce que R est une relation d'ordre ? Expliquez.
+3.3 Soit A={0,1,2,3} et R une relations sur A x A: R relie des paires de A x A ainsi: (x,y)R(x',y') lorsque x <= x' et y <= y'. Montrez que R est une relation d'ordre. Est-ce que c'est un ordre total ?
+Expliquez pourquoi.
+4. Soit A={0,1,2,3,4} et R = { (x,y): A x A | y = 4 - x }. Dites si R est réflexive ? symétrique ? anti-symétrique ? transitive ? Donnez la matrice d'adjacence de R. Expliquez brièvement.

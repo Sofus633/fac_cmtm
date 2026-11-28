@@ -1,0 +1,38 @@
+void main() {
+    int[] tab;
+    tab = new int[] {2, 4, 5, 6, 6, 8, 10, 14};
+    boolean b = recherche_tri(tab, 6);
+    println(b);
+    // tab = new int[] {3, 5, 2, 7, 9, 3, 5};
+    // boolean b = recherche_tri(tab, 2);
+    // println(b);
+}
+
+boolean recherche_tri(int[] t, int x) {
+    // t est un tableau trié !
+    // retourne vrai si x ds t, faux sinon
+    boolean rep = false;
+    int i = 0;
+    println("début de boucle");
+    while (i < t.length && x >= t[i] && !rep) { // il faut que je sorte lorsque
+        // rep == true
+        if (x == t[i]) {
+            rep = true;
+            println("test effectué sur " + i + " résultat " + rep);
+        } else {
+            println("test effectué sur " + i + " résultat " + rep);
+            i++;
+        }
+    }
+    return rep;
+}
+
+boolean recherche(int[] tab, int x) {
+    boolean reponse = false;
+    for (int i = 0; i < tab.length; i++) {
+        if (tab[i] == x) {
+            reponse = true;
+        }
+    }
+    return reponse;
+}

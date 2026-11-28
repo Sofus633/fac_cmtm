@@ -1,0 +1,20 @@
+void main() {
+    int[] tab;
+    int n = readInt("Quelle est la taille du tableau ?");
+    tab = new int[n];
+    for (int i = 0; i < tab.length; i++) {
+        tab[i] = readInt("Donne-moi le " + i + "-ième élément du tableau");
+    }
+    int seuil = readInt("Quel est le seuil en ce moment ? ");
+    int val = readInt("Quelle valeur insérer ?");
+    int pos = readInt("En quelle position ? (inférieure à " + seuil + ")");
+    for (int i = seuil - 1; i >= pos; i--) {
+        tab[i + 1] = tab[i];
+        // tab[seuil]=tab[seuil-1]; i+1=seuil
+    }
+    tab[pos] = val;
+    seuil++;
+    for (int k = 0; k < seuil; k++) {
+        print(tab[k] + " "); //
+    }
+}

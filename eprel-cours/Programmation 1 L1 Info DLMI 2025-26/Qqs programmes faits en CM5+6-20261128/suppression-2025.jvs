@@ -1,0 +1,35 @@
+void main() {
+    int[] tab;
+    int n = readInt("Quelle est la taille du tableau ?");
+    tab = new int[n];
+    for (int i = 0; i < tab.length; i++) {
+        tab[i] = readInt("Donne-moi le " + i + "-ième élément du tableau");
+    }
+    int seuil = readInt("Quel est le seuil en ce moment ? ");
+    int val = readInt("Quelle valeur supprimer ?");
+    // chercher la valeur ds le tableau
+    boolean res;
+    res = false;
+    int i = 0;
+    while (!res && i < seuil) { // res==false
+        // compteur de boucle : i
+        // res = faux si j'ai pas trouvé val avant, vrai si je l'ai trouvé
+        if (tab[i] == val) {
+            res = true;
+        } else {
+            i++;
+        }
+    }
+    // je sors ici avec 2 possibilités : res == false ou i représente la position de val
+    // println("Val se trouve en position " + i);
+    if (res == true) {
+        for (int j = i; j < seuil - 1; j++) {
+            tab[j] = tab[j + 1];
+            // tab[seuil-2] = tab[seuil-1];
+        }
+    }
+    seuil--;
+    for (int k = 0; k < tab.length; k++) {
+        print(tab[k] + " "); //
+    }
+}

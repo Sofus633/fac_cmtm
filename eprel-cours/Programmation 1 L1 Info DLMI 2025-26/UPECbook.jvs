@@ -1,0 +1,392 @@
+class Utilisateur {
+    String nom;
+    int nbAmis; // nbAmis = la première position dans le tableau amis qui est "vide"
+    Amitie[] amis;
+}
+
+class Amitie {
+    Utilisateur ident;
+    int nbMessages;
+}
+
+Utilisateur creation(String nom) {
+    Utilisateur u = new Utilisateur();
+    u.nom = nom;
+    u.nbAmis = 0;
+    u.amis = new Amitie[100]; // création en remplissant avec des valeurs implicites == null
+    return u;
+}
+
+void affiche_utilisateur(Utilisateur u) {
+    println("Utilisateur :" + u.nom);
+    println("qui a " + u.nbAmis + " amis");
+    for (int i = 0; i < u.nbAmis; i++) {
+        // println(u.amis[i].ident.nom); // chaque case <nbAmis n'est pas null !
+        println("Messages envoyés à " + u.amis[i].ident.nom + " : " + u.amis[i].nbMessages);
+    }
+}
+
+void ajouterAmitie(Utilisateur u1, Utilisateur u2) {
+    // 1. et si tableau amis plein ?
+    // 2. et si u2 == null ?
+    // 3. et si u1 == null ?
+    if ((u2.nbAmis < 100) && (u2 != null) && (u1 != null)) {
+        Amitie a = new Amitie();
+        a.ident = u1;
+        a.nbMessages = 0;
+        u2.amis[u2.nbAmis] = a;
+        u2.nbAmis++;
+    }
+}
+
+void test_ajouterAmitie() {
+    Utilisateur alice = creation("Alice");
+    Utilisateur bob = creation("Bob");
+    Utilisateur charlie = creation("Charlie");
+    Utilisateur daniel = creation("Daniel");
+    ajouterAmitie(alice, bob);
+    ajouterAmitie(alice, daniel);
+    ajouterAmitie(bob, alice);
+    ajouterAmitie(charlie, bob);
+    ajouterAmitie(charlie, daniel);
+    ajouterAmitie(daniel, alice);
+    affiche_utilisateur(alice);
+    println();
+    affiche_utilisateur(bob);
+    println();
+    affiche_utilisateur(charlie);
+    println();
+    affiche_utilisateur(daniel);
+}
+
+void spam(Utilisateur u) {
+    for (int i = 0; i < u.nbAmis; i++) {
+        u.amis[i].nbMessages++;
+    }
+}
+
+void test_spam() {
+    Utilisateur alice = creation("Alice");
+    Utilisateur bob = creation("Bob");
+    Utilisateur charlie = creation("Charlie");
+    Utilisateur daniel = creation("Daniel");
+    ajouterAmitie(alice, bob);
+    ajouterAmitie(alice, daniel);
+    ajouterAmitie(bob, alice);
+    ajouterAmitie(charlie, bob);
+    ajouterAmitie(charlie, daniel);
+    ajouterAmitie(daniel, alice);
+    spam(alice);
+    affiche_utilisateur(alice);
+}
+
+void test_creation() {
+    Utilisateur u = creation("Alice");
+    affiche_utilisateur(u);
+}
+
+void main() {
+    // test_estAmi();
+    // test_clique();
+    // test_populaire();
+    // test_present();
+    test_liste();
+}
+
+void test_estAmi() {
+    Utilisateur alice = creation("Alice");
+    Utilisateur bob = creation("Bob");
+    Utilisateur charlie = creation("Charlie");
+    Utilisateur daniel = creation("Daniel");
+    ajouterAmitie(alice, bob);
+    ajouterAmitie(alice, daniel);
+    ajouterAmitie(bob, alice);
+    ajouterAmitie(charlie, bob);
+    ajouterAmitie(charlie, daniel);
+    ajouterAmitie(daniel, alice);
+    boolean b1 = estAmi(alice, bob);
+    println("Bob est amie de Alice ? " + b1);
+    b1 = estAmi(alice, charlie);
+    println("Charlie est amie de Alice ?" + b1);
+    b1 = estAmi(bob, charlie); // est-ce que Charlie est ami de Bob ?
+    println("Charlie est ami de Bob ?" + b1);
+    b1 = estAmi(charlie, bob);
+    println("Bob est ami de Charlie ?" + b1);
+}
+
+boolean estAmi(Utilisateur u1, Utilisateur u2) {
+    // vrai si u2 appartient aux amis de u1
+    for (int i = 0; i < u1.nbAmis; i++) {
+        if (u1.amis[i].ident == u2) { //
+            return true;
+        }
+    }
+    return false;
+}
+
+boolean clique(Utilisateur[] u) {
+    boolean b = true;
+    for (int i = 0; i < u.length; i++) {
+        for (int j = 0; j < u.length; j++) {
+            // u[i] est ami avec u[j] ?
+            if (i != j) {
+                b = b && estAmi(u[i], u[j]);
+            }
+            // sauf lorsque i==j
+        }
+    }
+    return b;
+}
+
+void test_clique() {
+    Utilisateur alice = creation("Alice");
+    Utilisateur bob = creation("Bob");
+    Utilisateur charlie = creation("Charlie");
+    Utilisateur daniel = creation("Daniel");
+    ajouterAmitie(alice, bob);
+    ajouterAmitie(alice, daniel);
+    ajouterAmitie(bob, alice);
+    ajouterAmitie(charlie, bob);
+    ajouterAmitie(charlie, daniel);
+    ajouterAmitie(daniel, alice);
+    Utilisateur[] t = new Utilisateur[3];
+    t[0] = alice;
+    t[1] = bob;
+    t[2] = charlie;
+    boolean c = clique(t);
+    println("Alice, Bob et Charlie forment une clique ? " + c);
+    ajouterAmitie(alice, charlie);
+    // identique à ajouterAmitie(t[0],t[2]);
+    ajouterAmitie(bob, charlie);
+    // identique à ajouterAmitie(t[1],t[2]);
+    ajouterAmitie(charlie, alice);
+    // identique à ajouterAmitie(t[2],t[0]);
+    c = clique(t);
+    println("Et maintenant Alice, Bob et Charlie forment une clique ? " + c);
+    println("Alice a " + alice.nbAmis + " amis");
+    // t = new Utilisateur[2];
+    // t[0] = alice;
+    // t[1] = bob;
+    // c = clique(t);
+    // println("Alice et Bob forment une clique ?" + c);
+
+}
+
+int estAmis_indice(Utilisateur u1, Utilisateur u2) {
+    // renvoie i == l'indice de u2 dans la liste d'amis de u1
+    // -1 si pas amis !
+    for (int i = 0; i < u1.nbAmis; i++) {
+        if (u1.amis[i].ident == u2) { //
+            return i;
+        }
+    }
+    return -1;
+}
+
+Utilisateur populaire(Utilisateur[] us) {
+    // pour chaque utilisateur u1 ds le tableau us
+    // on cherche le nbre des messages qu'il a reçu parmi tous les u2 aussi ds le tableau
+    // somme du nbre de messages que u1 a reçu de chaque u2 ds le tableau
+    Utilisateur u1, u2;
+    int max = 0;
+    int pos = 0;
+    for (int k = 0; k < us.length; k++) {
+        u1 = us[k];
+        int somme_u1 = 0;
+        for (int i = 0; i < us.length; i++) {
+            u2 = us[i];
+            // u2 balaye le tableau us, à la recherche d'un lien d'amitié u2 -> u1
+            // je constate avoir besoin d'une fonction similaire à estAmi mais qui me renvoie un
+            // entier == indice !
+            int j = estAmis_indice(u2, u1);
+            if (j != -1) {
+                somme_u1 = somme_u1 + u2.amis[j].nbMessages;
+                // i = estAmis_indice(u2,u1)
+                // somme_u1 = somme_u1 + u2.amis[i].nbMessages;
+            }
+        }
+        if (max < somme_u1) {
+            max = somme_u1;
+            pos = k;
+        }
+    }
+    return us[pos];
+    // quand je trouve un tel lien d'amitié, j'incrémente la somme du nb de messages que u1 a
+    // reçu
+}
+
+void test_populaire() {
+    Utilisateur alice = creation("Alice");
+    Utilisateur bob = creation("Bob");
+    Utilisateur charlie = creation("Charlie");
+    Utilisateur daniel = creation("Daniel");
+    ajouterAmitie(alice, bob);
+    bob.amis[0].nbMessages = 10;
+    ajouterAmitie(alice, daniel);
+    daniel.amis[0].nbMessages = 7;
+    ajouterAmitie(bob, alice);
+    alice.amis[0].nbMessages = 14;
+    ajouterAmitie(charlie, bob);
+    bob.amis[1].nbMessages = 6;
+    ajouterAmitie(charlie, daniel);
+    daniel.amis[1].nbMessages = 9;
+    ajouterAmitie(daniel, alice);
+    alice.amis[1].nbMessages = 6;
+    ajouterAmitie(alice, charlie);
+    charlie.amis[0].nbMessages = 4;
+    ajouterAmitie(bob, charlie);
+    charlie.amis[1].nbMessages = 6;
+    ajouterAmitie(charlie, alice);
+    alice.amis[2].nbMessages = 8;
+    Utilisateur[] t = new Utilisateur[3];
+    t[0] = alice;
+    t[1] = bob;
+    t[2] = charlie;
+    Utilisateur u = populaire(t);
+    println("Le plus populaire est : " + u.nom);
+}
+
+Utilisateur[] liste(Utilisateur u) {
+    // rajoute tous les amis de u,
+    // puis tous les amis des amis de u
+    // puis tous les amis des amis des amis de u
+    // ...
+    // crée un tableau t qui se remplit avec ces amis des amis*
+    // en utilisant une variable seuil
+    // je rajoute des objets ds t s'ils n'y sont pas encore présents !
+    // fct qui vérifie qu'un Utilisateur est déjà présent ds t
+    // besoin d'une condition qui me garantit que j'ai parcouru tous les utilisateurs
+    // "possibles"
+    // l'indice "à traiter" représente les utilisateurs dont les amitiés n'ont pas encore été
+    // "vérifiées"
+    // lorsque "à traiter" == seuil, j'ai plus rien à rajouter ds le tableau
+    Utilisateur[] a; // à la fin celui-ci va représenter tous les amis*
+    a = new Utilisateur[1000]; // 1000 == une estimation du nombre potentiel
+    // des amis de u
+    int s = 0; // seuil
+    int t = 0; // l'utilisateur à traiter
+    // t<=s
+    // 0) on insère u ds a a[0] = u et s++
+    // on prend l'utilisateur à l'indice t ds tableau a, a[t]
+    // 1) on prend tous ses amis : 0<=i<a[t].amis.length
+    // 2) on rajoute a[t].amis[i].ident, qui est le i-ième ami,
+    // ssi il n'est pas déjà présent dans le tableau a dans les positions < s
+    // 3) besoin d'une fonction present(Utilisateur [] a, int s, Utilisateur b)
+    // vérifie si b est présent ds a avant la position s
+    // 4) si on a rajouté un nouvel utilisateur ds a, s++
+    // 5) après avoir fini de parcourir a[t].amis, t++
+    // lorsqu'on sort de la boucle
+    // return a
+    a[0] = u;
+    s++; // s==1 mais t==0
+    // t<s
+    while (t < s) {
+        for (int i = 0; i < a[t].nbAmis; i++) {
+            if (!present(a, s, a[t].amis[i].ident)) {
+                a[s] = a[t].amis[i].ident;
+                // référence à un objet déjà existant en mémoire
+                s++;
+            }
+        }
+        t++;
+        // si pendant la boucle ci-dessus on n'a jamais rajouté d'autres utilisateurs
+        // t++ mais s reste inchangé
+        // t == s si on a fini de rajouter des utilisateurs
+        // et de traiter les amitiés
+        // je sors de la boucle lorsque t==s
+    }
+    // c'est ici que je vais connaître la taille du cercle d'amis
+    // s == est cette taille
+    // qqun qui utilise cette fonction n'aura pas d'info
+    // sur la valeur du seuil !
+    // si je pars sur la solution renvoi de 2 valeurs
+    // alors j'ai besoin d'un NOUVEAU TYPE de retour :
+    // class Retour{
+    // Utilisateur[]  tableau;
+    // int seuil;
+    // }
+    // 2e solution :
+    // je recopie toutes les cases "utiles" de a ds un nouveau tableau
+    Utilisateur[] res = new Utilisateur[s];
+    for (int i = 0; i < s; i++) {
+        res[i] = a[i];
+    }
+    return res;
+}
+
+boolean present(Utilisateur[] tb, int s, Utilisateur b) {
+    // vérifie si b est présent ds tb sur des positions <s
+    // boolean res=false;
+    // si s>tb.length
+    int ss = s;
+    if (tb.length < s) {
+        ss = tb.length;
+    }
+    for (int i = 0; i < ss; i++) {
+        if (b == tb[i]) {
+            // res = true;
+            return true;
+        }
+    }
+    return false;
+    // return res;
+}
+
+void test_liste() {
+    Utilisateur alice = creation("Alice");
+    Utilisateur bob = creation("Bob");
+    Utilisateur charlie = creation("Charlie");
+    Utilisateur daniel = creation("Daniel");
+    ajouterAmitie(alice, bob);
+    bob.amis[0].nbMessages = 10;
+    ajouterAmitie(alice, daniel);
+    daniel.amis[0].nbMessages = 7;
+    ajouterAmitie(bob, alice);
+    alice.amis[0].nbMessages = 14;
+    ajouterAmitie(charlie, bob);
+    bob.amis[1].nbMessages = 6;
+    ajouterAmitie(charlie, daniel);
+    daniel.amis[1].nbMessages = 9;
+    ajouterAmitie(daniel, alice);
+    alice.amis[1].nbMessages = 6;
+    ajouterAmitie(alice, charlie);
+    charlie.amis[0].nbMessages = 4;
+    ajouterAmitie(bob, charlie);
+    charlie.amis[1].nbMessages = 6;
+    ajouterAmitie(charlie, alice);
+    alice.amis[2].nbMessages = 8;
+    Utilisateur[] t = liste(alice);
+    for (int i = 0; i < t.length; i++) {
+        affiche_utilisateur(t[i]);
+    }
+}
+
+void test_present() {
+    Utilisateur alice = creation("Alice");
+    Utilisateur bob = creation("Bob");
+    Utilisateur charlie = creation("Charlie");
+    Utilisateur daniel = creation("Daniel");
+    ajouterAmitie(alice, bob);
+    bob.amis[0].nbMessages = 10;
+    ajouterAmitie(alice, daniel);
+    daniel.amis[0].nbMessages = 7;
+    ajouterAmitie(bob, alice);
+    alice.amis[0].nbMessages = 14;
+    ajouterAmitie(charlie, bob);
+    bob.amis[1].nbMessages = 6;
+    ajouterAmitie(charlie, daniel);
+    daniel.amis[1].nbMessages = 9;
+    ajouterAmitie(daniel, alice);
+    alice.amis[1].nbMessages = 6;
+    ajouterAmitie(alice, charlie);
+    charlie.amis[0].nbMessages = 4;
+    ajouterAmitie(bob, charlie);
+    charlie.amis[1].nbMessages = 6;
+    ajouterAmitie(charlie, alice);
+    alice.amis[2].nbMessages = 8;
+    Utilisateur[] t = new Utilisateur[3];
+    t[0] = alice;
+    t[1] = bob;
+    t[2] = charlie;
+    println(present(t, 2, bob));
+}
