@@ -1,0 +1,53 @@
+Benoît Barbot & Noé Ensarguet                   Réseau                                Mercredi 11 février 2026
+1    TD : Routage IP
+   On donne le réseau suivant : A, B, C, D, E sont des routeurs, les carrés noir sont leurs interfaces
+numérotées. Chaque lien est étiqueté par sa distance.
+
+
+
+
+                                                                165.108.0.0/15
+
+                                                                                4
+
+                       218.190.126.0/24                                      A
+                                                                2
+                                                                            1 3
+                                                            1
+                                       4
+                                                1
+                             2        C                                     7
+
+                                            3
+                                                        2
+                                                            3           1
+
+                   63.240.192.0/18                                  B                 8
+
+                                                                 2
+               6                                                     2
+                                                        3            1
+
+                                                                    D                             218.191.0.0/16
+
+                                                                        2
+                                                                             1
+                                                                              2       1
+                                                                     3                    4
+                                                                                  E
+
+
+
+
+                                                    1
+Benoît Barbot & Noé Ensarguet             Réseau                      Mercredi 11 février 2026
+Question 1 Appliquez l’algorithme Distance vecteur de routage présenté dans le cours 3 aux ré-
+seaux précédents.
+
+Question 2 Donnez les tables de routage pour les routeurs A et B.
+
+
+
+
+                                              2
+

@@ -1,0 +1,374 @@
+\documentclass[12pt]{article}
+\usepackage{fiche}
+\begin{document}
+\pagetitre{Réseaux -- couches basses}{Fiche des formules et automatismes -- TD 1 à 5}{%
+\begin{source}
+\textbf{Comment lire cette fiche ?} Une partie = un TD. \textcolor{cbleu}{\textbf{Bleu}} = formule du cours. \textcolor{cvert}{\textbf{Vert}} = méthode. \textbf{Gris} = exemple. \textcolor{corange}{\textbf{Orange}} = piège. \textcolor{crouge}{\textbf{Rouge}} = hors cours.\\[0.3em]
+\textbf{Sources utilisées :} Cours1 (introduction, OSI), Cours2 (couche physique), Cours3\_erreurs (protection contre les erreurs), L2\_MAC2021 (sous-couche MAC, multiplexage) ; sujets TD1 à TD5 (L2 2020-2021).\\[0.3em]
+\textbf{IMPORTANT : il n'y a aucun corrigé de TD dans les ressources} (ni écrit, ni vidéo). Les formules et les exemples marqués \og cours \fg{} viennent des slides. Les exemples marqués \og calculé par moi \fg{} appliquent les formules du cours aux énoncés des TD : ils ne sont pas vérifiés par le prof.\\[0.3em]
+\textbf{Attention :} le dossier \og Réseaux L2 \fg{} (cours de B. Barbot : IP, ARP, couche intermédiaire) est un \textbf{autre cours}. Il n'est pas utilisé ici.
+\end{source}}
+
+\tableofcontents
+
+%======================================================
+\section{TD1 -- Introduction : réseaux, quantité d'information, débits}
+
+\subsection{Vocabulaire du cours}
+\begin{formule}[topologies et types de réseaux (Cours1)]
+\textbf{Topologies} : étoile, anneau, arbre, réseau complet, maillage irrégulier (et bus).\\[0.2em]
+\begin{tabularx}{\linewidth}{@{}lXXX@{}}
+\toprule
+ & \textbf{WAN} & \textbf{MAN} & \textbf{LAN} \\ \midrule
+Couverture & pays, région, $>100$ km & une ville, rayon 50 km & bâtiment, campus, max 10 km \\
+Débit & $<1$ Mb/s (au moment du cours) & très élevé, $\approx100$ Mb/s & 10 à 100 Mb/s \\
+Caractéristique & commutation et routage & multipoint et diffusion & multipoint et diffusion \\
+Exemple & Transpac, RTC, Numéris, Internet & DQDB & Ethernet, Token Ring \\ \bottomrule
+\end{tabularx}\\[0.3em]
+\textbf{Agents physiques} : l'électron, les ondes électromagnétiques, le photon.
+\end{formule}
+\begin{exemple}[TD1, ex.~4.1 -- d'après le tableau du cours]
+Relier Paris et Nice (environ 700 km, plus de 100 km) : c'est un \textbf{WAN}.
+\end{exemple}
+
+\subsection{Quantité d'information}
+\begin{formule}
+Le quantum d'information = le \textbf{bit} (0 ou 1). 1 octet = 8 bits.\\
+Image noir et blanc : 1 point = 1 bit. Quantité = nombre de points $\times$ bits par point.
+\end{formule}
+\begin{exemple}[TD1, ex.~2.4 -- calculé par moi]
+A4 = $210\times297$ mm, 600 points par pouce (1 inch = 25,4 mm). Je lis \og 600 points par pouce dans chaque direction \fg.\\
+Largeur : $210/25{,}4\times600\approx4961$ points. Hauteur : $297/25{,}4\times600\approx7016$ points.\\
+Total : $4961\times7016\approx34{,}8$ millions de points = $34{,}8$ Mbits $\approx 4{,}35$ Mo.
+\end{exemple}
+
+\subsection{Débit et temps de transmission}
+\begin{formule}[débit et temps]
+Débit $D$ en bit/s. \quad Temps de transmission $= \dfrac{\text{quantité (bits)}}{D}$.\\
+Débit utile $=$ efficacité $\times$ débit théorique (une partie du débit sert au contrôle).
+\end{formule}
+\begin{exemple}[TD1, ex.~3 et 4 -- calculé par moi]
+\begin{itemize}
+\item Téléphone : $8000$ éch./s $\times 8$ bits $= 64\,000$ bit/s.
+\item Hi-fi : $40\,000\times16 = 640\,000$ bit/s. Taux de compression nécessaire : $640\,000/64\,000 = 10$.
+\item 1 Kb ($10^3$ bits) : à 10 Mb/s $\to 10^3/10^7 = 100\,\mu$s ; à 100 Mb/s $\to 10\,\mu$s ; à 1 Gb/s $\to 1\,\mu$s.
+\item Fichier de 4 Mbits, messages de 1000 bits dont 16 de contrôle : $1000-16=984$ bits utiles par message. $4\times10^6/984 \approx 4065{,}04$ donc \textbf{4066 messages}.
+\end{itemize}
+\end{exemple}
+\begin{attention}
+\og Kb \fg{} et \og Mbit \fg{} : $10^3$ ou $2^{10}$ ? Le TD ne le dit pas. Avec $4\text{ Mbits}=2^{22}$ bits, on trouve 4263 messages. Écris ton hypothèse sur la copie.\\
+Page A4 à 9600 b/s (ex.~3.2) : le sujet ne donne pas le nombre de caractères d'une page. Méthode : temps $=\dfrac{\text{nb caractères}\times8}{9600}$, puis divise par 0,9 pour une efficacité de 90\,\%.
+\end{attention}
+
+%======================================================
+\section{TD2 -- Traitement du signal}
+
+\subsection{Décibels et rapport signal sur bruit}
+\begin{formule}[Cours2]
+\[ 10\log_{10}(S/B) = n \text{ dB} \qquad\Longleftrightarrow\qquad S/B = 10^{n/10} \]
+\begin{tabular}{@{}l*{8}{c}@{}}
+$S/B$ & $\tfrac14$ & $\tfrac12$ & 1 & 2 & 4 & 10 & 100 & 1000 \\
+dB & $-6$ & $-3$ & 0 & 3 & 6 & 10 & 20 & 30
+\end{tabular}
+\end{formule}
+\begin{exemple}[TD2, ex.~1 -- calculé par moi]
+dB $\to S/B$ : 10 dB $\to 10$ ; 3 dB $\to\approx2$ ; 40 dB $\to 10^4$ ; 37 dB $\to 10^{3{,}7}\approx5012$.\\
+$S/B\to$ dB : $2000\to10\log_{10}2000\approx33$ dB ; $500\to\approx27$ dB ; $100\,000\to50$ dB.
+\end{exemple}
+\begin{methode}[astuce de calcul]
+$\times10$ = $+10$ dB ; $\times2$ = $+3$ dB. Exemple : $2000 = 2\times1000$ $\to$ $3+30=33$ dB.
+\end{methode}
+
+\subsection{Débit binaire, rapidité de modulation, valence}
+\begin{formule}[Cours2 et rappels du TD3]
+\begin{itemize}
+\item Débit binaire : $D = \dfrac{1}{T}$ bit/s ($T$ = durée d'un bit).
+\item Rapidité de modulation : $R = \dfrac{1}{\Delta}$ bauds ($\Delta$ = durée d'un symbole, \og intervalle significatif \fg).
+\item Valence $V$ = nombre de niveaux. Bits par symbole : $r=\log_2 V$.
+\item Relation : $D = R\log_2(V)$ bit/s.
+\end{itemize}
+\end{formule}
+\begin{exemple}[TD2, ex.~2 et 3 -- calculé par moi]
+Horloge de période 10 ms, signal binaire : $D=1/0{,}01=100$ bit/s.\\
+$\Delta=100$ ms : $R=1/0{,}1=10$ bauds.\\
+$V=16$, $\Delta=10$ ms : $R=100$ bauds, $D=100\times\log_2 16=400$ bit/s.\\
+Signal binaire, $D=2400$ bit/s : $R=2400$ bauds (car $\log_2 2=1$).
+\end{exemple}
+
+\subsection{Nyquist et Shannon}
+\begin{formule}[Nyquist : support sans bruit]
+\[ D_{\max} = 2H\log_2 V \text{ bit/s} \qquad (H \text{ = bande passante, } V \text{ = niveaux}) \]
+Exemple du cours : $H=3000$ Hz, 2 niveaux $\Rightarrow D=6000$ bit/s.\\
+Rappel TD3 : $R_{\max}=2H$.
+\end{formule}
+\begin{formule}[Shannon : support avec bruit]
+\[ D = W\log_2(1+S/B) \text{ bit/s} \qquad (W \text{ = bande passante en Hz}) \]
+Exemple du cours : ligne 300--3400 Hz, 30 dB : $(3400-300)\log_2(1+10^{30/10})\approx30$ Kbit/s.
+\end{formule}
+\begin{methode}[Shannon avec des dB]
+\begin{enumerate}
+\item Je convertis les dB : $S/B=10^{n/10}$.
+\item Je calcule $W$ = fréquence max $-$ fréquence min.
+\item Je calcule $W\log_2(1+S/B)$. (Astuce : $\log_2 x = \ln x/\ln 2$.)
+\end{enumerate}
+\end{methode}
+\begin{exemple}[TD2, ex.~3 à 5 -- calculé par moi]
+\begin{itemize}
+\item $W=1000$ Hz, $D=2400$ bit/s : $\log_2(1+S/B)=2{,}4$ $\Rightarrow$ $S/B=2^{2{,}4}-1\approx4{,}28$ ($\approx6{,}3$ dB).
+\item Sans bruit, 3 kHz, binaire : $2\times3000\times1=6000$ bit/s.
+\item TV 6 MHz, 4 niveaux : $2\times6\cdot10^6\times\log_2 4 = 24$ Mbit/s.
+\item 3 kHz, 3 dB ($S/B\approx2$) : $3000\log_2 3\approx4755$ bit/s. Avec 33 dB ($S/B\approx2000$) : $3000\log_2 2001\approx32{,}9$ kbit/s.
+\item Ligne 300--3400 Hz : $R=1200$ bauds, $V=16$ : $D=1200\times4=4800$ bit/s. Avec 34 dB ($S/B\approx2512$) : $3100\log_2 2513\approx35$ kbit/s.
+\end{itemize}
+\end{exemple}
+\begin{horscours}[signal binaire + bruit]
+Pour un signal \textbf{binaire} sur 3 kHz à 33 dB, Shannon donne 32,9 kbit/s, mais Nyquist limite un signal binaire à 6000 bit/s. On garde souvent le plus petit des deux. Cette règle n'est pas écrite dans le cours.
+\end{horscours}
+
+\subsection{Bande passante et Fourier (ex.~6)}
+\begin{formule}[Cours2]
+Bande passante = plage de fréquences où le gain $G(f)$ est non nul. Le support agit comme un \textbf{filtre}.\\
+Signal périodique de période $T$ : $x(t)=\sum_{k=-\infty}^{+\infty} C_k\, e^{2i\pi kt/T}$, avec $C_k = \dfrac1T\int_0^T x(t)\,e^{-2i\pi kt/T}\,dt$.
+\end{formule}
+\begin{attention}
+L'exercice 6 (série de Fourier) n'a pas de corrigé. Je ne donne pas de solution.
+\end{attention}
+
+%======================================================
+\section{TD3 -- Codage en bande de base, modulation, échantillonnage}
+
+\subsection{Les codes en bande de base (Cours2)}
+\begin{formule}[codes à 2 niveaux]
+\begin{itemize}
+\item \textbf{NRZ} : $0\to[+a]$, $1\to[-a]$.
+\item \textbf{Biphase (Manchester)} : $0\to[a,-a]$, $1\to[-a,a]$. Une transition au milieu de chaque bit. Utilisé par Ethernet.
+\item \textbf{Biphase différentiel (Manchester différentiel)} : toujours une transition au milieu du bit. Bit 0 : transition aussi au début du bit. Bit 1 : pas de transition au début. Indépendant de la polarité. Utilisé par Token Ring.
+\item NRZI, Miller : voir Cours2.
+\end{itemize}
+\end{formule}
+\begin{formule}[codes à 3 niveaux]
+\begin{itemize}
+\item \textbf{RZ} : $0\to[-a,0]$, $1\to[+a,0]$.
+\item \textbf{Bipolaire simple (AMI)} : $0\to0$ ; les 1 sont codés \textbf{alternativement} $+a$ et $-a$.
+\item \textbf{Bipolaire entrelacé d'ordre 2} : on sépare les 1 en deux sous-suites (1 impairs et 1 pairs). Chaque sous-suite alterne de son côté.
+\end{itemize}
+\end{formule}
+\begin{exemple}[TD3, ex.~1 et 2 : 1101000011 -- calculé par moi]
+\begin{tabular}{@{}l*{10}{c}@{}}
+bits & 1&1&0&1&0&0&0&0&1&1\\ \midrule
+NRZ & $-$&$-$&$+$&$-$&$+$&$+$&$+$&$+$&$-$&$-$\\
+Manchester & $-+$&$-+$&$+-$&$-+$&$+-$&$+-$&$+-$&$+-$&$-+$&$-+$\\
+Bipolaire & $+$&$-$&$0$&$+$&$0$&$0$&$0$&$0$&$-$&$+$
+\end{tabular}\\[0.3em]
+(Bipolaire : je commence le premier 1 à $+a$.)
+\end{exemple}
+\begin{attention}
+Pour le Manchester différentiel, le résultat dépend de la convention de départ ($d_0=1$ dans le TD). Je ne donne pas le dessin : il faut suivre la convention du prof.
+\end{attention}
+
+\subsection{BHDn (bipolaire haute densité)}
+\begin{formule}[Cours2]
+Même codage que le bipolaire, mais une suite de $n+1$ zéros est remplacée :
+\begin{itemize}
+\item forme (a) : $[000\dots00]\to[000\dots0V]$ ;
+\item forme (b) : $[000\dots00]\to[B00\dots0V]$ ; $B$ et $V$ ont la même polarité.
+\end{itemize}
+$V$ = bit de \textbf{viol} : il a la même polarité que l'impulsion précédente (il viole l'alternance).
+On choisit (a) si le nombre de 1 depuis le dernier viol est \textbf{impair}, (b) sinon.\\
+Le premier 1 après un viol prend la valeur inverse du viol. On suppose que la suite est précédée d'un viol.
+\end{formule}
+\begin{exemple}[BHD3 de 10000100001100000 -- calculé par moi]
+Hypothèse : le premier 1 est codé $+$.
+\begin{itemize}
+\item $1\to+$. Un seul 1 depuis le viol (impair) : $0000\to000V$ avec $V=+$.
+\item $1\to-$. Un 1 (impair) : $0000\to000V$ avec $V=-$.
+\item $1\,1\to+\,-$. Deux 1 (pair) : $0000\to B00V$ avec $B=+$, $V=+$. Le dernier 0 reste 0.
+\end{itemize}
+Résultat : $+\ 0\,0\,0\,+\ -\ 0\,0\,0\,-\ +\ -\ +\,0\,0\,+\ 0$. Les viols alternent ($+,-,+$) : la moyenne reste nulle.
+\end{exemple}
+\begin{attention}
+Le TD3 donne ses propres règles (parité du viol, \og parité positive \fg{} au départ). Elles peuvent donner un signe de départ différent. Vérifie avec la convention du TD.
+\end{attention}
+
+\subsection{Modulation}
+\begin{formule}[Cours2]
+$s(t) = A\cos(2\pi ft-\Phi)$. On fait varier :
+$A$ = modulation d'\textbf{amplitude} ; $f$ = modulation de \textbf{fréquence} ; $\Phi$ = modulation de \textbf{phase}. On peut les combiner (ex. MAQ : phase + amplitude).
+\end{formule}
+\begin{methode}[TD3, ex.~3 : phase quadrivalente + fréquence bivalente]
+Phase à 4 valeurs = 2 bits par phase. Fréquence à 2 valeurs = 1 bit. Donc 3 bits par symbole : je découpe 00111001 en groupes, puis j'associe une phase et une fréquence à chaque groupe selon le tableau choisi en TD (non fourni dans les ressources).
+\end{methode}
+
+\subsection{Échantillonnage et MIC}
+\begin{horscours}[théorème d'échantillonnage]
+Pour numériser un signal de fréquence max $f_{\max}$, il faut échantillonner à $f_e\ge2f_{\max}$. Cette formule n'est pas écrite dans les slides (seul $R_{\max}=2H$ y est).
+\end{horscours}
+\begin{exemple}[TD3, ex.~4 et 5 -- calculé par moi]
+\begin{itemize}
+\item Ligne téléphonique (max 3400 Hz) : $f_e\ge6800$ Hz. Avec 4000 Hz : $f_e=8000$ Hz, soit $125\,\mu$s entre deux échantillons.
+\item MIC, 256 niveaux $=2^8$ $\to$ 8 bits : $D=8000\times8=64$ kbit/s.
+\item 1 bit toutes les 10 ms : $D=100$ bit/s.
+\item NRZ, $V=4$, $\Delta=1$ ms : $R=1000$ bauds ; bande passante $H\ge R/2=500$ Hz ; $D=1000\times\log_2 4=2000$ bit/s.
+\item Fax $21\times30$ cm : $(21\times300)\times(30\times8)=6300\times240=1\,512\,000$ points ; $\times4$ bits $=6\,048\,000$ bits ; à 64 kbit/s $\to 94{,}5$ s.
+\end{itemize}
+\end{exemple}
+
+%======================================================
+\section{TD4 -- Protection contre les erreurs}
+
+\subsection{Définitions (Cours3)}
+\begin{formule}
+\begin{itemize}
+\item Code $(k,n)$ : $k$ bits d'information $\to$ $n$ bits codés. Rendement $R=k/n$.
+\item Systématique : les $k$ premiers bits = le message ; les $r=n-k$ derniers = contrôle.
+\item Poids de Hamming = nombre de 1. Distance de Hamming = nombre de positions différentes.
+\item Détecte au maximum $d_{\min}-1$ erreurs. Corrige au maximum $t=\left[\dfrac{d_{\min}-1}{2}\right]$.
+\end{itemize}
+\end{formule}
+
+\subsection{Code de répétition}
+\begin{methode}
+Coder : chaque bit est répété ($\times5$ : $0\to00000$). Décoder : vote majoritaire dans chaque bloc. Rendement : $1/5$ (ou $1/9$).
+\end{methode}
+\begin{exemple}[TD4, ex.~1 -- calculé par moi]
+Coder 01110 : $00000\ 11111\ 11111\ 11111\ 00000$.\\
+Décoder $00100\ 11111\ 00010\ 11001$ : $0\ 1\ 0\ 1$ (erreurs détectées dans les blocs 1, 3 et 4).\\
+Erreur non détectée : il faut que les 5 bits changent, probabilité $p^5$.\\
+Erreur détectée : entre 1 et 4 bits changés, probabilité $1-(1-p)^5-p^5$.
+\end{exemple}
+\begin{horscours}[loi binomiale]
+Probabilité d'avoir exactement $k$ bits faux sur 5 : $C_5^k\,p^k(1-p)^{5-k}$. C'est la loi binomiale du cours de probas, pas du cours de réseaux. Pour 9 répétitions : $P(5 \text{ erreurs}) = C_9^5\,p^5(1-p)^4 = 126\,p^5(1-p)^4$.
+\end{horscours}
+
+\subsection{Parité, VRC et LRC}
+\begin{formule}[Cours3]
+\textbf{Parité paire} : on ajoute 1 bit pour que le nombre de 1 soit pair. Détecte les erreurs en nombre \textbf{impair}, pas en nombre pair.\\
+\textbf{VRC + LRC} : bloc en matrice ($k=a.b$), parité sur chaque ligne et chaque colonne. Rendement $\dfrac{a.b}{(a+1).(b+1)}$.\\
+Une erreur simple change la parité d'une ligne et d'une colonne : on inverse le bit à l'intersection.
+\end{formule}
+\begin{exemple}[TD4, ex.~2 : \og OSI \fg{} en parité paire -- calculé par moi]
+\begin{tabular}{@{}ll@{}}
+O = 1001111 (5 uns) & $\to$ 1001111\textbf{1}\\
+S = 1010011 (4 uns) & $\to$ 1010011\textbf{0}\\
+I = 1000011 (3 uns) & $\to$ 1000011\textbf{1}\\ \midrule
+LRC (XOR des colonnes) & $\to$ 10111110
+\end{tabular}\\[0.3em]
+4 erreurs aux 4 coins d'un rectangle ne sont pas détectées (chaque ligne et chaque colonne garde sa parité).
+\end{exemple}
+\begin{attention}
+Le cours dit : une erreur \textbf{triple} peut faire croire à une erreur simple, et la correction sera fausse.
+\end{attention}
+
+\subsection{Codes linéaires}
+\begin{formule}[Cours3]
+Matrice génératrice $G(k,n)$ : $i.G=c$. Matrice de contrôle $H(n-k,n)$.\\
+Syndrome : $c'.H^T = 0_{(n-k)} \iff c'$ est un mot du code.\\
+Si $G=[Id(k),\,P(k,n-k)]$ alors $H=[P^T(n-k,k),\,Id(n-k)]$.
+\end{formule}
+\begin{methode}
+\begin{enumerate}
+\item $H$ a $n$ colonnes et $n-k$ lignes : je lis $n$ et $k$.
+\item Mot du code ? Je calcule le syndrome (produit scalaire modulo 2 avec chaque ligne de $H$).
+\item $G$ : j'écris $H=[P^T,Id]$, je transpose $P^T$ pour avoir $P$, puis $G=[Id,P]$.
+\end{enumerate}
+\end{methode}
+\begin{exemple}[TD4, ex.~3 -- calculé par moi]
+$H=\begin{pmatrix}1&0&1&1&0&0\\1&1&0&0&1&0\\0&1&0&0&0&1\end{pmatrix}$ : $n=6$, $n-k=3$, donc $k=3$.\\
+$m_1=111011$ : syndrome $(0,1,0)\neq0$ $\Rightarrow$ pas un mot du code. $m_2=100110$ : syndrome $(0,0,0)$ $\Rightarrow$ mot du code.\\
+$P^T=\begin{pmatrix}1&0&1\\1&1&0\\0&1&0\end{pmatrix}$, donc $G=\begin{pmatrix}1&0&0&1&1&0\\0&1&0&0&1&1\\0&0&1&1&0&0\end{pmatrix}$.\\
+Codage : $000\to000000$, $001\to001100$, $010\to010011$, $011\to011111$, $100\to100110$, $101\to101010$, $110\to110101$, $111\to111001$.
+\end{exemple}
+
+\subsection{Code de Hamming (exemple du cours)}
+\begin{formule}[Cours3]
+Code de Hamming $C(2^m-m-1,\ 2^m-1)$, $d_{\min}=3$ : corrige 1 erreur.\\
+Nombre de bits de contrôle $r$ pour $m$ bits de données : $(m+r+1)\le2^r$.\\
+Les bits de contrôle sont aux positions $1,2,4,8$ ($2^0,2^1,2^2,2^3$).
+Bit $2^0$ = XOR des bits $3,5,7,9,11$ ; bit $2^1$ = XOR de $3,6,7,10,11$ ; bit $2^2$ = XOR de $5,6,7$ ; bit $2^3$ = XOR de $9,10,11$.
+\end{formule}
+\begin{exemple}[Cours3 : H = 1001000 $\to$ 00110010000]
+On reçoit $00110010010$. Je recalcule les contrôles : ceux de $2^1$ et $2^3$ sont faux.\\
+Erreur $=2^1+2^3=10$ : le \textbf{bit 10} est faux, je l'inverse.
+\end{exemple}
+\begin{attention}
+Une slide écrit \og Bit2 = 1 \fg, mais dans le mot codé $00110010000$ le bit 2 vaut 0 (bits 3, 6, 7, 10, 11 = 1, 0, 1, 0, 0, XOR = 0). Le mot codé et la détection du bit 10 sont justes.
+\end{attention}
+
+\subsection{Codes polynomiaux, cycliques et CRC}
+\begin{formule}[Cours3]
+$U=\langle u_0,\dots,u_n\rangle \iff U(x)=u_0+u_1x+\dots+u_nx^n$. Opérations binaires : $x+x=0$.\\
+Mot de code : $m(x)=i(x).x^{n-k}+r(x)$ avec $r(x)=(i(x).x^{n-k}) \bmod g(x)$.\\
+Réception : $m'(x) \bmod g(x)\neq0$ $\Rightarrow$ erreur. (Reste nul ne prouve pas qu'il n'y a pas d'erreur.)\\
+Code cyclique $(k,n)$ : son polynôme générateur divise $x^n+1$.\\
+V41 : $g(x)=x^{16}+x^{12}+x^5+1$. \quad CRC-16 (HDLC) : $x^{16}+x^{15}+x^2+1$. \quad CRC-12 : $x^{12}+x^{11}+x^3+x^2+x+1$.
+\end{formule}
+\begin{exemple}[TD4, ex.~4 -- calculé par moi]
+Dernière ligne de $G$ : $001011$ $\Rightarrow$ $g(x)=x^3+x+1$.\\
+Ligne 1 : $100111=x^5+x^2+x+1=(x^2+1)\,g(x)$. Ligne 2 : $010110=x^4+x^2+x=x\,g(x)$.\\
+Envoyer $110$ : ligne 1 $\oplus$ ligne 2 $=110001$.\\
+$v=100011$ : $(x^5+x+1)\bmod g(x)=x^2\neq0$ $\Rightarrow$ pas un mot du code.
+\end{exemple}
+\begin{exemple}[TD4, ex.~5 et 6 -- calculé par moi]
+$M_1..M_4$ : $d_{\min}=5$ ($M_1$/$M_2$). Détecte 4 erreurs, corrige 2.
+Reçu $0000000111$ : distance 3 à $M_1$, \textbf{2} à $M_2$ $\Rightarrow$ erreur détectée, corrigée en $M_2$.\\[0.3em]
+CRC V41 de \og 6B96 \fg{} $=0110\,1011\,1001\,0110$ : reste $r=0011\,0100\,1010\,1111$.\\
+Mot transmis : $0110101110010110\ 0011010010101111$.\\
+Si le 14\textsuperscript{e} bit est inversé, le reste devient $0100\,0000\,1000\,0100\neq0$ : erreur détectée.
+\end{exemple}
+
+%======================================================
+\section{TD5 -- Commutation et multiplexage}
+\begin{formule}[L2\_MAC2021]
+Voies basse vitesse BV$_i$ (débit $C_i$ en car/s, $l_i$ bits utiles par caractère), voie haute vitesse HV (débit $D$ en bit/s).
+\[ C\le\sum_{i=1}^{N} C_i \qquad\qquad e = \frac{\sum_{i=1}^N C_i\,l_i}{D} \ \text{(efficacité)} \]
+\end{formule}
+
+\subsection{Multiplexage en fréquence (AMRF / FDM)}
+\begin{formule}
+On découpe la bande en sous-bandes (canaux), séparées par des bandes de garde. Voie $i$ : porteuse $f_i$, $0\to f_i+\Delta f$, $1\to f_i-\Delta f$.\\
+Exemples CCITT : BV 50 bauds : $f_i=420+(i-1)120$ Hz, $\Delta f=30$ Hz, 24 voies. BV 100 bauds : $f_i=480+(i-1)240$ Hz, $\Delta f=60$ Hz, 12 voies. Efficacité faible (0,2 à 0,3).
+\end{formule}
+\begin{exemple}[TD5, ex.~2 -- calculé par moi]
+$f_i=600+(i-1)480$, $w=120$ : $f_1=600$, $f_6=3000$ Hz. Bande utilisée : de $600-120=480$ à $3000+120=3120$ Hz. C'est dans la bande téléphonique 300--3400 Hz : c'est possible.
+\end{exemple}
+
+\subsection{Multiplexage temporel par caractère}
+\begin{formule}
+Trame de $L$ bits, IT de $\lambda_i$ bits : $L=\sum\lambda_i$. Fréquence des trames $F=D/L$. Débit du canal $i$ : $d_i=\lambda_i D/L$.\\
+Conditions : $\lambda_i\ge l_i$ et $D/L\ge C_i$.\\
+Signalisation \textbf{dans la bande} : $\lambda_i=l_i+1$. \textbf{Hors bande} : un IT de plus (canal sémaphore). Le 1\textsuperscript{er} IT sert au verrouillage de trame.
+\end{formule}
+\begin{exemple}[cours]
+$D=4800$, $l_i=8$, $C_i=10$ car/s, dans la bande : $\lambda_i=9$. $D/L\ge10$ donc $L\le480$ ; on prend $L=50\times9=450$. 50 IT, dont 1 de verrouillage : 49 canaux. $e=(49\times10\times8)/4800=0{,}81$.
+\end{exemple}
+\begin{exemple}[TD5, ex.~3 -- calculé par moi]
+50 voies à 110 bit/s, caractère = 1 start + 8 données + 2 stop = 11 bits. $C_i=110/11=10$ car/s, $l_i=8$.\\
+$e=\dfrac{50\times10\times8}{4800}\approx0{,}83$.
+\end{exemple}
+\begin{methode}[TD5, ex.~5 : voies de débits différents]
+Je calcule $C_i$ pour chaque voie (débit / 11 bits). Une voie 2 fois plus rapide reçoit 2 IT par trame, 3 fois plus rapide : 3 IT. J'ajoute l'IT de verrouillage (et l'IT de signalisation si hors bande, ou 1 bit par IT si dans la bande). Puis $e=\sum C_il_i/D$.
+\end{methode}
+
+\subsection{Multiplexage temporel par bit}
+\begin{formule}[cours]
+IT = 1 bit. 1\textsuperscript{er} IT = verrouillage de trame. Plusieurs IT peuvent être donnés au même canal.\\
+Exemple du cours : $D=9600$, $L=16$ : bit 0 = verrouillage, bits 1 à 14 = voies BV, bit 15 = signalisation.
+\end{formule}
+\begin{exemple}[TD5, ex.~4 -- calculé par moi, sur le modèle du cours]
+$19200/1200=16$ IT par trame. Avec 1 IT de verrouillage et 1 IT de signalisation (hors bande) : 14 voies BV.\\
+$e=14\times1200/19200\approx0{,}875$. Une voie à 2400 bit/s : possible, en lui donnant 2 IT par trame.\\
+Trame de 16 bits, cadence $19200/16=1200$ trames/s.
+\end{exemple}
+
+\subsection{Trame MIC E1 (ex.~6)}
+\begin{exemple}[calculé par moi]
+Multiplexage temporel. 32 canaux de 8 bits = 256 bits par trame. Canaux 0 et 16 : signalisation, donc 30 voies.\\
+$f_e=8000$ Hz (voix jusqu'à 4000 Hz) : une trame toutes les $125\,\mu$s.\\
+Débit : $256\times8000=2{,}048$ Mbit/s. Un canal : $125/32\approx3{,}9\,\mu$s. Efficacité : $30/32\approx0{,}94$.
+\end{exemple}
+
+\subsection{Accès dynamique (cours)}
+\begin{formule}
+ALOHA : taux d'utilisation 18\,\%. Slotted ALOHA : 36\,\%. CSMA : on écoute avant d'émettre (non-persistant, persistant, $p$-persistant). CSMA/CD (Ethernet) : on écoute aussi pendant l'émission ; si collision, jam de 32 bits puis attente aléatoire.
+\end{formule}
+\end{document}

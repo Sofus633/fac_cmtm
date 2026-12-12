@@ -1,0 +1,433 @@
+                         Programmation orientée objet – L2                         2026–2027
+                   Projet L2 – Robot de livraison
+                                    Sujet et consignes
+
+
+Introduction
+Dans un centre de livraison, un robot autonome doit récupérer des colis et les déposer
+dans des zones de livraison. Ses déplacements consomment de l’énergie. Selon le niveau,
+il devra passer par une station de recharge ou récupérer une clé pour ouvrir une porte.
+Vous développerez d’abord un jeu jouable en console, puis vous ajouterez le chargement
+de niveaux depuis des fichiers JSON. Enfin, vous programmerez un solveur qui cherche
+une suite d’actions permettant de gagner et vous permettrez de rejouer cette solution
+dans le jeu.
+Ce projet vous permettra de mettre en pratique la programmation orientée objet. Vous
+devrez répartir les responsabilités entre les classes, encapsuler l’état du jeu et séparer les
+règles de l’affichage. L’interface demandée est une interface en console.
+Le projet se réalise par groupes de quatre. La date limite de dépôt est le 10 janvier
+2027.
+
+
+1    Règles du jeu
+
+La grille
+Un niveau se déroule sur une grille rectangulaire. Une position est repérée par sa ligne
+puis sa colonne, numérotées à partir de zéro. Le terrain et les objets sont deux infor-
+mations distinctes. Une zone de livraison peut, par exemple, contenir un colis.
+
+                   Symbole      Signification dans un niveau initial
+                   #            Mur infranchissable
+                   .            Sol libre
+                   R            Robot sur un sol libre
+                   P            Colis posé sur un sol libre
+                   D            Zone de livraison
+                   C            Station de recharge
+                   K            Clé posée sur un sol libre
+                   X            Porte fermée
+
+Ces symboles servent à lire et à afficher la grille. Dans le modèle, représentez le terrain et
+les objets par des types Java adaptés.
+
+
+Déplacements et énergie
+Le robot peut se déplacer d’une case vers le nord, le sud, l’est ou l’ouest. La case d’arrivée
+doit être dans la grille et franchissable. La présence d’un colis ou d’une clé ne gêne pas le
+
+                                              1
+                         Programmation orientée objet – L2                          2026–2027
+déplacement.
+Chaque déplacement réussi coûte une unité d’énergie. En entrant sur une station, le robot
+paie d’abord le déplacement, puis son énergie revient au maximum défini par le niveau.
+Une station peut être utilisée plusieurs fois.
+À zéro énergie, le robot ne peut plus se déplacer. Il peut encore ramasser, déposer ou
+ouvrir une porte si les conditions de l’action sont remplies.
+
+
+Ramassage et livraison
+Le robot peut porter un seul colis à la fois. La commande ramasser lui permet de
+prendre un colis non livré sur sa case s’il n’en porte pas déjà un.
+La commande deposer livre le colis porté lorsque le robot se trouve sur une zone de
+livraison. Une livraison est définitive et une même zone peut recevoir plusieurs colis. Le
+niveau est gagné lorsque tous les colis initiaux sont livrés. Chaque niveau contient au
+moins un colis et une zone de livraison.
+
+
+Clés et portes
+La commande ramasser prend aussi la clé présente sur la case du robot. Le nombre de
+clés transportées est illimité. Si la case contient une clé et un colis, le robot prend les deux
+s’il a la place pour le colis. S’il porte déjà un colis, il prend seulement la clé.
+La commande ouvrir direction ouvre une porte fermée située sur la case voisine dans la
+direction indiquée. Elle consomme une clé. La porte reste ouverte et devient franchissable.
+
+
+Actions impossibles et fin de partie
+Ramasser, déposer et ouvrir ne coûtent pas d’énergie. Une action impossible ne change
+rien à l’état du jeu et ne consomme aucune ressource. Le joueur peut quitter la partie
+à tout moment. La détection automatique des blocages pendant une partie manuelle est
+facultative. Le solveur doit, lui, signaler l’absence de solution.
+
+
+2     Progression du développement
+    1. Jeu en console. Construisez un premier niveau en mémoire. Affichez la grille et le
+       robot, puis ajoutez les déplacements, le ramassage et la livraison des colis. Intégrez
+       ensuite l’énergie, les stations de recharge, les clés et les portes.
+    2. Chargement des niveaux. Chargez les niveaux depuis des fichiers JSON. Vé-
+       rifiez les données avant de créer la partie et signalez les erreurs par un message
+       compréhensible.
+    3. Recherche et rejeu. Cherchez une suite d’actions qui livre tous les colis. Rejouez
+       la solution en appliquant les mêmes règles que pendant une partie manuelle.
+
+
+
+
+                                               2
+                             Programmation orientée objet – L2                        2026–2027
+    Testez chaque étape avant de passer à la suivante. Commencez par de petits niveaux qui
+    permettent de vérifier une règle à la fois.
+
+
+    3    Organisation et responsabilités
+    Le modèle représente l’état de la partie et applique les règles du jeu. La vue affiche la
+    grille et les informations dont le joueur a besoin, comme son énergie et le nombre de colis
+    livrés. Le contrôleur lit les commandes, les traduit en actions et demande leur exécution.
+    Le modèle ne lit pas le clavier et n’affiche rien dans le terminal.
+    Les noms des classes et des méthodes donnés en exemple peuvent être adaptés. Respectez
+    les structures et les responsabilités demandées dans les sections suivantes.
+
+
+    Anti-patterns et exemples de correction
+    Les extraits suivants illustrent des choix de conception que vous pouvez rencontrer en
+    développant le robot de livraison. Pour chaque cas, le second extrait montre une façon
+    de répartir les responsabilités ou de protéger l’état du jeu. Les extraits se lisent indépen-
+    damment et les méthodes auxiliaires sont laissées à votre initiative.
+
+
+    1. Une classe qui fait tout
+
+    À éviter. La classe Jeu lit la commande, applique le déplacement et affiche le résultat.
+    Le solveur a besoin d’exécuter une action sans attendre une saisie au clavier.
+1   class Jeu {
+2       void jouerUnTour() {
+3           String commande = clavier.nextLine();
+4           deplacer(Direction.valueOf(commande));
+5           System.out.println(grille);
+6       }
+7       // Autres operations du jeu.
+8   }
+
+
+    Correction possible. Le contrôleur lit et interprète la saisie. Le modèle exécute l’action
+    et la vue affiche le résultat. Le solveur peut appeler la même opération du modèle.
+1   class Controleur {
+2       void jouerUnTour() {
+3           Action action = lireAction();
+4           jeu.executer(action);
+5           vue.afficher(jeu);
+6       }
+7       // lireAction valide et traduit la commande saisie.
+8   }
+
+
+
+
+                                                 3
+                              Programmation orientée objet – L2                        2026–2027
+     2. Une suite de tests sur le type de la case
+
+     À éviter. Les règles de franchissement et de recharge sont recopiées dans la méthode de
+     déplacement. Chaque nouveau type de case oblige à revenir modifier cette méthode.
+1    // La case cible est dans la grille et le robot a de l'energie.
+2    if (cible instanceof Mur) {
+3        return;
+4    }
+5    if (cible instanceof Porte porte && !porte.estOuverte()) {
+6        return;
+7    }
+8    robot.avancerVers(destination);
+9    robot.consommerUnPoint();
+10   if (cible instanceof StationRecharge) {
+11       robot.recharger();
+12   }
+
+     Correction possible. La case indique si elle est franchissable et applique son effet d’en-
+     trée. La station redéfinit apresEntree pour recharger le robot, tandis que la porte redéfinit
+     estFranchissable pour tenir compte de son état.
+1    if (!cible.estFranchissable()) {
+2        return;
+3    }
+4    robot.avancerVers(destination);
+5    robot.consommerUnPoint();
+6    cible.apresEntree(robot);
+
+
+
+     3. Un inventaire modifiable depuis l’extérieur
+
+     À éviter. Le contrôleur récupère la collection interne des colis portés et peut y ajouter
+     un colis même si le robot en porte déjà un.
+1    // Dans Robot
+2    List<Colis> getColisPortes() {
+3        return colisPortes;
+4    }
+5
+6    // Dans le controleur
+7    robot.getColisPortes().add(colis);
+
+     Correction possible. Un champ privé représente l’unique emplacement disponible. Le
+     robot en contrôle l’accès. L’opération ramasser du modèle cherche le colis sur la case du
+     robot et le retire du sol seulement si le robot a pu le prendre.
+1    // Dans Robot
+2    private Colis colisPorte;
+3
+4    boolean prendre(Colis colis) {
+5        if (colisPorte != null) {
+6            return false;
+7        }
+8        colisPorte = colis;
+9        return true;
+
+
+                                                  4
+                             Programmation orientée objet – L2                       2026–2027
+10   }
+
+
+
+     4. Un état de partie partagé par des champs statiques
+
+     À éviter. Tous les objets Jeu accèdent à la même grille. Si le solveur ouvre une porte en
+     explorant une branche, cette même porte apparaît ouverte dans les autres branches.
+1    class Jeu {
+2        private static Grille grille;
+3        private static Robot robot;
+4    }
+
+
+     Correction possible. Chaque partie possède sa grille et son robot. Dans cet exemple, la
+     copie est indépendante et comprend aussi l’état des portes et des objets au sol. Réservez
+     les méthodes statiques aux opérations qui ne dépendent pas de l’état d’une instance.
+1    class Jeu {
+2        private final Grille grille;
+3        private final Robot robot;
+4
+5        Jeu(Grille grilleInitiale, Robot robotInitial) {
+6            grille = grilleInitiale.copieIndependante();
+7            robot = robotInitial.copieIndependante();
+8        }
+9    }
+
+
+
+     5. Une méthode avec plusieurs décisions imbriquées
+
+     À éviter. La méthode vérifie successivement l’énergie, les limites de la grille et la case,
+     puis exécute le déplacement au fond de trois niveaux d’imbrication.
+1    boolean deplacer(Direction direction) {
+2        Position cible = robot.position().voisine(direction);
+3        if (robot.aDeLEnergie()) {
+4            if (grille.contient(cible)) {
+5                CaseTerrain terrain = grille.caseA(cible);
+6                if (terrain.estFranchissable()) {
+7                    robot.avancerVers(cible);
+8                    robot.consommerUnPoint();
+9                    terrain.apresEntree(robot);
+10                   return true;
+11               }
+12           }
+13       }
+14       return false;
+15   }
+
+
+     Correction possible. Sortez tôt quand l’action est impossible. Une fois les conditions
+     vérifiées, regroupez les opérations qui réalisent le déplacement. Quand une méthode dé-
+     passe une vingtaine de lignes et enchaîne plusieurs décisions imbriquées, examinez quelles
+     opérations forment un ensemble cohérent avant de la découper.
+
+
+                                                 5
+                              Programmation orientée objet – L2                         2026–2027
+
+1    boolean deplacer(Direction direction) {
+2        Position cible = robot.position().voisine(direction);
+3        if (!robot.aDeLEnergie() || !grille.contient(cible)) {
+4            return false;
+5        }
+6
+7        CaseTerrain terrain = grille.caseA(cible);
+8        if (!terrain.estFranchissable()) {
+9            return false;
+10       }
+11
+12       robot.avancerVers(cible);
+13       robot.consommerUnPoint();
+14       terrain.apresEntree(robot);
+15       return true;
+16   }
+
+
+
+     Positions et directions
+     Représentez une position par un record Position(int ligne, int colonne). Utilisez
+     une énumération Direction qui porte les variations de ligne et de colonne. Le calcul d’une
+     position voisine peut ainsi être partagé par les quatre directions.
+
+
+     Hiérarchie des cases du terrain
+     Les cases du terrain ont des comportements différents. Un mur est infranchissable, une
+     porte dépend de son état et une station recharge le robot lors de son arrivée. Représentez
+     ces comportements par une hiérarchie de classes. Créez une classe abstraite commune,
+     telle que CaseTerrain, et des classes concrètes pour le sol, le mur, les stations et les
+     portes. Une porte conserve son état ouvert ou fermé.
+     La classe commune définit une méthode qui indique si l’entrée est autorisée et une opé-
+     ration appelée après une entrée réussie. Par défaut, cette dernière ne produit aucun effet.
+     Une station la redéfinit pour recharger le robot.
+1    abstract class CaseTerrain {
+2        abstract boolean estFranchissable();
+3
+
+4        void apresEntree(Robot robot) {
+5            // Par defaut, aucun effet particulier.
+6        }
+7    }
+8
+9    class Mur extends CaseTerrain {
+10       @Override
+11       boolean estFranchissable() {
+12           return false;
+13       }
+14   }
+
+     Lors d’une tentative de déplacement, le modèle appelle estFranchissable() sur la case
+     cible. Si le déplacement réussit, il déplace le robot, déduit le coût en énergie, puis appelle
+
+                                                   6
+                            Programmation orientée objet – L2                      2026–2027
+    apresEntree(robot) sur la case d’arrivée. Le type concret de la case détermine le com-
+    portement de ces appels. Cette organisation permet d’appliquer les règles sans tester le
+    type de la case dans le code du déplacement.
+
+
+    Représentation et exécution des actions
+    Le contrôleur traduit la commande saisie en une action. Les actions Deplacer et Ouvrir
+    contiennent une direction. Les actions Ramasser et Deposer ne nécessitent aucun para-
+    mètre.
+    Représentez les quatre actions par des record qui implémentent une interface sealed.
+    Utilisez un switch avec filtrage par motif pour appeler l’opération du modèle correspon-
+    dant à chaque action.
+1   sealed interface Action
+2           permits Deplacer, Ramasser, Deposer, Ouvrir { }
+3
+
+4   record Deplacer(Direction direction) implements Action { }
+5   record Ramasser() implements Action { }
+6   record Deposer() implements Action { }
+7   record Ouvrir(Direction direction) implements Action { }
+
+
+1   void executer(Action action) {
+2       switch (action) {
+3           case Deplacer(var direction) -> jeu.deplacer(direction);
+4           case Ramasser ramasser      -> jeu.ramasser();
+5           case Deposer deposer        -> jeu.deposer();
+6           case Ouvrir(var direction) -> jeu.ouvrir(direction);
+7       }
+8   }
+
+
+    Cet exemple suppose que l’objet jeu donne accès aux opérations du modèle. Il utilise des
+    fonctionnalités disponibles à partir de Java 21. Le switch doit couvrir les quatre types
+    d’actions. Le contrôleur peut traiter séparément la commande qui met fin à la partie.
+
+
+    4      Chargement des niveaux JSON
+    Le programme doit pouvoir charger un niveau à partir du chemin d’un fichier. Le fichier
+    décrit l’état initial du niveau, notamment la grille et l’énergie maximale du robot. Voici
+    un exemple de représentation avec une chaîne par ligne de la grille.
+    {
+        "energieMax": 4,
+        "grille": [
+          "#######",
+          "#R.PD.#",
+          "#..C..#",
+          "#######"
+        ]
+    }
+
+
+
+
+                                                7
+                         Programmation orientée objet – L2                         2026–2027
+Dans cet exemple, le robot démarre avec son énergie maximale. Il peut atteindre le colis,
+le ramasser, avancer jusqu’à la zone de livraison et y déposer le colis.
+Le chargement vérifie que le JSON peut être lu et que les données forment un niveau
+valide. Vérifiez notamment que la grille est non vide et rectangulaire, que les symboles
+sont reconnus, que le robot apparaît exactement une fois, que le niveau contient au moins
+un colis et une zone de livraison et que l’énergie maximale est un entier strictement
+positif. Un niveau valide peut être insoluble. C’est le solveur qui doit établir si tous ses
+colis peuvent être livrés.
+
+
+5    Solveur et rejeu
+
+Recherche en largeur
+Programmez une recherche en largeur (BFS) à partir de l’état initial du niveau. À chaque
+état, essayez les actions possibles et ajoutez à la file les états obtenus qui n’ont pas encore
+été rencontrés. Une action impossible ne produit pas de nouvel état à explorer.
+Deux passages sur la même case peuvent correspondre à des situations différentes. Pour
+comparer les états, prenez en compte la position du robot, son énergie, le colis éventuel-
+lement porté, les colis au sol, les livraisons effectuées, les clés encore au sol, le nombre de
+clés transportées et les portes ouvertes. Vous pouvez déduire certaines informations des
+autres données de l’état. L’exploration d’une action doit laisser intact l’état depuis lequel
+les autres actions seront essayées.
+Pour reconstruire une solution, mémorisez pour chaque nouvel état son prédécesseur et
+l’action qui a permis de l’atteindre. Arrêtez la recherche au premier état gagnant. Vous
+obtenez ainsi une solution minimale en nombre d’actions, en comptant aussi les actions
+qui ne consomment pas d’énergie. Si la file se vide sans atteindre d’état gagnant, annoncez
+que le niveau est insoluble.
+
+
+Rejeu de la solution
+Repartez de l’état initial et appliquez, dans l’ordre, les actions renvoyées par le solveur.
+Affichez l’action et l’état obtenu à chaque étape, puis le résultat final. Utilisez les mêmes
+opérations du modèle pour la partie manuelle, la recherche et le rejeu.
+
+
+6    Modalités de rendu
+Chaque groupe de quatre dépose une seule archive ZIP au plus tard le 10 janvier
+2027. L’archive contient le code source, les niveaux JSON utilisés pour illustrer et tester le
+programme, le JAR exécutable avec ses éventuelles dépendances, et le fichier rapport.md
+à la racine.
+Le fichier rapport.md regroupe les informations nécessaires pour compiler, lancer et éva-
+luer votre projet.
+
+
+                                              8
+                      Programmation orientée objet – L2                       2026–2027
+— Donnez les noms et prénoms des quatre membres du groupe.
+— Précisez la version de Java, les dépendances et les commandes de compilation et de
+  lancement. Donnez un exemple avec un niveau inclus dans l’archive.
+— Indiquez les commandes de jeu et expliquez comment lancer le solveur et rejouer
+  une solution.
+— Présentez les principales classes, leurs responsabilités et les choix de conception de
+  votre groupe.
+— Décrivez les fonctionnalités réalisées, les vérifications effectuées et les éventuelles
+  limites du programme.
+— Indiquez la contribution de chaque membre du groupe.
+
+
+
+
+                                          9
+

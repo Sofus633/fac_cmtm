@@ -1,0 +1,218 @@
+                             TD2-Graphes-Corrigé
+
+
+    1- Décidez si les graphes donnés dans la Fig. 1 sont bipartis ou non ? Précisez
+les deux classes de sommets V1 et V2 s’il s’agit d’un graphe bipartie.
+
+
+
+
+                              Figure 1 – Question 2
+
+
+   On commence par un sommet quelconque et on écrit les contraintes :
+   a ∈ V1 → f ∈ V2 ∧ e ∈ V2 ∧ c ∈ V2 ∧ g ∈ V2
+   g ∈ V2 → d ∈ V1
+   f ∈ V2 → b ∈ V1 ∧ d ∈ V1
+   e ∈ V2 → b ∈ V1 ∧ a ∈ V1
+   c ∈ V2 → a ∈ V2 ∧ d ∈ V2
+   b ∈ V1 → c ∈ V2 ∧ f ∈ V2
+   d ∈ V1 → f ∈ V2 ∧ e ∈ V2 ∧ g ∈ V2 ∧ c ∈ V2
+   Nous pouvons donc définir cette bipartition :
+   V1 = {d, b, a}
+   V2 = {g, e, f, c}
+
+    Deuxième graphe :
+    a ∈ V1 → f ∈ V2 ∧ e ∈ V2 ∧ b ∈ V2
+    b ∈ V2 → a ∈ V1 ∧ f ∈ V1 ∧ e ∈ V1 ∧ c ∈ V1 ∧ d ∈ V1
+    Nous constatons que ce n’est pas possible.
+    a ne peut pas être dans le même ensemble que f, e, b (les arêtes sortants de
+a). Par conséquent f, e, b sont dans le même ensemble.
+    b ne peut pas être dans le même ensemble que a, f, e, c, d (les arêtes sortants
+de b) qui contredit la première contrainte.
+    On conclut que le deuxième graphe n’est pas un graphe biparti.
+    Les théorèmes suivants donnent les conditions suffisantes et nécessaires pour
+les graphes bipartis.
+    Théorème : Un graphe simple est un graphe biparti si et seulement s’il est
+possible de colorier ses sommets avec deux couleurs tel que aucun de sommets
+voisins ont la même couleur.
+   Par exemple pour le deuxième graphe si on essaie d’associer des couleurs
+rouge/ vert.
+
+
+                                          1
+   a : rouge → f : vert ∧ e : vert ∧ b : vert
+   b : vert → a : rouge ∧ f : rouge ∧ e : rouge ∧ c : rouge ∧ d : rouge
+   On constate que f doit être à la fois rouge et vert. Par conséquent le deuxième
+graphe n’est pas un graphe biparti.
+   Théorème : Un graphe simple est un graphe biparti si et seulement s’il ne
+contient pas de cycle de longueur impair.
+    Par exemple pour le deuxième graphe a − f − e − a est un cycle de longueur
+3, il n’est pas un graphe biparti.
+
+   2- Trouvez les composantes fortement connexes des graphes orientés sui-
+vants.
+
+
+
+
+                              Figure 2 – Question 3
+
+
+   Graphe 1 :
+   CC1 = {f, e, c}, CC2 = {b}, CC3 = {a}, CC4 = {d}
+   Graphe 2 :
+   CC1 = {d, e, c, b, a}
+   Graphe 3 :
+   CC1 = {d, a, b}, CC2 = {c, e, f }
+
+   3-
+    1. Nous considérons le deuxième graphe de la Figure 1. Déterminez le sous
+       graphe engendré par l’ensemble de sommets {a, b, e, c}. Nous notons ce
+       sous graphe par G.
+
+
+
+
+    2. Donnez la matrice d’adjacence, A de G.
+
+
+
+                                          2
+                                                             
+                                      0           1    1    0
+                                     1           0    1    1 
+                                  A=
+                                     1
+                                                              
+                                                  1    0    0 
+                                      0           1    0    0
+
+    3. Donnez la matrice A2 = A × A. Vérifiez que A2 [i, j] représente le nombre
+       de chaı̂nes de longueur 2 (qui contient 2 arêtes) du sommet i au sommet
+       j.
+                                                             
+                                      2           1     1   1
+                                  2
+                                     1           3     1   0 
+                                 A =
+                                     1
+                                                              
+                                                  1     2   1 
+                                      1           0     1   1
+
+    4. Prouvez par induction que Ar+1 = Ar × A représente les nombres de
+       chaı̂nes de longueur r + 1
+           Init : A[i, j] = 1, s’il existe une arête entre les sommets i et j qui
+       correspond au nombre de chaı̂ne de longueur 1 entre i et j.
+           Induction : Supposons que c’est vrai, Ar [i, j] est le nombre de chaı̂ne
+       de longueur r entre les sommets i et j.
+                                              X
+                         Ar+1 [i, j] =                 Ar [i, k] × A[k, j]      (1)
+                                         k∈{a,b,e,c}
+
+           Comme les chaı̂nes de longueur r + 1 sont constituées par les chaı̂nes
+        de longueur r de i à k puis d une chaı̂ne de longueur 1 de k à j, Eq. 1
+        donne le nombre des chaı̂nes de longueur r + 1
+    5. Peut-on utiliser cette propriété pour tester si un graphe est connexe ou
+       non ?
+    Oui, il faut avoir au moins une chaı̂nes de longueur 1 ou 2 . . . ou n où n est
+le nombre
+    Pn      de sommets. Par conséquent
+             i
+      i=1 A    ne doit pas avoir de 0 pour que le graphe soit connexe.
+
+
+   4-
+    1. Etant donné un graphe non orienté G(X, E), montrer qu’il y a 2m graphes
+       orientés dont le graphe non orienté associé est G (m est le nombre
+       d’arêtes).
+           Pour chaque arête il y a deux possibilités pour le sens de flèche. Le
+       nombre de graphes orientés est 2m .
+
+
+
+
+                                             3
+Figure 3 – Quatre graphes orientés pour le premier graphe non orienté avec 3
+arêtes.
+
+   2. Montrez que pour un arbre ayant au moins 2 sommets (nœuds), il y a au
+      moins deux feuilles (sommet de degré 1).
+          Un arbre est un graphe non orienté, simple, connexe, sans cycle.
+          Il n’y a pas de sommet de degré 0 car le graphe est connexe. Il y a
+      n − 1 arêtes. La somme des degré de sommets est 2(n − 1).
+          Preuve par contradiction.
+          Supposons un arbre avec n sommets avec (n − 1) sommets de degré 2
+      et 1 sommet de degré 1. Remarquons que cet arbre a la valeur minimale
+      pour la somme des degrés des sommets d’un arbre avec n sommets et
+      montrons que ceci n’est pas possible.
+          On somme les degrés de chaque sommet pour cet arbre :
+                             X
+                                  deg(x) = 2 ∗ (n − 1) + 1
+                          sommet x
+
+
+          Or on sait que la somme des degrés est 2(n − 1). On conclut qu’il
+      n’est pas possible d’avoir 1 sommet de degré 1.
+   3. Soient trois sommets étiquetés (A, B, C). Dessinez tous les arbres pos-
+      sibles. Donner le nombre d’arborescences possibles.
+          Soient trois sommets étiquetés (A, B, C). Dessinez tous les arbres
+      possibles. Donner le nombre d’arborescences possibles.
+
+
+
+                                      4
+                         Figure 4 – Arbres possibles
+
+         Il y a trois arbres.
+         Pour un arbre donné, il y a 3 arborescences possibles en désignant un
+      des sommets comme racine. Au total il y aura 3 ∗ 3 arborescences.
+
+
+
+
+          Figure 5 – Arborescences possibles pour le premier arbre
+
+
+    5- Dessinez un arbre couvrant (un graphe partiel couvrant tous les sommets
+du graphe) avec un nombre minimal d’arêtes pour le premier graphe non orienté
+de la Figure 1.
+
+
+
+
+       Figure 6 – 2 Arbres couvrants pour le premier graphe figure 1
+
+
+   6- Soit G = (X, E) un graphe simple ayant n sommets (n > 1).
+   1. Montrer que le degré d’un sommet est toujours strictement inférieur à n.
+          Comme il s’agit d’un graphe simple (sans arêtes multiples, boucles),
+      un sommet peut être relié au plus à n − 1 sommets. Le degré max d’un
+      sommet peut être au plus n − 1.
+
+
+                                       5
+2. Montrer qu’il ne peut pas y avoir simultanément un sommet de degré 0
+   et un sommet de degré n − 1.
+       Si un sommet est de degré n − 1, il est relié à tous les autres. Par
+   conséquent, dans ce graphe simple, il est impossible d’avoir un sommet
+   qui n’est relié à aucun d’autre sommet (de degré 0).
+3. En déduire qu’il y a au moins deux sommets de même degré.
+      Montrons par l’absurde.
+      Les degrés des sommets soient notés par di , i = 1, · · · n et ils soient
+   tous distincts :
+
+                                 d1 < d2 < · · · dn
+
+      d1 ≥ 0 et dn ≤ n − 1.
+      Comme nous avons démontré qu’il est impossible d’avoir à la fois un
+   sommet de degré n − 1 et un autre sommet de degré 0, il est impossible
+   d’avoir les di s qui sont tous distincts entre eux. On conclut qu’il y a au
+   moins un couple de sommets de même degré.
+
+
+
+
+                                     6
+

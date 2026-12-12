@@ -1,0 +1,588 @@
+Relations binaires
+   Définition (relation binaire)
+   Soient A et B deux ensembles.
+   Une relation binaire de A à B est un sous ensemble de A × B.
+   Soit R une relation binaire, on utilise la notation
+   (a, b) ∈ R, aRb pour dire que a est relié à b par la relation R.
+   (a, b) ̸∈ R pour dire que a n’est pas relié à b par la relation R.
+
+
+   Exemple
+   A = {0, 1, 2}, B = {a, b}
+   A × B = {(0, a), (0, b), (1, a), (1, b), (2, a), (2, b)}
+   Soit R = {(0, a), (0, b), (1, a), (2, b)} une relation de A vers B.
+   R ⊆A×B
+   0Ra ou (0, a) ∈ R
+   (1, b) ̸∈ R.
+                                                                          1/36
+Définition
+Une relation dans ensemble A est un sous ensemble de A × A.
+
+Exemple
+A = {1, 2, 3, 4}.
+
+   A × A = {(1, 1), (1, 2), (1, 3), (1, 4), (2, 1), (2, 2), (2, 3), (2, 4),
+
+        (3, 1), (3, 2), (3, 3), (3, 4), (4, 1), (4, 2), (4, 3), (4, 4)}
+Soit R une relation dans l’ensemble A.
+R est un sous-ensemble de A × A.
+Par exemple :
+
+     R = {(1, 1), (1, 2), (1, 3), (1, 4), (2, 2), (2, 4), (3, 3), (4, 4)}
+
+
+
+
+                                                                              2/36
+Exemple
+Soient les relations dans l’ensemble Z.
+R1 = {(a, b) | a divise b}.
+R2 = {(a, b) | a < b}
+R3 = {(a, b) | a = b}
+
+              (1, 5) ∈ R1 ;     (1, 5) ∈ R2 ;    (1, 5) ̸∈ R3
+
+
+           (2, −4) ∈ R1 ;      (2, −4) ̸∈ R2 ;    (2, −4) ̸∈ R3
+
+
+              (2, 2) ∈ R1 ;     (2, 2) ̸∈ R2 ;   (2, 2) ∈ R3
+
+
+              (3, 5) ̸∈ R1 ;    (3, 5) ∈ R2 ;    (3, 5) ̸∈ R3
+
+
+
+                                                                  3/36
+Propriétés
+
+
+
+    Définition
+    Soit R définie dans l’ensemble A.
+     ▶ R est réflexive, si ∀a ∈ A ( (a, a) ∈ R).
+     ▶ R est symétrique si ∀a∀b ((a, b) ∈ R → (b, a) ∈ R).
+     ▶ R est antisymétrique si
+       ∀a∀b ((a, b) ∈ R ∧ (b, a) ∈ R) → (a = b)).
+     ▶ R est transitive si
+       ∀a∀b∀c (((a, b) ∈ R ∧ (b, c) ∈ R) → (a, c) ∈ R).
+
+
+
+
+                                                              4/36
+Exemple
+Soient les relations définies dans Z :
+ 1. R1 = {(a, b) | a ≤ b}
+ 2. R2 = {(a, b) | a > b}
+ 3. R3 = {(a, b) | a = b or a = −b}
+ 4. R4 = {(a, b) | a = b}
+ 5. R5 = {(a, b) | a = b + 1}
+ 6. R6 = {(a, b) | a + b ≤ 3}
+
+R1 , R3 , R4 sont réflexives.
+R3 , R4 , R6 sont symétriques.
+R1 , R2 , R4 , R5 sont antisymétriques.
+R1 , R2 , R3 , R4 sont transitives.
+
+
+
+                                           5/36
+Opérations des relations
+
+
+   Comme une relation R de A à B est un sous-ensemble de A × B,
+   les opérations des ensembles sont également définies pour les
+   relations.
+   Exemple
+   A = {1, 2, 3} et B = {1, 2, 3, 4}. R1 = {(1, 1), (2, 2), (3, 3)} et
+   R2 = {(1, 1), (1, 2), (1, 3), (1, 4)}.
+    ▶ R1 ∪ R2 = {(1, 1), (2, 2), (3, 3), (1, 2), (1, 3), (1, 4)}.
+    ▶ R1 ∩ R2 = {(1, 1)}.
+    ▶ R1 − R2 = {(2, 2), (3, 3)}.
+
+
+
+
+                                                                         6/36
+Définition
+Soient R une relation de A à B et S une relation de B à C .
+La composition de R et S (S ◦ R) consiste des couples
+(a, c), a ∈ A et c ∈ C et
+il existe un élément b ∈ B tels que (a, b) ∈ R et (b, c) ∈ S.
+
+Exemple
+R = {(1, 1), (1, 4), (2, 3), (3, 1), (3, 4)}.
+S = {(1, 0), (2, 0), (3, 1), (3, 2), (4, 1)}
+S ◦ R = {(1, 0), (1, 1), (2, 1), (2, 2), (3, 0), (3, 1)}.
+
+(1, 1) ∈ R; (1, 0) ∈ S; (1, 0) ∈ S ◦ R
+(1, 4) ∈ R; (4, 1) ∈ S; (1, 1) ∈ S ◦ R
+(2, 3) ∈ R; (3, 1) ∈ S; (2, 1) ∈ S ◦ R
+.....
+
+
+
+                                                                  7/36
+Définition (R n )
+Les puissances de R n , n = 1, 2, 3, · · · sont définies récursivement
+
+                       R 1 = R, R n+1 = R n ◦ R
+
+
+Exemple
+R = {(1, 1), (2, 1), (3, 2), (4, 3)}
+R 2 = R ◦ R = {(1, 1), (2, 1), (4, 2), (3, 1)}.
+R 3 = R 2 ◦ R = {(1, 1), (2, 1), (3, 1), (4, 1)}.
+R 4 = R 3 ◦ R = {(1, 1), (2, 1), (3, 1), (4, 1)}.
+R i = R 3 , i = 4, 5, 6 · · · .
+
+
+
+
+                                                                           8/36
+Représentation des relations
+
+   La relation R de l’ensemble fini A = {a1 , a2 , · · · am } à
+   B = {b1 , b2 , · · · bn } par une matrice Mm×n [mij ] où
+                                   
+                                      1 si (ai , bj ) ∈ R,
+                         M[i, j] =
+                                      0 si (ai , bj ) ̸∈ R.
+
+   Exemple
+   Soient S et R deux relations définies dans A = {1, 2, 3}.
+   S = {(1, 2), (2, 3), (3, 1), (3, 3)}.
+   R = {(1, 1), (1, 3), (2, 1), (2, 2).
+                                                         
+                         0 1 0                    1 0 1
+             MS =  0 0 1               MR =  1 1 0 
+                         1 0 1                    0 0 0
+
+
+
+                                                                   9/36
+Exemple
+                                               
+                                  1         1 1
+               MS∪R = MS ∨ MR =  1         1 1 
+                                  1         0 1
+                                               
+                                  0         0 0
+               MS∩R = MS ∧ MR = 0
+                                           0 0 
+                                  0         0 0
+
+
+  MS◦R [i, j] = 1, ssi ∃k, telque(MR [i, k] = 1) ∧ (MS [k, j] = 1)
+                                           
+                                  1 1 1
+                       MS◦R =  0 1 1 
+                                  0 0 0
+
+
+
+                                                                     10/36
+Propriété
+Pour la représentation d’une relation par une matrice :
+ ▶ Réflexivité : ∀i, (MR [i, i] = 1) la diagonale est 1
+ ▶ Symétrie : ∀i∀j(MR [i, j] = 1) → (MR [j, i] = 1)
+   MR = MRT ( T transposé)
+ ▶ Antisymétrie : ∀i∀j | i ̸= j(MR [i, j] = 1) → (MR [j, i] = 0)
+
+
+
+
+                                                                    11/36
+On peut représenter une relation définie dans un ensemble fini A
+par un graphe orienté G (V , E ) avec V = A et
+(a, b) ∈ R ⇔ (a, b) ∈ E .
+
+
+
+
+                       Figure – Relations R et S
+
+R définie dans {a, b, c}.
+R = {(a, a), (b, b), (c, c), (a, b), (b, c), (c, b), (c, a)}
+R est réflexive, mais ni symétrique ni anti-symétrique, ni transitive
+S définie dans {a, b, c, d}.
+S = {(a, c), (a, b), (a, d), (b, a), (c, a), (d, a)}
+S symétrique mais ni réflexive, ni anti-symétrique, ni transitive
+                                                                           12/36
+Relation d’équivalence
+
+   Soit R une relation définie dans l’ensemble E .
+   Définition (Relation d’équivalence)
+   R une relation d’équivalence ssi elle est réflexive, symétrique et
+   transitive.
+
+   Exemple
+   Soit m est un entier tel que m > 1 et Rc une relation définie dans
+   l’ensemble des entiers.
+
+                      Rc = {(a, b) | a ≡ b (mod m)}
+   est une relation d’équivalence.
+
+                a ≡ b (mod m) ⇔ ∃k ∈ Z | (a − b) = k.m
+
+
+                                                                           13/36
+▶ Réflexive :
+  a ≡ a (mod m), car a − a = 0.m
+▶ Symétrique :
+  Si a ≡ b (mod m), alors il existe k ∈ Z tel que a − b = k.m.
+  Comme b − a = −k.m, on déduit que b ≡ a (mod m).
+▶ Transitive
+  Si a ≡ b (mod m), alors il existe k ∈ Z tel que a − b = k.m.
+  Si b ≡ c (mod m), alors il existe l ∈ Z tel que b − c = l.m.
+  Pour démontrer que a ≡ c (mod m), il faut démontrer que
+  ∃n ∈ Z tel que a − c = n.m.
+  a − c = (a − b) + (b − c) = k.m + l.m = (k + l).m. On
+  conclut que n = (k + l). Par conséquent a ≡ c (mod m).
+
+
+
+                                                                 14/36
+Définition (Classe d’équivalence)
+Soit R une relation d’équivalence définie dans l’ensemble E .
+L’ensemble de tous les éléments qui sont reliés à a par la relation
+R est la classe d’équivalence de a (notée par [a]R ).
+
+                     [a]R = {b ∈ E | (a, b) ∈ R}
+
+Exemple
+Pour la relation Rc où m = 4
+
+                  [0]Rc = {· · · − 8, −4, 0, 4, 8, · · · }
+
+
+
+
+                                                                          15/36
+Théorème
+Pour une relation d’équivalence R définie dans l’ensemble E , les
+propositions suivantes sont équivalentes où a ∈ E et b ∈ E .
+
+     (i) (a, b) ∈ R    (ii) [a]R = [b]R    (iii) [a]R ∩ [b]R ̸= ∅
+
+
+ ▶ i → ii :
+   Si (a, b) ∈ R, on montre que [a]R ⊆ [b]R et [b]R ⊆ [a]R , donc
+   [a]R = [b]R .
+   On suppose que (a, c) ∈ R.
+   Par la symétrie de la relation d’équivalence R, (b, a) ∈ R.
+   Par la transitivité de R, (b, a) ∈ R ∧ (a, c) ∈ R → (b, c) ∈ R.
+   On conclut que c ∈ [b]R .
+   On peut le démontrer pour tout c ∈ [a]R .
+   On prouve donc que [a]R ⊆ [b]R .
+   De la même façon, on peut démontrer que [b]R ⊆ [a]R .
+
+                                                                      16/36
+▶ ii → iii :
+  Par réflexivité de R, (a, a) ∈ R. [a]R ̸= ∅, donc [a]R ∩ [b]R ̸= ∅
+▶ iii → i : Comme [a]R ∩ [b]R ̸= ∅, il existe c ∈ E tel que
+  (a, c) ∈ R et (b, c) ∈ R.
+  Par la symétrie de R, (c, b) ∈ R.
+  Par la transitivité de R,
+  (a, c) ∈ R ∧ (c, b) ∈ R → (a, b) ∈ R.
+▶ Comme i → ii ∧ ii → iii ∧ iii → i, les trois propositions sont
+  équivalentes.
+
+
+
+
+                                                                         17/36
+Partition
+   Les sous-ensembles Ei , i ∈ I (I l’ensemble d’indice) forment une
+   partition de l’ensemble E , si
+    ▶ ∀i, Ei ̸= ∅
+    ▶ Ei ∩ Ej = ∅ si i ̸= j
+    ▶                             [
+                                        Ei = E
+                                  i∈I
+
+   Exemple
+   E = {1, 2, 3, 4, 5, 6}.
+   Les sous ensembles E1 = {1}, E2 = {2, 4, 6}, E3 = {3, 5} forme
+   une partition de E .
+    ▶ E1 ̸= ∅ ∧ E2 ̸= ∅ ∧ E3 ̸= ∅
+    ▶ E1 ∩ E 2 = ∅ ∧ E2 ∩ E3 = ∅ ∧ E1 ∩ E3 = ∅
+    ▶ E1 ∪ E 2 ∪ E3 = E .
+
+                                                                       18/36
+Partition par des classes d’équivalence
+
+
+   Soit R une relation d’équivalence définie dans E . Les
+   sous-ensembles Ei peuvent être définis par les classes
+   d’équivalences.
+
+   Exemple
+   E = {1, 2, 3, 4}.
+   R = {(1, 1), (2, 2), (2, 4), (3, 3), (3, 1), (1, 3), (4, 4), (4, 2)} est une
+   relation d’équivalence dans E .
+   [1]R = {1, 3}, [2]R = {2, 4}, [3]R = {1, 3}, [4]R = {2, 4}
+   E1 = {1, 3} et E2 = {2, 4} forme une partition de E
+
+
+
+
+                                                                                  19/36
+Relation d’ordre
+
+
+
+   Définition (Relation d’ordre)
+   Soit R est une relation définie dans l’ensemble E . R est une
+   relation d’ordre ssi elle est réflexive, antisymétrique et transitive.
+   On dit également que l’ensemble E muni d’une relation d’ordre R.
+    1. Relation ≤ dans Z.
+
+                         R1 = {(a, b) ∈ Z × Z | a ≤ b}
+
+
+
+
+                                                                              20/36
+2. Relation a divise b (a | b)) dans Z+ .
+
+                        a | b ↔ ∃k ∈ Z+ | b = k.a
+      a | a, réflexive.
+      a | b → ∃k ∈ Z+ | b = ka. Par conséquent a = k1 b. Pour que
+       1/k ∈ Z+ on doit avoir k = 1, donc a = b. On déduit que
+       anti-symétrique .
+      a | b → k ∈ Z+ | b = ka.
+       b | c → k ′ ∈ Z+ | c = k ′ b.
+       En remplaçant b dans la dernière équation, c = k ′ ka. Comme
+       kk ′ ∈ Z on déduit que R2 est transitive.
+      R2 est une relation d’ordre.
+
+
+
+
+                                                                         21/36
+3. Relation ”plus jeune ” dans un sous ensemble non vide des
+   individus, A :
+  R3 = {(a, b) ∈ A × A | a plus jeune que b}
+  R3 n’est pas réflexive, car (a, a) ̸∈ R3 .
+  R3 n’est pas une relation d’ordre.
+
+
+
+
+                                                               22/36
+Définition (Ordre total, Ordre partiel)
+R est une relation d’ordre total, si
+∀(x, y ) ∈ E × E , ((x, y ) ∈ R ou(y , x) ∈ R). Dans le cas contraire
+R est une relation d’ordre (partiel).
+
+Exemple
+ ▶ R1 est une relation d’ordre total :
+   ∀(a, b) ∈ Z+ × Z+ ((a, b) ∈ R1 ou (b, a) ∈ R1 ).
+ ▶ Montrons l’existence au moins d’un couple
+   (a, b) ∈ Z+ × Z+ ((a, b) ̸∈ R2 et (b, a) ̸∈ R2 ). Prenons le
+   couple (3, 7), 3 ̸| 7 et 7 ̸| 3.
+   R2 n’est pas une relation d’ordre total, elle est une relation
+   d’ordre (partiel).
+
+
+
+
+                                                                        23/36
+Définition (Majorant)
+Soit E un ensemble muni d’une relation d’ordre notée ⪯ et A ⊆ E .
+On dit qu’un élément M ∈ E est un majorant de A s’il est plus
+grand que tous les éléments A :
+∀x ∈ A, x ⪯ M.
+Tout élément plus grand que M est aussi un majorant :
+
+         M ′ ∈ E et M ⪯ M ′ → M ′ est aussi majorant de A
+
+Exemple
+E = {a, b, c, d, e} R est une relation d’ordre définie dans E :
+R = {(a, a), (b, b), (c, c), (d, d), (e, e), (a, b), (a, c), (b, d),
+(a, d), (c, e), (a, e)}
+  ▶ A = {a}, l’ensemble de majorants de A : {a, b, c, d, e}
+ ▶ A = {a, b}, l’ensemble de majorants de A : {b, d}
+ ▶ A = {d}, l’ensemble de majorants de A : {d}
+
+                                                                       24/36
+Définition (Minorant)
+Soit E un ensemble muni d’une relation d’ordre notée ⪯ et A ⊆ E .
+On dit qu’un élément m ∈ E est un minorant de A s’il est plus
+petit que tous les éléments A :
+∀x ∈ A, m ⪯ x.
+Tout élément plus petit que m est aussi un minorant :
+
+          m′ ∈ E et m′ ⪯ m → m′ est aussi minorant de A
+
+Exemple
+E = {a, b, c, d, e} R est une relation d’ordre définie dans E :
+R = {(a, a), (b, b), (c, c), (d, d), (e, e), (a, b), (a, c), (b, d),
+(a, d), (c, e), (a, e)}
+  ▶ A = {e}, l’ensemble de minorants de A : {c, a, e}
+ ▶ A = {e, c}, l’ensemble de minorants de A : {a, c}
+ ▶ A = {a}, l’ensemble de minorants de A : {a}
+
+                                                                       25/36
+Définition (plus grand élément/ plus petit élément)
+Soit E un ensemble muni d’une relation d’ordre notée ⪯ et A ⊆ E .
+ ▶ On dit que M est le plus grand élément de A, si M est un
+     majorant de A et M ∈ A :
+
+                       M ∈ A et (∀x ∈ A, x ⪯ M)
+
+      ▶ a est le plus grand élément de A = {a}
+      ▶ b est le plus grand élément de A = {a, b}
+ ▶ On dit que m est le plus petit élément de A, si m est un
+   minorant de A et m ∈ A :
+
+                       m ∈ A et (∀x ∈ A, m ⪯ x)
+
+      ▶ a est le plus petit élément de A = {a}
+      ▶ c est le plus petit élément de A = {e, c}
+
+
+                                                                     26/36
+Propriété (Unicité du plus grand (petit) élément)
+S’il existe le plus grand (petit) élément de A, alors il est unique.
+Preuve :
+Supposons que M, M ′ sont deux plus grands éléments de A et
+montrons que M = M ′ .
+
+         M ⪯ M ′ (M ′ est le plus grand élément)
+         M ′ ⪯ M (M est le plus grand élément)
+         M = M ′ ( anti-symétrie d’une relation d’ordre).
+
+
+
+
+                                                                         27/36
+Définition (plus petite borne sup/ plus grande borne inf)
+Soit E un ensemble muni d’une relation d’ordre notée ⪯ et A ⊆ E .
+ ▶ On suppose que A est majoré :
+
+                      ∃M ∈ E (∀x ∈ A, x ⪯ M)
+    Si l’ensemble des majorants admet un plus petit élément, il
+    est appelé la plus petite borne supérieure de A.
+ ▶ On suppose que A est minoré :
+
+                      ∃m ∈ E (∀x ∈ A, m ⪯ x)
+    Si l’ensemble des minorants admet un plus grand élément, il
+    est appelé la plus grande borne inférieure de A.
+
+
+
+
+                                                                     28/36
+Propriété
+Soit E un ensemble muni d’une relation d’ordre notée ⪯ et A ⊆ E .
+ ▶ Si A admet un plus grand élément M, alors M est la plus
+     petite borne supérieure de A.
+ ▶ Si A admet une plus petite borne supérieure a, alors a est un
+     majorant de A.
+ ▶ Si A a une plus petite borne supérieure qui appartient à A,
+     alors c’est aussi le plus grand élément de A.
+ ▶ Si A admet un plus petit élément m, alors m est la plus
+     grande borne inférieure de A.
+ ▶ Si A admet une borne inférieure a, alors a est un minorant de
+     A.
+ ▶ Si A a une plus grande borne inférieure qui appartient à A,
+     alors c’est aussi le plus petit élément de A.
+
+
+                                                                     29/36
+Diagrammes de Hasse
+
+  On peut représenter une relation d’ordre ⪯ définie dans un
+  ensemble E par un graphe orienté
+  où l’ensemble de sommets est E ,
+  et pour tout couple x, y ∈ E × E tel que x ⪯ y il existe un arc du
+  sommet x au sommet y .
+  On dispose les sommets tels que les flèches des arcs sont du bas
+  vers le haut.
+  Il y a une boucle pour chaque sommet car la relation est réflexive,
+  on peut les supprimer.
+  Par la transitivité, on peut supprimer les arcs (x, y ) tels que
+  ∃s ∈ E ((x ⪯ s) ∧ (s ⪯ y )).
+  On peut aussi supprimer les flèches car par construction elles sont
+  du bas vers le haut.
+
+
+
+                                                                         30/36
+Exemple
+Dessiner le diagramme de Hasse pour les relations suivantes :
+ ▶ E = {1, 2, 3, 4}, la relation d’ordre ≤.
+    Quels sont le plus petit et le plus grand élément de E selon
+    l’ordre ≤ ?
+ ▶ E = {2, 4, 5, 10, 12, 20, 25} la relation d’ordre a divise b
+    (a | b) : a ⪯ b → a | b.
+    Quels sont le plus petit le plus grand élément de E selon
+    l’ordre ⪯ ?
+    Soit A = {2, 4}.
+    Déterminez 1- les majorants et les minorants de A ; 2- le plus
+    grand, le plus petit élément de A ; 3- la plus grande borne
+    inférieure, la plus petite borne supérieure de A.
+
+
+
+                                                                      31/36
+Figure – Hasse diagramme pour ≤ dans {1, 2, 3, 4}
+
+
+
+
+                                                    32/36
+Figure – Hasse diagramme pour la relation divise dans {1, 2, 3, 4, 6, 8, 12}
+
+
+
+
+                                                                               33/36
+A = {1, 2, 3} le minorant : {1}, le plus petit élément :1, la plus
+grande borne inf : 1
+les majorants : {6, 12}, le plus grand élément : n’existe pas, la plus
+petite borne sup : 6
+A = {1, 2, 4} le minorant : {1}, le plus petit élément :1, la plus
+grande borne inf : 1
+les majorants : {4, 8, 12}, le plus grand élément : 4 , la plus petite
+borne sup : 4
+
+
+
+
+                                                                           34/36
+Définition (treillis)
+Un treillis lattice en anglais) est un ensemble muni d’une relation
+d’ordre où toute paire d’éléments a une borne supérieure et une
+borne inférieure.
+
+
+
+
+                         Figure – Hasse diagrammes
+
+Le premier et le troisième diagrammes correspondent aux treillis.
+Par contre le deuxième n’est pas un treillis. Si on prend b, c,
+l’ensemble des majorants : {d, e, f }, mais il n’existe pas la plus
+petite borne supérieure parmi d, e, f .
+                                                                      35/36
+Relation n-aire
+
+
+
+
+   Définition (Relation n-aire)
+   Soient A1 , A2 , · · · An ensembles. Une relation n-aire est un sous
+   ensemble de A1 × A2 × · · · An .
+   Les modèles de données relationnelles sont des relations n-aires.
+   Les Système de Gestion de Bases de Données (SGBD) sont des
+   tables qui contiennent des enregistrements avec n attributs.
+
+
+
+
+                                                                          36/36
+

@@ -1,0 +1,397 @@
+\documentclass[12pt]{article}
+\usepackage{fiche}
+\begin{document}
+\pagetitre{CCC}{Compression, Codes correcteurs, Cryptographie -- automatismes TD 1 à 8}{%
+\begin{source}
+\textbf{Comment lire cette fiche ?} Une partie = un TD. \textcolor{cbleu}{\textbf{Bleu}} = formule. \textcolor{cvert}{\textbf{Vert}} = méthode. \textbf{Gris} = exemple. \textcolor{corange}{\textbf{Orange}} = piège ou erreur dans une source. \textcolor{crouge}{\textbf{Rouge}} = hors cours.\\[0.3em]
+\textbf{Sources utilisées :} codes.pdf (intro du cours), CCC12, CCC2, corps\_fini, poly2, poly\_crc\_ghash\_qr, poly\_ecdhe\_aes\_gcm, signatures\_numeriques ; sujets td1, td2, td3, td4, td5, td7, td8 ; td3-solutions, td4-solutions ; notes manuscrites de M. Hains (TD-CCC-Hains2026-09-24 : TD1 et TD2) ; photos du tableau TD2bis (Huffman, 01/10).\\[0.3em]
+\textbf{Ce qui manque :}
+\begin{itemize}
+\item \textbf{TD6 : seulement des vidéos} (td6-1, td6-2, td6-3). Pas de sujet ni de corrigé écrit. Je n'ai pas pu les regarder : le TD6 n'est \textbf{pas} dans cette fiche.
+\item TD1 : pas de corrigé tapé. Les réponses du TD1 sont calculées par moi avec les définitions du cours. C'est signalé à chaque fois.
+\item TD5, TD7, TD8 : le sujet contient les explications et les exemples corrigés. Il n'y a pas de fichier corrigé séparé.
+\end{itemize}
+\end{source}}
+
+\tableofcontents
+
+%======================================================
+\section{TD1 -- Bases, codes, codes préfixes, distance de Hamming}
+
+\subsection{Écrire un nombre dans une base}
+\begin{formule}[écriture positionnelle (notes de M. Hains)]
+\[ x = \sum_{i=0}^{m-1} a_i\, b^i = a_{m-1}b^{m-1}+\dots+a_1 b + a_0 \]
+$b$ = la base ($b\in\{2,3,\dots\}$). Les \og chiffres \fg{} : $a_i\in\{0,\dots,b-1\}$. On écrit $a_{m-1}\dots a_2a_1a_0$ pour représenter $x$.
+\begin{itemize}
+\item $b=2$ (binaire) : $a_i\in\{0,1\}$.
+\item $b=16$ (hexadécimal) : $a_i\in\{0,\dots,9,A,B,C,D,E,F\}$, avec $A=10,\dots,F=15$.
+\item $b=64$ (base64) : symboles dans l'ordre \texttt{A$\cdots$Z a$\cdots$z 0$\cdots$9 + /}. Donc $A=0$, $Z=25$, $a=26$, $z=51$, $0=52$, $9=61$, $+=62$, $/=63$.
+\end{itemize}
+\end{formule}
+\begin{methode}[passer d'une base à l'autre]
+\begin{itemize}
+\item \textbf{Base 10 $\to$ base $b$} : je divise par $b$ plusieurs fois. Les restes donnent les chiffres, de droite à gauche.
+\item \textbf{Binaire $\leftrightarrow$ hexa} (cours, codes.pdf) : je groupe les bits par 4 en partant de la droite. 1 chiffre hexa = 4 bits. Exemple du cours : $1011\,0101_2 = (\mathrm{B5})_{16}$.
+\item \textbf{Binaire $\to$ base64} : je groupe les bits par 6 en partant de la droite ($64=2^6$).
+\end{itemize}
+\end{methode}
+\begin{exemple}[TD1, question 1 -- calculé par moi, pas de corrigé tapé]
+\begin{itemize}
+\item $37_{10}$ : $37 = 32+4+1 = 100101_2 = 0010\,0101_2 = 25_{16}$. En base64 : $37 < 64$, donc un seul chiffre : le symbole n°37 = \texttt{l}.
+\item $100011010_2 = 256+16+8+2 = 282$. Hexa : $1\,0001\,1010 = \mathrm{11A}_{16}$. Base64 : $100\,011010 \to 4$ et $26$ $\to$ \texttt{Ea}.
+\item $\mathrm{1FC2}_{16} = 0001\,1111\,1100\,0010_2 = 8130$. Base64 : $1\,111111\,000010 \to 1, 63, 2$ $\to$ \texttt{B/C}.
+\end{itemize}
+\end{exemple}
+
+\subsection{Code et code préfixe}
+\begin{formule}[définitions (notes de M. Hains)]
+\textbf{Code} = fonction \textbf{injective} d'un ensemble d'informations vers $\{0,1\}^*$. Injective : on peut l'inverser pour décoder.\\
+\textbf{Code préfixe} : aucune valeur codée n'est un préfixe d'une autre. Il peut être décodé sans ambiguïté, de gauche à droite.\\
+\textbf{Code de longueur fixe} ($\forall x,y.\ |Code(x)|=|Code(y)|$) $\Rightarrow$ code préfixe.
+\end{formule}
+\begin{methode}[tester si un code est préfixe]
+Pour chaque paire de mots, je regarde si le plus court est le \textbf{début} du plus long. Si oui pour une paire : pas préfixe.
+\end{methode}
+\begin{exemple}[TD1, questions 2 et 3 -- calculé par moi]
+$D=\{\spadesuit,\heartsuit,\diamondsuit,\clubsuit\}$.
+\begin{itemize}
+\item $C_1$ : $\spadesuit\mapsto0$, $\heartsuit\mapsto10$, $\diamondsuit\mapsto110$, $\clubsuit\mapsto100$. $10$ est préfixe de $100$ : \textbf{pas préfixe}. Il est ambigu : $100$ se lit $\clubsuit$ ou $\heartsuit\spadesuit$ ($10$ puis $0$).
+\item $C_2$ : $1$, $01$, $000$, $001$. Aucun mot n'est le début d'un autre : \textbf{préfixe}, donc décodable sans ambiguïté.
+\item $C_3$ : $1$, $10$, $000$, $100$. $1$ est préfixe de $10$ : \textbf{pas préfixe}.
+\end{itemize}
+\end{exemple}
+\begin{horscours}[décodage de $C_3$]
+Si on lit les mots de $C_3$ à l'envers, on obtient $1, 01, 000, 001$ = le code $C_2$, qui est préfixe. On peut donc décoder $C_3$ sans ambiguïté \textbf{de droite à gauche}. Cette idée (\og code suffixe \fg) n'apparaît pas dans les sources : à vérifier avec le prof.
+\end{horscours}
+
+\subsection{Distance de Hamming, détection, correction}
+\begin{formule}[distance de Hamming (codes.pdf)]
+$d_H(x,y) = \mathrm{card}\{i \mid x_i\neq y_i\}$ = nombre de positions où $x$ et $y$ diffèrent.\\
+Calcul : je fais $x\oplus y$ (XOR) puis je compte les 1.
+\end{formule}
+\begin{formule}[distance minimale d'un code]
+\[ d_{\min} = \min_{c,c'\in C,\ c\neq c'} d_H(c,c') \]
+\begin{itemize}
+\item Le code \textbf{détecte} jusqu'à $d_{\min}-1$ erreurs. (Détecter $s$ erreurs $\iff d_{\min}\ge s+1$.)
+\item Le code \textbf{corrige} jusqu'à $\left\lfloor \dfrac{d_{\min}-1}{2}\right\rfloor$ erreurs. (Corriger $t$ erreurs $\iff d_{\min}\ge 2t+1$.)
+\end{itemize}
+\end{formule}
+\begin{exemple}[du cours]
+$10110110 \oplus 10011100 = 00101010$ $\Rightarrow$ $d_H=3$.
+\end{exemple}
+\begin{exemple}[TD1, questions 4 à 6 -- calculé par moi]
+\begin{itemize}
+\item $110010 \oplus 100110 = 010100$ $\Rightarrow$ $d_H = 2$.
+\item $Z{+}j$ et $b/j$ (base64) : $Z=25=011001$, $b=27=011011$ (1 bit différent) ; $+=62=111110$, $/=63=111111$ (1 bit) ; $j$ = $j$. Donc $d_H=2$.
+\item $C_4$ ($001,101,110,100$) : $d_H(001,101)=1$, donc $d_{\min}=1$. Détecte $0$ erreur, corrige $0$.
+\item $C_5$ ($000000,000111,111000,111111$) : $d_{\min}=3$. Détecte $2$ erreurs, corrige $1$.
+\end{itemize}
+\end{exemple}
+
+%======================================================
+\section{TD2 -- Code de répétition et bit de parité}
+\begin{source}
+Corrigé : notes manuscrites et page tapée de M. Hains (TD-CCC-Hains2026-09-24, p.~3 à 7).
+\end{source}
+
+\subsection{\texorpdfstring{Code de répétition $C_1$ : $0\mapsto000$, $1\mapsto111$}{Code de répétition C1 : 0↦000, 1↦111}}
+\begin{exemple}[questions 1 et 2]
+$d_{\min}=3$ : $C_1$ détecte \textbf{2} erreurs et corrige \textbf{1} erreur.\\
+Bob reçoit $010\,110\,111$. $010\notin C_1$, $110\notin C_1$, $111\in C_1$ : il y a des erreurs (détection).
+Correction au plus proche : $000\,111\,111$. Le message était probablement \textbf{011}.
+\end{exemple}
+\begin{methode}[correction au plus proche (vote majoritaire)]
+Je découpe en blocs de 3. Pour chaque bloc, je prends le mot de code le plus proche : s'il y a au moins deux 0, c'est $000$ ; sinon $111$.
+\end{methode}
+
+\subsection{Probabilité d'erreur (question 3)}
+\begin{formule}[3.1 : coder 1 bit, probabilité $p$ par bit]
+Bob se trompe s'il y a \textbf{2 ou 3} bits faux sur les 3 :
+\[ P(\text{erreur}) = 3p^2(1-p) + p^3 \]
+\end{formule}
+\begin{formule}[3.2 : une séquence de $N$ données]
+Chaque donnée est décodée sans erreur avec la probabilité $1-(3p^2(1-p)+p^3)$, de façon indépendante :
+\[ P(\text{tout juste}) = \bigl[\,1-\bigl(3p^2(1-p)+p^3\bigr)\bigr]^N \]
+\end{formule}
+\begin{attention}[erreurs dans les sources]
+\begin{itemize}
+\item La page tapée (p.~7) écrit $p^2(1-p)+p^3$ : elle \textbf{oublie le facteur 3}. Il y a 3 façons d'avoir exactement 2 bits faux (bits 1-2, 1-3 ou 2-3). La note manuscrite (p.~6) donne bien $3p^2(1-p)+p^3$.
+\item Pour 3.2, les sources écrivent $[1-3p^2(1-p)+p^3]^n$ : il manque des parenthèses. La forme correcte est celle de l'encadré.
+\end{itemize}
+\end{attention}
+
+\subsection{\texorpdfstring{Code $C'_n$ avec bit de parité}{Code C'n avec bit de parité}}
+\begin{formule}[définition]
+$C'_n(b_1b_2\cdots b_n) = b_1b_1\,b_2b_2\cdots b_nb_n\,p$ avec $p = b_1\oplus b_2\oplus\dots\oplus b_n$ (bit de parité).
+\end{formule}
+\begin{methode}[lire un message reçu de $C'_n$]
+\begin{enumerate}
+\item Je découpe en paires, puis le dernier bit $p$.
+\item Une paire $01$ ou $10$ : erreur détectée.
+\item Si toutes les paires sont $00$ ou $11$ : je calcule $b_1\oplus\dots\oplus b_n$ et je compare à $p$. Différent : erreur détectée.
+\end{enumerate}
+\end{methode}
+\begin{exemple}[questions 4 et 5 -- d'après la définition]
+\begin{itemize}
+\item $C'_4(0110) = 00\,11\,11\,00\,\mathbf{0}$ (car $0\oplus1\oplus1\oplus0=0$), soit $001111000$.
+\item $0011001$ ($n=3$) : paires $00,11,00$, $p=1$. $0\oplus1\oplus0=1=p$ : pas d'erreur détectée, donnée $010$.
+\item $1011110$ : la paire $10$ est impossible $\Rightarrow$ erreur détectée.
+\item $1011010$ : paires $10$ et $01$ impossibles $\Rightarrow$ erreurs détectées.
+\end{itemize}
+\end{exemple}
+\begin{attention}[la note manuscrite diffère]
+La note écrit $C'_4(0110)=01100$ : elle ne double pas les bits. Pour 5.1, elle lit $0011001$ comme $b_1\dots b_6P$ et conclut \og erreur détectée \fg. Avec la définition de l'énoncé (bits doublés), on trouve les réponses de l'encadré gris. \textbf{Vérifie avec le prof} laquelle il attend.
+\end{attention}
+\begin{formule}[questions 6 et 7 (note manuscrite)]
+\begin{itemize}
+\item $C'_n$ peut \textbf{détecter 1} erreur et \textbf{corriger 0} erreur.
+\item $C_n(b_1\dots b_n) = b_1b_1b_1\,b_2b_2b_2\cdots b_nb_nb_n$ peut détecter 2 erreurs sur chaque triplet, donc $2n$ erreurs en tout. Il corrige $n$ erreurs si elles sont sur des triplets distincts.
+\end{itemize}
+\end{formule}
+
+%======================================================
+\section{TD2bis -- Codage de Huffman (compression)}
+\begin{source}
+Source : photos du tableau (TD2bis, 01/10). Pas de texte tapé.
+\end{source}
+\begin{methode}[construire l'arbre de Huffman]
+\begin{enumerate}
+\item J'écris chaque symbole avec sa fréquence. Chaque symbole = un petit arbre.
+\item \textbf{On fusionne les deux sous-arbres de fréquence minimale.} Le nouvel arbre a pour fréquence la somme.
+\item Je recommence jusqu'à avoir un seul arbre (100\,\%).
+\item Je lis les codes : 0 à gauche, 1 à droite, de la racine jusqu'à la feuille.
+\end{enumerate}
+Le code obtenu est un code préfixe : les symboles fréquents ont des codes courts.
+\end{methode}
+\begin{exemple}[tableau du TD2bis]
+Fréquences : $a$ 35\,\%, $d$ 25\,\%, $c$ 19\,\%, $b$ 10\,\%, $e$ 6\,\%, $f$ 5\,\%.\\
+Fusions : $f+e=11$ ; $b+11=21$ ; $c+21=40$ ; $d+a=60$ ; $40+60=100$.\\
+Codes : $c=00$, $b=010$, $f=0110$, $e=0111$, $d=10$, $a=11$.
+\begin{itemize}
+\item codage($efeab$) = $0111\,0110\,0111\,11\,010$ : 17 bits (avec un code fixe de 3 bits : 15 bits).
+\item codage($dac$) = $10\,11\,00$ : 6 bits (au lieu de 9).
+\item décodage($00\,0111\,10$) = $ced$.
+\end{itemize}
+\end{exemple}
+\begin{attention}
+Huffman gagne \textbf{en moyenne}, pas sur chaque mot : $efeab$ utilise des lettres rares, donc il prend plus de bits que le code fixe.
+\end{attention}
+
+%======================================================
+\section{TD3 -- Nombres premiers, modulo, inverses}
+\subsection{Primalité et factorisation}
+\begin{methode}[tester si $n$ est premier]
+Je teste la division de $n$ par les nombres premiers $2,3,5,7,11,\dots$ jusqu'à $\sqrt{n}$. Si aucun ne divise : $n$ est premier.
+\end{methode}
+\begin{exemple}[td3-solutions]
+89 est premier ($\sqrt{89}<10$ ; ni 2, 3, 5, 7 ne divisent). $1263=3\times421$ : pas premier.\\
+$891 = 3\times297$, $297=3\times99$, $99=3\times33$, $33=3\times11$ : $891=3^4\times11$. \quad $1111=11\times101$.
+\end{exemple}
+
+\subsection{\texorpdfstring{Calcul modulo $n$}{Calcul modulo n}}
+\begin{methode}[réduire avant de multiplier]
+Je remplace chaque nombre par un nombre proche plus simple (même négatif) modulo $n$, puis je multiplie.
+\end{methode}
+\begin{exemple}[td3-solutions]
+$75\times17 \pmod{11}$ : $75=77-2=-2$, $17=6$. Donc $(-2)\times6=-12=-1=10 \pmod{11}$.\\
+$87\times23 \pmod{89} = (-2)\times23 = -46 = 89-46 = 43 \pmod{89}$.\\
+Il est 14h. Dans $33\times8$ h ? $33=9 \pmod{24}$, $9\times8=72=3\times24=0$. Il sera encore 14h.
+\end{exemple}
+
+\subsection{Exponentiation rapide (puissances successives)}
+\begin{methode}
+Je calcule $a^2$, $a^4=(a^2)^2$, $a^8$, \dots{} en réduisant modulo $n$ à chaque étape. J'écris l'exposant comme somme de puissances de 2 et je multiplie les morceaux.
+\end{methode}
+\begin{exemple}[td3-solutions]
+$33^4 \pmod{89}$ : $33^2=1089=12\times89+21=21$. $33^4=21^2=441=4\times89+85=85 \pmod{89}$.
+\end{exemple}
+
+\subsection{PGCD et PPCM}
+\begin{formule}
+Je décompose en facteurs premiers. PGCD = produit des facteurs communs avec la puissance \textbf{minimum}. PPCM = produit de tous les facteurs avec la puissance \textbf{maximum}.
+\end{formule}
+\begin{exemple}[td3-solutions]
+$a=2\times3\times5\times7\times11\times13$ ; $b=211\times39\times11\times17 = 3\times11\times13\times17\times211$ (39 n'est pas premier !).\\
+$\mathrm{pgcd}(a,b)=3\times11\times13=429$ ; $\mathrm{ppcm}(a,b)=2\times3\times5\times7\times11\times13\times17\times211=107717610$.
+\end{exemple}
+
+\subsection{\texorpdfstring{Inverse modulo $n$}{Inverse modulo n}}
+\begin{methode}[deux méthodes du corrigé]
+\begin{enumerate}
+\item \textbf{Énumération} (petit $n$) : je calcule $1\times a, 2\times a, \dots$ modulo $n$ jusqu'à trouver 1.
+\item \textbf{Fermat} ($n=p$ premier) : $a^{-1} = a^{p-2} \pmod p$, calculé par exponentiation rapide.
+\end{enumerate}
+\end{methode}
+\begin{exemple}[td3-solutions]
+$4^{-1} \pmod 9$ : $4,8,3,7,2,6,1$ pour $1\times4,\dots,7\times4$. Donc $4^{-1}=7$ ($7\times4=28=1$).\\[0.3em]
+$17^{-1} \pmod{41}$ : $17^{39}$ avec $39=32+4+2+1$.
+$17^2=2$, $17^4=4$, $17^8=16$, $17^{16}=10$, $17^{32}=18$.
+$17^{39}=17^{32}\times17^4\times17^2\times17 = 29$. Vérification : $17\times29=493=12\times41+1=1$.
+\end{exemple}
+
+%======================================================
+\section{\texorpdfstring{TD4 -- Équations modulo $n$, polynômes dans $\mathbb{Z}/2\mathbb{Z}[X]$}{TD4 -- Équations modulo n, polynômes dans Z/2Z[X]}}
+\subsection{\texorpdfstring{Équation $ax\equiv b \pmod p$}{Équation ax≡ b mod p}}
+\begin{methode}
+Je calcule $a^{-1}$ (Fermat : $a^{p-2}$), puis $x = a^{-1}\times b \pmod p$.
+\end{methode}
+\begin{exemple}[td4-solutions]
+$4x\equiv5 \pmod{11}$ : $4^{-1}=4^{9}=3$ ($4\times3=12=1$). $x=3\times5=15=4$.\\
+$55x\equiv34 \pmod{89}$ : $55^2=88$, $55^4=1$, donc $55^{-1}=55^3=34$. $x=34\times34=1156=88 \pmod{89}$.
+\end{exemple}
+\begin{attention}
+Le corrigé écrit une fois \og mod 80 \fg{} au lieu de \og mod 89 \fg{} (faute de frappe). Le bon modulo est 89.
+\end{attention}
+
+\subsection{Addition et multiplication de polynômes modulo 2}
+\begin{formule}[règles]
+Coefficients modulo 2 : $1+1=0$. Donc \textbf{addition = XOR} des vecteurs de bits. Multiplier par $X$ = décaler d'un bit vers la gauche.
+\end{formule}
+\begin{methode}[deux méthodes du corrigé]
+\textbf{Méthode 1 (termes)} : j'écris tous les termes, et les termes en double s'annulent.\\
+\textbf{Méthode 2 (bits)} : j'écris les coefficients en vecteur de bits ; addition = XOR ; produit = somme (XOR) de copies décalées.
+\end{methode}
+\begin{exemple}[td4-solutions]
+$P=X^4+X^3+X+1$, $Q=X^4+X^2+X+1$ : $P+Q = X^3+X^2$ (soit $11011\oplus10111=01100$).\\
+$A=X^5+X^3+X^2+1$, $B=X^6+X^4+X^2+X+1$ : $A+B=X^6+X^5+X^4+X^3+X$.\\
+$(X^{10}+X^7+X^5+X^3+1)(X+1) = X^{11}+X^{10}+X^8+X^7+X^6+X^5+X^4+X^3+X+1$.\\
+$(X^9+X^6+X^4+X^2+1)(X^2+X) = X^{11}+X^{10}+X^8+X^7+X^6+X^5+X^4+X^3+X^2+X$.
+\end{exemple}
+
+\subsection{\texorpdfstring{Multiplication modulo $M(X)$ (0x11D)}{Multiplication modulo M(X) (0x11D)}}
+\begin{methode}
+$M(X)=X^8+X^4+X^3+X^2+1$ (\texttt{0x11D} = $[100011101]$).
+\begin{enumerate}
+\item Je multiplie normalement (modulo 2).
+\item Je remplace $X^8$ par $X^4+X^3+X^2+1$ (car $X^8 = X^4+X^3+X^2+1$ modulo $M$), et $X^9$ par $X^5+X^4+X^3+X$, etc.
+\item Je simplifie (les termes en double s'annulent).
+\end{enumerate}
+\end{methode}
+\begin{exemple}[td4-solutions]
+$P(X)\times Q(X) = P(X)\times X^4 + P(X) = (X^9+X^6+X^4)+(X^5+X^2+1)$\\
+$= X^9+X^6+X^5+X^4+X^2+1$.\\
+On remplace $X^9$ par $X^5+X^4+X^3+X$ :\\
+$(X^5+X^4+X^3+X)+X^6+X^5+X^4+X^2+1 = \mathbf{X^6+X^3+X^2+X+1}$.
+\end{exemple}
+
+%======================================================
+\section{\texorpdfstring{TD5 -- Corps $\mathbb{F}(2^{128})$, CRC, GHASH}{TD5 -- Corps F(2^128), CRC, GHASH}}
+\subsection{\texorpdfstring{Calculer dans $\mathbb{F}(2^{128})$}{Calculer dans F(2^128)}}
+\begin{formule}[définition (td5)]
+$\mathbb{F}(2^{128}) = \mathbb{F}_2[X]/P$ avec $P = X^{128}+X^7+X^2+X+1$.\\
+Un élément = un polynôme de degré $<128$ = 128 bits (écrit en hexa).
+\begin{itemize}
+\item \textbf{Addition} = XOR. Pas de réduction.
+\item \textbf{Multiplication} = produit de polynômes modulo 2, puis réduction : $X^{128} = X^7+X^2+X+1$ (= \texttt{0x87}).
+\end{itemize}
+\end{formule}
+\begin{exemple}[td5]
+$\texttt{0xB}\times\texttt{0x6} = (X^3+X+1)(X^2+X) = X^5+X^4+X^3+X = \texttt{0x3A}$ (degré $<128$, pas de réduction).\\
+$(X^{127}+X^6)\times X = X^{128}+X^7 \to (X^7+X^2+X+1)+X^7 = X^2+X+1 = \texttt{0x7}$.
+\end{exemple}
+
+\subsection{CRC (code de redondance cyclique)}
+\begin{methode}[calcul du CRC (td5)]
+$G$ = polynôme générateur de degré $r$, $M$ = message.
+\begin{enumerate}
+\item Je calcule $X^r\cdot M$ (j'ajoute $r$ zéros à droite).
+\item Je divise par $G$ (division modulo 2 : on fait des XOR). $R$ = le reste (degré $<r$).
+\item J'envoie $C = X^r\cdot M + R$ (je remplace les $r$ zéros par $R$).
+\item Le récepteur divise ce qu'il reçoit par $G$. Reste $=0$ : OK. Reste $\neq0$ : erreur détectée.
+\end{enumerate}
+\end{methode}
+\begin{exemple}[td5]
+$G = X^4+X+1 = 10011$ (\texttt{0x13}), $M=1101011011$.\\
+$X^4M = 11010110110000$. Reste de la division par $10011$ : $R=1110$.\\
+Message envoyé : $C = 11010110111110$.\\
+Avec $r=4$, environ $1/16$ des erreurs (aléatoires) ne sont pas détectées.
+\end{exemple}
+
+\subsection{GHASH}
+\begin{formule}[td5]
+$H$ = clé de hachage fixe. Blocs du message : $X_1,\dots,X_m$ (128 bits chacun). Calculs dans $\mathbb{F}(2^{128})$. L'empreinte est $Y_m$ :
+\[ Y_0=0, \qquad Y_{i+1} = (Y_i\oplus X_i)*H \]
+\end{formule}
+\begin{exemple}[td5, $m=3$]
+$Y_1 = (0\oplus X_1)*H = X_1*H$\\
+$Y_2 = (X_1*H\oplus X_2)*H = X_1*H^2 \oplus X_2*H$\\
+$Y_3 = (X_1*H^2\oplus X_2*H\oplus X_3)*H = X_1*H^3\oplus X_2*H^2\oplus X_3*H$\\
+Si $X_1$ devient $X_1\oplus\Delta$, l'empreinte devient $Y_3\oplus\Delta*H^3$. Pour $X_2$ : $\Delta*H^2$. Pour $X_3$ : $\Delta*H$. Toute modification est donc visible.
+\end{exemple}
+\begin{attention}[indice dans la formule]
+Le td5 écrit $Y_{i+1}=(Y_i\oplus X_i)*H$, mais son exemple utilise $X_{i+1}$ (car $Y_1 = X_1*H$). Pour calculer, suis l'exemple : à l'étape $i$, on ajoute le bloc $X_i$ (avec $Y_i = (Y_{i-1}\oplus X_i)*H$).
+\end{attention}
+
+%======================================================
+\section{TD6 -- (vidéos seulement)}
+\begin{attention}[TD6 non traité]
+Les ressources du TD6 sont seulement trois vidéos : \texttt{td6-1\_signed.mp4}, \texttt{td6-2\_signed.mp4}, \texttt{td6-3\_signed.mp4} (dossier eprel 23846). Il n'y a ni sujet ni corrigé écrit. Je ne peux pas regarder les vidéos, donc le TD6 n'est pas dans cette fiche. Regarde les vidéos directement.
+\end{attention}
+
+%======================================================
+\section{TD7 -- Codes de Hamming et SECDED}
+\begin{formule}[idée : l'hypercube (td7)]
+Les $2^b$ mots de $b$ bits forment un hypercube. $d_H$ = longueur du plus court chemin entre deux mots.\\
+Coder = \og plonger \fg{} les messages dans un espace de mots plus longs (redondance).
+\end{formule}
+\begin{exemple}[td7]
+Code $00\to0000$, $01\to0111$, $10\to1010$, $11\to1101$. $d(0000,1010)=2$ $\Rightarrow$ $d_{\min}=2$.\\
+Il détecte 1 erreur et n'en corrige aucune. Reçu $0001$ : on corrige en $0000$ (plus proche). Reçu $0010$ : à distance 1 de $0000$ \textbf{et} de $1010$ $\Rightarrow$ détecté mais pas corrigeable.
+\end{exemple}
+\begin{formule}[Hamming simple]
+$k$ bits de données, $r$ bits de contrôle, $n=k+r$.
+\[ n = 2^r-1, \qquad k = 2^r-r-1, \qquad \text{rendement} = \frac{k}{n}=\frac{2^r-r-1}{2^r-1} \]
+$d_{\min}=3$ : corrige 1 erreur (ou détecte 2).\\
+Exemple : $r=8$ donne $(n,k)=(255,247)$, rendement 97\,\%.
+\end{formule}
+\begin{formule}[Hamming étendu (SECDED)]
+On ajoute un \textbf{bit de parité global} (XOR de tous les bits du mot codé).
+\[ n = 2^r, \qquad k = 2^r-r, \qquad d_{\min}=4 \]
+Il \textbf{corrige 1} erreur \textbf{et détecte 2} erreurs.
+\end{formule}
+\begin{exemple}[tableau du td7 ($r=3$)]
+\begin{tabularx}{\linewidth}{@{}lXX@{}}
+\toprule
+ & Hamming simple & Hamming étendu \\ \midrule
+$(n,k)$ & $(2^r-1,\ 2^r-r-1)$ & $(2^r,\ 2^r-r)$ \\
+$d_{\min}$ & 3 & 4 \\
+Capacité & corrige 1 \textbf{ou} détecte 2 & corrige 1 \textbf{et} détecte 2 \\
+Exemple & $(7,4)$ & $(8,4)$ \\ \bottomrule
+\end{tabularx}\\[0.4em]
+Usage courant : messages de 64 bits + 7 bits de contrôle = 71 bits (texte du td7).
+\end{exemple}
+\begin{methode}[lire le bit de parité global]
+1 seule erreur : le bit de parité change. 2 erreurs : il ne change pas. Combiné avec le syndrome de Hamming, on sait si on peut corriger (1 erreur) ou seulement détecter (2 erreurs).
+\end{methode}
+
+%======================================================
+\section{\texorpdfstring{TD8 -- RSA (version Carmichael $\lambda$)}{TD8 -- RSA (version Carmichael λ)}}
+\begin{formule}[création des clés (td8)]
+\begin{enumerate}
+\item Choisir deux grands nombres premiers $p$ et $q$.
+\item $n=p*q$ et $\lambda(n) = \mathrm{ppcm}(p-1,q-1)$.
+\item Choisir $e<\lambda(n)$ premier avec $\lambda(n)$ (exposant de chiffrement).
+\item $d = e^{-1} \pmod{\lambda(n)}$ (exposant de déchiffrement).
+\end{enumerate}
+Clé privée : $(d,p,q)$. Clé publique : $(e,p,q)$ (en pratique $n$ et $e$).
+\end{formule}
+\begin{formule}[utilisation]
+\textbf{Confidentialité} : B chiffre $c = m^e \bmod n$ ; A déchiffre $c^d \bmod n = m$.\\
+\textbf{Signature} : A signe $s = m^d \bmod n$ ; B vérifie $s^e \bmod n = m$.
+\end{formule}
+\begin{exemple}[td8, exemple 1 : chiffrement]
+$p=11$, $q=17$ : $n=187$, $\lambda(n)=\mathrm{ppcm}(10,16)=80$. $e=7$, $d=23$ ($7\times23=161=2\times80+1$).\\
+Message $m=42$ : $42^2=81$, $42^3=36$, $42^4=16$, $42^7=42^4\times42^3=15$. Donc $c=15$.\\
+Déchiffrer : $15^{23}=15^{16+4+2+1}$. $15^2=38$, $15^4=135$, $15^8=86$, $15^{16}=103$. On trouve $15^{23}=42$. (vérifié)
+\end{exemple}
+\begin{exemple}[td8, exemple 2 : signature]
+Même $n=187$, $\lambda=80$, $e=3$, $d=27$.\\
+A signe $m=63$ : $63^2=42$, $63^8=16$, $63^{16}=69$, $63^{27}=57$. Signature $s=57$.\\
+B vérifie : $57^3 = 185193 = 63 \pmod{187}$. (vérifié)
+\end{exemple}
+\begin{exemple}[td8 : l'attaquante E]
+E ne connaît pas $d$. Si elle essaie $d=2$ : $15^2=38\neq42$, mauvais message.\\
+Fausse signature avec $d=2$ : $63^2=42$, puis B vérifie $42^3=36\neq63$ $\Rightarrow$ refusée.\\
+Avec un vrai $n$ de 2048 bits, il faudrait essayer beaucoup trop de valeurs.
+\end{exemple}
+\end{document}

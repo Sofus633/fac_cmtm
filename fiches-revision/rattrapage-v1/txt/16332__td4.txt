@@ -1,0 +1,34 @@
+Benoît Barbot & Noé Ensarguet                Réseau                      Mercredi 11 février 2026
+1    TD : Internet Protocol (IP)
+Question 1 On considère l’adresse IP 85.170.85.171.
+  — Calculez la représentation binaire de cette adresse.
+  — Dites quelle est l’adresse de son sous-réseau si son CIDR est /4.
+  — Même question pour les CIDR /8, /16, /20, /24 et /28.
+
+Question 2 On considère les adresses IP 170.85.170.85 et 170.85.171.85.
+  — Sont-elles dans le même sous-réseau si le CIDR est /8 ?
+  — Même question pour les CIDR /16, et /24.
+  — Quelle est la plus grande valeur de CIDR pour laquelle elles sont dans le même sous-réseau ?
+
+Question 3 On considère trois routeurs A, B et C ; six machines AI, AJ, BI, BJ, CI et CJ ; et 6
+liens Ethernet disposés ainsi :
+
+                                   CI                      CJ
+
+                     AI                        C                         BI
+                                    A                      B
+                     AJ                                                  BJ
+
+    — Numérotez les interfaces réseau de chaque noeud du réseau.
+    — Attribuez une adresse IP et un masque de sous-réseau à chaque interface de façon cohérente.
+    — Configurez les tables de routage de chaque noeud du réseau afin que toutes les machines
+      puissent communiquer entre elles.
+    — Dites aussi précisément que possible ce qui arrive à un paquet IP envoyé de AI vers BJ, et
+      la correspondance avec le contenu de chaque table de routage.
+    — Même question pour un paquet de AI vers CI.
+
+
+
+
+                                                1
+

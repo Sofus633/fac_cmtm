@@ -1,0 +1,1055 @@
+        Programmation JAVA : 3 – L2              JAVA3 – 2026-2027
+
+
+
+
+    Programmation JAVA : 3
+                 Licence 2
+
+
+          Java moderne :
+comportements, données et traitements
+
+
+            Youssouf OUALHADJ
+
+      Année universitaire 2026–2027 – Java 25+
+
+
+
+
+                         1
+Table des matières
+1 Introduction : des écritures plus directes dans le modèle objet . . . . . . . .                 3
+2 Transmettre un comportement . . . . . . . . . . . . . . . . . . . . . . . . . . . .             3
+  2.1 Une classe ordinaire porte le comportement . . . . . . . . . . . . . . . . . . . .          3
+  2.2 Séparer le choix de l’action et son exécution . . . . . . . . . . . . . . . . . . . .       4
+  2.3 Une implémentation ponctuelle : la classe anonyme . . . . . . . . . . . . . . . .           4
+  2.4 Une seule méthode à fournir : la lambda . . . . . . . . . . . . . . . . . . . . . .         4
+  2.5 Le contrat : une interface fonctionnelle . . . . . . . . . . . . . . . . . . . . . . .      5
+  2.6 Définir le comportement ne l’exécute pas . . . . . . . . . . . . . . . . . . . . . .        5
+  2.7 Lire les paramètres et le corps d’une lambda . . . . . . . . . . . . . . . . . . . .        6
+  2.8 Exemple d’un test : un paramètre et un résultat . . . . . . . . . . . . . . . . . .         6
+  2.9 Exemple d’une action sur chaque élément . . . . . . . . . . . . . . . . . . . . . .         6
+  2.10 Désigner une méthode existante . . . . . . . . . . . . . . . . . . . . . . . . . . .       7
+  2.11 Réunir un test et une action . . . . . . . . . . . . . . . . . . . . . . . . . . . . .     7
+  2.12 Variables locales et limites de la simplification . . . . . . . . . . . . . . . . . . .    8
+  2.13 Application : afficher un mot et sa longueur . . . . . . . . . . . . . . . . . . . .       8
+3 Représenter les données plus directement . . . . . . . . . . . . . . . . . . . . .              8
+  3.1 Créer une liste avec List.of . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .    8
+  3.2 Une classe de données : Point . . . . . . . . . . . . . . . . . . . . . . . . . . . .       9
+  3.3 Le record exprime un objet de données . . . . . . . . . . . . . . . . . . . . . . .        10
+  3.4 Ce que garantit un record . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .      10
+  3.5 Valider ou protéger les composants . . . . . . . . . . . . . . . . . . . . . . . . .       10
+  3.6 Une constante pour l’origine . . . . . . . . . . . . . . . . . . . . . . . . . . . . .     11
+4 Traiter les différentes formes de données . . . . . . . . . . . . . . . . . . . . . .          11
+  4.1 Le switch comme expression . . . . . . . . . . . . . . . . . . . . . . . . . . . . .       12
+  4.2 Calculer dans une branche : yield . . . . . . . . . . . . . . . . . . . . . . . . . .      12
+  4.3 Délimiter une famille de formes avec sealed . . . . . . . . . . . . . . . . . . . . .      12
+  4.4 Reconnaître un type et obtenir une référence typée . . . . . . . . . . . . . . . .         13
+  4.5 Un switch à motifs pour calculer l’aire . . . . . . . . . . . . . . . . . . . . . . .      13
+  4.6 Extraire directement les composants d’un record . . . . . . . . . . . . . . . . . .        14
+  4.7 Ajouter une nouvelle forme . . . . . . . . . . . . . . . . . . . . . . . . . . . . .       14
+  4.8 Switch externe ou méthode polymorphe ? . . . . . . . . . . . . . . . . . . . . . .         14
+5 Réunir comportements et données . . . . . . . . . . . . . . . . . . . . . . . . . .            15
+  5.1 Une action sur une collection de formes . . . . . . . . . . . . . . . . . . . . . . .      15
+  5.2 Séparer le calcul et l’affichage . . . . . . . . . . . . . . . . . . . . . . . . . . . .   15
+  5.3 Lire le rôle de chaque notion . . . . . . . . . . . . . . . . . . . . . . . . . . . . .    16
+6 Questions pour vérifier sa compréhension . . . . . . . . . . . . . . . . . . . . . 16
+  6.1 Questions et petits exercices . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 17
+  6.2 Éléments de réponse . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 17
+7 Bilan de la séance . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 18
+
+
+
+
+                                                2
+                              Programmation JAVA : 3 – L2                     JAVA3 – 2026-2027
+
+
+1   Introduction : des écritures plus directes dans le modèle objet
+
+Les classes, les interfaces et le polymorphisme permettent déjà de représenter des données et de
+définir des comportements. Cette séance montre comment exprimer certaines intentions avec
+moins de code répétitif, en conservant les contrats qui permettent au compilateur de vérifier le
+programme.
+Nous suivons trois questions : comment transmettre un comportement à une méthode ? Com-
+ment représenter un objet dont le rôle principal est de regrouper des valeurs ? Comment traiter
+les différents cas d’une famille de données ? Nous réunirons ensuite ces notions dans un pro-
+gramme qui calcule et affiche les aires de formes géométriques.
+Objectifs. À la fin de la séance, vous devez pouvoir passer d’une classe nommée à une classe
+anonyme puis à une lambda, reconnaître une interface fonctionnelle, lire une référence de mé-
+thode, déclarer un record et utiliser un switch à motifs sur une hiérarchie scellée.
+Les exemples utilisent Java 25 ou une version ultérieure, avec IO.println et, pour les pro-
+grammes complets, un fichier source compact contenant void main(). Les extraits intermé-
+diaires illustrent une déclaration ou un corps de méthode ; ils ne constituent pas tous des
+fichiers autonomes. Les collections nécessitent les imports de java.util et les interfaces de
+comportements utilisées en exemple ceux de java.util.function.
+
+
+2   Transmettre un comportement
+
+2.1 Une classe ordinaire porte le comportement
+
+Une méthode peut recevoir un objet et appeler l’une de ses méthodes. Le comportement choisi
+par l’appelant est alors porté par l’objet transmis. Prenons l’interface de bibliothèque Runnable :
+son contrat comporte la méthode abstraite void run(). Elle décrit une action sans paramètre
+et sans résultat.
+                                                                                                      
+1 class HelloPrinter implements Runnable {
+2     @Override
+3     public void run() {
+4         IO.println("Hello from a named class!");
+5     }
+6 }
+
+
+
+
+implements Runnable indique que la classe fournit le comportement attendu. La méthode est
+publique car elle implémente une méthode publique de l’interface. L’annotation @Override
+permet de vérifier que la méthode correspond bien au contrat.
+                                                                                                      
+1 Runnable r1 = new HelloPrinter();
+2 r1.run();
+
+
+
+
+Le type de la variable est Runnable et l’objet créé appartient à HelloPrinter. L’appel de
+run() exécute l’implémentation de cet objet : c’est le polymorphisme déjà étudié.
+
+
+
+
+                                                3
+                             Programmation JAVA : 3 – L2                   JAVA3 – 2026-2027
+
+
+2.2 Séparer le choix de l’action et son exécution
+
+La méthode suivante décide combien de fois exécuter une action, mais laisse à l’appelant le
+choix de cette action.
+                                                                                                  
+1 void executerDeuxFois(Runnable action) {
+2     action.run();
+3     action.run();
+4 }
+5
+6 void main() {
+7     Runnable action = new HelloPrinter();
+8     executerDeuxFois(action);
+9 }
+
+
+
+
+L’appel transmet une référence vers l’objet. Le corps de executerDeuxFois n’a pas besoin
+de connaître la classe HelloPrinter. N’importe quelle implémentation de Runnable peut être
+utilisée. La méthode pourrait ainsi afficher un message, mettre à jour un compteur ou réaliser
+un autre traitement.
+À retenir. Transmettre un comportement consiste ici à transmettre un objet dont une méthode
+porte ce comportement. Runnable n’impose pas de créer un thread : dans cet exemple, les deux
+appels sont exécutés successivement par le programme courant.
+
+
+2.3 Une implémentation ponctuelle : la classe anonyme
+
+Lorsque l’implémentation ne sert qu’à un endroit, on peut la déclarer directement lors de la
+création de l’objet.
+                                                                                                  
+1 Runnable r2 = new Runnable() {
+2     @Override
+3     public void run() {
+4         IO.println("Hello from an anonymous class!");
+5     }
+6 };
+7 executerDeuxFois(r2);
+
+
+
+
+La syntaxe new Runnable() { ... } ne crée pas directement une instance de l’interface, ce
+qui serait impossible. Elle déclare une classe sans nom qui implémente Runnable, et crée une
+instance de cette classe. Les accolades contiennent le corps de cette classe ; le point-virgule
+termine l’instruction d’affectation.
+Cette écriture conserve la structure objet mais évite de donner un nom à une classe qui
+n’est pas réutilisée. On peut également placer cette expression directement dans l’appel de
+executerDeuxFois.
+
+
+2.4 Une seule méthode à fournir : la lambda
+
+Dans notre exemple, le contrat n’attend qu’une méthode. La lambda permet d’écrire directe-
+ment ses paramètres et son corps.
+
+
+
+
+                                              4
+                              Programmation JAVA : 3 – L2                   JAVA3 – 2026-2027
+
+                                                                                                    
+1   Runnable r3 = () -> IO.println("Hello from a lambda!");
+2   executerDeuxFois(r3);
+3
+4   executerDeuxFois(() -> IO.println("Hello!"));
+
+
+Le contexte indique le type attendu : Runnable, soit par la variable, soit par le paramètre de la
+méthode appelée. Le compilateur sait donc que la lambda fournit le comportement de run().
+Les parenthèses vides correspondent à son absence de paramètres.
+La classe nommée, la classe anonyme et la lambda jouent le même rôle dans cet exemple : four-
+nir un comportement utilisable via Runnable. La lambda n’est cependant pas une traduction
+textuelle générale de toute classe anonyme ; elle possède ses propres règles, notamment pour
+this.
+
+
+2.5 Le contrat : une interface fonctionnelle
+
+Une interface fonctionnelle possède une seule méthode abstraite à implémenter. C’est cette
+méthode qui donne la signature du comportement attendu.
+                                                                                                    
+1 @FunctionalInterface
+2 interface Action {
+3     void executer();
+4 }
+
+5
+6   Action saluer = () -> IO.println("Bonjour");
+7   saluer.executer();
+
+
+Nous pouvons donc définir nos propres contrats, sans dépendre des noms des interfaces de
+bibliothèque. L’annotation @FunctionalInterface est facultative, mais utile : le compilateur
+signale une erreur si l’interface cesse d’être fonctionnelle. Des méthodes default ou static
+n’ajoutent pas de méthode abstraite à implémenter. Les méthodes correspondant aux méthodes
+publiques de Object, comme equals, ne sont pas comptées comme un second comportement
+abstrait pour ce critère.
+
+
+2.6 Définir le comportement ne l’exécute pas
+                                                                                                    
+1 Runnable action = () -> IO.println("Action exécutée");
+2 IO.println("Action prête");
+
+3 executerDeuxFois(action);
+
+
+
+
+Le programme affiche successivement :
+                                                                                                    
+    Action prête
+    Action exécutée
+    Action exécutée
+
+
+L’affectation rend l’action disponible. Le corps de la lambda est exécuté seulement lors des
+appels de run(), dans executerDeuxFois. Cette distinction permet de transmettre une action
+pour qu’une autre partie du programme décide quand la déclencher.
+
+
+
+
+                                               5
+                              Programmation JAVA : 3 – L2                     JAVA3 – 2026-2027
+
+
+2.7 Lire les paramètres et le corps d’une lambda
+
+La forme générale est parametres -> corps. Un bloc permet plusieurs instructions :
+                                                                                                      
+1 Runnable saluerDeuxFois = () -> {
+2     IO.println("Bonjour");
+3     IO.println("Encore bonjour");
+4 };
+
+
+
+
+Pour un paramètre unique dont le type est déduit, les parenthèses sont facultatives. Si le type est
+écrit explicitement, il faut les conserver. Pour plusieurs paramètres, on utilise des parenthèses.
+Le résultat éventuel dépend de la signature de la méthode abstraite.
+
+
+2.8 Exemple d’un test : un paramètre et un résultat
+
+L’interface Predicate<String> sert ici d’exemple de contrat : sa méthode boolean
+test(String s) reçoit une chaîne et retourne un booléen. Son nom n’est pas le point
+central du cours ; nous observons comment fournir un comportement compatible.
+                                                                                                      
+1   import java.util.function.Predicate;
+2
+3  Predicate<String> startsWithA = new Predicate<String>() {
+4      @Override
+ 5     public boolean test(String s) {
+ 6         return s.startsWith("A");
+ 7     }
+ 8 };
+ 9 IO.println(startsWithA.test("Alice")); // true
+10 IO.println(startsWithA.test("Bob"));   // false
+
+
+La même implémentation devient :
+                                                                                                      
+1   Predicate<String> startsWithA = s -> s.startsWith("A");
+2
+3 Predicate<String> startsWithA2 = (String s) -> {
+4     return s.startsWith("A");
+5 };
+
+
+
+
+Dans la première forme, la valeur de l’expression est le résultat du test : aucun return n’est
+écrit. Dans la seconde, le corps est un bloc et doit retourner un booléen. Le compilateur déduit
+que s est un String à partir du type attendu.
+
+
+2.9 Exemple d’une action sur chaque élément
+
+La méthode forEach reçoit une action et l’applique à chaque élément de la liste.
+Le contrat Consumer<String> décrit une méthode nommée accept, recevant un String et ne
+retournant pas de valeur.
+                                                                                                      
+1 import java.util.List;
+2 import java.util.function.Consumer;
+3
+
+4 List<String> noms = List.of("Alice", "Bob", "Charlie");
+5 noms.forEach(new Consumer<String>() {
+6     @Override
+
+
+                                                6
+                                Programmation JAVA : 3 – L2                    JAVA3 – 2026-2027
+
+
+ 7         public void accept(String s) {
+ 8             IO.println(s);
+ 9         }
+10   });
+
+
+Le parcours appartient à forEach ; le traitement de chaque chaîne appartient à l’action fournie.
+La version avec une lambda exprime directement cette action :
+                                                                                                       
+ 1   noms.forEach(s -> IO.println(s));
+ 2
+ 3 noms.forEach(s -> {
+ 4     if (s.startsWith("A")) {
+ 5         IO.println("Nom spécial : " + s);
+ 6     }
+ 7 });
+
+
+
+
+Dans le second parcours, chaque élément est examiné, mais seuls ceux commençant par A sont
+affichés. Sur cette liste, l’ordre du parcours est celui des éléments : Alice, Bob, Charlie. L’usage
+de forEach ne rend pas ce traitement parallèle.
+
+
+2.10 Désigner une méthode existante
+
+Si la lambda se contente de transmettre son argument à une méthode compatible, une référence
+de méthode peut exprimer la même intention.
+                                                                                                       
+ 1   noms.forEach(s -> IO.println(s));
+ 2   noms.forEach(IO::println);
+
+
+IO::println désigne la méthode à appeler ; ce n’est pas un appel immédiat. Le compilateur
+choisit une signature compatible avec le contrat attendu. L’appel IO.println(s), lui, effectue
+tout de suite l’affichage lorsqu’il est exécuté.
+Une méthode d’instance peut être désignée par this::afficherAire, comme nous le verrons
+dans l’application finale. Il faut alors disposer de l’instance sur laquelle appeler cette méthode.
+
+
+2.11 Réunir un test et une action
+                                                                                                       
+ 1 List<String> noms = List.of("Alice", "Bob", "Anna", "Charlie");
+ 2 Predicate<String> commenceParA = s -> s.startsWith("A");
+ 3 Consumer<String> afficherNom = s -> IO.println("Nom : " + s);
+ 4
+ 5 noms.stream()
+ 6     .filter(commenceParA)
+ 7     .forEach(afficherNom);
+
+
+Le résultat est Nom : Alice, puis Nom : Anna. Le test décide quels éléments conserver ; l’action
+décide quoi faire avec chacun des éléments conservés. Cet extrait illustre le passage de deux
+comportements distincts. Les streams seront étudiés séparément ; il n’est pas nécessaire d’en
+maîtriser l’ensemble des opérations pour comprendre cet exemple.
+
+
+
+
+                                                 7
+                               Programmation JAVA : 3 – L2                     JAVA3 – 2026-2027
+
+
+2.12 Variables locales et limites de la simplification
+
+Une lambda peut déclarer des variables locales, et lire des variables locales englobantes si
+celles-ci sont finales ou effectivement finales : leur valeur ne doit pas être réaffectée après leur
+initialisation.
+                                                                                                       
+1 String prefixe = "Nom : ";
+2 noms.forEach(s -> IO.println(prefixe + s));
+3 // Réaffecter prefixe rendrait cette capture invalide.
+
+
+
+
+Cette règle porte sur la variable capturée, pas sur l’immuabilité de l’objet référencé. Elle ne
+signifie donc pas que tous les objets accessibles depuis une lambda deviennent immuables.
+Une classe nommée convient pour une implémentation réutilisable, avec des champs et plu-
+sieurs méthodes. Une classe anonyme peut fournir plusieurs méthodes ou des champs propres.
+Une lambda convient à un seul comportement attendu par une interface fonctionnelle. Dans
+une lambda, this conserve le sens qu’il possède dans le contexte englobant ; dans une classe
+anonyme, il désigne l’instance de cette classe anonyme.
+
+
+2.13 Application : afficher un mot et sa longueur
+
+On souhaite afficher les mots en majuscules, suivis de leur longueur.
+                                                                                                       
+1 List<String> mots = List.of("chat", "chien", "hibou");
+2 Consumer<String> afficheInfos = s -> {
+3     String upper = s.toUpperCase();
+4     IO.println(upper + " (" + upper.length() + " lettres)");
+5 };
+6 mots.forEach(afficheInfos);
+
+
+                                                                                                       
+    CHAT (4 lettres)
+    CHIEN (5 lettres)
+    HIBOU (5 lettres)
+
+
+La variable upper appartient au corps de l’action. Chaque appel de accept effectue le calcul
+pour un mot. Un bloc est utile lorsqu’il faut préparer une valeur avant de réaliser l’action.
+
+
+3    Représenter les données plus directement
+
+Nous avons simplifié l’écriture d’un comportement. Nous allons maintenant simplifier la repré-
+sentation des données sur lesquelles il agit, d’abord avec une petite liste de valeurs, puis avec
+un point défini par ses coordonnées.
+
+
+3.1 Créer une liste avec List.of
+
+Pour construire une liste modifiable, on peut créer un ArrayList et ajouter ses éléments :
+
+
+
+
+                                                 8
+                                 Programmation JAVA : 3 – L2                     JAVA3 – 2026-2027
+
+                                                                                                          
+ 1   import java.util.ArrayList;
+ 2   import java.util.List;
+ 3
+ 4 List<String> noms = new ArrayList<>();
+ 5 noms.add("Alice");
+ 6 noms.add("Bob");
+
+
+
+
+Si l’on veut fixer les éléments de la liste lors de sa création, List.of fournit une écriture directe :
+                                                                                                          
+ 1 List<String> nomsFixes = List.of("Alice", "Bob");
+ 2 // nomsFixes.add("Anna"); // UnsupportedOperationException
+ 3 // nomsFixes.set(0, "Anna"); // UnsupportedOperationException
+
+
+
+
+La liste est non modifiable : l’ajout, la suppression et le remplacement d’éléments ne sont pas
+autorisés. Elle refuse également les éléments null. En revanche, la variable nomsFixes peut
+être réaffectée si elle n’est pas déclarée final.
+À retenir. Une collection non modifiable ne rend pas ses éléments immuables. Si la liste
+contient des objets modifiables, leurs méthodes peuvent encore modifier leur état.
+Pour obtenir une liste modifiable contenant ces valeurs, on peut écrire :
+                                                                                                          
+ 1   List<String> nomsModifiables = new ArrayList<>(List.of("Alice", "Bob"));
+
+
+
+3.2 Une classe de données : Point
+
+Un point peut être représenté par une classe contenant deux coordonnées et leurs accesseurs.
+                                                                                                          
+ 1 class Point {
+ 2     private final int x;
+ 3     private final int y;
+ 4
+ 5       Point(int x, int y) {
+ 6           this.x = x;
+ 7           this.y = y;
+ 8       }
+ 9
+
+10       int x() { return x; }
+11       int y() { return y; }
+12
+13       @Override
+14       public String toString() {
+15           return "(" + x + "," + y + ")";
+16       }
+17   }
+
+
+Les champs sont privés et finaux : après la construction, leurs valeurs ne changent plus. Ce-
+pendant, cette classe ne définit pas d’égalité fondée sur les coordonnées. Par défaut, equals
+hérité de Object compare l’identité des objets. Deux constructions distinctes avec les mêmes
+coordonnées ne sont donc pas égales selon cette implémentation. Il faudrait redéfinir equals et
+hashCode de manière cohérente.
+
+
+
+
+                                                  9
+                               Programmation JAVA : 3 – L2                     JAVA3 – 2026-2027
+
+
+3.3 Le record exprime un objet de données
+                                                                                                       
+1   record Point(int x, int y) { }
+2
+3 Point p = new Point(2, 3);
+4 IO.println(p.x()); // 2
+5 IO.println(p.y()); // 3
+6 IO.println(p);     // Point[x=2, y=3]
+7 IO.println(p.equals(new Point(2, 3))); // true
+
+
+
+
+x et y sont les composants du record. Le compilateur fournit les champs privés finaux corres-
+pondants, le constructeur canonique prenant ces composants, les accesseurs x() et y(), ainsi
+que equals, hashCode et toString.
+L’égalité générée compare les composants entre instances du même type de record. hashCode est
+cohérent avec cette égalité, ce qui permet notamment d’utiliser ces valeurs dans des ensembles
+ou comme clés. toString produit une représentation comprenant le nom du record et ses
+composants ; ce n’est pas exactement le format choisi dans la classe précédente.
+                                                                                                       
+1 Point a = new Point(2, 3);
+2 Point b = new Point(2, 3);
+3 IO.println(a == b);      // false : deux objets distincts
+4 IO.println(a.equals(b)); // true : mêmes coordonnées
+
+
+
+
+À retenir. Un record reste une classe et ses instances restent des objets. Il exprime un choix
+de représentation fondé sur des composants visibles dans sa déclaration.
+
+
+3.4 Ce que garantit un record
+
+Une classe record est finale : on ne peut pas en hériter. Elle peut implémenter une interface,
+déclarer des méthodes, des constantes et des constructeurs. Elle ne peut pas ajouter des champs
+d’instance indépendants de ses composants.
+Avec deux composants de type int, notre point est immuable. Pour un composant de type
+référence, final empêche de remplacer la référence enregistrée mais ne fige pas l’état de l’objet
+référencé.
+                                                                                                       
+1   record Groupe(List<String> noms) { }
+2
+3 List<String> noms = new ArrayList<>();
+4 noms.add("Alice");
+5 Groupe groupe = new Groupe(noms);
+6 noms.add("Bob");
+7 IO.println(groupe.noms()); // [Alice, Bob]
+
+
+
+
+Le record a conservé la référence de la liste. La modification de cette liste reste visible. Il faut
+donc choisir explicitement une politique de copie lorsque le contenu doit être protégé.
+
+
+3.5 Valider ou protéger les composants
+
+Un constructeur compact permet de contrôler les arguments sans répéter la signature du
+constructeur canonique.
+
+
+
+                                                10
+                              Programmation JAVA : 3 – L2                   JAVA3 – 2026-2027
+
+                                                                                                    
+1 record Circle(double radius) {
+2     Circle {
+3         if (!Double.isFinite(radius) || radius < 0) {
+4             throw new IllegalArgumentException("Rayon invalide");
+5         }
+6     }
+7 }
+
+
+
+
+Le paramètre radius est accessible dans ce bloc. Les affectations des champs sont réalisées
+automatiquement à la fin du constructeur compact, après les vérifications. Dans cette variante,
+nous acceptons le rayon nul mais refusons les valeurs négatives et les valeurs non finies.
+Pour le groupe, une copie non modifiable protège la collection :
+                                                                                                    
+1 record Groupe(List<String> noms) {
+2     Groupe {
+3         noms = List.copyOf(noms);
+4     }
+5 }
+
+
+
+
+La réaffectation concerne le paramètre du constructeur : c’est la référence vers le résultat de
+List.copyOf qui sera enregistrée. Les modifications ultérieures de la liste fournie n’affecteront
+pas le contenu de cette collection. La copie est superficielle : les éléments eux-mêmes ne sont
+pas copiés. Ici, ce sont des chaînes, qui sont immuables. List.copyOf refuse une liste nulle ou
+contenant des éléments nuls.
+
+
+3.6 Une constante pour l’origine
+                                                                                                    
+1 record Point(int x, int y) {
+2     public static final Point ORIGIN = new Point(0, 0);
+3 }
+4
+
+5 Point centre = Point.ORIGIN;
+6 Point autreOrigine = new Point(0, 0);
+7 IO.println(centre.equals(autreOrigine)); // true
+8 IO.println(centre == autreOrigine);     // false
+
+
+static associe la constante au type Point, et final empêche de lui affecter une autre référence.
+Les utilisations de Point.ORIGIN désignent une instance partagée. Ce n’est pas un singleton :
+on peut toujours construire d’autres points de coordonnées (0, 0).
+
+
+4   Traiter les différentes formes de données
+
+Des records peuvent représenter les données propres à chaque forme : un rayon pour un cercle,
+une largeur et une hauteur pour un rectangle. Il reste à organiser les traitements qui dépendent
+de la forme rencontrée.
+
+
+
+
+                                               11
+                              Programmation JAVA : 3 – L2                     JAVA3 – 2026-2027
+
+
+4.1 Le switch comme expression
+
+Un switch peut produire une valeur, utilisable dans une affectation ou un retour de méthode.
+                                                                                                      
+1 int day = 2;
+2 String result = switch (day) {
+
+3     case 1 -> "Lundi";
+4     case 2 -> "Mardi";
+5     case 3 -> "Mercredi";
+6     default -> "Autre";
+7 };
+8 IO.println(result); // Mardi
+
+
+
+
+Le sélecteur day détermine la branche choisie ; cette branche fournit la valeur de l’expression. Le
+point-virgule final termine l’affectation. Avec les branches ->, on ne passe pas involontairement
+à la branche suivante et aucun break n’est nécessaire.
+Ce switch doit couvrir toutes les valeurs possibles. Comme un entier peut avoir d’autres valeurs
+que 1, 2 ou 3, la branche default fournit le résultat dans les autres cas.
+
+
+4.2 Calculer dans une branche : yield
+
+Une branche peut être un bloc si plusieurs instructions sont nécessaires.
+                                                                                                      
+1 String result = switch (day) {
+2     case 1 -> "Lundi";
+3     case 2 -> {
+4         String nom = "Mardi";
+5         yield nom.toUpperCase();
+6     }
+7     default -> "Autre";
+8 };
+
+
+
+
+yield fournit la valeur du switch et termine la branche choisie. return, lui, termine une mé-
+thode. Il ne peut pas être utilisé pour sortir directement de ce bloc de switch expression à la
+place de yield.
+À retenir. La flèche du switch introduit une branche. La flèche d’une lambda sépare ses
+paramètres de son corps. Le symbole est identique, mais son rôle dépend du contexte.
+
+
+4.3 Délimiter une famille de formes avec sealed
+                                                                                                      
+1   sealed interface Shape permits Circle, Rectangle { }
+2
+3 record Circle(double radius) implements Shape { }
+4 record Rectangle(double width, double height)
+5         implements Shape { }
+
+
+sealed ferme la liste des implémentations directes autorisées. permits énumère ces types. Les
+records étant finaux, ces deux branches se terminent ici : les valeurs non nulles de type Shape
+appartiennent à l’un de ces deux types.
+Une classe ou une interface directement autorisée doit préciser la suite de sa branche : final
+interdit les sous-classes, sealed les délimite à nouveau, et non-sealed rouvre l’extension. Une
+
+
+                                                12
+                              Programmation JAVA : 3 – L2                     JAVA3 – 2026-2027
+
+
+hiérarchie scellée n’est donc pas nécessairement entièrement finale ; sa structure dépend de ces
+choix. Dans un programme sans module nommé, les types autorisés doivent appartenir au même
+package ; dans un module nommé, ils doivent appartenir au même module.
+
+
+4.4 Reconnaître un type et obtenir une référence typée
+
+Avec la syntaxe classique, le test de type et la conversion sont séparés :
+                                                                                                      
+1 void afficherRayon(Shape shape) {
+2     if (shape instanceof Circle) {
+3         Circle c = (Circle) shape;
+4         IO.println(c.radius());
+5     }
+6 }
+
+
+
+
+Le test garantit que la conversion vers Circle est valide. Le pattern matching réunit le test et
+l’introduction de la variable :
+                                                                                                      
+1 void afficherRayon(Shape shape) {
+2     if (shape instanceof Circle c) {
+3         IO.println(c.radius());
+4     }
+5 }
+
+
+
+
+Si le test réussit, c référence le même objet que shape, avec le type Circle. Aucun nouveau
+cercle n’est construit. La variable est utilisable là où le compilateur sait que le motif a réussi,
+notamment dans le bloc de ce if. Si shape vaut null, ce test échoue.
+Cette syntaxe explique le principe du motif de type. Pour traiter systématiquement toutes les
+formes, nous utiliserons le switch plutôt qu’une succession de tests.
+
+
+4.5 Un switch à motifs pour calculer l’aire
+                                                                                                      
+1 double area(Shape shape) {
+2     return switch (shape) {
+3         case Circle c -> Math.PI * c.radius() * c.radius();
+4         case Rectangle r -> r.width() * r.height();
+5     };
+6 }
+
+
+
+
+Le motif Circle c reconnaît le cas cercle et introduit la référence c. Le motif Rectangle r
+joue le même rôle pour le rectangle. Chaque branche calcule un double.
+Le compilateur connaît la famille définie par Shape. Puisque les deux types finaux autorisés sont
+traités, le switch est exhaustif sans default. Si nous ajoutons une nouvelle forme autorisée puis
+recompilons ce code, il faudra traiter ce nouveau cas. Cela transforme une omission possible en
+erreur de compilation.
+Hypothèse sur null. Comme dans les diapositives, les méthodes de calcul reçoivent des formes
+non nulles. Le switch précédent lève une NullPointerException si son argument est nul. L’ex-
+haustivité sur les types n’ajoute pas automatiquement une branche pour null. Si l’application
+veut gérer cette valeur, elle doit le faire explicitement, par exemple avec case null -> ... ou
+un contrôle en entrée.
+
+
+                                                13
+                              Programmation JAVA : 3 – L2                    JAVA3 – 2026-2027
+
+
+4.6 Extraire directement les composants d’un record
+
+Un motif de record peut reconnaître le record et extraire ses composants.
+                                                                                                     
+ 1 double area(Shape shape) {
+ 2     return switch (shape) {
+ 3         case Circle(double radius) -> Math.PI * radius * radius;
+ 4         case Rectangle(double width, double height) -> width * height;
+ 5     };
+ 6 }
+
+
+
+
+Le motif Circle c donne accès à l’objet entier ; Circle(double radius) donne directement
+accès à son composant. Pour le rectangle, les composants sont extraits dans l’ordre de leur
+déclaration : largeur, puis hauteur. Le motif ne construit pas un nouveau record : il exploite les
+données de l’objet rencontré.
+
+
+4.7 Ajouter une nouvelle forme
+                                                                                                     
+ 1   sealed interface Shape permits Circle, Rectangle, Square { }
+ 2   record Square(double side) implements Shape { }
+
+
+Les records Circle et Rectangle sont conservés. Le switch précédent ne couvre plus tous les
+types autorisés. Il faut ajouter une branche :
+                                                                                                     
+ 1 case Square s -> s.side() * s.side();
+ 2 // Ou, avec un motif de record :
+ 3 case Square(double side) -> side * side;
+
+
+
+
+Ces deux écritures sont des alternatives : on choisit l’une d’elles. Ajouter un default systéma-
+tique masquerait ici l’obligation de penser le calcul propre à chaque nouvelle forme.
+
+
+4.8 Switch externe ou méthode polymorphe ?
+
+Le calcul d’aire peut également appartenir au contrat des formes.
+                                                                                                     
+ 1 interface Shape {
+ 2     double area();
+ 3 }
+ 4
+ 5 record Circle(double radius) implements Shape {
+ 6     @Override
+ 7     public double area() {
+ 8         return Math.PI * radius * radius;
+ 9     }
+10 }
+11
+12   record Rectangle(double width, double height) implements Shape {
+13       @Override
+14       public double area() {
+15           return width * height;
+16       }
+17   }
+
+
+Cette version est une conception alternative, qui remplace les déclarations précédentes. L’ap-
+pelant écrit alors shape.area() et le polymorphisme choisit la méthode.
+
+                                               14
+                               Programmation JAVA : 3 – L2                      JAVA3 – 2026-2027
+
+
+Une méthode polymorphe convient à une opération commune qui fait partie de la responsabilité
+des objets. Un switch externe convient à un traitement sur une famille délimitée, lorsque l’on
+veut regrouper les différents cas au même endroit. Avec le switch, ajouter un traitement peut
+laisser les records inchangés ; ajouter une forme demande de compléter les traitements exhaus-
+tifs. Avec les méthodes polymorphes, ajouter une forme demande d’implémenter le contrat ;
+ajouter une nouvelle opération au contrat demande de compléter les implémentations.
+À retenir. Les motifs ne suppriment pas le polymorphisme. Ils offrent une autre organisation
+des traitements, à choisir selon les responsabilités du programme.
+
+
+5     Réunir comportements et données
+
+5.1 Une action sur une collection de formes
+
+Nous pouvons maintenant réunir les notions. Les records portent les données, l’interface scellée
+délimite les formes, le switch calcule l’aire et la lambda fournit l’action à exécuter sur chaque
+élément.
+                                                                                                         
+ 1   List<Shape> shapes = List.of(
+ 2       new Circle(1.0), new Rectangle(2.0, 3.0));
+ 3
+ 4 shapes.forEach(s -> {
+ 5     double aire = switch (s) {
+ 6         case Circle c -> Math.PI * c.radius() * c.radius();
+ 7         case Rectangle r -> r.width() * r.height();
+ 8     };
+ 9     IO.println(s + " -> " + aire);
+10 });
+
+
+
+
+Le type attendu pour l’action permet de déduire que s est un Shape. À chaque appel, le switch
+examine cet élément, calcule son aire, puis l’affichage est réalisé. Sur cette liste, l’aire du cercle
+vaut environ 3,14 et celle du rectangle 6,0.
+
+
+5.2 Séparer le calcul et l’affichage
+
+Si le calcul doit être réutilisé, nous le plaçons dans une méthode dédiée. L’action d’affichage
+appelle cette méthode et peut être transmise par référence de méthode. Voici un fichier source
+compact complet, à enregistrer sous Formes.java.
+                                                                                                         
+ 1   import java.util.List;
+ 2
+ 3 sealed interface Shape permits Circle, Rectangle { }
+ 4 record Circle(double radius) implements Shape { }
+ 5 record Rectangle(double width, double height) implements Shape { }
+ 6
+ 7 double area(Shape shape) {
+ 8     return switch (shape) {
+ 9         case Circle c -> Math.PI * c.radius() * c.radius();
+10         case Rectangle r -> r.width() * r.height();
+11     };
+12 }
+13
+14   void afficherAire(Shape shape) {
+
+
+                                                 15
+                                Programmation JAVA : 3 – L2                 JAVA3 – 2026-2027
+
+
+15         IO.println(shape + " -> " + area(shape));
+16   }
+17
+18   void main() {
+19       List<Shape> shapes = List.of(
+20           new Circle(1.0), new Rectangle(2.0, 3.0));
+21       shapes.forEach(this::afficherAire);
+22   }
+
+
+Les types déclarés dans ce fichier compact sont des types membres de la classe implicitement
+déclarée. Les méthodes main, area et afficherAire sont des méthodes de cette classe. Le main
+est ici une méthode d’instance, ce qui permet d’utiliser this::afficherAire.
+Avec Java 25+, on peut lancer directement le fichier :
+                                                                                                   
+     java Formes.java
+
+
+Ou compiler puis exécuter :
+                                                                                                   
+     javac Formes.java
+     java Formes
+
+
+Ces fonctionnalités utilisées dans le programme sont disponibles sans option de prévisualisation
+en Java 25. La sortie attendue est :
+                                                                                                   
+     Circle[radius=1.0] -> 3.141592653589793
+     Rectangle[width=2.0, height=3.0] -> 6.0
+
+
+shapes.forEach(s -> afficherAire(s)) serait une autre écriture de la même action. La
+référence de méthode rend visible le fait qu’il s’agit simplement de réutiliser une méthode
+existante.
+
+
+5.3 Lire le rôle de chaque notion
+
+     Notion                    Rôle dans le programme
+     Interface fonctionnelle Définir le contrat du comportement passé à forEach.
+     Lambda ou référence Fournir l’action choisie par l’appelant.
+     de méthode
+     List.of                 Construire la collection non modifiable de formes.
+     Record                  Regrouper les composants d’une forme.
+     sealed                  Délimiter les types directement autorisés.
+     Switch expression       Produire l’aire correspondant au cas rencontré.
+     Motif                   Reconnaître une forme et accéder à ses données.
+
+Ces notions gardent des rôles distincts. La lambda ne décrit pas la structure des formes, et le
+record ne décide pas du moment où l’action sera exécutée. Leur combinaison permet d’organiser
+le programme en conservant des responsabilités lisibles.
+
+
+6        Questions pour vérifier sa compréhension
+
+
+
+                                                 16
+                              Programmation JAVA : 3 – L2                      JAVA3 – 2026-2027
+
+
+6.1 Questions et petits exercices
+
+  1. Dans executerDeuxFois(() -> IO.println("Bonjour")), qui choisit le message et qui
+     choisit le nombre d’affichages ?
+  2. Écrivez une interface fonctionnelle Calcul avec une méthode int appliquer(int n),
+     puis une lambda qui retourne le carré de son argument.
+  3. Pourquoi () -> 42 ne convient-il pas à un Runnable ?
+  4. Écrivez l’action d’affichage des mots et de leur longueur avec une classe anonyme, puis
+     comparez avec la lambda.
+  5. Une variable de type List<Point> initialisée avec List.of peut-elle recevoir une autre
+     liste ? Peut-on ajouter un élément à la première liste ?
+  6. Pourquoi deux points construits séparément peuvent-ils être égaux selon equals, sans
+     être identiques selon == ?
+  7. Dans record Groupe(List<String> noms), qu’est-ce qui est final ? Pourquoi la liste
+     peut-elle encore changer ?
+  8. Ajoutez Square au programme complet et complétez le calcul d’aire avec un motif de
+     record.
+  9. Réécrivez area entièrement avec des motifs de record. Quelles variables sont alors dispo-
+     nibles dans chaque branche ?
+ 10. Pourquoi le switch exhaustif sur Shape ne traite-t-il pas automatiquement null ?
+
+
+6.2 Éléments de réponse
+
+  1. L’appelant fournit l’action qui affiche Bonjour ; executerDeuxFois décide de l’appeler
+     deux fois.
+  2. Une solution est donnée ci-dessous.
+  3. run() ne retourne pas de valeur. Le littéral 42 n’est pas non plus une expression-
+     instruction utilisable comme action sans résultat. Pour un Runnable, on pourrait par
+     exemple écrire () -> IO.println(42).
+  4. La classe anonyme implémente Consumer<String>. Sa méthode publique accept reprend
+     le même corps et reçoit une chaîne. La lambda omet la déclaration de classe et la signature
+     déduite du contexte.
+  5. La variable peut être réaffectée si elle n’est pas finale. L’ajout à la liste créée par List.of
+     n’est pas autorisé.
+  6. equals généré par le record compare les composants ; == compare les références.
+  7. Le champ contenant la référence de la liste est final. L’objet liste peut être modifiable ; il
+     faut une politique de copie pour protéger son contenu.
+  8. Ajouter Square dans permits, déclarer son record, puis ajouter case Square(double
+     side) -> side * side; dans le switch.
+  9. La branche cercle possède la variable radius ; la branche rectangle possède width et
+     height. Ce sont les composants extraits.
+ 10. L’exhaustivité garantit la couverture des formes non nulles. Sans branche explicite cor-
+     respondante, un sélecteur nul provoque ici une NullPointerException.
+
+
+
+
+                                                17
+                              Programmation JAVA : 3 – L2                 JAVA3 – 2026-2027
+
+                                                                                                 
+1 @FunctionalInterface
+2 interface Calcul {
+3     int appliquer(int n);
+4 }
+5
+6   Calcul carre = n -> n * n;
+7   IO.println(carre.appliquer(5)); // 25
+
+
+
+
+7    Bilan de la séance
+
+La progression classe nommée, classe anonyme, lambda conserve le même besoin : fournir un
+comportement compatible avec une interface. Une lambda permet de concentrer l’écriture sur les
+paramètres et le corps de la méthode attendue. Une référence de méthode permet de réutiliser
+un comportement déjà nommé.
+
+
+
+
+                                             18
+

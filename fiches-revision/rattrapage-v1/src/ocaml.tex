@@ -1,0 +1,272 @@
+\documentclass[12pt]{article}
+\usepackage{fiche}
+\begin{document}
+\pagetitre{OCaml -- Programmation fonctionnelle}{La syntaxe à connaître pour les TD 5 à 8 (Caseine)}{%
+\begin{source}
+\textbf{Sources :} cours1, cours2, cours3 (B. Barbot) et les fichiers \texttt{cours1\_26.ml}, \texttt{cours2\_26.ml}, \texttt{cours3\_26.ml}.\\[0.3em]
+\textbf{Manquant :} les sujets des TD 5 à 8 sont sur Caseine\\(\texttt{moodle.caseine.org/course/view.php?id=793}). Ils ne sont \textbf{pas} dans tes ressources. Je ne sais donc pas exactement ce qu'ils demandent.\\[0.3em]
+\textbf{Partie 1 à 6} : uniquement le cours. \textbf{Partie 7} : \textcolor{crouge}{\textbf{hors cours}} (listes, couples, \texttt{if}, \texttt{match}). Elle est là car les TD suivants en auront sûrement besoin. Tous les codes ont été testés avec \texttt{ocaml}.
+\end{source}}
+
+\tableofcontents
+
+%======================================================
+\section{Fichiers, commentaires, phrases}
+\begin{formule}[règles de base]
+Fichier : extension \texttt{.ml}.\\
+Commentaire : \texttt{(* Ceci est un commentaire *)}.\\
+Une phrase au niveau du fichier se termine par \texttt{;;}.
+\end{formule}
+\begin{attention}
+\texttt{(*)} commence un commentaire ! Pour la multiplication en préfixe, mettre des espaces : \texttt{( * ) 2 3}.
+\end{attention}
+
+%======================================================
+\section{Types de base}
+Le typage est \textbf{fort} et \textbf{inféré} (OCaml trouve le type tout seul). Pas de \texttt{null}.
+\begin{exemple}[tableau des types]
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Type & Valeurs et opérations\\ \midrule
+\texttt{bool} & \texttt{true}, \texttt{false}, \texttt{not}, \texttt{||}, \texttt{\&\&}, \texttt{string\_of\_bool}\\
+\texttt{int} & \texttt{1}, \texttt{+ - * /}, \texttt{mod}, \texttt{abs}, \texttt{string\_of\_int}, \texttt{int\_of\_string}\\
+\texttt{float} & \texttt{1.1}, \texttt{+. -. *. /.}, \texttt{sqrt}, \texttt{cos}, \texttt{float\_of\_int}, \texttt{int\_of\_float}\\
+\texttt{char} & \texttt{'a'}, \texttt{char\_of\_int}, \texttt{int\_of\_char}\\
+\texttt{string} & \texttt{"toto"}, concaténation \texttt{\^{}}, \texttt{String.sub}, \texttt{String.get}\\
+\texttt{unit} & une seule valeur : \texttt{()}\\ \bottomrule
+\end{tabularx}
+\end{exemple}
+\begin{attention}
+\texttt{int} et \texttt{float} ne se mélangent pas : \texttt{1.1 + 2.4} est une \textbf{erreur} de type. Écrire \texttt{1.1 +. 2.4}. Pour convertir : \texttt{float\_of\_int 2}.
+\end{attention}
+\begin{formule}[comparaisons]
+\texttt{=} égalité de valeur (structurelle), \texttt{<>} sa négation.\\
+\texttt{==} égalité physique (même objet en mémoire), \texttt{!=} sa négation.\\
+\texttt{< > <= >=}, \texttt{min}, \texttt{max} marchent sur tous les types (\texttt{'a -> 'a -> bool}).
+\end{formule}
+\begin{ocaml}
+"upec" = "upec";;    (* true *)
+"upec" == "upec";;   (* false : deux chaînes différentes en mémoire *)
+\end{ocaml}
+
+%======================================================
+\section{Fonctions}
+\begin{formule}[fonction anonyme]
+\texttt{function x -> expression}\\
+Type : \texttt{type\_de\_x -> type\_du\_résultat}.
+\end{formule}
+\begin{ocaml}
+(function x -> x+1);;          (* - : int -> int *)
+(function x -> x+1) 3;;        (* - : int = 4 *)
+\end{ocaml}
+\begin{formule}[application]
+On applique \texttt{f} à \texttt{x} en écrivant \texttt{f x} (un espace, pas de virgule).
+\end{formule}
+\begin{formule}[curryfication : plusieurs arguments]
+Une fonction n'a qu'\textbf{un seul} argument. Pour deux arguments, on renvoie une fonction :\\
+\texttt{function x -> function y -> x+y} \quad de type \texttt{int -> int -> int}\\
+La flèche est associative à droite : \texttt{int -> string -> bool -> int} = \texttt{int -> (string -> (bool -> int))}.
+\end{formule}
+\begin{formule}[application partielle]
+On donne seulement le premier argument : on obtient une fonction.
+\end{formule}
+\begin{ocaml}
+let f = (function x -> (function y -> x+y));;
+f 2 3;;          (* 5 *)
+let h = f 2;;    (* h = function y -> 2+y *)
+let h = (+) 2;;  (* pareil *)
+\end{ocaml}
+\begin{formule}[préfixe / infixe]
+Un opérateur infixe entre parenthèses devient une fonction préfixe : \texttt{(+) 3 4} = \texttt{3+4}.
+\end{formule}
+\begin{formule}[fonctions en argument (ordre supérieur)]
+Une fonction peut recevoir une fonction en argument.
+\end{formule}
+\begin{ocaml}
+let f = function g -> g 2;;              (* (int -> 'a) -> 'a *)
+f (function x -> x+1);;                  (* 3 *)
+f (function x -> "toto"^(string_of_int x));;  (* "toto2" *)
+\end{ocaml}
+
+%======================================================
+\section{Nommage : let ... ;; et let ... in}
+\begin{formule}[nommage global]
+\texttt{let v = expr;;} \quad (au niveau du fichier)
+\end{formule}
+\begin{methode}[trois écritures équivalentes]
+\texttt{let f = function x -> function y -> x+y;;}\\
+\texttt{let f x = function y -> x+y;;}\\
+\texttt{let f x y = x+y;;}\\
+Le mot \texttt{function} reste nécessaire pour faire du \textbf{filtrage} (partie 5).
+\end{methode}
+\begin{formule}[nommage intermédiaire (local)]
+\texttt{let v = ... in (...)}\\
+Le nom \texttt{v} n'existe que dans l'expression après \texttt{in}. Marche pour tout type, même une fonction.
+\end{formule}
+\begin{ocaml}
+let f = function x -> function y ->
+  let d = x - y in
+  d*d+d;;
+
+let distance x1 y1 x2 y2 =
+  let x = x2 -. x1 in
+  let y = y2 -. y1 in
+  sqrt (x*.x +. y*.y);;
+distance 0.0 4.0 0.0 0.0;;     (* 4. *)
+\end{ocaml}
+\begin{attention}
+Ne pas confondre \texttt{let v = ... in} avec \texttt{let v = ...;;}. Le second ne peut \textbf{pas} être écrit à l'intérieur d'une expression.
+\end{attention}
+
+%======================================================
+\section{Filtrage (pattern matching)}
+\begin{formule}[syntaxe]
+\begin{ocaml}
+function
+  | c1 -> e1            (* une constante *)
+  | c2 when b -> e2     (* une constante + une condition *)
+  | x when b -> e3      (* un nom + une condition *)
+  | _ -> e4             (* tout le reste *)
+\end{ocaml}
+Les cas sont testés \textbf{dans l'ordre}. Le premier qui marche est choisi.
+\end{formule}
+\begin{exemple}[du cours]
+\begin{ocaml}
+let f = function
+  | 0 -> "zero"
+  | x when x mod 2 = 0 -> "pair"
+  | x when x > 0 -> string_of_int x
+  | _ -> "négatif";;
+(* f 0 = "zero"  f 4 = "pair"  f 3 = "3"  f (-3) = "négatif" *)
+\end{ocaml}
+\end{exemple}
+\begin{exemple}[filtrage sur le 2\textsuperscript{e} argument (cours2)]
+\begin{ocaml}
+let k = function x -> (function
+    | 1 -> "un"
+    | 2 when x<0 -> "deux"
+    | y when x<0 -> string_of_int y
+    | y -> "grand");;
+(* k 3 1 = "un"   k 3 2 = "grand"   k (-1) 2 = "deux" *)
+\end{ocaml}
+\end{exemple}
+\begin{exemple}[filtrage sur un booléen (cours2)]
+\begin{ocaml}
+let string_of_val = function
+    true -> (function _ -> (function n -> string_of_int n))
+  | false -> (function a -> (function _ -> string_of_float a));;
+string_of_val true 3.5 3;;    (* "3" *)
+\end{ocaml}
+\end{exemple}
+
+%======================================================
+\section{Polymorphisme, parenthèses, récursion, tests}
+\begin{formule}[type polymorphe 'a]
+\texttt{'a} se lit \og alpha \fg{} : n'importe quel type.\\
+\texttt{function x -> 1} \quad a le type \texttt{'a -> int}.\\
+\texttt{let app = function f -> function x -> f x} \quad a le type \texttt{('a -> 'b) -> 'a -> 'b}.
+\end{formule}
+\begin{methode}[règle de parenthésage (cours3)]
+1. Écrire l'appel avec des parenthèses autour de chaque argument : \texttt{f ("foo") (x) (string\_of\_int y)}.\\
+2. Enlever les parenthèses des arguments simples (valeur, nom) : \texttt{f "foo" x (string\_of\_int y)}.\\
+3. Ne pas hésiter à nommer : \texttt{let z = string\_of\_int y in f "foo" x z}.
+\end{methode}
+\begin{exemple}[quiz du cours -- réponses déduites par moi de la règle]
+\texttt{f 5 "upec" true} = \texttt{((f 5 "upec") true)} = \texttt{((f 5) "upec") true} = \texttt{(((f 5) "upec") true)}.\\
+\texttt{f 5 (g 1.2) "foo"} = \texttt{((f 5) (g 1.2)) "foo"}.
+\end{exemple}
+\begin{formule}[fonction récursive : let rec]
+\texttt{let rec nom = function ...} \quad (sans \texttt{rec}, la fonction ne se connaît pas elle-même).
+\end{formule}
+\begin{methode}[comme une récurrence]
+1. \textbf{Cas de base} (initialisation).\\
+2. \textbf{Cas récurrent} : on suppose que l'on sait calculer $f(n-1)$. Comment calculer $f(n)$ ?
+\end{methode}
+\begin{ocaml}
+let rec factorielle = function
+  | 1 -> 1                           (* Initialisation *)
+  | n ->                             (* Cas récurrent *)
+      let fnm1 = factorielle (n-1) in
+      n * fnm1;;
+\end{ocaml}
+\begin{attention}
+Le nom \texttt{fnm1} est local à \textbf{chaque} appel récursif. Avec \texttt{| 1 -> 1}, l'appel \texttt{factorielle 0} ne s'arrête jamais (cours1 utilise \texttt{0 -> 1}).
+\end{attention}
+\begin{methode}[réécrire une boucle (cours3)]
+\begin{code}
+x;  for (int i=0; i<10; i++){ x = f(i, x); }  return x;      // Java / C
+\end{code}
+\begin{ocaml}
+let rec boucle = function
+    10 -> (function x -> x)
+  | i -> function x -> boucle (i+1) (f i x);;
+boucle 0;;
+\end{ocaml}
+\end{methode}
+\begin{attention}[exemple In/Out du cours3]
+Dans le slide, \texttt{f} est définie \texttt{function acc -> function n} mais appelée \texttt{f (n-1) acc2} et \texttt{f 3 " "} : l'ordre des arguments n'est pas cohérent (erreur de type). En remettant l'ordre \texttt{f acc2 (n-1)} et \texttt{f "" 3}, \texttt{ocaml} donne\\ \texttt{" In3-> In2-> In1-> fin ->Out1->Out2->Out3"}\\(et non \og In1 In2 In3 \fg{} comme écrit). Les \og In \fg{} se font en descendant, les \og Out \fg{} en remontant.
+\end{attention}
+\begin{formule}[écrire des tests (cours2)]
+Pour tester \texttt{f : 'a -> 'b}, écrire \texttt{tests : ('a -> 'b) -> bool list}. Chaque élément est un test \texttt{(f a) = b}.
+\end{formule}
+\begin{ocaml}
+let test_pair = function f ->
+  [ f 0 = true ; f 1 = false ; f 2 = true ; f 5 = false ];;
+\end{ocaml}
+Caseine : se connecter avec les identifiants UPEC (rubrique \og Autres comptes universitaires \fg). La plateforme compile, vérifie le type et lance des tests.
+
+\begin{exemple}[exercices du cours -- solutions proposées par moi, testées]
+\begin{ocaml}
+let plus_grand_un = function n -> (function m -> n > m+1);;   (* cours2 *)
+
+let rec sommecarre = function            (* int -> int *)
+  | 0 -> 0
+  | n -> let s = sommecarre (n-1) in s + n*n;;      (* sommecarre 3 = 14 *)
+
+let rec cherche = function n -> function
+  | i when i < 0 -> false
+  | i -> i*i = n || cherche n (i-1);;
+let est_carre = function n -> cherche n (n-1);;     (* i < n, comme l'énoncé *)
+(* est_carre 4 = true   est_carre 10 = false *)
+\end{ocaml}
+\end{exemple}
+
+%======================================================
+\section{\texorpdfstring{\textcolor{crouge}{Hors cours}}{Hors cours} : listes, couples, if, match}
+\begin{horscours}[tout ce qui suit]
+Le cours dit seulement : listes \texttt{[a; b; ...]} de type \texttt{'a list}, \og nous verrons plus tard comment les fonctions peuvent manipuler les listes \fg. Le reste vient du langage OCaml standard, pas de tes ressources. Écrit dans le style \texttt{function} du cours et testé.
+\end{horscours}
+\begin{horscours}[listes]
+\texttt{[]} : liste vide. \texttt{t :: q} : élément \texttt{t} devant la liste \texttt{q}. \texttt{[1;2;3]} = \texttt{1 :: 2 :: 3 :: []}.
+\end{horscours}
+\begin{ocaml}
+let rec longueur = function
+  | [] -> 0
+  | _ :: q -> 1 + longueur q;;          (* longueur [1;2;3] = 3 *)
+
+let rec somme = function
+  | [] -> 0
+  | t :: q -> t + somme q;;              (* somme [1;2;3] = 6 *)
+
+let rec double = function
+  | [] -> []
+  | t :: q -> (2*t) :: double q;;        (* [2;4;6] *)
+\end{ocaml}
+\begin{horscours}[couples (tuples)]
+\texttt{(1, "a")} a le type \texttt{int * string}. On le décompose par filtrage.
+\end{horscours}
+\begin{ocaml}
+let echange = function (a, b) -> (b, a);;   (* echange (1,"a") = ("a",1) *)
+\end{ocaml}
+\begin{horscours}[if then else, match with]
+\texttt{if b then e1 else e2} : les deux branches ont le même type.\\
+\texttt{match e with | ... -> ...} : filtrage sur une expression (même chose que \texttt{(function | ...) e}).
+\end{horscours}
+\begin{ocaml}
+let signe = function x -> if x > 0 then "positif" else "négatif ou nul";;
+let g = function l -> match l with
+  | [] -> "vide"
+  | _ -> "non vide";;
+\end{ocaml}
+\end{document}

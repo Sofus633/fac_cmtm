@@ -1,0 +1,972 @@
+                                   Compression de données
+                           Des codes de Huffman aux images et aux sons
+
+                            Poly de cours pour étudiants en informatique
+
+                             Durée indicative : 1 h 30, exercices compris
+      Le poly contient des approfondissements qui ne sont pas tous destinés à être développés oralement
+
+
+
+                                                  Abstract
+
+          Ce document part d’une idée très concrète : remplacer les objets fréquents par des descriptions
+      courtes. Nous verrons pourquoi Huffman est exact mais pas toujours suffisant, comment le codage
+      par intervalles dépasse la contrainte d’un nombre entier de bits par symbole, puis pourquoi JPEG
+      et les codecs audio acceptent de perdre des informations choisies. Nous terminerons par une limite
+      fondamentale : aucune compression sans perte ne peut raccourcir toutes les entrées.
+
+
+Déroulé conseillé
+
+Partie                       Objectif                                                                   Temps
+Huffman                      Construire un arbre, encoder, décoder                                     25 min
+Compresseurs modernes        Dictionnaires, contexte, commandes Unix                                   10 min
+Codage par intervalles       Comprendre l’idée en précision illimitée                                  20 min
+Arithmétique bornée          Voir le passage à une implémentation réelle                                5 min
+Compression avec perte       JPEG, audio, perception et artefacts                                      25 min
+Limite théorique             Théorème de comptage et preuve                                             5 min
+
+
+1     Pourquoi compresser ?
+
+Compresser consiste à exploiter une structure prévisible. Un fichier de zéros est très prévisible, une
+archive déjà compressée l’est beaucoup moins. Deux familles doivent être distinguées :
+
+    • sans perte : la décompression restitue exactement les bits d’origine ;
+
+    • avec perte : la décompression produit une approximation, choisie pour être petite et peu
+      gênante pour l’usage visé.
+
+On appellera ici ratio de compression la taille compressée divisée par la taille initiale. Un ratio de
+0,25 signifie que le fichier compressé occupe 25 % de la taille initiale, soit une réduction de 75 %.
+
+
+2     Huffman : des codes courts pour les symboles fréquents
+
+2.1      Table de fréquences
+
+Pour un texte donné, c’est-à-dire une suite de symboles, la table des fréquences indique le nombre de
+fois où chaque symbole est présent. Par exemple, pour le texte ABABBCA, la table est A : 3, B : 3,
+C : 1.
+
+                                                      1
+Compression de données                                                            Cours d’informatique
+
+
+2.2   Algorithme exact
+
+La construction de l’arbre de Huffman s’effectue de la manière suivante.
+Pour une table de fréquences connue :
+
+   1. créer une feuille par symbole, pondérée par sa fréquence ;
+
+   2. prendre les deux nœuds de plus faibles poids ;
+
+   3. les réunir sous un parent dont le poids est leur somme ;
+
+   4. répéter jusqu’à obtenir une racine unique ;
+
+   5. étiqueter les branches 0 et 1.
+
+Pour implémenter cet algorithme, on utilise une file de priorité afin d’extraire automatiquement les
+deux éléments de poids le plus faible et d’y insérer le nouveau nœud créé. Une file de priorité donne
+une complexité usuelle O(k log k) pour k symboles distincts. L’encodage est ensuite linéaire dans le
+nombre de symboles du texte.
+
+
+Pourquoi fusionner précisément les deux plus petits poids ?
+
+L’idée est de placer les symboles rares plus profondément dans l’arbre : leur chemin, et donc leur
+code, est plus long. Inversement, les symboles fréquents sont placés près de la racine et reçoivent des
+codes plus courts.
+Le problème est que les codes courts sont peu nombreux : il existe 2n mots binaires de longueur n,
+soit deux fois plus que de mots de longueur n − 1. Pour réserver les codes les plus courts aux symboles
+fréquents, on repousse donc progressivement les symboles les moins fréquents vers le bas de l’arbre.
+Le coût total, en bits, s’écrit                 X
+                                           C=        f (x) ℓ(x),
+                                                 x
+
+où f (x) est le nombre d’occurrences du symbole x et ℓ(x) la longueur de son code. Une autre lecture
+utile consiste à observer qu’à chaque fusion de poids u et v, toutes les feuilles placées sous le nouveau
+parent s’éloignent de la racine d’un niveau. Le coût augmente donc de u + v. La somme des poids de
+toutes les fusions est exactement le coût final.
+
+
+Pseudo-code avec une file de priorité
+
+Q = file_priorite_min()
+pour chaque symbole x : Q.inserer(feuille(frequence[x], x))
+tant que Q.taille() > 1 :
+    gauche = Q.extraire_min()
+    droite = Q.extraire_min()
+    parent = noeud(gauche.poids + droite.poids, gauche, droite)
+    Q.inserer(parent)
+racine = Q.extraire_min()
+
+Dans un langage courant, la file de priorité est généralement un tas binaire. Il faut définir une règle
+déterministe pour départager les égalités si l’on souhaite que deux implémentations reconstruisent
+exactement le même arbre sans transmettre davantage d’information. L’optimalité du nombre de bits
+ne dépend pas de ce départage, mais les mots de code obtenus, eux, en dépendent.
+
+
+
+                                                     2
+Compression de données                                                           Cours d’informatique
+
+
+2.3   Exemple complet : ABRACADABRA
+
+Les fréquences sont A : 5, B : 2, R : 2, C : 1, D : 1. Les égalités peuvent conduire à plusieurs arbres
+optimaux. Voici un choix valide :
+
+                                 Fusion                 Poids obtenu
+                                 C(1) + D(1)            2
+                                 B(2) + R(2)            4
+                                 (CD)(2) + (BR)(4)      6
+                                 A(5) + (CDBR)(6)       11
+
+On obtient A = 0, C = 100, B = 110, D = 101, R = 111. Le message devient :
+
+                                  0 110 111 0 100 0 101 0 110 111 0
+
+soit 23 bits. Un code fixe pour cinq symboles demanderait ⌈log2 5⌉ = 3 bits par symbole, donc 33 bits.
+Le gain brut est de 10 bits.
+
+      Attention. Ce calcul oublie le coût de la table, la longueur du message, l’arrondi en
+      octets et l’en-tête du format. Pour onze caractères, transmettre l’arbre coûte probablement
+      plus que les 10 bits économisés. Huffman devient intéressant si la table est fixée par le
+      format, réutilisée sur beaucoup de données, ou assez compacte devant le message.
+
+
+2.4   Encodage et décodage en pratique
+
+Après construction de l’arbre, l’encodeur effectue un parcours en profondeur. Il mémorise pour chaque
+symbole la suite de branches rencontrées. Encoder un flux revient ensuite à chercher chaque symbole
+dans cette table et à empiler ses bits dans un tampon d’octets. Il faut mémoriser combien de bits du
+dernier octet sont significatifs, ou connaître par ailleurs la taille décompressée.
+Le décodeur naïf part de la racine, lit un bit et suit la branche correspondante. Lorsqu’il atteint une
+feuille, il émet le symbole et revient à la racine. Il n’a besoin d’aucun séparateur. Une implémentation
+rapide ne parcourt pas forcément un pointeur par bit : elle lit par exemple les 8 ou 12 prochains
+bits et consulte une table. Si le code tient entièrement dans ces bits, la table fournit directement
+le symbole et le nombre de bits consommés. Sinon elle renvoie vers une table secondaire. Cette
+technique échange de la mémoire contre de la vitesse.
+
+
+Que faut-il mettre dans le fichier ?
+
+Un format élémentaire doit au minimum permettre de retrouver :
+
+  • le modèle, ou les longueurs de codes canoniques ;
+
+  • la taille décompressée, ou un symbole spécial de fin de flux ;
+
+  • le nombre de bits utiles dans le dernier octet si aucune autre convention ne l’indique ;
+
+  • éventuellement une somme de contrôle, car une erreur dans la table ou dans le flux peut
+    corrompre toute la suite.
+
+Pour un alphabet de 256 octets, transmettre 256 fréquences sur 32 bits coûterait déjà 1024 octets.
+Une optimisation, décrite plus bas, section 2.6, consiste à transmettre les 256 longueurs des codes.
+À raison de 5 bits par longueur, cela coûterait 160 octets avant toute autre optimisation. Un petit
+fichier ne peut donc pas amortir un tel en-tête.
+
+                                                   3
+Compression de données                                                           Cours d’informatique
+
+
+      Exercice 1 : construire et utiliser un code de Huffman.
+      On veut coder les symboles A : 5, B : 3, C : 2, D : 1, E : 1.
+
+        1. Construire un arbre de Huffman et donner un code préfixe valide.
+        2. Encoder le message ABACABADAE.
+        3. Calculer le nombre de bits et le comparer au code fixe sur 3 bits.
+        4. Expliquer pourquoi un autre groupe peut obtenir des mots de code différents sans
+           s’être trompé.
+
+
+2.5   Les nuances importantes
+
+La table n’est pas gratuite. Trois stratégies principales existent : utiliser une table prédéfinie ;
+lire une première fois les données pour compter les symboles, puis une seconde fois pour les encoder
+en transmettant la table ; ou construire un modèle adaptatif pendant la compression. Dans un flux
+réseau, deux passages sont généralement impossibles.
+
+
+Huffman adaptatif. Les variantes de Faller, Gallager, Knuth ou Vitter font évoluer l’arbre après
+chaque symbole. On commence avec un nœud spécial NYT, pour Not Yet Transmitted. Lorsqu’un
+symbole est vu pour la première fois, l’encodeur émet le code du nœud NYT puis une représentation
+littérale du nouveau symbole. Le nœud NYT est remplacé par un petit sous-arbre contenant un
+nouveau NYT et la feuille du symbole. Pour un symbole déjà connu, on émet simplement son code
+courant.
+Après chaque symbole, encodeur et décodeur augmentent les poids et réorganisent les nœuds selon
+la même règle afin de conserver une propriété analogue à celle d’un arbre de Huffman. Ils restent
+synchronisés sans transmettre l’arbre. L’intérêt est réel pour un flux dont les statistiques évoluent ou
+en réseau. Les coûts sont une mise à jour plus complexe, des accès mémoire fréquents et une grande
+sensibilité aux erreurs : un bit faux peut conduire à mettre à jour un autre symbole, donc à construire
+ensuite un autre arbre.
+
+
+Limite entière. Un symbole Huffman reçoit 1, 2, 3, etc. bits, jamais 1,37 bit. Or l’information
+idéale d’un symbole de probabilité p vaut − log2 p bits. Si p = 0,9, l’idéal est environ 0,152 bit, mais
+un code préfixe binaire symbole par symbole ne peut pas lui donner moins d’un bit. On peut regrouper
+des symboles, mais l’arbre grossit vite. Le codage par intervalles attaque directement ce problème.
+
+
+2.6   Huffman canonique
+
+Pourquoi parle-t-on de code canonique ?
+
+La construction de Huffman ne produit pas toujours un arbre unique. Lorsque plusieurs nœuds ont
+le même poids, on peut les fusionner dans des ordres différents. On peut également échanger les
+branches gauche et droite de n’importe quel nœud. Ces choix changent les mots binaires obtenus sans
+changer leur longueur ni le coût total du code.
+Par exemple, les deux codes suivants ont exactement les mêmes longueurs :
+
+                                     symbole    A B C     D
+                                   premier code 0 10 110 111
+                                   second code 1 01 001 000
+
+Dans les deux cas, les longueurs sont :
+
+
+
+                                                   4
+Compression de données                                                            Cours d’informatique
+
+
+
+                         ℓ(A) = 1,      ℓ(B) = 2,        ℓ(C) = 3,    ℓ(D) = 3.
+
+Les deux codes sont préfixes et ont exactement le même coût. Pourtant, si l’encodeur utilise le premier
+et le décodeur le second, le flux ne peut pas être décodé correctement.
+Un code de Huffman canonique consiste à choisir, parmi tous les codes préfixes ayant les mêmes
+longueurs, un représentant déterminé par une règle commune. Le mot canonique signifie ici que l’on
+impose une forme de référence.
+
+     Attention. Une table de fréquences ne détermine pas toujours un arbre unique. Par
+     exemple, avec A : 2, B : 2, C : 1 et D : 1, les égalités permettent d’obtenir soit quatre
+     codes de longueur 2, soit des longueurs 1, 2, 3 et 3, pour le même coût total. En revanche,
+     une fois les longueurs choisies et l’ordre des symboles fixé, un unique code canonique est
+     reconstruit.
+
+L’ordre utilisé est généralement l’ordre numérique des symboles. Pour des octets, il s’agit naturellement
+de l’ordre de 0 à 255. Pour des caractères ASCII, on peut utiliser leur valeur ASCII.
+
+
+Ce que le fichier doit transmettre
+
+Avec un arbre de Huffman ordinaire, le décodeur doit connaître la forme de l’arbre ou les mots binaires
+associés aux symboles. Avec un code canonique, il suffit de transmettre la longueur du code de chaque
+symbole.
+Par exemple, au lieu de transmettre
+
+                          A 7→ 0,       B 7→ 10,        C 7→ 110,    D 7→ 111,
+
+on transmet seulement
+
+                         ℓ(A) = 1,      ℓ(B) = 2,        ℓ(C) = 3,    ℓ(D) = 3.
+
+L’encodeur et le décodeur exécutent ensuite le même algorithme de reconstruction. Ils obtiennent
+donc les mêmes mots binaires sans transmettre l’arbre.
+Il faut toutefois que les deux côtés connaissent aussi l’ordre conventionnel des symboles. Les longueurs
+seules, considérées comme un ensemble non ordonné, ne suffisent pas.
+
+
+Principe de reconstruction
+
+La reconstruction suit trois règles :
+
+  1. trier les symboles par longueur de code croissante ;
+  2. en cas d’égalité, les trier selon l’ordre convenu des symboles ;
+  3. attribuer les codes binaires dans l’ordre numérique croissant.
+
+Le premier symbole reçoit le plus petit mot binaire possible ayant la longueur demandée, donc une
+suite de zéros.
+Pour passer au symbole suivant :
+
+  1. on ajoute 1 au code précédent ;
+  2. si le nouveau code doit être plus long, on ajoute des zéros à droite.
+
+                                                    5
+Compression de données                                                                     Cours d’informatique
+
+
+Premier exemple
+
+Supposons que les longueurs soient :
+
+                        ℓ(A) = 1,           ℓ(B) = 2,          ℓ(C) = 3,      ℓ(D) = 3.
+
+Les symboles sont déjà rangés par longueur puis par ordre alphabétique.
+
+
+            Symbole    Longueur                           Calcul                   Code canonique
+                A               1          premier code de longueur 1                       0
+                B               2          (0 + 1) puis ajout d’un zéro                     10
+                C               3      (10 + 1) = 11, puis ajout d’un zéro                 110
+                D               3                    110 + 1                               111
+
+On obtient donc :
+
+                            A 7→ 0,         B 7→ 10,          C 7→ 110,     D 7→ 111.
+
+Le passage de A à B mérite d’être détaillé. Le code de A est le nombre binaire 0. On lui ajoute 1, ce
+qui donne 1. Le code suivant doit avoir deux bits, donc on décale d’un bit vers la gauche :
+
+                                               (0 + 1) × 2 = 10.
+
+De même, pour passer de B à C :
+
+                                              (10 + 1) × 2 = 110.
+
+Pour D, la longueur ne change pas. Il suffit donc d’ajouter 1 :
+
+                                                110 + 1 = 111.
+
+
+Exemple avec plusieurs symboles de même longueur
+
+Considérons maintenant les longueurs suivantes :
+
+                ℓ(A) = 2,       ℓ(B) = 2,    ℓ(C) = 3,        ℓ(D) = 3,    ℓ(E) = 3,    ℓ(F ) = 4.
+
+Le premier code de longueur 2 est 00. Les codes sont ensuite construits dans l’ordre :
+
+
+                      Symbole       Longueur           Calcul entier       Code canonique
+                            A           2                 0                     00
+                            B           2             0+1=1                      01
+                            C           3          (1 + 1) × 2 = 4             100
+                            D           3             4+1=5                    101
+                            E           3             5+1=6                     110
+                            F           4         (6 + 1) × 2 = 14             1110
+
+Le résultat est :
+
+
+
+                                                          6
+Compression de données                                                             Cours d’informatique
+
+
+
+                A 7→ 00,    B 7→ 01,   C 7→ 100,    D 7→ 101,    E 7→ 110,    F 7→ 1110.
+
+On remarque que les codes de même longueur se suivent comme des entiers. Les codes les plus
+courts occupent les premières zones de l’espace binaire et interdisent automatiquement les préfixes
+correspondants.
+Par exemple, après avoir attribué 00 et 01, aucun code plus long ne peut commencer par 00 ou 01.
+Le premier code disponible de longueur 3 est donc 100.
+Dans DEFLATE, les codes associés aux littéraux, aux longueurs et aux distances sont canoniques. Le
+format transmet donc les longueurs des codes, et non un arbre avec ses branches. Les longueurs de
+ces longueurs sont elles-mêmes compressées, car elles contiennent souvent de nombreuses répétitions
+et de nombreux zéros.
+
+      Idée à retenir. Huffman choisit principalement combien de bits attribuer à chaque
+      symbole. La canonicalisation choisit ensuite quels bits précis utiliser. Elle ne change ni les
+      longueurs, ni le coût du message, ni l’optimalité de Huffman.
+
+
+3     Des compresseurs plus évolués
+
+Un compresseur moderne est rarement un unique algorithme. Il ressemble davantage à une chaîne
+de traitement : un modèle découvre des régularités, une représentation intermédiaire transforme
+ces régularités en symboles prévisibles, puis un codeur entropique écrit les bits. Les outils courants
+combinent plusieurs idées :
+
+    • LZ77/LZ78 et dérivés : remplacer une répétition par une référence vers ce qui a déjà été vu ;
+    • prédiction de contexte : la probabilité d’un octet dépend des octets précédents ;
+    • Burrows-Wheeler : réorganiser réversiblement les données pour regrouper les symboles
+      proches, puis coder efficacement ;
+    • codage entropique : Huffman, codage arithmétique, range coding ou ANS transforment les
+      probabilités en bits.
+
+
+3.1    LZ77 : référencer le passé
+
+LZ77 maintient une fenêtre sur les octets déjà lus. À la position courante, il cherche la plus
+longue chaîne déjà présente dans cette fenêtre. Au lieu de recopier les octets, il indique la paire
+(distance, longueur). Le fichier compressé contient donc des suites de littéraux et de paires (distance, longueur).
+Par exemple, avec le texte ABCABCABCAB, après avoir émis littéralement ABC, l’encodeur peut indiquer
+« recopier 8 octets à une distance de 3 ». Bien que seuls trois octets précèdent la copie, les octets
+nouvellement produits deviennent immédiatement disponibles pour la poursuivre. C’est ce qui permet
+de représenter très efficacement une longue répétition, par exemple un même mot répété mille fois.
+La recherche naïve compare la position courante avec chaque position de la fenêtre et peut coûter très
+cher. Les implémentations utilisent des tables de hachage sur les prochains octets, des chaînes de
+positions ayant le même hachage, des arbres ou des suffix arrays. Une recherche plus longue améliore
+parfois le ratio mais ralentit la compression. La décompression est beaucoup plus simple : recopier
+des littéraux et des zones déjà produites.
+DEFLATE, utilisé notamment par gzip, combine une variante de LZ77 avec des codes de Huffman
+canoniques. Les littéraux, longueurs et distances ne sont pas écrits tels quels : ils passent par des
+alphabets et des tables Huffman. La fenêtre DEFLATE est limitée à 32 Kio, ce qui explique qu’une
+répétition très éloignée ne puisse plus être référencée.
+
+                                                    7
+Compression de données                                                          Cours d’informatique
+
+
+3.2   LZ78, LZW et dictionnaires explicites
+
+LZ78 construit progressivement un dictionnaire de phrases. Chaque nouvelle entrée est définie par
+l’indice d’une phrase connue suivi d’un nouveau symbole. LZW, célèbre dans GIF et dans d’anciens
+outils compress, initialise le dictionnaire avec les symboles élémentaires puis émet directement des
+indices de phrases. Encodeur et décodeur ajoutent les mêmes entrées dans le même ordre, donc le
+dictionnaire complet n’est pas transmis.
+Exemple conceptuel sur ABABABA : après avoir connu A et B, le dictionnaire peut apprendre AB, puis ABA.
+Les indices grossissent lorsque le dictionnaire grandit. Un format doit donc préciser quand passer de 9
+à 10 bits, quand vider le dictionnaire et comment signaler la fin. LZW est séduisant pédagogiquement,
+mais LZ77 et ses descendants dominent de nombreux compresseurs généraux modernes.
+
+
+3.3   Burrows–Wheeler : regrouper sans perdre
+
+La transformée de Burrows–Wheeler ne compresse pas directement. Elle permute réversiblement les
+caractères de façon à regrouper des caractères ayant des contextes semblables. Après la transformée,
+un texte peut présenter de longues zones du même caractère. bzip2 applique ensuite un Move-To-
+Front, qui remplace un symbole par sa position dans une liste récemment utilisée, puis un codage des
+répétitions et enfin Huffman. Le résultat est souvent bon pour le texte, au prix d’une compression et
+d’une décompression moins rapides que gzip.
+
+
+3.4   Prédire avec le contexte
+
+Un modèle d’ordre zéro estime seulement la fréquence globale de chaque symbole. Un modèle d’ordre
+un estime le prochain symbole en fonction du précédent : après q, la lettre u est très probable en
+français. Les modèles d’ordre plus élevé utilisent davantage de contexte, mais rencontrent un problème
+de rareté : un contexte long peut avoir été observé trop peu de fois pour produire une estimation
+fiable. Des méthodes comme PPM reviennent alors vers des contextes plus courts. LZMA2, utilisé par
+xz, combine pour sa part un dictionnaire de type LZ avec un modèle de contexte et un range coder.
+
+
+3.5   Range coding et ANS
+
+Le range coding est une mise en œuvre entière du principe arithmétique présenté plus loin (section 4).
+Il code une suite de décisions dans un intervalle entier et renormalise au fur et à mesure. ANS, pour
+Asymmetric Numeral Systems, représente au contraire l’information dans un état entier qui grossit
+puis est renormalisé. Les variantes rANS et tANS offrent une efficacité proche du codage arithmétique
+tout en se prêtant bien aux tables et à l’exécution rapide. Zstandard utilise notamment FSE, une
+variante de tANS, pour certains flux de symboles, et Huffman pour les littéraux.
+
+
+3.6   Familles d’outils et compromis
+
+   • gzip/DEFLATE : très compatible, rapide, fenêtre limitée, ratio aujourd’hui moyen ;
+
+   • bzip2 : blocs transformés par Burrows–Wheeler, souvent bon sur du texte, moins rapide ;
+
+   • xz/LZMA2 : grande fenêtre et modélisation élaborée, très bon ratio, compression coûteuse en
+     CPU et mémoire ;
+
+   • zstd : LZ77, Huffman et FSE, conçu pour couvrir de la très grande vitesse jusqu’à des niveaux
+     de compression élevés, avec décompression rapide.
+
+
+
+
+                                                  8
+Compression de données                                                             Cours d’informatique
+
+
+3.7   Mesure reproductible sous Unix
+
+Les commandes suivantes conservent l’original grâce à l’option -c :
+
+gzip -9 -c fichier > fichier.gz
+bzip2 -9 -c fichier > fichier.bz2
+xz    -9 -c fichier > fichier.xz
+zstd -19 -c fichier > fichier.zst
+wc -c fichier fichier.gz fichier.bz2 fichier.xz fichier.zst
+
+Pour un test plus équitable en temps réel, comparer aussi les niveaux par défaut : gzip -6, xz -6
+et zstd -3. Le meilleur ratio n’est pas forcément le meilleur choix : il faut mesurer le temps de
+compression, le temps de décompression et la mémoire.
+
+
+3.8   Résultats sur trois exemples précis
+
+Les valeurs ci-dessous ont été obtenues avec les commandes précédentes. Les fichiers sont construits
+de manière déterministe : répétition de ABRACADABRA, journal CSV très régulier, et 100 000 octets
+pseudo-aléatoires de graine 42.
+
+                   Fichier               Brut       gzip    bzip2        xz       zstd
+                   repetitif.txt        96 000       245        67       160        36
+                   journal.csv       1 158 032     9 723     4 167       988       794
+                   aleatoire.bin       100 000   100 052   100 826   100 064   100 016
+
+
+Ces nombres ne classent pas universellement les outils. Ils montrent trois phénomènes : de longues
+répétitions se compressent énormément, une structure régulière est exploitable, et des données proches
+du hasard grossissent légèrement à cause des en-têtes. Le CSV est volontairement très répétitif, donc
+plus facile qu’un journal réel.
+
+
+Mini-manipulation possible. Demander aux étudiants de prendre un fichier source, un exécutable,
+une image PNG et une archive ZIP, puis d’exécuter gzip -c. Ils doivent prévoir le résultat avant de
+mesurer. Une archive, un JPEG ou un PNG grossit souvent légèrement parce qu’il est déjà comprimé.
+
+      Exercice manipulation facultative : un mini-LZ77.
+      Écrire, dans le langage de votre choix, une fonction qui parcourt une chaîne avec une
+      fenêtre arrière de 16 caractères. À chaque position, elle cherche la plus longue correspon-
+      dance de longueur au moins 3 ; sinon elle produit un littéral. Tester sur ABCABCABCABC,
+      AAAAAAAAAAAA et une chaîne aléatoire. Observer ensuite le problème de codage des
+      distances, longueurs et littéraux.
+
+
+4     Coder un message par un intervalle
+
+4.1   L’image mentale
+
+Imaginez une règle graduée de 0 inclus à 1 exclu. On partitionne cette règle en intervalles dont la
+longueur est proportionnelle à la probabilité des symboles ; on appelle cela un modèle. Pour coder un
+symbole, on garde son intervalle. Pour coder le suivant, on repartage seulement l’intervalle conservé.
+Le message entier devient un intervalle de plus en plus petit. N’importe quel nombre situé dedans
+identifie le message, si le modèle et la longueur du message sont connus.
+
+
+                                                   9
+Compression de données                                                                Cours d’informatique
+
+
+Prenons le modèle :
+                              A : [0, 0,5),       B : [0,5, 0,8),     C : [0,8, 1).
+Pour un intervalle courant [L, H) de largeur W = H − L, et un symbole occupant [a, b) dans le
+modèle :
+                                L′ = L + W a,   H ′ = L + W b.
+Le nouvel intervalle courant devient [L′ , H ′ ).
+
+
+4.2    Exemple : coder BAC
+
+                                                    B
+                                              [0, 1) −
+                                                     → [0,5, 0,8),
+                                                    A
+                                                    −
+                                                    → [0,5, 0,65),
+                                                    C
+                                                    −
+                                                    → [0,62, 0,65).
+
+Le nombre 0,625 = 5/8 appartient à l’intervalle final. Le couple “5/8, longueur 3” permet donc de
+retrouver BAC. En décodage, on regarde d’abord dans quelle portion tombe le nombre, puis on remet
+cette portion à l’échelle entre 0 et 1, et on recommence.
+
+      Idée à retenir. Le message n’est plus une concaténation de mots entiers. Les probabilités
+      se multiplient, donc les longueurs d’information s’additionnent. Pour un message s1 . . . sn ,
+      la largeur finale est i p(si ) et l’idéal est environ − log2 ( i p(si )) = i − log2 p(si ) bits.
+                           Q                                        Q           P
+
+
+      Exercice 2 : intervalle et choix d’un nombre.
+      Avec le même modèle, coder CAB.
+
+        1. Donner les trois intervalles successifs sous forme décimale et, si possible, fractionnaire.
+        2. Trouver une fraction simple entre 0 et 1 appartenant à l’intervalle final.
+        3. Vérifier le décodage symbole par symbole.
+
+      Par fraction simple, on entend ici une fraction dont le dénominateur est une puissance de
+      deux, donc facile à écrire en binaire.
+
+
+4.3    Décodage détaillé et condition d’arrêt
+
+Le décodeur reçoit un nombre V situé dans l’intervalle final, le même modèle et une condition d’arrêt.
+À chaque étape, il trouve le symbole dont l’intervalle contient V , puis remet V à l’échelle :
+                                                         V −a
+                                                  V′ =        ,
+                                                         b−a
+où [a, b) est l’intervalle du symbole choisi dans le modèle courant.
+La longueur du message doit être connue, ou bien l’alphabet doit contenir un symbole EOF. Sans
+cela, le même point peut correspondre à un message et à ce message prolongé. Le symbole EOF a
+une probabilité, consomme donc un peu de débit, mais fournit une terminaison non ambiguë.
+
+
+4.4    Choisir une représentation binaire suffisamment courte
+
+Après avoir obtenu [L, H), il faut trouver une fraction dyadique k/2m dans cet intervalle. Son
+numérateur k, écrit sur m bits après la virgule, devient le code. On cherche le plus petit m tel qu’il
+existe un entier k vérifiant
+                                                  k
+                                            L ≤ m < H.
+                                                 2
+
+                                                         10
+Compression de données                                                            Cours d’informatique
+
+
+Une méthode consiste à augmenter m jusqu’à ce que
+
+                                             ⌈L2m ⌉ < H2m .
+
+L’intervalle final de largeur W nécessite typiquement environ − log2 W bits, éventuellement un ou deux
+bits supplémentaires pour choisir un point intérieur. Contrairement à Huffman, le coût fractionnaire
+se répartit sur tout le message.
+
+
+4.5    Les fractions exactes sont une fiction utile
+
+Le raisonnement précédent suppose des fractions de précision non bornée. Une machine réelle ne peut
+pas stocker un numérateur contenant des millions de bits, ni recalculer des fractions géantes à chaque
+symbole. Il faut produire des bits au fur et à mesure et conserver un intervalle de taille fixe. C’est ce
+que font les implémentations réelles de cette compression.
+
+
+5     Compression avec perte : supprimer ce que l’usage tolère
+
+5.1    La grande idée : changer de représentation avant de supprimer
+
+Une photographie brute est une grille de nombres, mais notre perception ne traite pas chaque nombre
+indépendamment. Nous reconnaissons une zone uniforme, un dégradé, un contour, une texture. Le
+premier objectif est donc de choisir une représentation où l’information importante se concentre dans
+peu de coefficients. Le second objectif est de réduire la précision de manière contrôlée.
+Il faut séparer trois opérations souvent confondues :
+
+    1. la transformée est, en principe, réversible ; elle décrit les mêmes données dans une autre base ;
+
+    2. la quantification arrondit les coefficients et constitue la principale perte ;
+
+    3. le codage entropique compresse sans perte les valeurs quantifiées, souvent pleines de zéros et
+       de petites valeurs.
+
+Une transformée seule ne rend pas nécessairement le fichier plus petit. Elle rend les données plus
+faciles à quantifier et à coder.
+
+
+5.2    De petits exemples avant Fourier
+
+Deux pixels (120, 122) peuvent être décrits par leurs deux valeurs originales, ou par une moyenne
+121 et une différence 2. Pour une image douce, les différences sont souvent petites. Cette seconde
+représentation concentre donc l’essentiel de l’information dans la moyenne. Avec quatre ou 64 pixels,
+on cherche une famille de motifs élémentaires jouant le même rôle : un motif constant, des variations
+lentes, puis des oscillations de plus en plus rapides.
+Une analogie géométrique est une rotation des axes. Un nuage de points très allongé en diagonale
+utilise mal les coordonnées horizontale et verticale. En tournant les axes, une coordonnée décrit
+l’essentiel de la variation et l’autre devient petite. On peut alors arrondir plus fortement la petite
+coordonnée. La DCT (discrete cosine transform) effectue une opération comparable sur les blocs
+d’image, avec des axes constitués de motifs cosinus.
+
+
+5.3    Fourier, fréquences et phase sans mur de formules
+
+Imaginez un égaliseur audio. Le signal temporel dit où se trouve la membrane du haut-parleur à
+chaque instant. La représentation fréquentielle dit combien le signal contient de grave, de médium et
+
+                                                   11
+Compression de données                                                             Cours d’informatique
+
+
+d’aigu. Une sinusoïde est une oscillation parfaitement régulière. Sa fréquence indique combien elle
+oscille par seconde, son amplitude indique sa force, et sa phase indique où elle se trouve dans son
+cycle à l’origine.
+Additionner plusieurs sinusoïdes produit des formes très variées. Une note de basse tenue concentre
+son énergie sur une fréquence fondamentale et quelques harmoniques (voir figure 1). Une percussion
+courte et brutale mobilise de nombreuses fréquences, car un événement très localisé dans le temps
+ne ressemble pas à une longue vague régulière (voir figure 2). Pour une image, la fréquence devient
+spatiale : une variation lente correspond à un grand dégradé ; une variation rapide correspond à des
+rayures fines, une texture ou une arête.
+
+
+
+
+Figure 1: Motif de basse rock original et idéalisé. Les notes tenues concentrent l’énergie sur la
+fondamentale et quelques harmoniques.
+
+
+
+5.4   Pourquoi un passage brutal du noir au blanc demande beaucoup de fréquences
+
+Une image présentant un dégradé régulier se représente efficacement à l’aide de motifs cosinus et se
+prête donc bien à une représentation fréquentielle (voir figure 3).
+Une transition brutale du noir au blanc est discontinue. Les motifs cosinus sont lisses. Pour fabriquer
+une marche avec des fonctions lisses, il faut additionner une composante moyenne, une variation lente,
+puis des corrections de plus en plus rapides près de la discontinuité. Si l’on supprime ces dernières,
+la reconstruction ne peut pas conserver le changement brutal : elle dépasse légèrement d’un côté,
+revient, dépasse de l’autre et oscille (voir figure 4).
+Ce n’est donc pas le noir ou le blanc qui est difficile, mais la brutalité de la frontière et sa position.
+Du texte noir sur fond blanc, des icônes, des schémas et des captures d’écran sont ainsi de mauvais
+candidats pour le JPEG classique.
+Le passage d’un ciel à un nuage est souvent plus facile pour trois raisons. Premièrement, la transition
+réelle est étalée sur plusieurs pixels, donc moins riche en hautes fréquences. Deuxièmement, le nuage
+présente déjà une texture irrégulière qui masque une petite erreur. Troisièmement, le système visuel
+remarque davantage une anomalie isolée sur un fond uniforme qu’une variation de même amplitude
+au milieu d’une texture. Cela ne rend pas les artefacts impossibles : un bord de nuage très net peut
+
+
+                                                   12
+Compression de données                                                         Cours d’informatique
+
+
+
+
+Figure 2: Percussion synthétique idéalisée. Une attaque très courte est localisée dans le temps mais
+répartie sur une large bande de fréquences.
+
+
+
+
+Figure 3: DCT d’une ligne en dégradé. Quelques coefficients de basse fréquence suffisent à reproduire
+correctement la variation lente.
+
+
+                                                 13
+Compression de données                                                     Cours d’informatique
+
+
+
+
+Figure 4: DCT d’une ligne comportant un créneau. Lorsque l’on conserve trop peu de coefficients,
+des oscillations apparaissent près de la transition brutale.
+
+
+
+
+                                              14
+Compression de données                                                           Cours d’informatique
+
+
+sonner, et un ciel très uniforme peut présenter des bandes de quantification.
+
+
+5.5   JPEG classique, étape par étape
+
+1. Conversion des couleurs. Les valeurs RGB sont converties en une composante de luminance Y
+et deux composantes de chrominance Cb et Cr . Ces trois composantes décrivent ensemble la couleur
+du pixel ; la transformation sépare approximativement les détails de luminosité des différences de
+couleur. Les formules exactes dépendent de la convention. Dans une implémentation entière, cette
+conversion peut déjà introduire de petits arrondis.
+
+
+2. Sous-échantillonnage de la chrominance. L’œil localise mieux un bord de luminosité
+qu’un bord purement coloré. En 4:4:4, aucune chrominance n’est réduite. En 4:2:2, la résolution
+horizontale des chrominances est divisée par deux. En 4:2:0, elle est divisée par deux horizontalement
+et verticalement : un échantillon Cb et un échantillon Cr décrivent approximativement un bloc de
+2 × 2 pixels de luminance. Cette étape peut faire baver du texte coloré malgré une quantification
+légère.
+
+
+3. Découpage en blocs. Chaque composante est divisée en blocs de 8 × 8. Les blocs sont traités
+séparément. C’est pratique pour le calcul et limite la taille de la transformée, mais cela prépare
+l’artefact de blocs : deux blocs voisins peuvent être arrondis différemment.
+
+
+4. Recentrage. Pour des échantillons sur 8 bits, on soustrait généralement 128 afin de travailler
+autour de zéro plutôt qu’entre 0 et 255.
+
+
+5. DCT bidimensionnelle. Chaque bloc est projeté sur 64 motifs cosinus, comme dans les
+exemples précédents sur le son et les images en une dimension. La DCT 2D peut être vue comme une
+DCT appliquée à chaque ligne, puis à chaque colonne. Le coefficient (0, 0), dit DC, est proportionnel
+à la moyenne du bloc. Les 63 autres coefficients, dits AC, décrivent des oscillations horizontales et
+verticales. Plus on se déplace vers le bas et vers la droite de la matrice, plus les motifs oscillent
+rapidement.
+
+
+6. Quantification.     Chaque coefficient est divisé par une valeur Qu,v puis arrondi :
+                                                             !
+                                                      Cu,v
+                                       qu,v = arrondi            .
+                                                      Qu,v
+
+Afin d’obtenir de meilleurs résultats, les valeurs de Q sont généralement plus grandes pour les hautes
+fréquences et pour la chrominance. Plus Q est élevé, plus grande est la perte : un coefficient de
+17 divisé par 20 devient 1 ; un coefficient de 7 divisé par 20 devient 0. À la reconstruction, 1
+redevient approximativement 20, pas 17. L’erreur est définitive. Le réglage de “qualité” d’un logiciel
+redimensionne essentiellement les tables de quantification, mais il n’existe pas d’échelle universelle :
+qualité 80 dans deux logiciels n’implique pas les mêmes tables.
+
+
+7. Parcours en zigzag. Après quantification, les 64 coefficients forment encore une matrice de
+8 × 8. Le parcours en zigzag lit cette matrice en diagonales, depuis le coin supérieur gauche, qui
+contient le coefficient DC et les basses fréquences, jusqu’au coin inférieur droit, qui contient les
+fréquences les plus élevées. Comme la quantification annule souvent ces dernières, la suite obtenue
+se termine fréquemment par une longue traîne de zéros, facile à coder. Comme la transformée de
+Burrows–Wheeler, le zigzag ne compresse pas directement les données : il les réordonne pour faciliter
+leur compression.
+
+                                                  15
+Compression de données                                                             Cours d’informatique
+
+
+8. Codage des coefficients. Le DC est prédit à partir du DC du bloc précédent et seule la
+différence est codée. Pour les AC, JPEG code des couples indiquant le nombre de zéros précédents et
+la catégorie de taille de la prochaine valeur non nulle. Un symbole spécial indique que tout le reste
+du bloc est nul. Ces symboles passent ensuite généralement dans des tables de Huffman. La fin de la
+chaîne est donc sans perte, mais elle travaille sur des coefficients déjà quantifiés.
+
+
+5.6   Un exemple numérique simplifié
+
+Supposons qu’après DCT un bloc produise, dans l’ordre zigzag, les valeurs
+
+                                   (640, 36, −18, 9, 5, −3, 2, . . .).
+
+Avec des diviseurs simplifiés
+                                    (8, 12, 12, 16, 20, 24, 24, . . .),
+on obtient approximativement
+                                      (80, 3, −2, 1, 0, 0, 0, . . .).
+Le bloc est désormais décrit par quatre valeurs utiles suivies de nombreux zéros. Le gain vient à la
+fois de la concentration par la DCT, de la suppression par quantification et du codage compact de la
+suite. Si l’on double tous les diviseurs, davantage de termes disparaissent, le fichier diminue, mais les
+erreurs de reconstruction augmentent.
+
+
+5.7   Les artefacts JPEG et leur cause précise
+
+Blocs de 8 × 8. Les coefficients, notamment DC, ont été arrondis indépendamment. Deux blocs
+    voisins peuvent reconstruire des niveaux légèrement différents. L’artefact devient visible dans
+     les aplats et à faible qualité.
+
+Sonnerie ou halos. Une arête brutale aurait besoin de hautes fréquences. Leur quantification
+    produit de petites oscillations autour du bord.
+
+Flou. Les coefficients rapides ont été mis à zéro. Les cheveux, l’herbe, les tissus et les petites lettres
+     perdent leur précision.
+
+Bandes dans les dégradés. Trop peu de niveaux distincts subsistent. Un ciel lisse se transforme
+    en zones presque uniformes séparées par des marches.
+
+Bavures colorées. Le 4:2:0 et la forte quantification des chrominances déplacent ou étalent les
+    frontières de couleur.
+
+Effets de recompression. Décoder puis réencoder applique une nouvelle quantification. Si les
+     blocs ne sont plus alignés comme auparavant, les erreurs se répartissent autrement et peuvent
+     fortement s’accumuler.
+
+
+5.8   Pourquoi PNG gagne sur les captures d’écran
+
+Une interface contient fréquemment des aplats exacts, des répétitions, du texte et des arêtes franches.
+PNG applique des filtres prédictifs ligne par ligne puis DEFLATE, sans modifier les pixels. JPEG
+introduit au contraire des fréquences parasites autour des lettres et des bavures de chrominance.
+Sur une photographie, PNG conserve chaque petite variation de capteur et peut être beaucoup plus
+volumineux, tandis que JPEG peut supprimer du bruit et des détails imperceptibles.
+
+
+
+
+                                                    16
+Compression de données                                                               Cours d’informatique
+
+
+5.9    Le pipeline général à mémoriser
+
+signal → prédiction ou blocs → transformée → modèle perceptif → quantification → codage sans perte.
+À la décompression, le codage et la transformée sont inversés, mais pas la quantification. Les données
+supprimées sont remplacées par une approximation. La qualité doit donc être jugée pour un usage
+donné : photographie, archivage médical, capture d’écran, musique, parole, montage ou diffusion
+finale.
+
+
+5.10     One more thing : échantillonnage et Shannon–Nyquist
+
+Le théorème de Shannon–Nyquist indique qu’un signal ne contenant aucune fréquence supérieure
+à fmax peut, dans un cadre idéal, être reconstruit parfaitement à partir d’échantillons pris à une
+fréquence strictement supérieure à 2fmax . La moitié de la fréquence d’échantillonnage est appelée
+fréquence de Nyquist. À 48 kHz, la fréquence de Nyquist vaut 24 kHz. Comme un filtre analogique
+réel ne peut pas couper brutalement les fréquences, la bande de 20 à 24 kHz lui laisse une marge pour
+les supprimer progressivement.
+Cette reconstruction parfaite suppose cependant que les amplitudes soient représentées avec une
+précision illimitée. Une machine utilise des entiers de taille finie : avec 16 bits, elle ne peut représenter
+que 216 = 65 536 niveaux d’amplitude. Chaque valeur est donc arrondie au niveau disponible le plus
+proche, ce qui produit un bruit de quantification. Chaque bit supplémentaire améliore théoriquement
+d’environ 6 dB le rapport entre le signal et ce bruit.
+La qualité d’un signal numérique dépend ainsi de deux paramètres distincts : la fréquence d’échantillonnage
+détermine les fréquences représentables, tandis que le nombre de bits détermine la précision des
+amplitudes. Une compression avec perte agit ensuite sur ces informations en quantifiant plus fortement
+ou en supprimant certaines composantes jugées peu audibles. Deux fichiers décodés à 48 kHz sur 16
+bits peuvent donc avoir des qualités très différentes : ces valeurs décrivent le format de sortie, mais
+pas la quantité d’information conservée par le codec.
+
+
+6      Limite fondamentale : on ne peut pas tout bien compresser
+
+6.1    Théorème
+
+       Idée à retenir.       Pour tout entier n ≥ 1, aucun compresseur sans perte ne peut
+       transformer toutes les chaînes binaires de longueur n en chaînes de longueur strictement
+       inférieure à n.
+
+
+6.2    Preuve par comptage
+
+Il existe exactement 2n chaînes binaires de longueur n. Combien existe-t-il de chaînes plus courtes ?
+
+                                     1 + 2 + 4 + · · · + 2n−1 = 2n − 1.
+
+Il n’y a donc que 2n − 1 sorties possibles de longueur inférieure à n pour 2n entrées. Par le principe des
+tiroirs, au moins deux entrées recevraient la même sortie. Le décompresseur ne saurait pas laquelle
+reconstruire. Cela contredit la compression sans perte.                                                 □
+Une conséquence plus forte est utile : si un compresseur injectif ne fait jamais grossir les chaînes
+de longueur n et en raccourcit au moins une, il doit manquer une sortie de longueur n ou créer une
+collision. Pour raccourcir certaines données, il faut donc en allonger d’autres, ou limiter le domaine
+accepté, ou employer une convention extérieure.
+
+
+
+                                                     17
+Compression de données                                                             Cours d’informatique
+
+
+Ce que le théorème ne dit pas. Il n’interdit pas de très bien compresser les fichiers réels. Ceux-ci
+ne sont pas uniformément répartis parmi toutes les suites de bits : textes, images et programmes ont
+une structure. Il dit seulement que les entrées incompressibles existent et qu’un fichier aléatoire ou
+déjà comprimé peut grossir.
+
+
+Corrigés rapides
+
+Exercice 1
+
+Une fusion possible est D + E = 2, puis C + (DE) = 4, puis B + (CDE) = 7, puis A + (BCDE) = 12.
+Un code valide est par exemple :
+
+                        A = 0,   B = 10,     C = 110,    D = 1110,    E = 1111.
+
+Le message ABACABADAE devient
+
+                                    0 10 0 110 0 10 0 1110 0 1111,
+
+soit 5 × 1 + 2 × 2 + 1 × 3 + 1 × 4 + 1 × 4 = 20 bits, contre 30 bits en code fixe sur 3 bits. Échanger les
+branches 0 et 1, ou départager autrement des poids égaux, change les mots sans changer l’optimalité.
+
+
+Exercice 2
+
+Pour CAB :
+                                                C
+                                          [0, 1) −
+                                                 → [0,8, 1),
+                                                A
+                                                −
+                                                → [0,8, 0,9),
+                                                B
+                                                −
+                                                → [0,85, 0,88).
+
+La fraction 7/8 = 0,875 = 0,1112 appartient au dernier intervalle. Au décodage : 0,875 tombe dans C
+; remis à l’échelle, (0,875 − 0,8)/0,2 = 0,375 tombe dans A ; remis à l’échelle, 0,375/0,5 = 0,75 tombe
+dans B.
+
+
+Questions de contrôle oral
+
+  1. Pourquoi envoyer un arbre de Huffman peut-il annuler le gain ?
+
+  2. Pourquoi Huffman perd-il parfois face au codage arithmétique ?
+
+  3. Quelle différence entre modèle probabiliste et codeur entropique ?
+
+  4. Quel est le rôle de la DCT, puis celui de la quantification ?
+
+  5. Pourquoi un bord noir-blanc souffre-t-il plus qu’un dégradé de ciel ?
+
+  6. Pourquoi recompresser une archive ZIP est-il souvent inutile ?
+
+  7. Pourquoi le théorème final n’empêche-t-il pas les compresseurs d’être utiles ?
+
+
+
+
+                                                    18
+

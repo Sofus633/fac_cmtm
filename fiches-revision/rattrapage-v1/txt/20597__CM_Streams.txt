@@ -1,0 +1,718 @@
+Programmation JAVA : 3
+Streams : traiter des collections avec des fonctions
+
+Youssouf Oualhadj
+youssouf.oualhadj@u-pec.fr
+Licence 2 – UPEC
+Objectifs de la séance
+
+
+
+
+    ▶ Traiter une collection sans écrire systématiquement des boucles.
+    ▶ Comprendre une chaîne source → opérations → résultat.
+    ▶ Utiliser filter, map, sorted, toList, count, anyMatch.
+    ▶ Savoir choisir entre boucle classique et stream.
+
+
+
+
+                                                                         2
+Un problème familier
+
+
+  On possède une liste d’entiers. On veut les nombres pairs, élevés au carré, dans l’ordre
+  croissant.
+
+  Question
+  Comment programmeriez-vous cette transformation avec une boucle et une liste
+  résultat ?
+
+  Trois questions à distinguer
+    ▶ Où sont les données de départ ?
+    ▶ Quelles transformations applique-t-on ?
+    ▶ Sous quelle forme veut-on le résultat ?
+
+
+
+                                                                                             3
+Version classique : une boucle
+
+
+     1   var nombres = List.of(5, 2, 7, 4, 3, 6);
+     2   var carres = new ArrayList<Integer>();
+     3   for (int n : nombres) {
+     4       if (n % 2 == 0) {
+     5           carres.add(n * n);
+     6       }
+     7   }
+     8   carres.sort(Comparator.naturalOrder());
+     9   // [4, 16, 36]
+
+
+   La boucle est correcte et lisible. Elle exprime à la fois le parcours, le filtrage, la
+   transformation et l’accumulation.
+
+
+
+                                                                                            4
+Même problème avec un stream
+
+
+
+   1   var carres = nombres.stream().filter(n -> n % 2 == 0)
+   2       .map(n -> n * n)
+   3       .sorted()
+   4       .toList();
+   5       // [4, 16, 36]
+
+   ▶ On décrit ce qu’on fait aux éléments.
+   ▶ Chaque étape a un rôle précis.
+   ▶ Le résultat est une nouvelle liste ; nombres reste inchangée.
+
+
+
+
+                                                                     5
+Rappel : une lambda est une fonction passée en argument
+
+
+
+    1   Predicate<Integer> estPair = n -> n % 2 == 0;
+    2   Function<Integer, Integer> carre = n -> n * n;
+    3
+    4   boolean b = estPair.test(4); // true
+    5   var v = carre.apply(3);      // 9
+
+   ▶ Predicate<T> : T -> boolean.
+   ▶ Function<T,R> : T -> R.
+   ▶ filter et map reçoivent exactement ce genre de comportement.
+  Imports : java.util.function.*.
+
+
+
+
+                                                                    6
+Stream eq collection
+
+
+
+  Collection                                Stream
+   ▶ Contient des éléments.                   ▶ Décrit un traitement d’éléments.
+   ▶ Permet de les stocker et modifier        ▶ N’est pas un conteneur de stockage.
+     (selon le type).                         ▶ Est consommé par une opération
+   ▶ Peut être parcourue plusieurs fois.        terminale.
+
+  À retenir
+  On peut créer un nouveau stream depuis une collection. Un même stream ne s’exécute
+  pas deux fois.
+
+
+
+                                                                                       7
+Anatomie dun pipeline
+
+
+
+
+                Source            Filtre       Projection       Terminale
+            liste.stream()     filter(...)     map(...)         toList()
+
+
+   ▶ Opérations intermédiaires : produisent un autre stream.
+   ▶ Opération terminale : déclenche le traitement et produit un résultat ou un effet.
+
+
+
+
+                                                                                         8
+Sources fréquentes
+
+
+
+    1   var prenoms = List.of("Ada", "Lin", "Zoé");Stream<String> s1 =
+            prenoms.stream();
+    2   Stream<String> s2 = Stream.of("Ada", "Lin", "Zoé");
+    3   var s3 = IntStream.range(0, 5); // 0,1,2,3,4
+
+    ▶ Collection.stream() et Stream.of(...).
+    ▶ IntStream : stream spécialisé pour les int.
+    ▶ Imports : java.util.*, java.util.stream.*.
+
+
+
+
+                                                                         9
+Exécution différée (lazy)
+
+
+     1   Stream<Integer> s = List.of(1, 2, 3).stream()
+     2       .filter(n -> {
+     3           IO.println("teste " + n);
+     4           return n > 1;
+     5       });
+     6   // Rien n’est affiché ici.
+     7   var resultat = s.toList();
+     8   // teste 1, teste 2, teste 3
+
+
+   À retenir
+   Les étapes intermédiaires sont différées ; le pipeline est effectivement parcouru
+   lorsqu’une opération terminale le demande.
+
+
+                                                                                       10
+Un stream se consomme une fois
+
+
+    1   Stream<String> s = List.of("a", "bb").stream();
+    2   var n = s.count();
+    3   // s.toList(); // IllegalStateException
+
+
+  Solution
+    1   var donnees = List.of("a", "bb");
+    2   var n = donnees.stream().count();
+    3   var copie = donnees.stream().toList();
+
+
+  Deux pipelines distincts, créés à partir de la même liste.
+
+
+
+                                                               11
+Question rapide : prédire les sorties
+
+
+
+     1   var mots = List.of("chat", "a", "cheval");
+     2   var resultat = mots.stream()
+     3       .filter(m -> m.length() > 2)
+     4       .map(String::length)
+     5       .toList();
+
+
+   Question
+   Quel est le type de resultat ? Quelle est sa valeur ? La liste mots a-t-elle changé ?
+
+
+
+
+                                                                                           12
+Correction : prédire les sorties
+
+
+
+
+    1   var resultat = List.of(4, 6);
+
+    ▶ filter conserve "chat" et "cheval".
+    ▶ map convertit les chaînes en longueurs : 4, 6.
+    ▶ toList produit une liste non modifiable.
+    ▶ mots n’a pas changé.
+
+
+
+
+                                                       13
+filter : sélectionner
+
+
+
+     1   var noms = List.of("Ali", "Béa", "Ana", "Paul");
+     2   var nomsEnA = noms.stream().filter(s -> s.startsWith("A"))
+     3       .toList();
+     4   // [Ali, Ana]
+
+
+   Signature simplifiée
+   Stream<T> filter(Predicate<? super T> test)
+   Le prédicat retourne un booléen ; filter ne modifie pas la nature des éléments.
+
+
+
+
+                                                                                     14
+map : transformer un élément en un autre
+
+
+    1   var noms = List.of("Ali", "Béa", "Ana");
+    2   var longueurs = noms.stream()
+    3       .map(s -> s.length())
+    4       .toList();
+    5   // [3, 3, 3]
+
+
+  Signature simplifiée
+  <R> Stream<R> map(Function<? super T, ? extends R> f)
+
+  À retenir
+  map peut changer le type des éléments : de String à Integer ici.
+
+
+
+                                                                     15
+Lambdas ou références de méthodes
+
+
+
+    1   noms.stream().map(s -> s.length()).toList();
+    2   noms.stream().map(String::length).toList();
+    3
+    4   noms.stream().filter(s -> s.isEmpty()).toList();
+    5   noms.stream().filter(String::isEmpty).toList();
+
+   ▶ La référence de méthode désigne un comportement existant.
+   ▶ Elle ne change pas le fonctionnement du pipeline.
+   ▶ Préférer la forme la plus claire.
+
+
+
+
+                                                                 16
+Combiner filter et map
+
+
+
+    1   var noms = List.of("Lise", "Al", "Marie", "Zoé");
+    2   var longueurs = noms.stream().filter(s -> s.length() >= 4)
+    3       .map(String::length)
+    4       .toList();
+    5   // [4, 5]
+
+
+  Question
+  Pourquoi filter porte ici sur des String, et pas sur des Integer ?
+
+  Les types évoluent d’une étape à l’autre.
+
+
+
+
+                                                                       17
+sorted, distinct, limit
+
+
+
+     1   var r = List.of(4, 2, 4, 1, 3).stream().distinct()
+     2       .sorted()
+     3       .limit(3)
+     4       .toList();
+     5   // [1, 2, 3]
+
+    ▶ distinct() élimine les doublons (selon equals/hashCode).
+    ▶ sorted() trie suivant l’ordre naturel.
+    ▶ limit(n) garde au plus n éléments.
+
+
+
+
+                                                                 18
+Trier des objets avec un comparateur
+
+
+
+    1   record Etudiant(String nom, int note) {}
+    2   var groupe = List.of(new Etudiant("Ada", 15), new Etudiant("Bob", 9),
+    3       new Etudiant("Zoé", 17));
+    4
+    5   var tries = groupe.stream().sorted(Comparator.comparingInt(Etudiant::note))
+    6       .toList();
+
+    ▶ Le type Etudiant n’a pas d’ordre naturel.
+    ▶ Le Comparator explique comment les ordonner.
+    ▶ Pour un ordre décroissant : .reversed() sur le comparateur.
+
+
+
+
+                                                                                      19
+Exercice : composer un pipeline
+
+
+
+  Avec le record Etudiant(String nom, int note) et la liste groupe :
+    1. Conserver uniquement les étudiants ayant au moins 10.
+    2. Trier leurs notes par ordre décroissant.
+    3. Produire la liste de leurs noms.
+
+  Question
+  Dans quel ordre placer filter, sorted, map et toList ? Pourquoi ?
+
+
+
+
+                                                                       20
+Correction : composer un pipeline
+
+
+
+    1   var admis = groupe.stream().filter(e -> e.note() >= 10)
+    2       .sorted(Comparator.comparingInt(Etudiant::note)
+    3                         .reversed())
+    4       .map(Etudiant::nom)
+    5       .toList();
+    6   // [Zoé, Ada]
+
+
+  À retenir
+  On trie encore des Etudiant avant de les transformer en String.
+
+
+
+
+                                                                    21
+Que produit un stream ?
+
+
+
+ Construire une collection                     Tester / chercher
+ toList() : récupérer une liste.               anyMatch(...), allMatch(...).
+ collect(...) : collecte configurable.         findFirst().
+
+ Calculer                                      Exécuter une action
+ count(), min(...), max(...).                  forEach(...) : effet terminal ; à utiliser
+                                               avec discernement.
+
+  À retenir
+  Les opérations terminales ne retournent pas nécessairement une liste.
+
+
+
+                                                                                            22
+count et match : des résultats simples
+
+
+
+
+     1   var nb = groupe.stream().filter(e -> e.note() >= 10)
+     2       .count();
+     3
+     4   var unEchec = groupe.stream().anyMatch(e -> e.note() < 10);
+     5
+     6   var tousAdmis = groupe.stream().allMatch(e -> e.note() >= 10);
+
+   anyMatch et allMatch peuvent arrêter le parcours dès que le résultat est connu.
+
+
+
+
+                                                                                     23
+findFirst et Optional
+
+
+
+     1   Optional<Etudiant> premier = groupe.stream()
+     2       .filter(e -> e.note() >= 16)
+     3       .findFirst();
+     4
+     5   premier.ifPresent(e -> IO.println(e.nom()));
+
+    ▶ Il se peut qu’aucun étudiant ne convienne.
+    ▶ Optional<Etudiant> représente un résultat présent ou absent.
+    ▶ Éviter get() sans avoir vérifié la présence.
+   Alternative : premier.orElse(...) avec une valeur de repli.
+
+
+
+
+                                                                     24
+toList ou collect ?
+
+
+    1   List<String> a = groupe.stream()
+    2       .map(Etudiant::nom)
+    3       .toList();
+    4
+    5   List<String> b = groupe.stream()
+    6       .map(Etudiant::nom)
+    7       .collect(Collectors.toCollection(ArrayList::new));
+
+    ▶ toList() (Java 16+) retourne une liste non modifiable.
+    ▶ toCollection(ArrayList::new) crée ici une liste modifiable.
+    ▶ Ne pas confondre le stream et le stockage de son résultat.
+
+
+
+                                                                    25
+Construire des ensembles et des groupes
+
+
+    1   var noms = groupe.stream()
+    2       .map(Etudiant::nom)
+    3       .collect(Collectors.toSet());
+    4
+    5   var groupes = groupe.stream().collect(Collectors.partitioningBy(e -> e.note()
+            >= 10));
+
+    ▶ toSet() construit un ensemble (ordre non garanti).
+    ▶ partitioningBy répartit en deux groupes true/false.
+    ▶ Collectors offre des collectes plus élaborées.
+  Ici, le but est de connaître leur existence, pas de mémoriser tous les collecteurs.
+
+
+
+                                                                                        26
+Calculer une somme : mapToInt
+
+
+
+    1   var somme = groupe.stream().mapToInt(Etudiant::note)
+    2       .sum();
+    3
+    4   var moyenne = groupe.stream().mapToInt(Etudiant::note)
+    5       .average()
+    6       .orElse(0.0);
+
+   ▶ mapToInt donne un IntStream.
+   ▶ sum() donne une somme entière.
+   ▶ average() donne un OptionalDouble, car la liste peut être vide.
+
+
+
+
+                                                                       27
+reduce : idée générale (facultatif)
+
+
+
+     1   var somme = List.of(2, 3, 5).stream().reduce(0, (acc, n) -> acc + n);
+     2   // 10
+
+    ▶ 0 : valeur initiale.
+    ▶ acc : résultat accumulé.
+    ▶ À chaque élément : calculer le nouvel accumulateur.
+
+   À retenir
+   Pour une somme d’entiers, mapToInt(...).sum() reste plus direct.
+
+
+
+
+                                                                                 28
+Un pipeline nexécute pas nécessairement étape par étape
+
+
+    1   var r = List.of(1, 2, 3, 4).stream().filter(n -> {
+    2           IO.println("F" + n);
+    3           return n % 2 == 0;
+    4       })
+    5       .map(n -> {
+    6           IO.println("M" + n);
+    7           return n * 10;
+    8       })
+    9       .toList();
+
+
+  Question
+  La console affiche-t-elle d’abord tous les F puis tous les M ?
+
+
+
+                                                                   29
+Correction : traitement élément par élément
+
+
+  Pour cet exemple séquentiel, l’affichage est :
+    1   F1
+    2   F2
+    3   M2
+    4   F3
+    5   F4
+    6   M4
+
+    ▶ Le pipeline traite ici chaque élément à travers les étapes successives.
+    ▶ Certaines opérations (par exemple sorted) doivent disposer d’éléments avant de
+      produire leurs résultats.
+  Ne pas dépendre des effets de bord d’un filter ou d’un map.
+
+
+
+                                                                                       30
+Attention aux effets de bord
+
+
+    1   var resultat = new ArrayList<String>();
+    2   groupe.stream()
+    3       .filter(e -> e.note() >= 10)
+    4       .forEach(e -> resultat.add(e.nom()));
+
+
+  Pourquoi éviter cette écriture ?
+    ▶ Elle mélange calcul du résultat et modification externe.
+    ▶ Elle est plus difficile à raisonner et problématique avec les streams parallèles.
+
+    1   var resultat = groupe.stream().filter(e -> e.note() >= 10)
+    2       .map(Etudiant::nom)
+    3       .toList();
+
+
+
+                                                                                          31
+toList : une liste non modifiable
+
+
+     1   var noms = groupe.stream()
+     2       .map(Etudiant::nom)
+     3       .toList();
+     4   // noms.add("Eve"); // UnsupportedOperationException
+
+
+   Si une modification est nécessaire
+     1   var noms = new ArrayList<>(
+     2       groupe.stream().map(Etudiant::nom).toList());
+
+
+   L’exception UnsupportedOperationException est une exception non vérifiée : lien avec le
+   CM précédent.
+
+
+                                                                                             32
+Les collections restent utiles
+
+
+    ▶ Une boucle peut être préférable pour modifier une structure, gérer un état
+      complexe ou réaliser un algorithme par étapes.
+    ▶ Un stream est pratique pour filtrer, transformer et agréger des données.
+    ▶ Un stream trop long et rempli d’effets de bord n’est pas une amélioration.
+
+   Question
+   Le meilleur code est-il celui qui utilise le plus de streams ?
+
+   À retenir
+   Choisir la forme la plus simple à lire, à tester et à maintenir.
+
+
+
+                                                                                   33
+Streams et exceptions : un lien important
+
+
+
+    1   var valeurs = List.of("12", "x", "7");
+    2   // Provoque NumberFormatException pour "x" :
+    3   // var nombres = valeurs.stream()
+    4   //     .map(Integer::parseInt).toList();
+
+    ▶ La lambda peut lever une exception non vérifiée.
+    ▶ Le traitement s’interrompt si cette exception n’est pas interceptée.
+    ▶ Les exceptions vérifiées ne s’intègrent pas directement aux interfaces Function /
+      Predicate sans adaptation.
+  Ne pas masquer silencieusement une erreur de données.
+
+
+
+
+                                                                                          34
+Et les streams parallèles ?
+
+
+
+     1   var n = groupe.parallelStream().filter(e -> e.note() >= 10)
+     2       .count();
+
+    ▶ Java peut répartir le calcul sur plusieurs threads.
+    ▶ Ce n’est pas automatiquement plus rapide.
+    ▶ L’ordre et les effets de bord peuvent devenir délicats.
+
+   À retenir
+   Pour ce cours et les TP : privilégier les streams séquentiels et sans effets de bord.
+
+
+
+
+                                                                                           35
+Exercice de synthèse
+
+
+  On dispose d’une liste de produits :
+    1   record Produit(String nom, int prix, boolean disponible) {}
+    2   var produits = List.of(new Produit("Clavier", 40, true),
+    3       new Produit("Ecran", 180, true),
+    4       new Produit("Souris", 20, false),
+    5       new Produit("Cable", 10, true));
+
+    1. Obtenir les noms des produits disponibles de prix inférieur à 100.
+    2. Trier ces produits par prix décroissant avant d’extraire leurs noms.
+    3. Compter les produits indisponibles.
+
+
+
+
+                                                                              36
+Correction : exercice de synthèse (1 et 2)
+
+
+
+    1   var noms = produits.stream().filter(p -> p.disponible() && p.prix() < 100)
+    2       .sorted(Comparator.comparingInt(Produit::prix)
+    3                         .reversed())
+    4       .map(Produit::nom)
+    5       .toList();
+    6   // [Clavier, Cable]
+
+    ▶ filter : sélection sur les propriétés métier.
+    ▶ sorted : ordre sur les objets Produit.
+    ▶ map : projection vers les noms.
+
+
+
+
+                                                                                     37
+Correction : exercice de synthèse (3)
+
+
+
+     1   var nb = produits.stream().filter(p -> !p.disponible())
+     2        .count();
+     3   // 1
+
+
+   Question
+   Comment vérifier simplement s’il existe au moins un produit indisponible ?
+
+     1   var existe = produits.stream().anyMatch(p -> !p.disponible());
+
+   anyMatch exprime directement la question posée.
+
+
+
+
+                                                                                38
+Mémo : quelle opération choisir ?
+
+
+
+  Objectif                       Opération
+  Garder certains éléments       filter
+  Transformer chaque élément     map
+  Trier / enlever les doublons   sorted / distinct
+  Obtenir une liste              toList
+  Compter                        count
+  Tester une propriété           anyMatch, allMatch
+  Trouver un élément             findFirst
+  Sommer des entiers             mapToInt(...).sum()
+
+
+
+
+                                                       39
+Bilan : les trois idées essentielles
+
+
+    1. Un pipeline suit la forme source → opérations intermédiaires → opération
+       terminale.
+    2. Les lambdas expriment les comportements passés à filter et map ; les types
+       comptent à chaque étape.
+    3. Les streams sont un outil de traitement, pas une obligation : limiter les effets de
+       bord et garder un code lisible.
+
+
+   À retenir
+   Au prochain TP : utiliser les streams pour interroger des objets métier et leurs
+   collections, puis comparer avec des boucles classiques.
+
+
+
+                                                                                             40
+

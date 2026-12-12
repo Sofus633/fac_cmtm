@@ -1,0 +1,41 @@
+L2 Info
+2020-2021
+               TD1 Introduction aux réseaux et principaux concepts
+Exercice 1
+Pour chacun des réseaux représentés sur la figure 1, préciser :
+   1. L'architecture physique et l'architecture logique.
+   2. La distance entre la station A et la station B
+   3. Comment B sait-il qu'il est le destinataire du message de A ?
+   4. Quelle est la longueur totale du circuit c) ?
+
+
+
+
+Exercice 2
+1. Citer quelques types d'informations transmises par les réseaux informatiques.
+2. Quels sont les principaux agents physiques employés pour la transmission de l'information ?
+3. Quel est le quantum d'information ? Quels sont ses multiples, et quelle quantité cela représente-t-il ?
+4. Quelle quantité d'information représente l'image d'une feuille A4 (210 x 297 mm) sur un
+photocopieur numérique noir et blanc dont la résolution est de 600 points/inch2. (Rappel 1 inch= 25,4
+mm) ?
+
+Exercice 3
+1. Quelle est la différence entre le débit théorique et le débit utile ?
+2. Quel temps faut-il pour transmettre une page de texte A4 sur un réseau de 9600 b/s ? Recalculer le
+temps de transmission pour un réseau semblable dont l'efficacité est de 90%.
+3. Quel est le débit correspondant à une communication téléphonique (8000 échantillons/s,
+8 bits/échantillon) ?
+4. En admettant que le débit précédent est un maximum pour la ligne téléphonique, quel taux de
+compression faut-il pour y transmettre un son en haute fidélité (40000 éch./s 16 bits/éch.) ?
+
+Exercice 4
+1. Quel est le type de réseau le plus adapté pour connecter deux sites loca1isés un à Paris et l'autre à
+Nice ?
+2. Énumérez les principales différences entre les trois types de réseaux (LAN, MAN et WAN).
+3. Quel est le temps de transmission de 1Kb sur un réseau dont le débit est : 10 Mb/s, 100 Mb/s ou
+1Gb/s ?
+4. On considère un réseau dont le débit est de 10 Mbits/s. Les messages envoyés sur ce réseau ont
+une taille maximale de 1000 bits dont un champ de contrôle de 16 bits.
+4.1. Quel est le nombre de messages nécessaires pour envoyer un fichier F de 4 Mbits
+d'une station à une autre ?
+

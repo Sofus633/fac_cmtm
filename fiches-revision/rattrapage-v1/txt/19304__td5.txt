@@ -1,0 +1,159 @@
+Relation binaire                                                                         Extraits du Prof
+                                                                                         Pascal Lainé
+                                          RELATION BINAIRE                               (Univ. Lyon1)
+Relations d'équivalence
+Exercice 1 :
+Soit     {         } et la relation binaire sur dont le graphe est
+                                   {( ) ( ) ( ) ( ) ( ) ( ) ( ) ( )}
+    1. Vérifier que la relation est une relation d’équivalence.
+    2. Faire la liste des classes d’équivalences distinctes et donner l’ensemble quotient       .
+
+
+Exercice 2 :
+   1. Montrer que la relation de congruence modulo
+                                                   [ ]
+      Est une relation d’équivalence sur .
+   2. En vous servant de la division euclidienne, montrer qu’il y a exactement        classes d’équivalentes
+      distinctes.
+
+
+Exercice 3 :
+Sur , on considère la relation     définie par
+                                      (    ) ( )
+   1. Montrer que est une relation d’équivalence.
+   2. Décrire la classe d’équivalence ( ̇ ) du couple (      ).
+   3. On désigne par         l’ensemble quotient pour cette relation. Montrer que l’application
+                                                       [        [
+                                                ( ̇ )
+      Est bien définie et que c’est une bijection.
+
+
+Exercice 4 :
+Soient et deux ensembles et                une application. On définit une relation     sur   en posant, pour tout
+(    )       ,
+                                                        ( )     ( )
+   1. Montrer que est une relation d’équivalence.
+   2. Décrire la classe ̇ de l’élément   .
+   3. Pourquoi l’application
+
+                                                        ̇   ( )
+   Est-elle bien définie ? Montrer qu’elle est injective. Que peut-on conclure sur l’ensemble quotient           ?
+
+
+Exercice 5 :
+      Soit un ensemble et soit       une partie de . On définit dans    ( ) la relation d’équivalence       en
+      posant, pour tout couple (      ) de parties de :
+
+   1. Expliciter les classes ̇ , ̇ , ̇ et ̇ .
+   2. Montrer que si             , alors est l’unique représentant de ̇ contenu dans .
+   3. Expliciter une bijection entre ( )      et ( ).
+
+                                                        1
+Relation binaire
+
+Remarque : ne pas hésiter, si nécessaire, à expliciter les classes pour un cas particulier, par exemple
+   {        } et    { }.
+
+
+
+Exercice 6 :
+      Soit    l’ensemble des nombres premiers strictement supérieurs à . On considère la relation         entre
+      deux éléments de    définie par :
+
+
+       La relation est-elle réflexive, symétrique et transitive ?
+
+
+Exercice 7 :
+Soient un ensemble fini non vide et         un élément fixé de . Les relations   définies ci-dessous sont-elles des
+relations d’équivalences sur ( ) ?
+    1.            ( ),
+    2.            ( ),
+    3.            ( ),
+    4.            ( ),          (                              )
+    5. Soit       ,          ( ),
+    6. Soit        ,           ( ),              (                        )
+
+Relations d'ordre
+Exercice 8 :
+       Dans , on définit une relation         en posant
+
+    1. Montrer que est une relation d’ordre partiel sur .
+       On considère dans la suite de l’exercice que l’ensemble   est ordonné par la relation .
+    2. L’ensemble     possède-t-il un plus grand élément ? un plus petit élément ?
+    3. Soit     {              }. L’ensemble possède-t-il un plus grand élément ? Un plus petit élément ?
+
+
+Exercice 9 :
+      Dans      , on définit une relation     en posant pour tout (   )            :
+
+    1. Montrer que est une relation d’ordre partiel sur .
+    On considère dans la suite de l’exercice que l’ensemble    est ordonné par la relation     .
+    2. Soit     {       }. Déterminer le plus grand élément et le plus petit élément de .
+
+
+
+Exercice 10 :
+      Dans , on définit la relation en posant (     ) (         )                (                    )
+   1. Montrer que est une relation d’ordre. Est-ce une relation d’ordre total ?
+   2. Déterminer l’ensemble des majorants et des minorants du singleton {(     )} et représenter les dans         .
+   3. Soit     {(    ) ( )}. Déterminer          et
+.
+
+
+
+                                                          2
+Relation binaire
+
+Exercice 11 :
+Soient un ensemble fini non vide et       un élément fixé de . Les relations   définies ci-dessous sont-elles des
+relations d’ordre sur ( ) ?
+    1.             ( ),
+    2.             ( ),
+    3.                 ( ),
+    4.                 ( ),
+    5.                 ( ),           (                     )
+
+
+
+Exercice 12 :
+Les relations définies ci-dessous sont-elles des relations d’ordre sur   .
+   1.          ,
+   2.          ,
+   3.          ,
+   4.          ,          | | | |
+   5.          ,
+   6.          ,
+
+
+Exercice 13 :
+Montrer que la relation binaire définie par :
+                                                        ( )     ( )
+Est une relation d’ordre.
+
+
+Exercice 14 :
+Les relations défines ci-dessous sont-elles des relations d’équivalence sur    ?
+   1.          | | | |
+    2.             | |
+    3.
+    4.             |              |
+                       |      |
+    5.
+
+
+Exercice 15 :
+      Soit , la relation définie sur      par :
+
+
+
+    1. Montrer que est une relation d'équivalence.
+    2. Déterminer la classe d'équivalence de pour tout réel .
+    3. Déterminer l'ensemble quotient
+.
+
+
+
+
+                                                        3
+

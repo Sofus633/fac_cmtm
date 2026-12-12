@@ -1,0 +1,431 @@
+Université Paris-Est Créteil                                               L2 Informatique
+UFR de Sciences et Technologie                                                   2025–2026
+Probabilités et Statistique                                                     Semestre 3
+J. Corujo / J. Nicod / I. Sossou / M. Crespo
+
+                             Contrôle Continu no 1 (1h20)
+                                   Mercredi 15 Octobre 2025
+
+
+Exercice 1. 5 pts Cochez toutes les bonnes réponses.
+   1. (1 pt) Si A et B sont deux événements disjoints, alors
+         ■ P(A ∪ B) = P(A) + P(B)
+         □ P(A ∪ B) = P(A) × P(B)
+         ■ P(A ∩ B) = P(A)
+         □ P(A ∪ B) = 0
+   2. (1 pt) Les événements A et B sont tels que P(A) = 0,5 et P(B) = 0,2. De plus, P(A∪B) =
+      0,6. Alors,
+          ■ A et B sont indépendants
+          □ A et B sont disjoints
+          □ P(A ∩ B) = 0
+   3. (1 pt) Pour deux événements A et B tel que P(B) ∈]0,1[ on a
+         □ P(A | B) = 1 − P(A | B)
+         ■ P(A | B) = 1 − P(A | B)
+         □ P(A) = P(A | B) + P(A | B)
+         ■ P(A ∩ B) = P(A) − P(A ∩ B)
+   4. (1 pt) Soient E un ensemble et (B1 ,B2 ,B3 ) une partition de E. Alors, pour toute partie
+      A de E, on peut l’écrire
+          □ A = (A ∩ B1 ) ∩ (A ∩ B2 ) ∩ (A ∩ B3 )
+          □ A = (A ∪ B1 ) ∪ (A ∪ B2 ) ∪ (A ∪ B3 )
+          ■ A = (A ∩ B1 ) ∪ (A ∩ B2 ) ∪ (A ∩ B3 )
+          □ A = (A ∪ B1 ) ∩ (A ∪ B2 ) ∩ (A ∪ B3 )
+                     variable aléatoire discrète X on a que
+   5. (1 pt) Pour uneX
+         □ E[X] =        P(X = x)
+                    x∈X(Ω)
+                       X
+         ■ E[X] =            x P(X = x)
+                    x∈X(Ω)
+                       X
+         □ E[X] =            x P(X ≤ x)
+                    x∈X(Ω)
+                        X
+         ■ E[X 2 ] =            x2 P(X = x)
+                       x∈X(Ω)
+
+
+                                                                        TOURNEZ LA PAGE
+                                  Justifiez toutes vos réponses.
+
+Exercice 2. 5 pts
+     Un étudiant passe un examen à choix multiples dans lequel il y a quatre réponses possibles
+et une seule réponse correcte. Si l’étudiant connaît la réponse, il donne la bonne réponse ; sinon,
+il répond au hasard de manière uniforme parmi les quatre options possibles. L’étudiant connaît
+la réponse à 60% des questions.
+    1. (0,5 pts) Quelle est la probabilité que l’élève connaisse la réponse à une question ?
+           Correction : Définissons les événements
+                           A = « l’élève connaît la réponse à une question »
+                           B = « l’élève donne la bonne réponse ».
+       Donc,
+                                              P(A) = 0,6.
+
+
+    2. (1 pt) Quelle est la probabilité que l’élève réponde correctement à une question sachant
+       qu’il ne connaît pas la réponse ?
+           Correction : Sachant que l’élève ne connaît pas la réponse, il y a 4 possibilités, dont
+       une est la bonne. Donc,
+                                                          1
+                                              P(B | A) = .
+                                                          4
+
+    3. (1,5 pt) Quelle est la probabilité que l’élève réponde correctement à la question ?
+           Correction : on va utiliser la formule des probabilités totales
+                                                                       1
+                    P(B) = P(B | A)P(A) + P(B | A)P(A) = 0,6 +           × 0,4 = 0,7.
+                                                                       4
+
+    4. (2 pt) Quelle est la probabilité que l’élève connaisse la réponse à une question sachant
+       qu’il a répondu correctement ?
+           Correction : on doit calculer P(A | B). D’après la formule de Bayes on a
+                                              P(B | A)P(A)   0,6  6
+                                 P(A | B) =                =     = .
+                                                 P(B)        0,7  7
+
+
+Exercice 3. 5 pts Dans un hackathon, on compte 28 développeurs : 13 maîtrisent Python
+(P ), 11 maîtrisent JavaScript (J), et 5 maîtrisent les deux langages. On forme aléatoirement
+une équipe non ordonnée de 6 personnes parmi les 28.
+    1. (0,5 pts) Combien d’étudiants maîtrisent Python uniquement ? Combien maîtrisent Ja-
+       vaScript uniquement ? Combien ne maîtrisent aucun des deux langages ?
+           Correction : Il y a 13 personnes qui maîtrisent Python et 5 personnes qui maîtrisent
+       Python et JavaScript, donc, il y a NP = 13 − 5 = 8 personnes qui maîtrisent Python
+       uniquement.
+           Il y a 11 personnes qui maîtrisent JavaScript et 5 personnes qui maîtrisent Python et
+       JavaScript, donc, il y a NJ = 11−5 = 6 personnes qui maîtrisent JavaScript uniquement.
+           Il y a NP = 8 personnes qui maîtrisent Python uniquement, NJ = 6 personnes
+       qui maîtrisent JavaScript uniquement et 5 personnes qui maîtrisent les deux. Alors,
+       19 = 8 + 6 + 5 étudiants maîtrisent au moins un des deux langages et 9 = 28 − 19 ne
+       maîtrisent aucun des deux langages.
+   2. (1 pt) Calculer la probabilité que tous les membres de l’équipe maîtrisent au moins un
+      langage.
+                                  6
+          Correction : Il y a C18    manières de choisir le groupe de 6 personnes parmi les
+      19 = 28 − 9 personnes qui ne maîtrisent au moins un des deux langages. Au total il y a
+        6
+      C28 manières de choisir le groupe de 6 personnes parmi les 28. Donc,
+                                                                                 6
+                                                                                C19
+            P(« tous les membres de l’équipe maîtrisent au moins un langage ») = 6 .
+                                                                                C28
+
+   3. (1,5 pts) Calculer la probabilité qu’exactement 3 maîtrisent uniquement Python, exac-
+      tement 2 maîtrisent uniquement JavaScript, et personne ne matrise les deux.
+          Correction :
+          Il y a C83 manières de choisir 3 personnes parmi les NP = 8 qui maîtrisent unique-
+      ment Python ; ensuite il y a C62 de choisir 2 personnes parmi les NJ = 6 qui maîtrisent
+      uniquement JavaScript. Après avoir choisi ces 5 personnes, il reste 9 personnes qui ne
+      maîtrisent aucun des deux langages et 5 qui maîtrisent les deux. Donc, la dernière per-
+      sonne du groupe doit être choisi parmi les 9 personnes qui ne maîtrisent aucun des deux
+      langages. En fin, la probabilité demandée est
+                                               C83 C62 C91
+                                                    6
+                                                           .
+                                                  C28
+
+   4. (1 pt) Calculer la probabilité que tous les membres maîtrisent au moins un des deux
+      langages, et 4 maîtrisent Python uniquement.
+         Correction : Il y a NP = 8 personnes qui maîtrisent Python uniquement et il y a
+      19 − 8 personnes qui maîtrisent au moins un des deux langages, mais qui ne maîtrisent
+      pas Python uniquement. Donc, la probabilité demandée est
+                                          C84 C19−8
+                                               2            2
+                                                      C84 C11
+                                               6
+                                                    =     6
+                                             C28       C28
+
+   5. (1 pt) Comparer les probabilités obtenues dans les questions 2 et 4, sans faire des calculs.
+          Correction :
+          Soient les événements
+
+                A = « tous les membres maîtrisent au moins un des deux langages »
+                B = « 4 membres de l’équipe maîtrisent Python uniquement ».
+
+      Dans la question 2 on a calculé P(A) et dans la question 4 on a calculé P(A ∩ B). Alors,
+      P(A ∩ B) ≤ P(A) car A ∩ B ⊂ A. Enfin, la probabilité calculé dans la question 2 est
+      plus forte que celle calculée dans la question 4.
+
+Exercice 4. 5 pts On lance deux pièces de monnaie, à chaque lancer, la probabilité d’obtenir
+face est égale à p ∈ ]0,1[ pour la première pièce et à q ∈ ]0,1[ pour la deuxième. De plus, les
+deux lancers sont indépendants.
+   1. (1 pt) Donner un espace d’issues Ω et la probabilité de chaque élément de Ω.
+          Correction :
+          On peut prendre
+                                     Ω = {P P, P F, F P, F F },
+  où par exemple P F représente l’événement où on a eu pile au premier lancer et face au
+  deuxième. Comme les deux lancers sont indépendants, on a
+
+                                   P(F F ) = pq
+                                   P(F P ) = p(1 − q)
+                                   P(P F ) = (1 − p)q
+                                   P(P P ) = (1 − p)(1 − q).
+
+2. (2 pts) Soit X la variable aléatoire égale au nombre de faces obtenues. Déterminer la loi
+   de X.
+       Correction : Notons que X(Ω) = {0, 1, 2}. Plus précisement,
+
+                                    X(P P ) = 0
+                                    X(F P ) = X(P F ) = 1
+                                    X(F F ) = 2.
+
+  Alors,
+
+                               P(X = 2) = pq
+                               P(X = 1) = p(1 − q) + q(1 − p)
+                               P(X = 0) = (1 − p)(1 − q).
+
+
+3. (2 pts) Fixons p = q. Calculer E[X], Var(X) et E[g(X)] où g(x) = 2x pour tout x ; en
+   fonction de p.
+      Correction : Si p = q on obtient
+
+                                    P(X = 2) = p2
+                                    P(X = 1) = 2p(1 − p)
+                                    P(X = 0) = (1 − p)2 .
+
+  Donc,
+
+                   E[X] = 0 × P(X = 0) + 1 × P(X = 1) + 2 × P(X = 2)
+                        = 2p(1 − p) + 2p2
+                        = 2p.
+
+  De plus,
+
+                 E[X 2 ] = 02 × P(X = 0) + 12 × P(X = 1) + 22 × P(X = 2)
+                         = 2p(1 − p) + 4p2
+                         = 2p(1 + p).
+
+  Donc,
+
+                                  Var[X] = E[X 2 ] − (E[X])2
+                                         = 2p(1 + p) − 4p2
+                                         = 2p(1 + p − 2p)
+                                         = 2p(1 − p).
+En autre,
+
+      E[g(X)] = g(0) × P(X = 0) + g(1) × P(X = 1) + g(2) × P(X = 2)
+              = P(X = 0) + 2 × P(X = 1) + 4 × P(X = 2)
+              = (1 − p)2 + 4p(1 − p) + 4p2
+              = (1 − p)2 + 4p
+              = 1 + 2p + p2
+              = (1 + p)2 .
+Université Paris-Est Créteil                                               L2 Informatique
+UFR de Sciences et Technologie                                                   2025–2026
+Probabilités et Statistique                                                     Semestre 3
+J. Corujo / J. Nicod / I. Sossou / M. Crespo
+
+                             Contrôle Continu no 1 (1h20)
+                                 Mercredi 15 Octobre 2025
+
+
+Exercice 1. 5 pts Cochez toutes les bonnes réponses.
+   1. (1 pt) Si A et B sont deux événements disjoints, alors
+         ■ P(A ∪ B) = P(A) + P(B) − P(A ∩ B)
+         □ P(A ∩ B) = P(A) × P(B)
+         ■ P(B ∩ A) = P(B)
+         □ P(A ∪ B) = 0
+   2. (1 pt) Les évènements A et B sont tels que P(A) = 0,5 et P(B) = 0,3. De plus, P(A∪B) =
+      0,8. Alors,
+          □ A et B sont indépendants
+          □ A et B sont disjoints
+          ■ P(A ∩ B) = 0
+   3. (1 pt) Pour deux événements A et B tel que P(B) ∈]0,1[ on a
+         ■ P(A) = P(A | B)P(B) + P(A | B)P(B)
+         □ P(A) = P(A | B)P(A) + P(A | B)P(A)
+         □ P(A | B) = 1 − P(A | B)
+         ■ P(A | B) = 1 − P(A | B)
+   4. (1 pt) Soient E un ensemble et (B1 ,B2 ,B3 ) une partition de E. Alors, pour toute partie
+      A de E, on peut l’écrire
+          □ A = (A ∪ B1 ) ∩ (A ∪ B2 ) ∩ (A ∪ B3 )
+          ■ A = (A ∩ B1 ) ∪ (A ∩ B2 ) ∪ (A ∩ B3 )
+          □ A = (A ∪ B1 ) ∪ (A ∪ B2 ) ∪ (A ∪ B3 )
+          □ A = (A ∩ B1 ) ∩ (A ∩ B2 ) ∩ (A ∩ B3 )
+                      variable aléatoire discrète X on a que
+   5. (1 pt) Pour une X
+                2
+         ■ E[X ] =         x2 P(X = x)
+                     x∈X(Ω)
+                      X
+                2
+         □ E[X ] =            x P(X = x)2
+                     x∈X(Ω)
+                     X
+         □ E[X] =            P(X = x)
+                    x∈X(Ω)
+                     X
+         ■ E[X] =            x P(X = x)
+                    x∈X(Ω)
+
+
+                                                                        TOURNEZ LA PAGE
+Exercice 2. 5 pts
+    Un étudiant passe un examen à choix multiples dans lequel il y a cinq réponses possibles et
+une seule réponse correcte. Si l’étudiant connaît la réponse, il donne la bonne réponse ; sinon,
+il répond au hasard de manière uniforme parmi les cinq options possibles. L’étudiant connaît
+la réponse à 80% des questions.
+    1. (0,5 pts) Quelle est la probabilité que l’élève connaisse la réponse à une question ?
+           Correction : Définissons les événements
+
+                          A = « l’élève connaît la réponse à une question »
+                          B = « l’élève donne la bonne réponse ».
+
+       Donc,
+                                              P(A) = 0,8.
+
+
+    2. (1 pt) Quelle est la probabilité que l’élève réponde correctement à une question sachant
+       qu’il ne connaît pas la réponse ?
+           Correction : Sachant que l’élève ne connaît pas la réponse, il y a 5 possibilités, dont
+       une est la bonne. Donc,
+                                                          1
+                                              P(B | A) = .
+                                                          5
+
+    3. (1,5 pts) Quelle est la probabilité que l’élève réponde correctement à la question ?
+           Correction : on va utiliser la formule des probabilités totales
+                                                                     1
+                   P(B) = P(B | A)P(A) + P(B | A)P(A) = 0,8 +          × 0,2 = 0,84.
+                                                                     5
+
+    4. (2 pts) Quelle est la probabilité que l’élève connaisse la réponse à une question sachant
+       qu’il a répondu correctement ?
+           Correction : on doit calculer P(A | B). D’après la formule de Bayes on a
+                                         P(B | A)P(A)    0,8   80  20
+                            P(A | B) =                =      =    = .
+                                            P(B)        0,84   84  21
+
+
+Exercice 3. 5 pts Dans un hackathon, on compte 25 développeurs : 12 maîtrisent Python
+(P ), 8 maîtrisent JavaScript (J), et 4 maîtrisent les deux langages. On forme aléatoirement une
+équipe non ordonnée de 5 personnes parmi les 25.
+    1. (0,5 pts) Combien d’étudiants maîtrisent Python uniquement ? Combien maîtrisent Ja-
+       vaScript uniquement ? Combien ne maîtrisent aucun des deux langages ?
+           Correction : Il y a 12 personnes qui maîtrisent Python et 4 personnes qui maîtrisent
+       Python et JavaScript, donc, il y a NP = 12 − 4 = 8 personnes qui maîtrisent Python
+       uniquement.
+           Il y a 8 personnes qui maîtrisent JavaScript et 4 personnes qui maîtrisent Python et
+       JavaScript, donc, il y a NJ = 8 − 4 = 4 personnes qui maîtrisent JavaScript uniquement.
+           Enfin, il y a NP = 8 personnes qui maîtrisent Python uniquement, NJ = 4 personnes
+       qui maîtrisent JavaScript uniquement et 4 personnes qui maîtrisent les deux. Alors,
+       16 = 8 + 4 + 4 étudiants maîtrisent au moins un des deux langages et 9 = 25 − 16 ne
+       maîtrisent aucun des deux langages.
+    2. (1 pt) Calculer la probabilité que tous les membres de l’équipe maîtrisent au moins un
+       langage.
+           Correction : Il y a 16
+                                     
+                                   5
+                                       manières de choisir le groupe de 5 personnes parmi les
+       16 = 25 − 9 personnes qui ne maîtrisent au moins un des deux langages. Au total il y a
+        25
+         5
+            manières de choisir le groupe de 5 personnes parmi les 25. Donc,
+                                                                                          5
+                                                                                         C16
+             P(« tous les membres de l’équipe maîtrisent au moins un langage ») =         5
+                                                                                             .
+                                                                                         C25
+
+
+    3. (1,5 pts) Calculer la probabilité qu’exactement 2 maîtrisent uniquement Python, exac-
+       tement 2 maîtrisent uniquement JavaScript, et personne ne maîtrise les deux.
+           Correction :
+           Il y a 82 manières de choisir
+                    
+                                         2 personnes parmi les NP = 8 qui maîtrisent uniquement
+                                   4
+                                    
+       Python ; ensuite il y a 2 de choisir 2 personnes parmi les NJ = 4 qui maîtrisent
+       uniquement JavaScript. Après avoir choisi ces 4 personnes, il reste 13 = 25 − 8 − 4 parmi
+       lesquelles 4 maîtrisent les deux langages. Donc, la dernière personne du groupe doit être
+       choisi parmi les 9 personnes restants qui ne maîtrisent aucun des deux langages. En fin,
+       la probabilité demandée est
+                                                 C82 C42 C91
+                                                      5
+                                                    C25
+
+    4. (1 pt) Calculer la probabilité que tous les membres maîtrisent au moins un des deux
+       langages, et 3 maîtrisent uniquement Python.
+          Correction : Il y a Np = 8 personnes qui maîtrisent Python uniquement et il y
+       a 8 = 16 − 8 personnes qui maîtrisent au moins un des deux langages, mais qui ne
+       maîtrisent pas Python uniquement. Donc, la probabilité demandée est
+
+                                                  C83 C82
+                                                      5
+                                                   C25
+
+
+    5. (1 pt) Comparer les probabilités obtenues dans les questions 2 et 4, sans faire des calculs.
+           Correction :
+           Soient les événements
+
+                 A = « tous les membres maîtrisent au moins un des deux langages »
+                 B = « 4 membres de l’équipe maîtrisent Python uniquement ».
+
+       Dans la question 2 on a calculé P(A) et dans la question 4 on a calculé P(A ∩ B). Alors,
+       P(A ∩ B) ≤ P(A) car A ∩ B ⊂ A. Enfin, la probabilité calculé dans la question 2 est
+       plus forte que celle calculée dans la question 4.
+
+Exercice 4. 5 pts On lance deux pièces de monnaie, à chaque lancer, la probabilité d’obtenir
+pile est égale à p ∈ ]0,1[ pour la première pièce et à q ∈ ]0,1[ pour la deuxième. De plus, les deux
+lancers sont indépendants.
+    1. (1 pt) Donner un espace d’issues Ω et la probabilité de chaque élément de Ω.
+           Correction :
+           On peut prendre
+                                      Ω = {P P, P F, F P, F F },
+  où par exemple P F représente l’événement où on a eu pile au premier lancer et face au
+  deuxième. Comme les deux lancers sont indépendants, on a
+
+                                   P(P P ) = pq
+                                   P(F P ) = (1 − p)q
+                                   P(P F ) = p(1 − q)
+                                   P(F F ) = (1 − p)(1 − q).
+
+2. (2 pts) Soit X la variable aléatoire égale au nombre de piles obtenues. Déterminer la loi
+   de X.
+       Correction : Notons que X(Ω) = {0, 1, 2}. Plus précisement,
+
+                                    X(P P ) = 2
+                                    X(P F ) = X(F P ) = 1
+                                    X(F F ) = 0.
+
+  Alors,
+
+                               P(X = 2) = pq
+                               P(X = 1) = p(1 − q) + q(1 − p)
+                               P(X = 0) = (1 − p)(1 − q).
+
+
+3. (2 pts) Fixons p = q. Calculer E[X], Var(X) et E[g(X)] où g(x) = 3x pour tout x ; en
+   fonction de p.
+      Correction : Si p = q on obtient
+
+                                    P(X = 2) = p2
+                                    P(X = 1) = 2p(1 − p)
+                                    P(X = 0) = (1 − p)2 .
+
+  Donc,
+
+                   E[X] = 0 × P(X = 0) + 1 × P(X = 1) + 2 × P(X = 2)
+                        = 2p(1 − p) + 2p2
+                        = 2p.
+
+  De plus,
+
+                 E[X 2 ] = 02 × P(X = 0) + 12 × P(X = 1) + 22 × P(X = 2)
+                         = 2p(1 − p) + 4p2
+                         = 2p(1 + p).
+
+  Donc,
+
+                                  Var[X] = E[X 2 ] − (E[X])2
+                                         = 2p(1 + p) − 4p2
+                                         = 2p[1 + p − 2p]
+                                         = 2p(1 − p).
+En autre,
+
+      E[g(X)] = g(0) × P(X = 0) + g(1) × P(X = 1) + g(2) × P(X = 2)
+              = P(X = 0) + 3 × P(X = 1) + 9 × P(X = 2)
+              = (1 − p)2 + 6p(1 − p) + 9p2
+              = (1 − p + 3p)2
+              = (1 + 2p)2 .
+

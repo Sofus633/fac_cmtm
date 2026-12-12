@@ -1,0 +1,516 @@
+\documentclass[12pt]{article}
+\usepackage{fiche}
+\begin{document}
+\pagetitre{Java 3 -- POO}{Résumé des 7 CM : mots-clés, à quoi ils servent, exemples}{%
+\begin{source}
+\textbf{Comment lire cette fiche ?} Une partie = un CM. Chaque \textcolor{cviolet}{\textbf{mot-clé}} a : à quoi il sert + un petit exemple. \textcolor{corange}{\textbf{Orange}} = piège.\\[0.3em]
+\textbf{Style du cours (Java 25)} : le prof écrit \texttt{void main()} (sans classe) et \texttt{IO.println(...)} pour afficher. C'est le style gardé ici.\\[0.3em]
+\textbf{Sources utilisées :} cm1\_slides, cm2\_slides, cm3\_generique\_java\_l2, POO\_L2\_CM4\_Java\_moderne, CM5\_Exceptions, CM\_Streams, CM\_Conception\_Java\_L2 (Y. Oualhadj). Les codes sont repris des slides.
+\end{source}}
+
+\tableofcontents
+
+%======================================================
+\section{CM1 -- Classes, objets, encapsulation}
+\begin{code}
+// Java classique                      // Java 25 (style du cours)
+public class Hello {                   void main() {
+  public static void main(String[] a){   IO.println("Hello, Java!");
+    System.out.println("Hello");       }
+  }
+}
+\end{code}
+Compiler : \texttt{javac Hello.java} ; lancer : \texttt{java Hello}. Le JDK contient le compilateur, la JVM exécute le bytecode. \texttt{jshell} pour tester.
+
+\begin{motcle}{class, objet, new}
+Une \textbf{classe} décrit un type. Chaque \textbf{objet} (créé avec \texttt{new}) a son propre état.
+\end{motcle}
+\begin{motcle}{constructeur et this}
+Le constructeur est exécuté au \texttt{new}. Même nom que la classe, pas de type de retour. \texttt{this.nom} = le champ ; \texttt{nom} = le paramètre.\\
+Si on écrit un constructeur, le constructeur par défaut (sans argument) disparaît.
+\end{motcle}
+\begin{motcle}{private, getter, setter, invariant}
+\texttt{private} : le champ n'est visible que dans la classe. La classe contrôle son état.\\
+\textbf{Invariant} = propriété toujours vraie (ex. \texttt{age >= 0}). Le setter la protège avec une exception.
+\end{motcle}
+\begin{java}
+public class Chien {
+  private String nom;
+  private int age;
+
+  public Chien(String nom, int age) {
+    setNom(nom);     // on réutilise les règles des setters
+    setAge(age);
+  }
+  public String getNom() { return nom; }
+  public void setAge(int age) {
+    if (age < 0) throw new IllegalArgumentException("age >= 0");
+    this.age = age;
+  }
+  public void setNom(String nom) {
+    if (nom == null || nom.isBlank()) throw new IllegalArgumentException("nom requis");
+    this.nom = nom.trim();
+  }
+  @Override
+  public String toString() {
+    return "Chien{nom='%s', age=%d}".formatted(nom, age);
+  }
+}
+\end{java}
+\begin{motcle}{final (immutabilité)}
+\texttt{final} sur un champ : on ne peut plus le réaffecter après l'initialisation. Pas de setter.
+\end{motcle}
+\begin{java}
+public class Livre {
+  private final String titre;
+  private final int nbPages;
+  public Livre(String titre, int nbPages) { this.titre = titre; this.nbPages = nbPages; }
+  public int getNbPages() { return nbPages; }   // pas de setNbPages
+}
+\end{java}
+\begin{motcle}{static}
+Méthode \textbf{d'instance} : agit sur un objet (\texttt{rex.aboyer()}), peut utiliser \texttt{this}.\\
+Méthode \textbf{static} : appartient à la classe, ne dépend d'aucun objet (\texttt{MathUtil.carre(5)}). Pour les fonctions utilitaires.
+\end{motcle}
+\begin{java}
+public class MathUtil {
+  public static int carre(int x) { return x * x; }
+}
+IO.println(MathUtil.carre(5));   // 25
+\end{java}
+\begin{motcle}{passage par valeur}
+Java copie \textbf{toujours} la valeur. Pour un objet, la valeur copiée est une \textbf{référence}.
+On peut modifier l'objet pointé, mais réassigner le paramètre ne change pas la variable de l'appelant.
+\end{motcle}
+\begin{java}
+void inc(int x) { x++; }              // int a = 5; inc(a);  -> a vaut encore 5
+void setZero(Box b) { b.v = 0; }      // modifie l'objet : visible chez l'appelant
+void reassign(Box b) { b = new Box(99); }  // ne change rien chez l'appelant
+void change(String s) { s = s.toUpperCase(); }  // "java" reste "java"
+\end{java}
+\begin{motcle}{surcharge (overloading)}
+Même nom, signatures différentes (nombre, ordre, type des paramètres).
+\end{motcle}
+\begin{attention}
+Le \textbf{type de retour ne suffit pas} : \texttt{int afficher(int x)} et \texttt{double afficher(int x)} = erreur de compilation. Avec \texttt{m(String)} et \texttt{m(Integer)}, l'appel \texttt{m(null)} est ambigu.
+\end{attention}
+\begin{motcle}{association, agrégation, composition}
+\textbf{Association} : un objet utilise l'autre (\texttt{Etudiant} suit un \texttt{Cours}).\\
+\textbf{Agrégation} : \og a un \fg, mais l'autre vit seul (\texttt{Departement} a un \texttt{Professeur} créé ailleurs).\\
+\textbf{Composition} : \og fait partie de \fg, l'objet crée son composant (\texttt{Maison} crée sa \texttt{Porte}).
+\end{motcle}
+\begin{java}
+class Maison {
+  private Porte porte;
+  public Maison() { this.porte = new Porte(); }   // composition
+}
+// Ne pas exposer la liste interne :
+public List<Livre> getLivres() { return Collections.unmodifiableList(livres); }
+\end{java}
+
+%======================================================
+\section{CM2 -- Héritage, polymorphisme, abstraction, interfaces}
+\begin{motcle}{extends, super, protected, @Override}
+\texttt{extends} : la sous-classe hérite des champs et méthodes (\og un chien \textbf{est un} animal \fg).
+\texttt{super(...)} appelle le constructeur parent ; \texttt{super.m()} appelle la méthode héritée.
+\texttt{protected} : visible par les sous-classes. \texttt{@Override} : on remplace une méthode héritée (le compilateur vérifie).
+\end{motcle}
+\begin{java}
+public class Animal {
+  protected String nom;
+  public Animal(String nom) { this.nom = nom; }
+  public void parler() { IO.println("Cet animal fait un bruit."); }
+}
+public class Chien extends Animal {
+  public Chien(String nom) { super(nom); }
+  @Override
+  public void parler() { IO.println(nom + " : Wouf !"); }
+}
+\end{java}
+\begin{motcle}{type déclaré / type réel, polymorphisme}
+\texttt{Animal a = new Chien("Rex");} : type déclaré \texttt{Animal}, type réel \texttt{Chien}.\\
+Java choisit la méthode selon le \textbf{type réel} de l'objet.
+\end{motcle}
+\begin{java}
+List<Animal> animaux = new ArrayList<>();
+animaux.add(new Chien("Rex"));
+animaux.add(new Chat("Garfield"));
+for (Animal animal : animaux) {
+  animal.parler();     // la bonne version est appelée
+}
+\end{java}
+\begin{attention}
+Éviter les cascades \texttt{if (animal instanceof Chien chien) ... else if (... Chat ...)}. Si on ajoute une classe, il faut modifier la boucle. Le polymorphisme évite cela.
+\end{attention}
+\begin{motcle}{abstract}
+Classe \texttt{abstract} : ne peut pas être instanciée. Méthode \texttt{abstract} : pas de corps, chaque sous-classe doit la redéfinir.
+\end{motcle}
+\begin{java}
+public abstract class Notifier {
+  public abstract void send(String message);
+}
+\end{java}
+\begin{motcle}{interface, implements, default}
+Une \textbf{interface} = un contrat (\og toute classe qui m'implémente sait faire cela \fg). Une classe hérite d'\textbf{une seule} classe mais peut implémenter \textbf{plusieurs} interfaces.\\
+Méthode \texttt{default} : a déjà un corps ; les classes peuvent l'utiliser ou la redéfinir.
+\end{motcle}
+\begin{java}
+public interface Loggable { void log(String message); }
+
+public class EmailNotifier extends Notifier implements Loggable {
+  private String address;
+  public EmailNotifier(String address) { this.address = address; }
+  @Override public void send(String message) {
+    IO.println("Email à " + address + " : " + message);
+    log(message);
+  }
+  @Override public void log(String message) { IO.println("[LOG] " + message); }
+}
+
+public interface Notifier2 {          // variante : Notifier en interface
+  void send(String message);
+  default void alert(String message) { send("[ALERTE] " + message); }
+}
+\end{java}
+\begin{motcle}{instanceof avec motif}
+Utile pour une capacité optionnelle : \texttt{if (notifier instanceof Loggable loggable) loggable.log("...");}
+\end{motcle}
+\begin{exemple}[classe abstraite ou interface ?]
+Classe abstraite : base commune d'une famille, peut avoir des champs, une seule super-classe (ex. \texttt{Notifier}).
+Interface : contrat, pas d'état principal, plusieurs possibles (ex. \texttt{Loggable}).
+\end{exemple}
+
+%======================================================
+\section{CM3 -- Généricité}
+\begin{motcle}{classe générique <T>}
+Paramétrer une classe par un type. Le compilateur connaît le type : pas de cast, erreurs détectées \textbf{à la compilation} (au lieu de l'exécution avec \texttt{Object}).
+\end{motcle}
+\begin{java}
+public class Case<T> {
+  private T valeur;
+  public Case(T valeur) { this.valeur = valeur; }
+  public T get() { return valeur; }
+}
+Case<String> caseNom = new Case<>("Alice");
+String nom = caseNom.get();          // OK, pas de cast
+// Integer age = caseNom.get();      // erreur de compilation
+\end{java}
+\begin{attention}[Object et raw types]
+Avec \texttt{CaseObject} (champ \texttt{Object}), il faut un cast \texttt{(String) c.get()} et l'erreur arrive à l'exécution. Le \textbf{raw type} \texttt{List valeurs = new ArrayList();} abandonne le typage : à éviter.
+\end{attention}
+\begin{motcle}{diamant <>}
+\texttt{List<String> noms = new ArrayList<>();} : \og déduis le type ici \fg (pas \og type inconnu \fg).
+\end{motcle}
+\begin{motcle}{méthode générique}
+La méthode déclare son propre \texttt{<T>} avant le type de retour. Le même \texttt{T} relie les types.
+\end{motcle}
+\begin{java}
+public static <T> T premier(List<T> elements) { return elements.get(0); }
+String s = premier(List.of("a", "b"));
+Integer n = premier(List.of(10, 20));
+\end{java}
+\begin{motcle}{borne <T extends Comparable<T>>, Comparable}
+Sans borne, on ne peut pas appeler \texttt{compareTo} sur un \texttt{T} quelconque. La borne le garantit.\\
+\texttt{Comparable<T>} = \textbf{ordre naturel} d'un type (méthode \texttt{int compareTo(T autre)}).
+\end{motcle}
+\begin{java}
+public static <T extends Comparable<T>> T plusGrand(T a, T b) {
+  if (a.compareTo(b) >= 0) return a;
+  return b;
+}
+public class Personne implements Comparable<Personne> {
+  // ... nom, age
+  @Override public int compareTo(Personne autre) {
+    return Integer.compare(this.age, autre.age);
+  }
+}
+Collections.sort(personnes);    // utilise compareTo
+\end{java}
+\begin{motcle}{Comparator}
+\textbf{Ordre externe} : un objet qui compare deux \texttt{T} (\texttt{int compare(T a, T b)}). Pour d'autres ordres sans toucher à \texttt{compareTo}.
+\end{motcle}
+\begin{java}
+public class ComparateurNom implements Comparator<Personne> {
+  @Override public int compare(Personne p1, Personne p2) {
+    return p1.getNom().compareTo(p2.getNom());
+  }
+}
+personnes.sort(new ComparateurNom());
+\end{java}
+\begin{motcle}{Map<K,V> et joker <?>}
+\texttt{Map<String, Integer>} associe des clés à des valeurs (ex. compter des mots). Lire \texttt{Map<String, List<Integer>>} de l'intérieur vers l'extérieur.\\
+\texttt{List<?>} : liste d'un type \textbf{inconnu} (pas \og n'importe quel type \fg). Ex. \texttt{List<Emplacement<?>>}.
+\end{motcle}
+
+%======================================================
+\section{CM4 -- Java moderne}
+\begin{motcle}{classe anonyme $\to$ lambda}
+Une \textbf{lambda} fournit le comportement d'une \textbf{interface fonctionnelle} (une seule méthode abstraite). Elle remplace souvent une classe anonyme.
+\end{motcle}
+\begin{java}
+Runnable r2 = new Runnable() {          // classe anonyme
+  @Override public void run() { IO.println("Hello"); }
+};
+Runnable r3 = () -> IO.println("Hello from a lambda!");   // lambda
+
+@FunctionalInterface          // facultatif : le compilateur vérifie
+interface Action { void executer(); }
+Action saluer = () -> IO.println("Bonjour");
+saluer.executer();
+\end{java}
+\begin{attention}
+Définir une lambda ne l'exécute pas : le corps s'exécute quand on appelle la méthode (\texttt{run()}, \texttt{executer()}...). Dans une lambda, \texttt{this} = l'instance englobante ; dans une classe anonyme, \texttt{this} = la classe anonyme.
+\end{attention}
+\begin{motcle}{Predicate, Consumer, forEach, référence de méthode}
+\texttt{Predicate<String>} : \texttt{boolean test(String s)}. \texttt{Consumer<String>} : \texttt{void accept(String s)}.
+\texttt{IO::println} : référence de méthode, quand la lambda passe juste son argument.
+\end{motcle}
+\begin{java}
+Predicate<String> startsWithA = s -> s.startsWith("A");
+IO.println(startsWithA.test("Alice"));   // true
+List<String> noms = List.of("Alice", "Bob", "Charlie");
+noms.forEach(s -> IO.println(s));
+noms.forEach(IO::println);               // même chose
+\end{java}
+\begin{motcle}{List.of}
+Crée une liste \textbf{non modifiable} (\texttt{add} $\to$ \texttt{UnsupportedOperationException}) ; refuse \texttt{null}.
+\end{motcle}
+\begin{motcle}{record}
+Objet de données concis. Le compilateur fournit : constructeur, accesseurs \texttt{x()} et \texttt{y()}, \texttt{equals}, \texttt{hashCode}, \texttt{toString}. Champs \texttt{private final}, classe \texttt{final}.
+\end{motcle}
+\begin{java}
+record Point(int x, int y) {
+  public static final Point ORIGIN = new Point(0, 0);
+}
+Point p = new Point(2, 3);
+IO.println(p.x());                      // 2
+IO.println(p);                          // Point[x=2, y=3]
+IO.println(p.equals(new Point(2, 3)));  // true
+\end{java}
+\begin{motcle}{switch expression, yield}
+Le \texttt{switch} produit une valeur. Avec \texttt{->}, pas de \texttt{break}. Doit couvrir tous les cas. Dans un bloc, \texttt{yield} donne la valeur.
+\end{motcle}
+\begin{java}
+String result = switch (day) {
+  case 1 -> "Lundi";
+  case 2 -> {
+    String nom = "Mardi";
+    yield nom.toUpperCase();
+  }
+  default -> "Autre";
+};
+\end{java}
+\begin{motcle}{sealed, permits}
+Interface \textbf{scellée} : liste les implémentations directes autorisées. Une sous-classe directe ordinaire doit être \texttt{final}, \texttt{sealed} ou \texttt{non-sealed}.
+\end{motcle}
+\begin{motcle}{pattern matching (instanceof, switch, record pattern)}
+\texttt{shape instanceof Circle c} : teste le type \textbf{et} nomme la variable (plus de cast).
+\end{motcle}
+\begin{java}
+sealed interface Shape permits Circle, Rectangle { }
+record Circle(double radius) implements Shape { }
+record Rectangle(double width, double height) implements Shape { }
+
+double area(Shape shape) {
+  return switch (shape) {
+    case Circle c -> Math.PI * c.radius() * c.radius();
+    case Rectangle r -> r.width() * r.height();
+  };   // pas de default : le compilateur sait que tout est couvert
+}
+// Motifs de record : on extrait les composants
+//   case Circle(double radius) -> Math.PI * radius * radius;
+\end{java}
+\begin{attention}
+Si on ajoute \texttt{Square} dans \texttt{permits}, le \texttt{switch} ne compile plus tant qu'on n'a pas ajouté \texttt{case Square s -> s.side() * s.side();}.
+\end{attention}
+
+%======================================================
+\section{CM5 -- Exceptions}
+\begin{motcle}{try / catch}
+\texttt{try} : code qui peut échouer. \texttt{catch (Type e)} : traitement si une exception \textbf{compatible} arrive. Après le catch, on continue après tout le bloc.
+\end{motcle}
+\begin{java}
+try {
+  int n = Integer.parseInt("douze");
+} catch (NumberFormatException | ArithmeticException e) {   // multi-catch
+  IO.println("Erreur : " + e.getMessage());
+}
+\end{java}
+\begin{motcle}{throw, IllegalArgumentException, IllegalStateException}
+\texttt{throw} lance une exception (\texttt{new} la construit). On vérifie \textbf{avant} de modifier l'état.\\
+\texttt{IllegalArgumentException} : l'argument ne convient pas. \texttt{IllegalStateException} : l'état de l'objet ne permet pas l'opération.
+\end{motcle}
+\begin{java}
+class Compte {
+  private int solde; // en centimes
+  void retirer(int montant) {
+    if (montant <= 0) throw new IllegalArgumentException("Montant non positif");
+    if (montant > solde) throw new SoldeInsuffisantException(montant, solde);
+    solde -= montant;           // modifié seulement si tout est OK
+  }
+}
+class SoldeInsuffisantException extends RuntimeException {
+  SoldeInsuffisantException(int demande, int disponible) {
+    super("Retrait de " + demande + " centimes ; solde disponible : " + disponible);
+  }
+}
+\end{java}
+\begin{motcle}{propagation, ordre des catch}
+Sans catch compatible, l'exception remonte à l'appelant (et ainsi de suite). Un catch accepte aussi les sous-classes : mettre les catch \textbf{du plus précis au plus général} (\texttt{FileNotFoundException} avant \texttt{IOException}).
+\end{motcle}
+\begin{motcle}{checked / unchecked, throws}
+\textbf{Checked} : sous-classes de \texttt{Exception} sauf \texttt{RuntimeException} (ex. \texttt{IOException}). Le compilateur impose : traiter (catch) \textbf{ou} déclarer (\texttt{throws}).\\
+\textbf{Unchecked} : \texttt{RuntimeException}, \texttt{Error} et sous-classes. Pas d'obligation.\\
+\texttt{throws} (après les paramètres) déclare qu'une exception peut sortir ; \texttt{throw} (dans le corps) la lance.
+\end{motcle}
+\begin{java}
+String charger(Path chemin) throws IOException {
+  return Files.readString(chemin);       // propage
+}
+void afficher(Path chemin) {
+  try { IO.println(charger(chemin)); }
+  catch (IOException e) { IO.println("Lecture impossible"); }   // traite
+}
+\end{java}
+\begin{motcle}{finally}
+S'exécute toujours à la sortie (réussite, exception, return).
+\end{motcle}
+\begin{exemple}[du cours]
+\texttt{int calculer() \{ try \{ IO.println("A"); return 42; \} finally \{ IO.println("B"); \} \}} \\
+Affichage : \textbf{A, B, 42}. Éviter \texttt{return} dans \texttt{finally}.
+\end{exemple}
+\begin{motcle}{try-with-resources}
+La ressource (type \texttt{AutoCloseable}) est déclarée entre parenthèses ; \texttt{close()} est appelé automatiquement à la sortie, même avec une exception.
+\end{motcle}
+\begin{java}
+int lireMontant(String chemin) throws IOException {
+  try (var lecteur = new BufferedReader(new FileReader(chemin))) {
+    String ligne = lecteur.readLine();
+    if (ligne == null || ligne.isBlank()) {
+      throw new IllegalArgumentException("Montant absent");
+    }
+    return Integer.parseInt(ligne.trim());
+  }
+}
+\end{java}
+\begin{attention}
+Ne pas \og avaler \fg{} une erreur (catch vide). Pour garder la cause : \texttt{new ChargementException(message, cause)}.
+\end{attention}
+
+%======================================================
+\section{CM6 -- Streams}
+\begin{motcle}{stream, pipeline}
+Un stream traite une collection sans boucle : \textbf{source} $\to$ opérations \textbf{intermédiaires} $\to$ opération \textbf{terminale}.
+Sources : \texttt{liste.stream()}, \texttt{Stream.of(...)}, \texttt{IntStream.range(0, 5)}.
+\end{motcle}
+\begin{java}
+var carres = nombres.stream()
+    .filter(n -> n % 2 == 0)   // garde les pairs (Predicate)
+    .map(n -> n * n)           // transforme (Function)
+    .sorted()
+    .toList();                 // terminale
+\end{java}
+\begin{attention}
+\textbf{Lazy} : rien ne s'exécute avant l'opération terminale. Un stream \textbf{se consomme une seule fois} (sinon \texttt{IllegalStateException}). Les éléments passent un par un dans tout le pipeline : affichage \texttt{F1 F2 M2 F3 F4 M4}.
+\end{attention}
+\begin{exemple}[tableau des opérations du cours]
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\texttt{filter(p)} & garde les éléments qui vérifient \texttt{p}\\
+\texttt{map(f)} & transforme chaque élément (\texttt{map(String::length)})\\
+\texttt{distinct()}, \texttt{sorted()}, \texttt{limit(n)} & sans doublons ; trié ; au plus $n$\\
+\texttt{toList()} & liste \textbf{non modifiable}\\
+\texttt{collect(Collectors.toCollection(ArrayList::new))} & liste modifiable\\
+\texttt{collect(Collectors.toSet())}, \texttt{partitioningBy(...)} & ensemble ; deux groupes true/false\\
+\texttt{count()}, \texttt{anyMatch}, \texttt{allMatch} & compter ; tester\\
+\texttt{findFirst()} & renvoie un \texttt{Optional} (présent ou absent)\\
+\texttt{mapToInt(...).sum()}, \texttt{.average().orElse(0.0)} & somme, moyenne\\
+\texttt{reduce(0, (acc, n) -> acc + n)} & accumuler (facultatif)
+\end{tabularx}
+\end{exemple}
+\begin{java}
+record Etudiant(String nom, int note) {}
+var admis = groupe.stream()
+    .filter(e -> e.note() >= 10)
+    .sorted(Comparator.comparingInt(Etudiant::note).reversed())
+    .map(Etudiant::nom)
+    .toList();
+Optional<Etudiant> premier = groupe.stream().filter(e -> e.note() >= 16).findFirst();
+premier.ifPresent(e -> IO.println(e.nom()));
+var moyenne = groupe.stream().mapToInt(Etudiant::note).average().orElse(0.0);
+\end{java}
+\begin{attention}
+Pas d'effets de bord (ex. \texttt{forEach(e -> resultat.add(...))}) : utiliser \texttt{toList()}. Un \texttt{map(Integer::parseInt)} sur \texttt{"x"} lance une \texttt{NumberFormatException}. \texttt{parallelStream()} n'est pas automatiquement plus rapide : en TP, rester séquentiel.
+\end{attention}
+
+%======================================================
+\section{CM7 -- Conception}
+\begin{motcle}{cohésion, couplage, responsabilité unique}
+Problème de départ : un moteur avec \texttt{if (cell instanceof Forest) ... else if ...}. Si on ajoute \texttt{Swamp} et qu'on oublie ce code, le bug passe inaperçu.\\
+\textbf{Cohésion} : les méthodes d'une classe servent une même responsabilité. \textbf{Couplage} : dépendance aux choix des autres classes.
+\end{motcle}
+\begin{motcle}{polymorphisme et principe ouvert/fermé}
+Chaque terrain porte sa règle : on ajoute un terrain \textbf{sans modifier} le moteur.
+\end{motcle}
+\begin{java}
+interface Cell { void action(Player player); }
+final class Forest implements Cell {
+  @Override public void action(Player player) { player.removeEnergy(2); }
+}
+// moteur :
+Cell cell = grid.cellAt(target);
+cell.action(player);       // le type réel choisit la règle
+\end{java}
+\begin{motcle}{MVC}
+\textbf{Modèle} (\texttt{Game}, \texttt{Grid}, \texttt{Player}, \texttt{Cell}) : état et règles. \textbf{Vue} (\texttt{AsciiRenderer}) : lit l'état, choisit les symboles. \textbf{Contrôleur} : traduit une commande en déplacement.
+\end{motcle}
+\begin{motcle}{sealed + switch exhaustif}
+Avec \texttt{sealed}, le compilateur connaît tous les terrains : le \texttt{switch} de la vue n'a pas besoin de \texttt{default}, et un oubli devient une erreur de compilation.
+\end{motcle}
+\begin{java}
+sealed interface Cell permits Plain, Forest, Mountain, PlainWithFood {
+  void action(Player player);
+}
+final class AsciiRenderer {
+  char symbol(Cell cell) {
+    return switch (cell) {
+      case Plain p -> '.';
+      case Forest f -> 'F';
+      case Mountain m -> '^';
+      case PlainWithFood b -> '+';
+    };
+  }
+}
+\end{java}
+\begin{motcle}{Visiteur (double dispatch)}
+Regrouper une opération dans une classe, avec un \texttt{visit} par type de cellule. Chaque cellule appelle \texttt{visitor.visit(this)} : dans \texttt{Forest}, \texttt{this} est de type \texttt{Forest}, donc \texttt{visit(Forest)} est choisi.
+\end{motcle}
+\begin{java}
+interface CellVisitor<R> {
+  R visit(Plain cell);  R visit(Forest cell);
+  R visit(Mountain cell);  R visit(PlainWithFood cell);
+}
+// dans Cell :  <R> R accept(CellVisitor<R> visitor);
+final class Forest implements Cell {
+  public void action(Player player) { player.removeEnergy(2); }
+  public <R> R accept(CellVisitor<R> visitor) { return visitor.visit(this); }
+}
+final class RenderVisitor implements CellVisitor<Character> {
+  public Character visit(Plain cell) { return '.'; }
+  public Character visit(Forest cell) { return 'F'; }
+  public Character visit(Mountain cell) { return '^'; }
+  public Character visit(PlainWithFood cell) { return '+'; }
+}
+char symbol = cell.accept(new RenderVisitor());
+\end{java}
+\begin{exemple}[quoi modifier ? (tableau du cours)]
+\begin{tabularx}{\linewidth}{@{}lXX@{}}
+\toprule
+ & Ajouter une cellule & Ajouter une opération\\ \midrule
+Méthode polymorphe & implémenter les méthodes dans le nouveau type & ajouter la méthode au contrat et dans chaque cellule\\
+switch exhaustif & mettre à jour \texttt{permits} et les switch & écrire un nouveau switch\\
+Visiteur & ajouter un \texttt{visit} dans \texttt{CellVisitor} et dans les visiteurs & écrire un nouveau visiteur\\ \bottomrule
+\end{tabularx}\\[0.3em]
+Exercice Swamp : \texttt{Swamp.action} appelle \texttt{player.removeEnergy(1)} ; ajouter \texttt{Swamp} à \texttt{permits} ; symbole \texttt{\textasciitilde}.
+\end{exemple}
+\end{document}

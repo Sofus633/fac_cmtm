@@ -1,0 +1,181 @@
+                TD5 Codage, compression, cryptographie
+                    Explications + calculs détaillés
+
+ Sujet 1 : Calculs dans le corps F(2128)
+
+Pour implanter des codes sur mots de 128 bits il faut leur donner une structure algébrique
+de corps : une structure avec addition, soustraction, multiplication et division par les non-
+zéros, avec les propriétés algébriques habituelles. Par exemple (Z,+,0,*,1) n’est pas un corps
+(pas de division), mais (Q,+,0,*,1) est un corps et Z/pZ avec opérations modulo est un corps
+si p est premier.
+
+Le corps F(2^128) est construit à partir des mots de 128 bits et l’addition xor bit-à-bit. Cela
+donne les bonnes propriétés à l’addition : associativité, inverse, zéro. Mais pour la
+multiplication on choisit autre chose que la simple multiplication modulo 2^128 : on traite
+les mots de 128 bits comme les coefficients de polynômes à coefficients binaires et degrés 0,
+1, …, 127 : F_2[X]. Puis on définit la multiplication du corps comme étant la multiplication
+de ces polynômes. Mais il faut aussi une manière de garder la valeur d’un produit à
+l’intérieur de l’espace des 128 bits. On prend pour cela un polynôme irréductible P
+(l’équivalent polynôme d’un nombre premier) et on calcule les produits de ce nombre
+premier. L’irréducibilité de P fait que les valeurs non-nulles ont toutes un inverse, donc que
+F(2^128) est un corps. En notation mathématique cela signifie que
+                                      F(2^128) = F_2[X] / P
+
+Ici on prend P = X^128 + X^7 + X^2 + X + 1.
+
+Mot de 128 bits = mot de 32 hex = polynôme de degré 127 ou moins.
+
+Pour une écriture plus compacte on combine quatre bits en un chiffre hexadécimal et on
+écrit les mots/polynômes comme des suites de 32 chiffres hex. Par exemple :
+
+X^7 + X^2 + X + 1 équivaut sur 128 bits à
+        0000 0000 … 0000 1000 0111
+c’est-à-dire que les seules valeurs 1 sont aux positions 0,1,2,7 à partir de la droite : ce sont
+les puissances des termes du polynôme.
+Donc
+X^7 + X^2 + X + 1 équivaut en hexadécimal à 0x87, soit sur 32 chiffres hexadécimaux :
+       0x00000000000000000000000000000087
+
+Rappel : on exprime parfois aussi ces nombres en décimal, ex. 0x87 = 8*16+7 = 135.
+
+Addition dans F(2^128)
+
+L’addition de valeurs de F(2^128) ne nécessite pas de réduction modulo P car elle
+n’augmente pas le nombre de bits. Par exemple pour calculer :
+0x0123456789ABCDEFFEDCBA9876543210 (+) 0x11111111111111111111111111111111
+
+Chaque chiffre hexadécimal de la valeur de gauche représente quatre bits et qu’on y ajoute
+0x1 soit 0001 par xor bit-à bit. C’est de l’encodage hexadécimal d’arithmétique binaire :
+Ainsi les chiffres du résultat seront
+0x0 = 0000 (+) 0001 = 0001 = 0x1
+0x1 = 0001 (+) 0001 = 0000 = 0x0
+0x2 = 0010 (+) 0001 = 0011 = 0x3
+0x3 = 0011 (+) 0001 = 0010 = 0x2
+0x4 = 0100 (+) 0001 = 0101 = 0x5
+0x5 = 0101 (+) 0001 = 0100 = 0x4
+0x6 = 0110 (+) 0001 = 0111 = 0x7
+0x7 = 0111 (+) 0001 = 0110 = 0x6
+0x8 = 1000 (+) 0001 = 1001 = 0x9
+0x9 = 1001 (+) 0001 = 1000 = 0x8
+0xA = 1010 (+) 0001 = 1011 = 0xB
+0xB = 1011 (+) 0001 = 1010 = 0xA
+0xC = 1100 (+) 0001 = 1101 = 0xD
+0xD = 1101 (+) 0001 = 1100 = 0xC
+0xE = 1110 (+) 0001 = 1111 = 0xF
+0xF = 1111 (+) 0001 = 1110 = 0xE
+… le reste est la même suite de chiffres en ordre inverse.
+
+Multiplication dans F(2^128)
+
+Petit exemple de multiplication. Pour simplifier on n’écrit pas tous bits ou hex qui sont 0.
+
+0xB * 0x6 = 1011 * 0110 = (X^3 + X + 1) * (X^2 + X) =
+X^5 + X^3 + X^2 + X^4 + X^2 + X = … coefficients modulo 2 …
+X^5 + X^4 + X^3 + X = … mot de 2x4 bits …
+0011 1010 = … deux chiffres hex …
+0x3A
+
+Sur cet exemple il n’était pas nécessaire de faire de réduction modulo P car les valeurs sont
+(très) petites.
+
+Voici un autre exemple où la réduction modulo est nécessaire.
+Il faut calculer (X^127 + X^6) * X.
+Le produit vaut X^128 + X^7, mais cela déborde de l’arithmétique F(2^128) : 129 bits.
+Il faut réduire le terme X^128 modulo P.
+Puisque P vaut 0 modulo P, X^128 est équivalent à X^128 – P donc X^128 + P (puisque + et –
+sont la même chose en addition xor).
+Donc X^128 = X^128 + P = X^128 + (X^128 + X^7 + X^2 + X + 1) = X^7 + X^2 + X + 1.
+Le calcul complet (X^127 + X^6) * X vaut donc
+X^7 + X^2 + X + 1 + X^7 = X^2 + X + 1.
+En notation binaire cela vaut 0111 soit 0x7, ou sur 128 bits (32 hex) :
+0x00000000000000000000000000000007
+ Sujet 2 : Calculs CRC
+
+
+ Le CRC (cyclic redundancy check) ou contrôle de redondance cyclique est une méthode de
+ détection des erreurs de transmission qui procède par ajout de bits redondants, dans le
+ même esprit que le bit de parité qu’on a expliqué au 1er chapitre.
+ Pour s’en servir on choisit un polynôme « générateur » G fixe qui est connu de l’émetteur
+ et du récepteur de messages. L’émetteur ajoute à son message M la division de M par G. Le
+ récepteur fait une vérification et si cela concorde, il est très probable qu’il n’y a pas eu
+ d’erreur de transmission. Voici la définition des calculs puis des exemples détaillés :
+ Soit G un polynôme F_2[X] de degré r.
+ M : F_2[X] un message pour lequel on veut calculer les bits redondants, le reste de division.
+ Pour s’assurer que la division de M par G n’est pas triviale, on ajoute r bits au début de M :
+ c’est-à-dire qu’on remplace M par X^r * M.
+ On divise (X^r * M) par G. Le reste R est de degré < r.
+ On transmet au récepteur C= (X^r * M) + R. Cette addition est en fait une concaténation
+ d’informations car les bits de R sont à droite de X^r et ceux de (X^r * M) à gauche.
+ G divise nécessairement C (puisqu’on y a ajouté=soustrait le reste de division par G).
+ Donc le récepteur peut diviser C par G et vérifier si le reste est nul. Si non, il a détecté une
+ erreur de transmission. Si oui, on peut supposer que la transmission a été correcte.
+Exemple
+Le générateur G= X^4 + X + 1, soit 10011 en binaire ou 0x13 en hexadécimal. Degré r=4.
+Le message       M= 1101011011. Le message décalé par r bits 0 :
+X^r * M = X^4 * M = 11010110110000.
+On divise cela par G (soustractions=additions successives) :
+11010110110000
+10011
+-----------------------
+01001110110000
+ 10011
+-----------------------
+00000010110000
+          10011
+-----------------------
+          00101000
+             10011
+-----------------------
+          001110,
+Ce qui est de degré 3 < 4, donc le reste de la division par G : R= 1110 = 0xE = X^3+X^2+X.
+La transmission est C= (X^r * M) + R = 11010110110000 + 1110 = 11010110111110.
+On peut vérifier la division du message reçu (sans erreur de transmission) par G :
+11010110111110
+10011
+-----------------------
+01001110111110
+ 10011
+-----------------------
+ 0000010111110
+          10011
+-----------------------
+          00100110
+             10011
+-----------------------
+             000000 CQFD.
+
+Ici l’erreur de transmission a été supposée nulle. Si elle avait par exemple ajouté 1, X, ou
+X^127 on l’aurait détectée car elle aurait changé le reste de la division. Mais si par hasard
+l’erreur de transmission était égale à G ou à un multiple de G, elle ne changerait pas le reste
+de la division et serait indétectable. Il faut donc choisir G soigneusement pour que la
+probabilité de cet événement soit très faible. Ici comme le reste est sur 4 bits, on peut
+estimer que 1 / 2^4 = 1/16 = 6% des erreurs de transmission donnent un reste nul.
+
+ Sujet 3 : Calculs GHASH
+GHASH est une fonction de hachage qui sert à produire une empreinte d’un message. Celle-
+ci permet de vérifier (avec faible probabilité d’erreur) l’intégrité du message au cas où une
+erreur de transmission ou un agent malveillant l’aurait modifié. La méthode utilise une clé
+de hachage fixe H : F(2^128), découpe le message en blocs de 128 bits et produit un bloc
+empreinte du 128 bits. Les calculs se font toujours dans F(2^128) donc modulo le polynôme
+P = X^128 + X^7 + X^2 + X + 1.
+Voici la définition précise et calculs détaillés.
+ Soit H :
+ X_1, …, X_m : F(2^128) les blocs du message à traiter.
+ Le bloc empreinte est Y_m, le m-ème de la suite récurrente suivante :
+
+ Y_0 = 0
+ Y_(i+1) = (Y_i (+) X_i) * H.
+Exemple
+Soit m=3 alors les blocs du message sont X_1, X_2, X_3. Le calcul de l’empreinte est :
+Y_0= 0
+Y_1 = (0 (+) X_1)*H = X_1 * H
+Y_2 = (X_1*H (+) X_2) * H = (X_1 * H^2) (+) (X_2 * H)
+Y_3 = ( (X_1 * H^2) (+) (X_2 * H) (+) X_3) * H = X_1*H^3 (+) X_2*H^2 (+) X_3*H.
+Y_3 est le bloc empreinte.
+Si on fait varier le bloc X_1 par Delta : X_1 -> X_1 (+) Delta,
+on fera varier l’empreinte Y_3 -> Y_3 (+) Delta*H^3, par Delta*H^3.
+De même si on fait varier X_2 par Delta, on fera varier l’empreinte par Delta*H^2.
+Et si on fait varier X_3 par Delta, on fera varier l’empreinte par Delta*H.
+L’empreinte permet ainsi de détecter des erreurs de transmission ou autres modifications
+du message <X_1, X_2, X_3>.
+

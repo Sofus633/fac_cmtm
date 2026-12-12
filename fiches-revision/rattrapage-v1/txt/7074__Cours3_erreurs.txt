@@ -1,0 +1,622 @@
+      Cours Réseaux
+
+Protection contre les erreurs
+
+
+
+
+                                1
+                        Contrôle et gestion
+Contrôle d'erreur
+Ø   Pb : comment s'assurer que le récepteur a reçu correctement et dans le
+    bon ordre toutes les trames émises?
+     è   Informer l'émetteur de ce qui se passe : envoi d'une trame de
+         contrôle (acquittement)
+     è   Perte d'une trame complète : utilisation d'un délai de garde
+     è   Plusieurs émissions de la même trame : numérotation des trames
+Contrôle de flux
+Ø   But : régulariser l'émission des trames sur la capacité du récepteur
+Ø   Ex: interdire à l'émetteur l'envoi de trames avant avoir reçu une
+    permission du récepteur
+Gestion de la liaison
+Ø   Établir la connexion, initialiser des numéros de séquence, les ré-
+    initialiser en cas d'erreur
+                                                                   2
+                                     Erreurs
+  Quelque soit la qualité des supports de communication et les performances des
+      techniques de transmission utilisées, des perturbations vont se produire
+                  entraînant des erreurs sur les données transmises.
+Dans ces conditions, la suite binaire reçue ne sera pas identique à la suite émise. Il
+  faut donc mettre en oeuvre :
+     è   des techniques de protection contre les erreurs de transmission
+     è   des stratégies de protection contre les erreurs de transmission
+
+                              Détection
+Protection                                              auto-correction
+                             Correction                 FEC : Forward Error Correction
+                                                        correction par retransmission
+                                                        ARQ : Automatic Repeat Request
+
+
+
+
+                                                                                   3
+                Principe général de détection
+Principe général pour la détection des erreurs de transmission
+     è   un émetteur veut transmettre un message (suite binaire quelconque) à un
+         récepteur
+     è   l’émetteur transforme le message initial à l’aide d’un procédé de calcul
+         spécifique qui génère une certaine redondance des informations au sein du
+         message codé.
+     è   le récepteur vérifie à l’aide du même procédé de calcul que le message reçu
+         est bien le message envoyé grâce à ces redondances.
+Exemple : la technique de détection par répétition
+     è   le message codé est un double exemplaire du message initial, le récepteur
+         sait qu’il y a eu erreur si les exemplaires ne sont pas identiques.
+Note : certaines erreurs sont indétectables !
+     è   ex. : une même erreur sur les deux exemplaires simultanément
+
+
+
+
+                                                                                 4
+                     Codage par répétition
+Pour un codage de blocs de k bits vers des blocs de n bits, il y a :
+   • 2k mots d’info à coder
+   • 2n messages reçus possibles de longueur n
+       • Dont 2k sont des mots du code
+       • Et donc (2n - 2k) qui ne sont pas corrects
+
+
+Rappel
+P = probabilité qu’un bit soit mal transmis
+
+
+
+
+Si on détecte une erreur, on corrige vers le code demandant le moins
+de changements, ie le plus proche : correction « optimiste »      5
+               Principe général de correction
+Principe général pour la correction des erreurs de transmission
+     è   Après détection d’une erreur, la redondance est suffisante pour
+         permettre de retrouver le message initial.
+Exemple : la technique de correction par répétition
+     è   le message codé est un triple exemplaire du message initial, le
+         récepteur suppose que le message initial correspond aux deux
+         exemplaires qui sont identiques.
+Note : certaines erreurs détectées ne sont pas corrigibles !
+     è   ex. : une erreur différente sur au moins deux exemplaires
+Note : certaines erreurs sont détectées et mal corrigées !
+     è   ex. : une même erreur sur deux exemplaires simultanément
+
+
+
+
+                                                                     6
+           Principe général de retransmission
+Principe général pour la correction par retransmission des erreurs de transmission
+     è   Après détection d’une erreur, le récepteur demande à l’émetteur,
+         implicitement (temporisateur) ou explicitement (nack), de retransmettre une
+         nouvelle fois le message (codé).
+     è   Exemple : de très nombreux protocoles de télécommunication : HDLC,
+         X25, TCP, TP.
+   données à émettre                                               données reçues
+                                         !
+                                               (détection) (correction)
+         Emetteur   Codage             (retransmission)                    Récepteur
+                                                           Décodage
+   données codées                                                     données transmises
+                                   transmission   erreurs
+
+La correction par retransmission est préférée dans les réseaux où le taux de perte est
+   faible et le délai de retransmission tolérable, car son surcoût est généralement
+   plus faible que celui induit par les codes auto-correcteurs.
+Estimation du surcoût (message de longueur moyenne = 1000 bits) :
+     è   taux d’erreur typique = 10-9, taux de retransmission => 1000. 10-9 = 10-6
+     è   surcoût typique d’un code auto-correcteur : qq octets par message 7
+                                                                           =>
+         8/1000 = 10-2
+         Codes de protection contre les erreurs
+Classification des codes
+Ø   Deux grandes familles de codes :
+     è   Les codes en bloc (linéaires, cycliques ou non) : le codage/décodage d’un
+         bloc dépend uniquement des informations de ce bloc.
+     èLes codes en treillis (convolutifs, récursifs ou non) : le codage/décodage
+      d’un bloc dépend des informations d’autres blocs (généralement de blocs
+      précédemment transmis).
+        ü Un code convolutif s’applique sur une suite infinie de symboles et
+
+          produit une suite infinie.
+On préfère généralement le codage par bloc dans les applications télé-
+  informatiques classiques :
+     è  Le codage/décodage est plus simple et il y a moins de délai
+Par la suite, on ne va présenter que les codes par bloc :
+     è codes simples
+     è codes linéaires, de Hamming
+
+
+     è codes polynomiaux
+
+
+     è codes cycliques                                                         8
+                           Définitions générales
+Un code (k, n) transforme (code) tout bloc initial de k bits d’information en un bloc
+  codé de n bits.
+Le code introduit une redondance puisque n >= k.
+Le code est systématique si les k premiers bits du bloc codé sont égaux aux bits du
+   bloc initial. Alors les r (r=n-k) derniers bits forment un champ de contrôle
+   d’erreur.
+Le rendement d’un code (k, n) est : R = k/n
+
+             mot initial                              mot codé
+                               Codage
+
+
+           K bits                                          n bits
+
+
+
+On appelle mot du code, la suite de n bits obtenue après un codage (k, n). Le
+  nombre n de bits qui composent un mot du code est appelé la longueur du code.
+  La dimension k étant la longueur initiale des mots.
+                                                                                  9
+                          Les codes linéaires
+Définitions
+Ø   Les codes linéaires sont des codes dont chaque mot du code (noté c) est obtenu
+    après transformation linéaire des bits du mot initial (noté i).
+Ø   Un code est linéaire si et seulement si il contient le n-uplet 0n et si la somme
+    (ou-exclusif) de deux mots de code est un mot de code.
+Ø   Ces codes sont caractérisés par leur matrice G(k, n) (appelée matrice
+    génératrice) telle que : i . G = c
+
+
+
+Ø   La matrice H(n-k, n) (appelée matrice de contrôle) permet de savoir si un mot reçu
+    est un mot du code, en calculant son syndrome. Si le syndrome du mot est nul,
+    ce mot appartient au code. G . HT = 0 et H . GT = 0
+     è   Syndrome du mot reçu c’ : c’. HT = 0(n-k) <==> c’ Î C(k, n)
+
+
+
+
+                                                                                   10
+                                      Propriétés
+
+
+
+Ø   Si un code linéaire est systématique, sa matrice génératrice s’écrit :
+       G(k, n) = [Id(k), P(k, n-k)]
+
+
+    alors sa matrice de contrôle s’écrit : H(n-k, n) = [PT(n-k,k), Id(n-k)]
+
+
+
+
+                                                                              11
+                        Poids de hamming
+Le poids de Hamming d’un mot est le nombre de bits à 1 qu’il contient.
+La distance de Hamming entre deux mots de même longueur est définie par
+   le nombre de positions binaires qui diffèrent entre ces deux mots. On
+   l’obtient par le poids de Hamming de la somme binaire des 2 mots.
+La distance de Hamming d’un code est la distance minimum entre tous les
+   mots du code.
+Exemple : poids_de_Hamming(01001100) = 3
+distance_de_Haming(01001100, 01010101) = dmin = 3
+
+
+Le nombre d’erreur maximum détectable est de dmin -1 erreurs.
+Le nombre d’erreur maximum corrigeable est de t= [(dmin -1)/2]
+
+
+
+
+                                                                         12
+                       Contrôle de parité
+Parité paire (impaire) : le poids de Hamming des mots du code est pair
+   (impair)
+C’est un code systématique (k, k+1) dans lequel un bit (le bit de parité) est
+   ajouté au mot initial pour assurer la parité. Son rendement est faible
+   lorsque k est petit.
+Exemple : Transmission de caractères utilisant un code de représentation (le
+  code ASCII sur 7 bits)
+Lettre Code ASCII ;      Mot codé (parité paire) ;   Mode codé (parité impaire)
+E:1010001                ;      10100011               ;          1010001
+  0
+V :0 1 1 0 1 0 1         ;      01101010               ;          0110101
+   1
+A :1 0 0 0 0 0 1         ;      10000010               ;          1000001
+   1
+
+
+Ce code est capable de détecter toutes les erreurs en nombre impair. Il 13
+                                                                        ne
+  détecte pas les erreurs en nombre pair !
+           Parité longitudinale et transversale
+Association d’un double codage de la parité :
+Ø   LRC : “Longitudinal Redundancy Check” et VRC : “Vertical …”
+Le bloc de données est disposé sous une forme matricielle (k=a.b). On applique la
+   parité (uniquement paire) sur chaque ligne et chaque colonne. On obtient une
+   matrice (a+1, b+1)
+
+
+                                  VRC (parité paire)
+10100011
+01101010
+10000010
+                                     -------------------
+LRC = 0 1 0 0 1 0 1 1
+
+
+Ø   Le rendement est faible : a.b / (a+1).(b+1).
+Ø   Le délai de codage et décodage important : il faut recevoir tout le bloc
+                                                                               14
+          Parité longitudinale et transversale
+Ø  Capacité de détection et d’auto-correction :
+    è Principe : Une erreur simple modifie simultanément la parité d’un ligne et
+
+       d’une colonne.
+    è Correction : inverser le bit situé à l’intersection de la ligne et de la colonne
+
+       ayant une parité incorrecte.
+Exemple :
+10100011
+01101010
+10001010
+01001011
+Attention : une erreur triple peut faire croire à une erreur simple et sa correction
+   sera inadaptée !
+Exemple :
+10100011
+01101010
+10001010
+01001011                                                                          15
+                                 Correction
+Ø   Correction par proximité : le procédé de correction transforme un mot reçu et
+    détecté comme erroné dans le mot de code le plus proche au sens de la distance
+    de Hamming.
+     è   Il peut exister plusieurs mots équidistants. On choisit un représentant
+     è   procédé de correction lourd
+Exemple :
+Le code à répétition C3(1, 4), distance de Hamming de C3 = 4.
+
+
+
+
+                                                                                   16
+                          Codes de Hamming
+Famille de codes linéaires auto-correcteurs faciles à corriger.
+Principe de construction d’un code de Hamming dense C(2m-m-1, 2m-1) :
+     è   Chaque colonne de sa matrice de contrôle H(m, 2m-1) est non-nulle et
+         différente.
+     è   Propriétés :
+           ü   leur distance minimale est égale à 3 (au moins)
+           ü   correction des erreurs simples et détection des erreurs doubles, au
+               moins.
+Auto-correction :
+     è   le syndrome du mot reçu est identique à la colonne de la matrice de contrôle
+         correspondant au bit à corriger.
+     è   si l’on trie les colonnes de H suivant leur poids binaire croissant et que les
+         poids de ses colonnes couvrent l’intervalle [1, 2m-1] alors la valeur binaire
+         du syndrome est égale au numéro de bit erroné.
+Un code de Hamming est compact si les 2n-k syndromes différents sont utilisés pour
+  identifier les 2n-k-1 erreurs simples (+ syndrome nul !).
+                                                                                    17
+    Construction de code de détection d'erreurs
+                     simples
+Ø n = m + r, n mots de code ayant m bits de données et r bits de
+  contrôle, le nombre total de mots n bits est 2n
+Ø La relation suivante doit être vérifiée : (n + 1) 2m £ 2n => (m + r +
+  1) £ 2r, ainsi connaissant m, il est possible de déterminer le
+  nombre minimal de bits de contrôle
+Ø Exemples de détection et correction des erreurs simple
+             Bits de contrôle
+Caractères                       Code ASCII
+H                               1001000        00110010000
+a                               1100001        10111001001
+m                               1101101        11101010101
+m                               1101101        11101010101
+i                               1101001        01101011001
+n                               1101110        01 1 0 1 0 1 0 1 1 0
+g                               1100111        11111001111
+                                                                      18
+Ø   M bits de données
+Ø   R bits de contrôle
+Ø   Bits de données : code ascii : 7 bits
+Ø   Bits de contrôle : 4 bits : 2^0, 2^1, 2^2, 2^3
+Ø   3= 2^0+2^1
+Ø   5=2^0+2^2
+Ø   6=2^1+2^2
+Ø   7=2^0+2^1+2^2
+Ø   9=2^0+2^3
+Ø   10=2^1+2^3
+Ø   11=2^0+2^1+2^3
+
+
+                                                     19
+               Calcul des bits de contrôle
+Ø   Bit 2^0 = (3+5+7+9+11) : += ou exclusif
+Ø Bit 2^1 = (3+6+7+10+11)
+Ø Bit 2^2 = (5+6+7)
+Ø   Bit 2^3 = (9+10+11)
+Ø Exemple :
+Ø H=1001000
+Ø   Bit 3=1, Bit5=0, Bit6=0, Bit7=1, Bit9=0, Bit=10=0, Bit11=0
+Ø Bits de parité= Bit1, Bit2, Bit4, Bit8
+Ø Bit1=(3+5+7+9+11) =1+0+1+0+0=0
+Ø   Bit2=(3+5+6+7+10+11)=1
+Ø Bit4=(5+6+7)=0+0+1=1
+Ø Bit8= (9+10+11)=0+0+0=0
+                                                                 20
+                      Détection d'erreurs
+Ø   On reçoit : 00110010010
+Ø On recalcule les bits de contrôle :
+Ø Bit2^0=0
+Ø   Bit2^1=1
+Ø Bit2^2=1
+Ø Bit2^3=1
+Ø   L'erreur =Bit2^1+Bit2^3 =>Erreur=2^1+2^3=10
+Ø   Le bit10 est erroné, on peut le corriger.
+
+
+
+
+                                                  21
+                       Les codes polynomiaux
+Notation : tout vecteur peut être présenté sous une forme polynomiale :
+     è   U = <u0,u1,u2,...,un> <==> U(x) = u0+u1.x+u2.x2+...+un.xn
+Attention : les opérations sont binaires : 1.x + 1.x = 0.x !
+     è   Somme polynomiale :
+           ü   somme deux à deux de chaque coefficient (somme vectorielle)
+           ü   exemple : <x3> + <x4+x2+1> = <x4+x3+x2+1>
+     è   Produit polynomiale :
+           ü   produit vectoriel
+           ü   exemple : <x3+1> . <x+1> = <x4+x3+x+1>
+     è   Division polynomiale
+           ü   idem
+           ü   Exemple : <x4+x3+x2+x+1> / <x+1> = <x3+ x2+1>
+Ø   Définition : Un code polynomial est un code linéaire systématique dont chacun
+    des mots du code est un multiple du polynôme générateur (noté g(x)).
+                                                                              23
+                    Les codes polynomiaux
+Û les lignes de la matrice génératrice sont engendrées par le polynôme générateur
+Le degré du polynôme définit la longueur du champ de contrôle d’erreur.
+Exemple :
+     è soit le polynôme générateur : g(x) = x+1
+
+                                                                      3
+     è on s’intéresse à un code C donc les calculs se feront modulo x +1
+                                   5
+     è Une ligne : g(x). 1 = x+1
+
+                                2            3       3   2             3       2
+     è Une autre ligne : g(x).(x +1) mod (x +1) = (x +x +x+1) mod (x +1) = x +x
+
+
+Exemples de codes polynomiaux :
+    è L’avis V41 du CCITT conseille l’utilisation de codes polynomiaux (de
+
+       longueurs n = 260, 500, 980 ou 3860 bits) avec le polynôme générateur :
+                    16
+         ü g(x) = x    + x12 + x5 + 1.
+    è Le polynôme CRC-16 est utilisé par le protocole HDLC :
+
+                    16
+         ü g(x) = x    + x15 + x2+ 1.
+    è Le polynôme suivant est utilisé par Ethernet :
+
+                    32   26   23  22   16 12 11  10  8   7  5  4  2
+         ü g(x) = x +x +x +x +x +x +x +x +x +x +x +x +x +1.
+
+
+
+
+                                                                               24
+                    Cyclic Redundancy Code
+Ø   Implémentation :
+     è L'émetteur et le récepteur se mettent d'accord sur le choix d'un polynôme
+
+       générateur G(x)
+     è L'émetteur colle les bits de contrôle (r) au bit du polynôme M(x) (m) de
+
+       manière à ce qu'elle soit divisible par G(x)
+     è Émission de la trame m bits + r bits de contrôle
+
+
+     è À la réception de la trame, le récepteur la divise par G(x) => reste non nul,
+
+       une erreur de transmission a eu lieu
+Ø   Application
+     è Soit r le degré de G(x), ajouter r zéros après le bit de poids faible du bloc. Il
+
+       contient ainsi m+r bits correspondant au polynôme xrM(x)
+                                                       r
+     è Effectuer la division modulo 2 du polynôme x M(x) par G(x)
+
+
+     è Soustraire   modulo 2 le reste de la division de la chaîne de bits
+       correspondant au polynôme M(x). Le résultat de cette opération est la trame
+       transmise au destinataire
+Ø   Exemples :
+     è   CRC-12 = x12 + x11 + x3 + x2 + x1 + 1
+
+                                                                                    25
+    Mise en pratique de la division polynomiale
+èSoit g(x), polynôme générateur de l'avis V41 du CCITT
+                                g(x) = x16 + x12 + x5 + 1
+èOn construit le circuit correspondant à g(x) :
+
+
+
+
+                             Figure : Circuit de calcul CRC
+èA l'aide du circuit, on calcule les restes successifs.
+
+
+
+
+                                                              26
+                     Principe du codage
+Le mot de code m(x) d’un code polynomial (k, n) de polynôme
+  générateur g(x) associé au mot initial i(x) est défini par :
+    è m(x) = i(x). x
+                       n-k + r(x), où r(x) est le reste de la division de
+
+      i(x).xn-k par le polynôme générateur g(x) (noté : r(x) = (i(x).xn-
+      k
+        ) mod g(x) ).
+Remarques :
+(i) Les r = n-k bits de r(x) (de degré =< n-k-1) forment les bits du
+    champ de contrôle.
+(ii) Les bits de poids fort (de degré > n-k-1) forment le mot initial (-->
+    code systématique)
+(iii) L’opération de codage effectuée à l’émission est ramenée à une
+    division polynomiale, qui peut être réalisée simplement
+    (électroniquement).
+
+                                                                       28
+                    Principe du décodage
+A la réception, chaque mot reçu m’(x) est divisé par le polynôme
+  générateur g(x).
+     è   Un reste non-nul indique qu’il y a eu erreur lors de la
+         transmission.
+     è   Syndrome de m’(x) : m’(x) mod g(x) != 0 ==> Erreur !
+Attention : la réciproque est fausse ! Si le reste est nul cela ne veut pas
+  dire qu’il n’y a pas eu d’erreurs --> subsistance d’erreurs dites
+  résiduelles.
+
+
+
+
+                                                                        29
+                       Les codes cycliques
+Définitions
+Ø   Un code cyclique (k, n) est un code linéaire (k, n) tel que toute
+    permutation circulaire d’un mot du code est encore un mot du code.
+Exemple :
+     è   Un code cyclique (1, 2) possède les mots de code suivants : {01, 10}
+         ou {00, 11}, mais pas {01,11}.
+     è   Un code cyclique (1, 3) possède les mots de code suivants : {000,
+         111}.
+Ø   On appelle période du polynôme H(x) le plus petit entier u tel que H(x)
+    divise xu+1.
+Ø   Un polynôme est irréductible s’il ne possède aucun diviseur de degré
+    supérieur à zéro.
+Ø   Si la période d’un polynôme irréductible est égale à n-k alors le
+    polynôme est dit primitif.
+
+                                                                          30
+                  Propriétés auto-correction
+Un code cyclique (k, n) est un code polynomial dont le polynôme générateur divise
+  xn + 1.
+Les dispositifs de codage et de décodage sont identiques à ceux des codes
+   polynomiaux
+Les codes cycliques sont principalement utilisés pour leur capacité de correction.
+
+
+Codes correcteurs performants
+Ø   Les codes BCH (Bose-Chaudhuri-Hocquenghem) sont ceux qui ont la plus
+    grande capacité de correction d’erreurs indépendantes pour une redondance et
+    une longueur données. Leur rendement n’est pas très élevé. Ce sont une
+    extension des codes cycliques, ils sont non pas construit sur un alphabet binaire
+    mais un alphabet composé d’un grand ensemble de symboles.
+Ø   Les codes RS (Reed-Solomon) sont des codes correcteurs très puissants. Ils
+    peuvent être présentés comme des codes BCH dans lequel chaque bit des mots
+    du code est remplacé par un entier défini modulo 2v (avec n=2v-1). La distance
+    d’un code RS(m, n) est égale à n-m+1.
+
+                                                                                  31
+         Techniques de contrôle d'erreur par
+                  retransmission
+Techniques de détection des erreurs
+L’écho permet de s’assurer que le récepteur a reçu correctement les
+   informations émises.
+Exemple : technique utilisée sur les liaisons (asynchrones) entre les
+  ordinateurs et les périphériques par caractères !
+Actuellement, peu utilisé car très mauvais rendement et délai important.
+
+
+Technique d’auto-correction par répétition
+Les informations à transmettre sont répétés plusieurs fois. Au moins un des
+  exemplaires (redondants) sera correctement reçu.
+Très mauvais rendement.
+
+
+
+
+                                                                           32
+   Technique de correction par retransmission
+Principe de fonctionnement
+     è   L’émetteur conserve une copie des données qu’il envoie.
+     è   Le récepteur détecte les erreurs grâce à la présence d’un champ de contrôle
+         d’erreur (code polynomial) dans les paquets de données.
+     è   Le récepteur informe l’émetteur de la bonne (resp. mauvaise) réception en
+         lui retournant un paquet spécifique :
+           ü   acquittement positif (resp. négatif) souvent appelé ACK (resp. NACK)
+     è   Dans le cas d’un acquittement négatif, l’émetteur doit ré-émettre le paquet
+         erroné.
+     è   Sinon il peut émettre le prochain paquet.
+                            --> Protocole “Send and wait”
+Un temporisateur bornant la durée d’attente des acquittements est nécessaire pour
+  assurer la correction du mécanisme lors des pertes de paquets de données.
+L’identification des paquets (de données et d’acquittement) est nécessaire pour
+   assurer la correction du mécanisme lors des pertes d’acquittement : au moins
+   numérotation modulo 2.
+                                                                                 33
+                            --> Protocole “du bit alterné”
+                        Exemple de fonctionnement
+      Ø   Fonctionne à l’alternat : Emetteur --> Récepteur
+     Emetteur       <données, 0>      Récepteur        Emetteur     <données, 0>        Récepteur
+
+                    <ack, 1>                                        <ack, 1>
+
+                     <données, 1>        !        Temporisateur      <données, 1>         !
+                    <(n)ack, 1>       Erreur!                       <(n)ack, 1>          perte!
+
+Retransmission       <données, 1>                 Retransmission     <données, 1>
+
+
+                      <ack, 2>                                        <ack, 2>
+                                       Temps                                            Temps
+
+
+      Communication bidirectionnelle : x 2 !
+      Son rendement très faible :
+          è   si le temps de transmission Tt est faible vis-à-vis du temps de propagation Tp.
+          è   car la liaison est inutilisée lorsque l’émetteur attend l’acquittement.
+          è   R = Tt/ (2Tp + Tt)
+          --> Optimisation : mécanisme de la fenêtre coulissante (“sliding window”) ! 34
+    Protocole de liaison simple pour un canal
+                      bruité
+Principe :
+Ø Emetteur émet une trame
+Ø Après expiration du temporisateur, l'émetteur retransmet la même
+  trame s'il n'a pas reçu d'acquittement
+Ø   Récepteur émet une trame d'acquittement si les données ont été
+    correctement reçues
+Un scénario de ce protocole :
+     1) A envoie une trame à B
+     2) B reçoit la trame de A et envoie l'acquittement à A
+     3) Perte de l'acquittement
+     4) Le temporisateur de A expire, A renvoie la trame à B qui arrive
+        correctement
+
+
+                                                                    35
+                                Conclusion
+Mécanismes de base de protection contre les erreurs :
+     è   détection,
+     è   Auto-correction,
+     è   retransmission
+Amélioration de la fiabilité de la communication, mais (bien qu’avec une
+  faible probabilité) :
+     è   certaines configurations d’erreur ne sont pas détectées !
+     è   certaines configurations d’erreur ne peuvent pas être corrigées !
+     è   certaines configurations d’erreur sont mal corrigées !!!
+Ces mécanismes sont présents au sein de nombreuses couches (protocoles),
+  parmi lesquelles on peut citer :
+     è   Liaison de données (ex. Ethernet, Token Ring, FDDI, HDLC, etc)
+     è   Réseau (ex. IP, etc)
+     è   Transport (ex. TP4, TCP, UDP, etc)
+                                                                             36
+

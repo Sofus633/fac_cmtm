@@ -1,0 +1,205 @@
+Université Paris-Est Créteil                                                    L2 Informatique
+UFR de Sciences et Technologie                                                        2026–2027
+Analyse et Probabilités pour l’Informatique                                          Semestre 3
+J. Corujo / O. Bouet-Willaumez / I. Sossou
+
+                     Fiche no 2 : Variables Aléatoires Discrètes
+
+
+Exercice 1. Soit X une variable aléatoire à valeurs dans {−2, − 1,0,1,2}, telle que on note
+pi = PX (i) = P(X = i), pour tout i ∈ {−2, − 1,0,1,2}.
+    1. Que doivent vérifier p−2 , p−1 , p0 , p1 et p2 ?
+    2. On suppose pour la suite que p−2 = p−1 = p0 = p1 = p2 . Calculer l’espérance et la
+       variance de X.
+    3. Soit Y = X 2 . Y est-elle une variable aléatoire discrète ? Si oui, donner sa loi et calculer
+       son espérance.
+    4. Tracer FX et FY .
+
+
+Exercice 2. Démontrer par récurrence que pour tout n ∈ N \ {0} on a
+                          n                   n
+                          X      n(n + 1)    X        n(n + 1)(2n + 1)
+                              k=          et     k2 =
+                          k=1
+                                    2        k=1
+                                                             6
+
+
+
+Exercice 3. Soit X ∼ Unif({1, . . . ,n}), c’est-à-dire,
+                                                                         1
+                                   ∀ k = 1, . . . ,n,       P(X = k) =     .
+                                                                         n
+Calculer E(X) et Var(X).
+
+
+Exercice 4. Une urne contient n boules numérotées de 1 à n (n ≥ 2). On en tire deux au
+hasard et sans remise. Soit X la variable aléatoire égale au plus grand numéro tiré.
+  (a) Calculer la probabilité P(X ≤ k).
+  (b) En déduire la loi de la variable aléatoire X.
+   (c) Calculer l’espérance de la v.a. X.
+
+
+Exercice 5. Trois urnes U1 , U2 , U3 contiennent chacune 10 boules indiscernables numérotées
+de 1 à 10. On tire une boule dans chacune des urnes et on suppose les tirages indépendants.
+Soit X le nombre de 4 obtenus lors de cette épreuve de 3 tirages.
+    1. Exprimer les événements élémentaires de X en fonction des événements Ai : « Le tirage
+       dans l’urne Ui donne un 4 » (i = 1,2,3).
+    2. Donner la loi de X, son diagramme en bâtons et sa fonction de répartition FX .
+
+                                                        1
+    3. Calculer l’espérance et la variance de X (sous forme fractionnelle).
+    4. Retrouvez P(X ≤ 2), P(X = 2) puis P(1 < X ≤ 2) à l’aide de FX .
+
+
+Exercice 6. Dans un atelier textile, la température exprimée en Farenheit ne s’écarte jamais
+de plus de 2 degrés de 62 degrés. Plus précisément, la température est une variable aléatoire F
+prenant les valeurs 60, 61, 62, 63, 64 avec comme probabilités
+
+                  P(F = 60) = 0,05;     P(F = 61) = 0,25;     P(F = 62) = 0,4;
+
+                            P(F = 63) = 0,25;       P(F = 64) = 0,05.
+    1. Représenter graphiquement la loi de F (diagramme en bâtons et fonction de répartition).
+    2. Calculer l’espérance et la variance de F .
+    3. On a décidé de lire la température C en degrés Celcius, dont l’échelle satisfait C =
+       5
+         (F − 32). Donner la loi de C, son espérance et sa variance.
+       9
+
+
+Exercice 7. Une urne contient six boules dont quatre blanches et deux noires. On tire une
+boule de l’urne avec remise. On effectue ensuite des tirages sans remise jusqu’à l’obtention d’une
+boule de couleur identique à celle tirée initialement.
+Déterminer la loi du nombre X de tirages sans remise et son espérance.
+
+
+Exercice 8. Un candidat répond successivement au hasard à cinq questions à trois choix avec
+une unique bonne réponse. Toute réponse fausse est éliminatoire et le candidat ne peut pas se
+retirer volontairement.
+    1. Déterminer la loi du nombre X de réponses correctes fournies.
+    2. Si le candidat fournit au moins une bonne réponse, il reçoit à la fin de l’épreuve un score
+       égal à Y = 90 × 2X−1 . Donner la loi de Y et calculer son espérance.
+
+
+Exercice 9. Une loterie comporte 20 billets dont 2 gagnants : un à 100 euros et un autre à 60
+euros. On achète trois billets.
+    1. Calculer les probabilités des événements :
+        A : « Obtenir les deux billets gagnants »,
+        B : « Obtenir le billet gagnant à 100 euros uniquement »,
+        C : « Obtenir le billet gagnant à 60 euros uniquement »,
+        D : « N’obtenir aucun billet gagnant ».
+    2. Déterminer la loi de probabilité de la variable aléatoire X qui, à tout tirage de trois
+       billets, associe la somme gagnée et calculer son espérance et sa variance.
+
+
+
+
+                                                2
+Exercice 10.        1. À l’aide de la fonction réelle
+                                                           n  
+                                                           X  n
+                                             f : x 7→                xk ,
+                                                           k=0
+                                                                 k
+
+       et ces dérivées, déterminer les valeurs de
+                               n                          n  
+                              X     n                      X   n
+                                       kxk−1 et                  k(k − 1)xk−2 .
+                              k=1
+                                    k                      k=1
+                                                               k
+
+    2. Justifier les identités :
+                                                                                                 
+                               n−1 ′        p                                                  p
+                                                     et E X(1 − X) = p2 (1 − p)n−2 f ′′
+                                                                  
+             E(X) = p(1 − p)       f                                                                    .
+                                           1−p                                                1−p
+
+    3. Puis, utiliser ces résultats pour montrer que si X ∼ Bin(n, p), alors son espérance et sa
+       variance sont données par
+
+                                       E[X] = np et Var(X) = np(1 − p).
+
+
+Exercice 11. Un lot contient 3% de pièces défectueuses. On prélève au hasard un échantillon
+de 10 pièces. Les pièces étant très nombreuses, on admet que le tirage peut être considéré comme
+fait au hasard et avec remise. Soit X la variable aléatoire « nombre de pièces défectueuses dans
+l’échantillon ».
+    1. Quelle est la loi de X ? Que valent E[X] et Var[X] ?
+    2. Calculer P(X = 0) et P(X ≥ 1).
+
+
+Exercice 12. Soit X une v.a. telle que
+                                                                        1
+                               ∀k ∈ N \ {0}, P(X = k) =                       .
+                                                                     k(k + 1)
+    1. Montrer que la loi de X est bien définie.
+    2. L’espérance de la v.a. X est-elle finie ?
+
+
+Exercice 13. Dans l’algorithme qui suit la fonction ALEA renvoie un nombre aléatoire compris
+entre 0 et 1 et uniformément distribué sur [0,1]. De plus, les résultats des appels successifs
+d’ALEA sont indépendants. Soit p ∈ ]0,1[. On considère l’algorithme suivant :
+  X = 1
+   Tant que (ALEA > p)
+   Faire
+   X = X + 1
+  Fin de Faire
+
+
+Soit X le résultat obtenu en fin d’algorithme.
+
+                                                       3
+    1. Trouver la loi de la variable aléatoire X.
+    2. De quelle loi connue s’agit-il ?
+    3. Calculer l’espérance et la variance de X.
+
+
+Exercice 14. Pour des raisons de rentabilité, le vol Océanic 815 reliant Sydney à Los Angeles
+a été sur-réservé. Il y a 98 places dans l’avion et 100 billets ont été vendus. Sachant que
+la probabilité qu’un passager se désiste est de 10%, quelle est la probabilité qu’au moins un
+passager reste bloqué à Sydney ?
+
+
+Exercice 15. Une région comporte 10 hôpitaux. Chaque hôpital peut réaliser 10 interventions
+chirurgicales d’urgence par jour, et on admet que le nombre de personnes se présentant à un
+hôpital pour une intervention chirugicale un certain jour suit une loi de Poisson de paramètre
+8, et que ce nombre est indépendant d’un hôpital à l’autre. On regarde un hôpital.
+    1. Quelle est la probabilité qu’un jour donné celui-ci soit saturé ?
+    2. Quelle est la probabilité qu’au moins un des 10 hôpitaux soit saturé un jour donné ?
+    3. On suppose que quand un hôpital est saturé, il peut opérer un transfert de malades vers
+       un autre hôpital. Quelle est la probabilité que le système hospitalier de la région soit
+       saturé ?
+
+
+Exercice 16. Cent personnes doivent subir un examen sanguin pour la recherche d’une infec-
+tion. Soit p la proportion de personnes la présentant. Pour ce faire, on répartit les gens en dix
+groupes de dix personnes. On effectue un prélèvement à chacun, mais dans un premier temps
+on effectue qu’une seule analyse par groupe sur le mélange des prélèvements. Si le résultat pour
+un groupe est négatif, on n’aura eu besoin que d’une seule analyse pour conclure. Si le résultat
+est positif, on réalise dix analyses individuelles, une par membre du groupe.
+    1. Si p = 0,1, déterminer le nombre moyen d’analyses nécessaires.
+    2. Pour quelles valeurs de p cette manière de procéder est-elle meilleure que celle qui consiste
+       à faire systématiquement une analyse par personnes ?
+
+
+Exercice 17. Un garagiste doit se procurer à l’avance les voitures d’un certain modèle qu’il
+compte vendre dans l’année à venir. Il en commande une quantité N . Toute voiture vendue
+lui rapporte un bénéfice unitaire a et toute voiture invendue entraîne une perte unitaire b. Le
+gain G du garagiste est évidemment son bénéfice diminué éventuellement de sa perte. Soit X
+la variable aléatoire représentant le nombre de voiture que le garagiste va vendre dans l’année
+à venir. On suppose que les valeurs prises par X ont toute la même probabilité.
+    1. Donner la loi de X, son espérance et sa variance.
+    2. Trouver une relation entre X et G. En déduire la loi de G, son espérance, puis déterminer
+       la commande optimale.
+
+
+                                                                                          1
+Exercice 18. Soit X une v.a. qui suit une loi de Poisson de paramètre λ > 0. Calculer E( 1+X ).
+
+
+                                                 4
+

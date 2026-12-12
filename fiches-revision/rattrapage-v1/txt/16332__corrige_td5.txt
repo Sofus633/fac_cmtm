@@ -1,0 +1,65 @@
+                            Corrigé TD5 - Routage IP
+
+
+                                          17 novembre 2026
+
+
+Les routeurs sont A, B, C, D, E. On applique l’algorithme distance-vecteur présenté en cours : pour
+calculer la distance estimée par x de entre xety on initialise avec les distances (coûts, notés c(x, y))
+des liens directs (et ∞ s’il n’y a pas de lien direct), et à chaque itération, remplace dx (y) par
+minw c(x, w) + dw (y). Il faut aussi garder en mémoire quel est le next hop pour atteindre cette
+distance. On s’arrête lorsqu’on atteint un point fixe (si une étape de l’algorithme ne change pas le
+tableau).
+Les étapes successives sont :
+
+                                dX (Y )     A     B     C     D      E
+                                   A        0   7,B    1,C    ∞    8,E
+                                   B      7,A     0    2,C   2,D    ∞
+                                   C      1,A   2,B      0    ∞    6,E
+                                   D       ∞    2,B     ∞      0   1,E
+                                   E      8,A    ∞     6,C   1,D     0
+
+
+                                dX (Y )     A     B     C     D      E
+                                   A        0   3,C    1,C   9,B   7,C
+                                   B      3,C     0    2,C   2,D   3,D
+                                   C      1,A   2,B      0   4,B   6,E
+                                   D      9,B   2,B    4,B     0   1,E
+                                   E      7,C   3,D    6,C   1,D     0
+
+
+                                dX (Y )     A     B     C     D      E
+                                   A        0   3,C    1,C   5,C   7,C
+                                   B      3,C     0    2,C   2,D   3,D
+                                   C      1,A   2,B      0   4,B   5,B
+                                   D      5,B   2,B    4,B     0   1,E
+                                   E      7,C   3,D    5,D   1,D     0
+
+
+                                dX (Y )     A     B     C     D      E
+                                   A        0   3,C    1,C   5,C   6,C
+                                   B      3,C     0    2,C   2,D   3,D
+                                   C      1,A   2,B      0   4,B   5,B
+                                   D      5,B   2,B    4,B     0   1,E
+                                   E      6,D   3,D    5,D   1,D     0
+
+Une nouvelle itération ne change rien (essayez !), donc on est arrivé au point fixe et on a les bonnes
+distances.
+
+                                                   1
+Avec ce tableau, on peut construire les tables de routage de A et B. Notamment pour A, on peut
+constater que tous les destinataires qui ne sont pas sur son réseau local (donc qui doivent être envoyés
+par un des autres routeurs) ont C en next hop, et on peut en tirer parti :
+
+                   machine        sous réseau          interface   routeur (next hop)
+                     A          165.108.0.0/15             4              local
+                     A                 *                   2                C
+                     B          165.108.0.0/15             3                C
+                     B         218.190.126.95/24           3                C
+                     B                 *                   2                D
+
+
+
+
+                                                   2
+

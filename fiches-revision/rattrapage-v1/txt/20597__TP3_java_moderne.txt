@@ -1,0 +1,442 @@
+                           Programmation JAVA : 3 – L2                  JAVA3 – 2026-2027
+
+
+        TP 3 – Java moderne : comportements et commandes
+              Année universitaire 2026–2027 – Java 25+ – Durée : 3 heures
+
+
+Objectifs
+    — Représenter des données avec des records et des listes non modifiables.
+    — Transmettre un comportement : classe nommée, classe anonyme et lambda.
+    — Définir une famille de résultats avec une interface scellée.
+    — Traiter ces résultats avec un switch exhaustif et des motifs de record.
+
+
+Mise en route
+Créez un dossier TP3-Commandes et ouvrez-le dans VS Code. Placez tous les fichiers .java
+directement dans ce dossier, sans déclaration de package. Chaque type public sera défini
+dans un fichier portant son nom. Les programmes de vérification utilisent un fichier source
+compact Main.java, avec void main() et IO.println.
+Vous allez construire un petit outil de consultation de commandes. Les données sont
+créées directement en Java : aucun fichier JSON ni bibliothèque externe n’est nécessaire.
+Les calculs et les recherches seront écrits avec des boucles. La gestion des exceptions et
+les streams seront étudiés dans une autre séance.
+Hypothèses pour ce TP. Les produits, les clients et les noms recherchés sont non
+nuls. Les noms sont non vides, les prix sont finis et positifs ou nuls, et les quantités sont
+strictement positives. Les listes ne contiennent pas d’élément nul. Vous pouvez supposer
+ces conditions respectées : on ne vous demande pas de programmer leur validation.
+Organisation. Avancez dans l’ordre et exécutez chaque programme de vérification avant
+de poursuivre. Remplacez progressivement le contenu de Main.java. Les exemples de
+résultat sont des vérifications manuelles.
+
+
+1     Représenter les commandes avec des records
+But : conserver le modèle de commandes tout en réduisant le code répétitif.
+    1. Dans Produit.java, déclarez le record public Produit, avec les composants String
+       nom et double prix.
+    2. Dans LigneCommande.java, déclarez le record public LigneCommande, avec Produit
+       produit et int quantite. Ajoutez la méthode public double montant(), qui
+       retourne le prix du produit multiplié par la quantité.
+    3. Dans Commande.java, déclarez le record public Commande, avec String client et
+       une liste de lignes. Ajoutez l’import de java.util.List.
+                                                                                                
+1 public record Commande(String client, List<LigneCommande> lignes) {
+2     public Commande {
+3         lignes = List.copyOf(lignes);
+4     }
+5
+6       public double total() {
+
+
+                                             1
+                              Programmation JAVA : 3 – L2              JAVA3 – 2026-2027
+
+
+7            // TODO : additionner les montants avec une boucle for.
+8        }
+9    }
+
+
+Le constructeur compact ci-dessus est fourni. Il conserve une liste non modifiable dont
+le contenu ne dépend plus des ajouts ou suppressions dans la liste reçue. La copie est
+superficielle ; ici, les lignes et les produits sont eux-mêmes des valeurs immuables.
+     4. Complétez total() avec une boucle for sur les lignes, en appelant montant(). Pour
+        une commande sans ligne, le résultat doit être 0.0.
+     5. Exécutez ce programme dans Main.java :
+                                                                                            
+1    import java.util.List;
+2
+3 void main() {
+4     Produit clavier = new Produit("Clavier", 50.0);
+5     Produit souris = new Produit("Souris", 30.0);
+6     LigneCommande ligne = new LigneCommande(clavier, 2);
+7     Commande commande = new Commande("Alice", List.of(
+8         ligne, new LigneCommande(souris, 1)));
+9
+10       IO.println("Client : " + commande.client());
+11       IO.println("Montant de la ligne : " + ligne.montant());
+12       IO.println("Total : " + commande.total());
+13       IO.println(clavier.equals(new Produit("Clavier", 50.0)));
+14   }
+
+
+Résultat attendu :
+                                                                                            
+     Client : Alice
+     Montant de la ligne : 100.0
+     Total : 130.0
+     true
+
+
+     6. Expliquez pourquoi equals retourne true. Obtiendrait-on le même résultat en com-
+        parant ces deux objets avec == ?
+     7. Vérifiez la protection de la liste : construisez une commande à partir d’un
+        ArrayList<LigneCommande>, ajoutez ensuite une ligne à cette liste d’origine, puis
+        affichez le nombre de lignes de la commande. Il doit rester inchangé. Ajoutez
+        l’import nécessaire.
+
+
+2        Transmettre une action sur les commandes
+But : distinguer le parcours d’une collection de l’action choisie sur chaque élément.
+
+
+2.1      Le contrat et le parcours
+Créez l’interface publique suivante dans ActionCommande.java :
+
+
+
+
+                                             2
+                              Programmation JAVA : 3 – L2          JAVA3 – 2026-2027
+
+                                                                                         
+1 @FunctionalInterface
+2 public interface ActionCommande {
+3     void executer(Commande commande);
+4 }
+
+
+
+Dans Traitements.java, créez une classe publique contenant la méthode statique sui-
+vante :
+                                                                                         
+1 public static void pourChaque(List<Commande> commandes,
+2                              ActionCommande action) {
+3     // TODO : parcourir les commandes avec une boucle for.
+4     // Appeler action.executer(...) pour chacune.
+5 }
+
+
+
+La méthode applique l’action à toutes les commandes, dans l’ordre de la liste. Elle ne
+réalise elle-même aucun affichage. Importez java.util.List dans ce fichier.
+
+
+2.2      Une classe nommée
+Créez AffichageCommande.java. Cette classe publique implémente ActionCommande. Sa
+méthode executer affiche le nom du client et le total, sur le modèle Alice : 130.0.
+Utilisez les données ci-dessous dans Main.java. Elles serviront également aux parties
+suivantes.
+                                                                                         
+1    import java.util.List;
+2
+3 void main() {
+4     Produit clavier = new Produit("Clavier", 50.0);
+5     Produit souris = new Produit("Souris", 30.0);
+6     Produit ecran = new Produit("Ecran", 200.0);
+7
+8        Commande alice = new Commande("Alice", List.of(
+9            new LigneCommande(clavier, 2),
+10           new LigneCommande(souris, 1)));
+11       Commande bob = new Commande("Bob", List.of(
+12           new LigneCommande(ecran, 1)));
+13       Commande anna = new Commande("Anna", List.of(
+14           new LigneCommande(souris, 2)));
+15       List<Commande> commandes = List.of(alice, bob, anna);
+16
+17       ActionCommande afficher = new AffichageCommande();
+18       Traitements.pourChaque(commandes, afficher);
+19   }
+
+
+Résultat attendu :
+                                                                                         
+     Alice : 130.0
+     Bob : 200.0
+     Anna : 60.0
+
+
+
+
+                                            3
+                            Programmation JAVA : 3 – L2                JAVA3 – 2026-2027
+
+
+2.3     Une classe anonyme, puis une lambda
+    1. Sans modifier pourChaque, remplacez la création de AffichageCommande par une
+       classe anonyme qui réalise exactement le même affichage :
+                                                                                              
+1 ActionCommande afficher = new ActionCommande() {
+2     @Override
+3     public void executer(Commande commande) {
+4         // TODO : même affichage que précédemment.
+5     }
+6 };
+
+
+
+
+    2. Remplacez ensuite cette classe anonyme par une lambda. Vérifiez que les trois ver-
+       sions produisent le même résultat.
+    3. Passez directement une lambda en second argument de pourChaque, sans variable
+       intermédiaire. Cette fois, affichez le client et le nombre de lignes de sa commande.
+    4. Quelle signature permet au compilateur de déduire le type du paramètre de votre
+       lambda ? À quel moment son corps est-il exécuté ?
+
+Résultat attendu pour le nombre de lignes :
+                                                                                              
+    Alice : 2 lignes
+    Bob : 1 lignes
+    Anna : 1 lignes
+
+On conserve volontairement le mot « lignes » dans tous les cas pour cet affichage.
+
+
+3     Transmettre un critère de sélection
+But : réutiliser le même parcours en changeant la règle qui sélectionne les commandes.
+
+
+3.1     Un second contrat
+Créez CritereCommande.java :
+                                                                                              
+1 @FunctionalInterface
+2 public interface CritereCommande {
+3     boolean tester(Commande commande);
+4 }
+
+
+
+
+Ajoutez à Traitements la méthode suivante. Le résultat est une nouvelle liste, contenant
+dans le même ordre les commandes pour lesquelles le critère retourne true. La liste reçue
+n’est pas modifiée.
+                                                                                              
+1 public static List<Commande> selectionner(List<Commande> commandes,
+2                                           CritereCommande critere) {
+3     List<Commande> resultat = new ArrayList<>();
+4     // TODO : parcourir, tester et ajouter les commandes retenues.
+5     return resultat;
+6 }
+
+
+
+
+                                             4
+                            Programmation JAVA : 3 – L2                JAVA3 – 2026-2027
+
+
+Ajoutez l’import de java.util.ArrayList.
+    1. Écrivez une lambda qui sélectionne les commandes dont le total est supérieur ou égal
+       à 100.0. Affichez le résultat en réutilisant pourChaque et votre action d’affichage.
+    2. Écrivez une autre lambda qui sélectionne les commandes dont le client commence
+       par "A". Aucun changement de selectionner ne doit être nécessaire.
+    3. Sélectionnez les commandes ayant au moins deux lignes.
+    4. Vérifiez également un critère toujours faux : le résultat doit être une liste vide et
+       son parcours ne doit rien afficher.
+Résultats attendus :
+    — Total au moins égal à 100 : Alice et Bob.
+    — Client commençant par A : Alice et Anna.
+    — Au moins deux lignes : Alice seulement.
+
+
+3.2     Lire une variable du contexte
+                                                                                               
+1 double seuil = 100.0;
+2 CritereCommande assezGrande = c -> c.total() >= seuil;
+3 List<Commande> retenues = Traitements.selectionner(commandes, assezGrande);
+
+
+
+Utilisez ce critère dans votre programme. Puis essayez d’ajouter seuil = 150.0; après
+la création du critère. Observez le diagnostic du compilateur et expliquez pourquoi la
+variable capturée doit être finale ou effectivement finale. Retirez ensuite la réaffectation
+pour poursuivre avec un programme compilable.
+
+
+4     Représenter le résultat d’une recherche
+But : décrire explicitement les deux résultats possibles d’une recherche, puis les traiter
+avec des motifs. Une recherche infructueuse est ici un résultat normal.
+
+
+4.1     Une famille de résultats scellée
+Créez RechercheLigne.java et les deux records publics suivants, chacun dans son propre
+fichier.
+                                                                                               
+1 public sealed interface RechercheLigne
+2         permits LigneTrouvee, ProduitAbsent { }
+3
+4 // Dans LigneTrouvee.java :
+5 public record LigneTrouvee(LigneCommande ligne)
+6         implements RechercheLigne { }
+7
+8  // Dans ProduitAbsent.java :
+9  public record ProduitAbsent(String nom)
+10         implements RechercheLigne { }
+
+
+
+
+                                             5
+                            Programmation JAVA : 3 – L2                 JAVA3 – 2026-2027
+
+
+    1. Pourquoi les deux records peuvent-ils implémenter cette interface scellée sans ajouter
+       final dans leur déclaration ?
+    2. Ajoutez la méthode suivante au record Commande :
+                                                                                                
+1 public RechercheLigne rechercher(String nom) {
+2     // TODO : retourner la première ligne dont le produit
+3     // porte ce nom, sans tenir compte de la casse.
+4     // Si aucune ligne ne convient, retourner ProduitAbsent.
+5 }
+
+
+
+Utilisez une boucle, la méthode equalsIgnoreCase des chaînes et un retour dès qu’une
+ligne convient. Le nom fourni étant non nul, aucun traitement particulier de null n’est
+demandé. La liste peut être vide. La méthode n’affiche rien et retourne toujours un résultat
+non nul.
+
+
+4.2     Un switch exhaustif avec des motifs de type
+Dans Main.java, avant void main(), ajoutez une méthode d’instance qui construit le
+message correspondant au résultat. Complétez les deux branches, sans default.
+                                                                                                
+1 String decrire(RechercheLigne resultat) {
+2     return switch (resultat) {
+3         case LigneTrouvee t -> /* TODO : nom, quantité et montant */;
+4         case ProduitAbsent a -> /* TODO : nom recherché */;
+5     };
+6 }
+
+
+
+Le paramètre est non nul. Pour une ligne trouvée, le message doit suivre le modèle Souris
+: 1 x 30.0 = 30.0. Pour un produit absent, il doit suivre le modèle Produit absent
+: Ecran.
+Testez dans main avec la commande d’Alice :
+                                                                                                
+1 IO.println(decrire(alice.rechercher("souris")));
+2 IO.println(decrire(alice.rechercher("Ecran")));
+
+
+
+
+Résultat attendu :
+                                                                                                
+    Souris : 1 x 30.0 = 30.0
+    Produit absent : Ecran
+
+
+    1. Expliquez pourquoi ce switch couvre tous les résultats possibles sans default.
+    2. Vérifiez une recherche sur une commande sans ligne, puis une recherche sur deux
+       lignes portant le même nom de produit : seule la première doit être retournée.
+
+
+4.3     Extraire les composants avec des motifs de record
+Réécrivez les deux branches de decrire avec des motifs de record :
+
+
+
+
+                                              6
+                            Programmation JAVA : 3 – L2                 JAVA3 – 2026-2027
+
+                                                                                                
+1 case LigneTrouvee(LigneCommande ligne) -> /* TODO */;
+2 case ProduitAbsent(String nom) -> /* TODO */;
+
+
+
+Quelle différence y a-t-il entre les variables disponibles dans cette version et celles de la
+version précédente ? Vérifiez que les messages restent identiques.
+
+
+5     Assembler les traitements
+But : séparer calcul, recherche et affichage, et réutiliser les comportements déjà écrits.
+    1. Dans Main.java, ajoutez la méthode d’instance suivante :
+                                                                                                
+1 void afficherCommande(Commande commande) {
+2     IO.println(commande.client() + " : " + commande.total());
+3 }
+
+
+
+
+    2. Dans main, sélectionnez les commandes de total au moins égal à 100.0, puis affichez-
+       les en passant this::afficherCommande à pourChaque.
+    3. Pour toutes les commandes, affichez le résultat de la recherche du produit "Souris".
+       Passez à pourChaque une lambda qui utilise rechercher puis decrire. Préfixez le
+       message par le nom du client.
+    4. Vérifiez que total, rechercher et selectionner ne contiennent pas d’affichage.
+       Les messages sont construits ou affichés par les méthodes du programme principal
+       et par les actions.
+
+Résultat attendu pour la recherche :
+                                                                                                
+    Alice -> Souris : 1 x 30.0 = 30.0
+    Bob -> Produit absent : Souris
+    Anna -> Souris : 2 x 30.0 = 60.0
+
+Bilan. Identifiez, dans votre programme, le contrat d’une action, le contrat d’un critère,
+les données d’une commande et les deux cas possibles d’une recherche. Expliquez ce qui
+change lorsque vous choisissez une autre lambda, et ce qui reste commun dans les parcours.
+
+
+6     Distinguer une commande vide
+    1. Ajoutez un troisième résultat, le record public CommandeVide(String client), qui
+       implémente RechercheLigne. Complétez la clause permits.
+    2. Observez l’erreur de compilation dans decrire : quel nouveau cas doit être traité ?
+    3. Modifiez rechercher : si la commande n’a aucune ligne, retournez CommandeVide ;
+       sinon, conservez le comportement précédent.
+    4. Complétez le switch avec un motif de record et le message Commande vide : suivi
+       du client. Vérifiez ce cas avec une commande de "Chloe" dont la liste de lignes est
+       vide.
+    5. Écrivez un critère qui sélectionne les commandes contenant le produit "Souris".
+       Son corps est un switch sur le résultat de rechercher, qui retourne true seulement
+
+                                             7
+                            Programmation JAVA : 3 – L2                      JAVA3 – 2026-2027
+
+
+      dans le cas LigneTrouvee. Affichez les commandes retenues avec la référence de
+      méthode déjà utilisée.
+
+Résultats attendus : la recherche dans la commande de Chloe produit Commande vide
+: Chloe ; le dernier critère sélectionne Alice et Anna.
+
+
+Exécution et fichiers attendus
+À la fin du travail principal, le dossier contient les fichiers suivants :
+  — Modèle : Produit.java, LigneCommande.java, Commande.java.
+  — Actions : ActionCommande.java, AffichageCommande.java.
+  — Sélection et parcours : CritereCommande.java, Traitements.java.
+  — Résultats : RechercheLigne.java, LigneTrouvee.java, ProduitAbsent.java.
+  — Programme de vérification : Main.java.
+Le prolongement ajoute CommandeVide.java. Aucun fichier ne contient de déclaration de
+package.
+Depuis le terminal intégré à VS Code, placé dans le dossier du TP :
+                                                                                                 
+   javac *.java
+   java Main
+
+
+Utilisez un JDK 25 ou ultérieur. Aucun argument de prévisualisation n’est nécessaire.
+Vous pouvez aussi utiliser l’action d’exécution de VS Code si son extension Java est à
+jour et configurée avec ce JDK.
+
+
+
+
+                                               8
+

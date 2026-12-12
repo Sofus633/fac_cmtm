@@ -1,0 +1,173 @@
+<h1>Rattrapage – Programmation Java 3</h1>
+<div class="sub">L2 Informatique UPEC – S3 2026-2027 – groupe INFO 1 – Y. Oualhadj · Mis à jour le samedi 28/11/2026 · Sources : <code>eprel-cours/Programmation Java 3/</code> (dates = dates de création des PDF, ≈ dates de mise en ligne)</div>
+
+<h2>Partie 1 – Ce que j'ai raté</h2>
+<table>
+<tr><th>Date (PDF)</th><th>Fichier</th><th>Contenu</th></tr>
+<tr><td>19-20/10</td><td><code>CM5_Exceptions.pdf</code>, <code>poly_java_exceptions.pdf</code></td><td>CM5 Exceptions (base du TP4). Avant le blocus, mais à maîtriser.</td></tr>
+<tr><td>04/11</td><td><code>CM_Streams.pdf</code> (cité comme « CM7 » dans le TP5)</td><td>Streams : source → opérations intermédiaires → opération terminale ; filter/map/sorted/toList/count/anyMatch/findFirst/Optional/Collectors.</td></tr>
+<tr><td>12/11</td><td><code>TP4_Exceptions.pdf</code> + <code>correction/</code> (corrigé TP4), <code>catalogue-valide.txt</code>, <code>catalogue-erreurs.txt</code></td><td>TP4 « médiathèque robuste » : exceptions contrôlées / non contrôlées, try-with-resources, lecture de fichier.</td></tr>
+<tr><td>18/11</td><td><code>CM_Conception_Java_L2_2026-2027.pdf</code>, <code>Poly_Conception…pdf</code>, <code>Exemples_Conception…/01_naive … 05_switch_metier</code></td><td>Conception : cohésion, couplage, responsabilité unique, ouvert/fermé, MVC, <code>sealed</code> + switch exhaustif, Visiteur (double dispatch).</td></tr>
+<tr><td>18/11</td><td><code>TP5_Streams_L2.pdf</code> + <code>TP5_Streams_Squelette/</code></td><td>TP5 Streams : catalogue de livres, puis « API locale » avec <code>Critere</code>/<code>Demande</code>/<code>Reponse</code> scellés.</td></tr>
+<tr><td>20/11</td><td><code>sujet_robot.pdf</code>, <code>ressources/</code> (CONTRAT.md, RAPPORT.md, levels/*.json, verifier_exemple.py), <code>tuto/</code> (JSON-Gson, JAR)</td><td><b>Projet S3 « Robot de livraison »</b> (le Projet S3, 3 ECTS, note seuil 7, est rattaché à Java 3).</td></tr>
+</table>
+
+<div class="box warn"><b class="t">Évaluations</b>
+<ul>
+<li><b>CC</b> : 3 épreuves, les 2 meilleures notes comptent (<code>cm1_slides.pdf</code>). Les dates des épreuves n'apparaissent dans aucun fichier : <b>demande-les à Y. Oualhadj</b> et vérifie si tu en as manqué une.</li>
+<li><b>Projet Robot</b> : <b>une seule archive ZIP par groupe, à rendre au plus tard le 10/01/2027</b> (sources + niveaux JSON + <code>robot.jar</code> autonome + <code>rapport.md</code>). Le sujet du 20/11 parle de <b>groupes de 4</b>, mais <code>ressources/LISEZ_MOI.md</code> dit « groupe de trois » et « dates communiquées ultérieurement » : c'est le sujet, plus récent, qui fait foi, mais <b>fais confirmer</b>.</li>
+<li>Toutes les fonctionnalités sont obligatoires, solveur compris. Modes imposés par <code>CONTRAT.md</code> : <code>java -jar robot.jar niveau.json</code> (jeu), <code>--test</code> (actions JSON sur stdin → état JSON), <code>--solve</code> (BFS → JSON <code>statut/actions/etatsExplores</code>). JAR exécutable avec Java 21.</li>
+</ul></div>
+
+{{COMMON}}
+
+<div class="box todo"><b class="t">À faire maintenant</b>
+<ul class="cb">
+<li>Trouver ou confirmer un <b>groupe de 4</b> pour le projet (à faire en premier, cette semaine).</li>
+<li>Écrire à Y. Oualhadj : dates des 3 CC, épreuve éventuellement manquée, taille des groupes (3 ou 4).</li>
+<li>Faire le TP4 (exos 1→6) puis comparer avec <code>correction/README.md</code> et <code>TP4_Exceptions_Explications_Correction.md</code>.</li>
+<li>Faire le TP5 : exos 1 à 3 (≈ 2 h) puis exo 4 avec le squelette (≈ 1 h). Les sorties attendues sont dans l'énoncé.</li>
+<li>Lire le CM Conception, puis lancer les exemples <code>01_naive</code> → <code>05_switch_metier</code> en regardant ce qui change d'une version à l'autre.</li>
+<li>Projet : lire <code>sujet_robot.pdf</code> et <code>CONTRAT.md</code>, installer un JDK 21 ou plus (25 pour les TP), récupérer <code>gson.jar</code> (tuto <code>01_json</code>, <code>02_jar_options</code>), tester avec <code>python3 verifier_exemple.py robot.jar</code>.</li>
+<li>Planning suggéré : 30/11-06/12 modèle et jeu console · 07-13/12 chargement et validation JSON · 14-20/12 solveur BFS et rejeu · vacances : <code>--test</code>/<code>--solve</code>, JAR, <code>rapport.md</code> · rendu avant le 10/01.</li>
+</ul></div>
+
+<h2 class="part">Partie 2 – Fiche de révision</h2>
+
+<h3>1. Exceptions (CM5 + TP4)</h3>
+<div class="box def"><b class="t">Définitions</b>
+<ul>
+<li><b>Non contrôlée</b> (hérite de <code>RuntimeException</code>) : le compilateur n'oblige ni <code>catch</code> ni <code>throws</code>. Exemples : <code>IllegalArgumentException</code>, <code>IllegalStateException</code>, <code>NumberFormatException</code>, <code>UnsupportedOperationException</code>. Elle signale une erreur de programmation ou un refus métier (TP4 : <code>DocumentIndisponibleException</code>).</li>
+<li><b>Contrôlée</b> (hérite de <code>Exception</code> mais pas de <code>RuntimeException</code>) : l'appelant <b>doit</b> l'intercepter ou la déclarer avec <code>throws</code>. Exemples : <code>IOException</code>, et <code>FormatCatalogueException</code> dans le TP4.</li>
+<li><b>try-with-resources</b> : <code>try (var r = …) { … }</code> ferme la ressource automatiquement, même si une exception sort du bloc. Il <b>ne traite pas</b> l'exception à ta place.</li>
+</ul></div>
+<pre><code>class Document {
+  private final String reference, titre;  private boolean emprunte;
+  Document(String reference, String titre) {
+    if (reference == null || reference.isBlank() || titre == null || titre.isBlank())
+      throw new IllegalArgumentException("référence et titre obligatoires");
+    this.reference = reference; this.titre = titre;
+  }
+  void emprunter() {
+    if (emprunte) throw new DocumentIndisponibleException(titre); // on vérifie AVANT de modifier
+    emprunte = true;
+  }
+}
+static List&lt;Document&gt; charger(Path chemin) throws IOException, FormatCatalogueException {
+  var docs = new ArrayList&lt;Document&gt;(); int num = 0;
+  try (var lecteur = Files.newBufferedReader(chemin)) {        // fermé automatiquement
+    String ligne;
+    while ((ligne = lecteur.readLine()) != null) docs.add(analyserLigne(ligne, ++num));
+  }
+  return docs;
+}
+// Appelant (Main) : catch précis, un par cas
+try { var docs = Catalogue.charger(Path.of("catalogue-erreurs.txt")); /* emprunts ici */ }
+catch (IOException e) { IO.println("Lecture impossible"); }
+catch (FormatCatalogueException e) { IO.println(e.getMessage()); }</code></pre>
+<div class="box warn"><b class="t">Pièges (TP4)</b>
+<ul>
+<li>Une exception <b>n'annule pas</b> les modifications déjà faites : vérifie toutes les conditions avant de changer l'état (ordre exigé dans <code>Adherent.emprunter</code> : null → limite → emprunt du document → ajout à la liste).</li>
+<li><code>catch (RuntimeException e)</code> n'intercepte <b>pas</b> une exception contrôlée ; et <code>catch (Exception e)</code> est interdit dans le TP, car il masque les différences entre les erreurs.</li>
+<li>Les classes métier (<code>Document</code>, <code>Adherent</code>, <code>Catalogue</code>) n'affichent rien : les messages sont écrits dans <code>Main</code>.</li>
+<li>Les chemins relatifs dépendent du <b>répertoire de travail</b>, pas du dossier où se trouve le fichier .java.</li>
+<li>Dans <code>chargerAvecBilan</code>, <code>FormatCatalogueException</code> est interceptée ligne par ligne, donc elle disparaît du <code>throws</code> ; <code>IOException</code>, elle, reste propagée.</li>
+</ul></div>
+
+<h3>2. Streams (CM Streams + TP5)</h3>
+<div class="box form"><b class="t">Le pipeline</b> <code>source.stream()</code> → opérations <b>intermédiaires</b> (renvoient un Stream, évaluées de façon <b>paresseuse</b>) → opération <b>terminale</b> (déclenche le calcul ; le stream est alors consommé et ne peut pas resservir).
+<table>
+<tr><th>Objectif</th><th>Opération</th><th>Objectif</th><th>Opération</th></tr>
+<tr><td>garder certains éléments</td><td><code>filter(Predicate)</code></td><td>compter</td><td><code>count()</code> → long</td></tr>
+<tr><td>transformer</td><td><code>map(Function)</code></td><td>tester une propriété</td><td><code>anyMatch</code> / <code>allMatch</code></td></tr>
+<tr><td>trier / dédoublonner / limiter</td><td><code>sorted(cmp)</code>, <code>distinct()</code>, <code>limit(n)</code></td><td>trouver</td><td><code>findFirst()</code> → <code>Optional</code></td></tr>
+<tr><td>obtenir une liste</td><td><code>toList()</code> (non modifiable)</td><td>sommer des int</td><td><code>mapToInt(..).sum()</code></td></tr>
+<tr><td>grouper</td><td><code>collect(Collectors.groupingBy(f))</code></td><td>nombre et somme en 1 passage</td><td><code>mapToInt(..).summaryStatistics()</code></td></tr>
+</table>
+Comparateur : <code>Comparator.comparingInt(Livre::pages).thenComparing(Livre::titre)</code> ; ordre décroissant avec <code>.reversed()</code>.</div>
+<pre><code>// TP5 ex. 3.3 : livres disponibles du genre, ≤ maximum pages, tri pages puis titre, 2 au plus
+static final Comparator&lt;Livre&gt; PAR_TAILLE =
+    Comparator.comparingInt(Livre::pages).thenComparing(Livre::titre);
+List&lt;String&gt; recommandations(List&lt;Livre&gt; livres, String genre, int maximum) {
+  return livres.stream()
+      .filter(l -&gt; l.disponible() &amp;&amp; l.genre().equals(genre) &amp;&amp; l.pages() &lt;= maximum)
+      .sorted(PAR_TAILLE)       // trier les Livre AVANT de les transformer en titres
+      .limit(2)                 // limiter APRÈS le tri
+      .map(Livre::titre)
+      .toList();
+}   // ("SF", 500) -&gt; [Solaris, Dune] ; ("Polar", 500) -&gt; []
+Optional&lt;String&gt; premier = livres.stream().filter(l -&gt; l.genre().equals("SF") &amp;&amp; l.disponible())
+    .map(Livre::titre).findFirst();
+IO.println(premier.orElse("Aucun livre"));</code></pre>
+<div class="box warn"><b class="t">Pièges</b> réutiliser un stream déjà consommé (<code>IllegalStateException</code>) · <code>add</code> sur le résultat de <code>toList()</code> (<code>UnsupportedOperationException</code> ; utiliser <code>new ArrayList&lt;&gt;(…)</code>) · comparer des String avec <code>==</code> au lieu de <code>equals</code> · <code>forEach</code> qui remplit une liste extérieure (effet de bord à éviter) · <code>Optional.get()</code> sans vérifier la présence · <code>average()</code> renvoie un <code>OptionalDouble</code>.</div>
+
+<h3>3. Java moderne pour le TP5 et le projet : record, sealed, switch à motifs</h3>
+<pre><code>public sealed interface Critere permits Critere.Genre, Critere.Disponible, Critere.PagesAuPlus, Critere.Et {
+  record Genre(String nom) implements Critere {}
+  record Disponible() implements Critere {}
+  record PagesAuPlus(int maximum) implements Critere {}
+  record Et(Critere gauche, Critere droite) implements Critere {}
+}
+private boolean correspond(Livre l, Critere c) {
+  return switch (c) {                                   // exhaustif : pas de default
+    case Critere.Genre(var nom)        -&gt; l.genre().equals(nom);
+    case Critere.Disponible()          -&gt; l.disponible();
+    case Critere.PagesAuPlus(var max)  -&gt; l.pages() &lt;= max;          // maximum inclus
+    case Critere.Et(var g, var d)      -&gt; correspond(l, g) &amp;&amp; correspond(l, d); // récursif
+  };
+}
+public Reponse traiter(Demande d) {
+  return switch (d) {
+    case Demande.Lister(var c, var lim) -&gt; new Reponse.Titres(
+        selection(c).sorted(PAR_TAILLE).limit(lim).map(Livre::titre).toList());
+    case Demande.Compter(var c) -&gt; new Reponse.Nombre(selection(c).count());
+    case Demande.Bilan(var c) -&gt; { var s = selection(c).mapToInt(Livre::pages).summaryStatistics();
+                                   yield new Reponse.Statistiques(s.getCount(), s.getSum()); }
+  };
+}   // selection(c) = livres.stream().filter(l -&gt; correspond(l, c))  (un NOUVEAU stream à chaque appel)</code></pre>
+<p class="small">Un <code>record</code> fournit le constructeur, les accesseurs <code>nom()</code>, ainsi que <code>equals</code>, <code>hashCode</code> et <code>toString</code>. <code>sealed … permits</code> fixe la liste des sous-types, ce qui permet au compilateur de vérifier qu'un switch est exhaustif. Le mot <code>yield</code> renvoie la valeur d'une branche écrite sous forme de bloc.</p>
+
+<h3>4. Conception (CM 18/11) et anti-patterns du sujet Robot</h3>
+<div class="box def"><b class="t">Vocabulaire</b> <b>Cohésion</b> : les méthodes d'une classe servent une même responsabilité. <b>Couplage</b> : une classe dépend des choix d'autres classes. <b>Responsabilité unique</b> : une seule raison de modifier une classe. <b>Ouvert/fermé</b> : on ajoute un cas (ex. le terrain <code>Swamp</code>) sans modifier le moteur. <b>MVC</b> : le <b>modèle</b> (état et règles) ne lit pas le clavier et n'affiche rien ; la <b>vue</b> affiche ; le <b>contrôleur</b> lit les commandes et les traduit en actions.</div>
+<table>
+<tr><th>Organisation</th><th>Ajouter une case (Swamp)</th><th>Ajouter une opération (ex. rendu texte)</th></tr>
+<tr><td>Méthode polymorphe (<code>cell.action(p)</code>)</td><td>une nouvelle classe ; ajouter à <code>permits</code></td><td>ajouter la méthode au contrat et l'implémenter dans chaque case</td></tr>
+<tr><td>switch exhaustif sur un type scellé</td><td><code>permits</code> + mettre à jour chaque switch (le compilateur signale ceux qui manquent)</td><td>écrire un nouveau switch dans la classe responsable</td></tr>
+<tr><td>Visiteur <code>CellVisitor&lt;R&gt;</code></td><td>ajouter <code>visit(Swamp)</code> au contrat et dans tous les visiteurs</td><td>écrire un nouveau visiteur</td></tr>
+</table>
+<p><b>Double dispatch</b> : dans <code>cell.accept(v)</code>, le type réel de la case choisit <code>Forest.accept</code> ; dans cette méthode, <code>v.visit(this)</code> choisit statiquement la surcharge <code>visit(Forest)</code>, puis le type réel du visiteur choisit l'implémentation. Exemple du CM : 10 points → Forest (−2) → 8 → Swamp (−1) → 7 → PlainWithFood (+3) → 10.</p>
+<div class="box warn"><b class="t">Les 5 anti-patterns du sujet Robot (et leur correction)</b>
+<ol>
+<li>Une classe <code>Jeu</code> qui lit, joue et affiche → séparer Contrôleur / Modèle (<code>jeu.executer(action)</code>) / Vue. Le solveur appelle la même opération du modèle.</li>
+<li>Une suite de <code>instanceof</code> sur le type de case → <code>CaseTerrain</code> abstraite avec <code>estFranchissable()</code> et <code>apresEntree(robot)</code> (la station recharge, la porte dépend de son état).</li>
+<li><code>getColisPortes()</code> qui expose la liste interne → champ privé <code>colisPorte</code> et <code>boolean prendre(Colis)</code>.</li>
+<li>Un état <code>static</code> partagé → chaque <code>Jeu</code> possède sa grille et son robot (copie indépendante), ce qui est indispensable pour le BFS.</li>
+<li>Des <code>if</code> imbriqués sur 3 niveaux → sortir tôt (<code>if (!…) return false;</code>).</li>
+</ol>
+Imposé : <code>record Position(int ligne, int colonne)</code>, <code>enum Direction</code> qui porte (dLigne, dColonne), <code>sealed interface Action permits Deplacer, Ramasser, Deposer, Ouvrir</code> (des records) et switch à motifs.</div>
+
+<h3>5. Patron du solveur BFS (projet)</h3>
+<pre><code>record Noeud(Etat etat, Noeud parent, Action action) {}
+// Etat : IMMUABLE (record) avec equals/hashCode sur : position, énergie, colis porté, colis au sol,
+// livraisons, clés au sol, nombre de clés, portes ouvertes.
+Resultat resoudre(Etat initial) {
+  var file = new ArrayDeque&lt;Noeud&gt;();  var vus = new HashSet&lt;Etat&gt;();
+  file.add(new Noeud(initial, null, null)); vus.add(initial);
+  int explores = 0;
+  while (!file.isEmpty()) {
+    Noeud n = file.poll(); explores++;                 // etatsExplores = états retirés de la file
+    if (n.etat().estGagne()) return Resultat.solution(chemin(n), explores);
+    for (Action a : toutesLesActions()) {
+      Optional&lt;Etat&gt; suiv = n.etat().apres(a);          // renvoie une COPIE ; vide si l'action est impossible
+      if (suiv.isPresent() &amp;&amp; vus.add(suiv.get())) file.add(new Noeud(suiv.get(), n, a));
+    }
+  }
+  return Resultat.aucuneSolution(explores);
+}   // chemin(n) : remonter les parents en accumulant les actions, puis inverser la liste</code></pre>
+
+<h3>Auto-test</h3>
+<div class="qa"><div class="q">1. <code>FormatCatalogueException extends Exception</code> : que doit faire une méthode qui appelle <code>analyserLigne</code> ?</div><div class="a">L'intercepter avec <code>catch (FormatCatalogueException e)</code> ou la déclarer avec <code>throws</code> : c'est une exception contrôlée.</div></div>
+<div class="qa"><div class="q">2. Que vaut <code>List.of(4,2,4,1,3).stream().distinct().sorted().limit(3).toList()</code> ?</div><div class="a"><code>[1, 2, 3]</code>.</div></div>
+<div class="qa"><div class="q">3. Pourquoi faut-il appliquer <code>limit(2)</code> après <code>sorted</code> dans <code>recommandations</code> ?</div><div class="a">Sinon on garde les 2 premiers dans l'ordre du catalogue, pas les 2 plus courts. Le test avec « Ubik » (100 pages, ajouté en dernier) doit donner [Ubik, Solaris].</div></div>
+<div class="qa"><div class="q">4. On ajoute <code>Swamp</code> à <code>permits</code> : que dit le compilateur à propos du switch de rendu sans <code>default</code> ?</div><div class="a">Le switch n'est plus exhaustif et ne compile plus tant que la branche <code>case Swamp s -&gt; '~'</code> manque. C'est voulu : on oublie moins de cas.</div></div>
+<div class="qa"><div class="q">5. Pourquoi un état <code>static</code> casse-t-il le solveur ?</div><div class="a">Toutes les branches du BFS partagent le même état : une porte ouverte dans une branche apparaît ouverte dans les autres. Il faut des copies indépendantes.</div></div>

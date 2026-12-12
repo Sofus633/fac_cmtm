@@ -1,0 +1,654 @@
+           Théorie des Graphes
+1. Notion de graphes:
+      – Points
+
+      – Lignes reliant certains points
+
+
+
+
+Graphes                                  1
+             Théorie des Graphes
+1. Notion de graphes:
+      – Points
+
+      – Lignes reliant certains points
+
+
+              Rouen                Strasbourg
+                          Paris
+
+                                   Lyon
+          Bordeaux
+
+                      Toulouse            Corse
+
+Graphes                                     2
+          Théorie des Graphes
+Exemples. Réseaux de mobiles
+
+
+
+
+Graphes                        3
+              Théorie des Graphes
+2. Définition des graphes.
+Un graphe (non orienté) G est défini par deux ensembles finis:
+       –   X, non vide, d'éléments appelés sommets
+       –   E d'éléments appelés arêtes
+Associés à chaque arête e sont deux sommets x et y; distincts
+  ou non, appelés les extrémités de e
+
+
+
+
+Graphes                                          4
+                  Théorie des Graphes
+2. Définition des graphes. Exemple
+
+      x
+                   c
+  a                          e
+              b
+                             y
+                   d
+          z
+          Graphe G = (X,E)
+
+
+
+Graphes                              5
+                  Théorie des Graphes
+2. Définition des graphes. Exemple
+
+      x
+                                 Le graphe G est défini par deux
+                   c             ensembles:
+  a                          e
+              b
+                                 Ensemble de sommets
+                             y    X = {x,y,z}
+                   d
+          z
+                                 Ensemble d'arêtes
+          Graphe G = (X,E)        E = {a,b,c,d,e}
+
+
+
+Graphes                                        6
+            Théorie des Graphes
+2.1. Notations
+
+On écrit G = (X,E)
+Les ensembles X, E peuvent être notés X(G) et E(G)
+
+
+
+
+Graphes                                        7
+             Théorie des Graphes
+2.1. Notations
+
+On écrit G = (X,E)
+Les ensembles X, E peuvent être notés X(G) et E(G)
+
+On note:
+  n ou n(G) le cardinal de X, c.à.d., le nombre de sommets du
+graphe
+  m ou m(G) le cardinal de E, c.à.d., le nombre d'arêtes du graphe
+
+
+
+
+Graphes                                          8
+             Théorie des Graphes
+2.1. Notations
+
+On écrit G = (X,E)
+Les ensembles X, E peuvent être notés X(G) et E(G)
+
+On note:
+  n ou n(G) le cardinal de X, c.à.d., le nombre de sommets du
+graphe
+  m ou m(G) le cardinal de E, c.à.d., le nombre d'arêtes du graphe
+
+La paire des extrémités x et y d'une arête e est notée simplement
+xy ou yx.
+
+
+
+Graphes                                          9
+             Théorie des Graphes
+2.2. Représentation
+●
+    sommets: points
+●
+    arêtes: lignes simples reliant les points d'extrémité
+
+
+
+
+Graphes                                       10
+            Théorie des Graphes
+Exemple                                     x
+                                                           c
+Ensemble de sommets X = {x,y,z}         a                          e
+                                                  b
+Ensemble d'arêtes E = {a,b,c,d,e}
+                                                           d   y
+                                                z
+à l'arête a sont associés les sommets
+d'extrémité x et z                              Graphe G = (X,E)
+à b sont également associés x et z
+à c sont associés x et y
+à d sont associés y et z
+
+à e est associé deux fois le sommet y
+
+n(G) = 3 et m(G) = 5
+Graphes                                               11
+              Théorie des Graphes
+2.3. Terminologie                                x
+                                                                c
+On dit                                                                  e
+                                             a         b
+ ●
+     que a relie les sommets x et z,                                y
+                                                                d
+ ●
+     que les sommets x et z sont voisins,            z
+                                                     Graphe G = (X,E)
+     (adjacents),
+ ●
+     que l'arête a est incidente au sommet
+       x et au sommet z
+ ●
+     Degré d'un sommet est le nombre
+     d'arêtes qui lui sont incidentes
+     deg(x)=3, deg(y)=4
+Graphes                                                    12
+             Théorie des Graphes
+2.3. Terminologie                                 x
+                                                                 c
+L'arête e est appelée une boucle              a                          e
+                                                        b
+On dit que les arêtes a et b sont parallèles                     d   y
+et on a une arête multiple entre x et z.              z
+                                                      Graphe G = (X,E)
+Un graphe est dit simple s'il n'admet ni de
+boucles ni d'arêtes multiples.
+Ex. G est non simple
+
+
+
+
+Graphes                                                     13
+              Théorie des Graphes
+2.3. Terminologie
+À un graphe non simple G associé au graphe simple sous-jacent
+  G' défini de la façon suivante
+●
+    G' a même ensemble de sommets que G
+●
+    Dans G', deux sommets sont reliés par une arête si et
+      seulement s'ils sont distincts et reliés par au moins une
+      arête dans G
+
+
+
+
+Graphes                                            14
+              Théorie des Graphes
+2.3. Terminologie
+À un graphe non simple G associé au graphe simple sous-jacent
+  G' défini de la façon suivante
+●
+    G' a même ensemble de sommets que G
+●
+    Dans G', deux sommets sont reliés par une arête si et
+       seulement s'ils sont distincts et reliés par au moins une
+       arête dans G                         x
+       x
+                c                                    c
+     a                     e              a
+           b
+                          y                          d        y
+                d
+         z                                    z
+       Graphe non simple G            Graphe simple sous-jacent G'
+Graphes                                            15
+            Théorie des Graphes
+2.4. Isomorphismes et graphes non étiquetés
+Un isomorphisme d'un graphe G=(X,E) sur un graphe G'=(X',E')
+  est défini par deux bijections
+●
+   Ф de X sur X'
+●
+   Ѱ de E sur E'
+
+
+
+
+Graphes                                       16
+             Théorie des Graphes
+2.4. Isomorphismes et graphes non étiquetés
+Un isomorphisme d'un graphe G=(X,E) sur un graphe G'=(X',E')
+  est défini par deux bijections
+●
+   Ф de X sur X'
+●
+   Ѱ de E sur E'
+telles que pour e dans E et x,y dans X,
+   l'arête Ѱ(e) a pour extrémités Ф(x) et Ф(y) dans G'
+   ssi l'arête e a pour extrémités x et y dans G
+
+c.à.d., ces bijections préservent la relation d'incidence des arêtes
+   sur les sommets.
+
+
+
+Graphes                                             17
+             Théorie des Graphes
+2.4. Isomorphismes et graphes non étiquetés
+Un isomorphisme d'un graphe G=(X,E) sur un graphe G'=(X',E')
+  est défini par deux bijections
+●
+   Ф de X sur X'
+●
+   Ѱ de E sur E'
+telles que pour e dans E et x,y dans X,
+   l'arête Ѱ(e) a pour extrémités Ф(x) et Ф(y) dans G'
+   ssi l'arête e a pour extrémités x et y dans G
+
+c.à.d., ces bijections préservent la relation d'incidence des arêtes
+   sur les sommets.
+
+Les graphes G et G' sont dits isomorphes.
+
+Graphes                                             18
+               Théorie des Graphes
+2.4. Isomorphismes et graphes non étiquetés
+Exemple. Graphes isomorphes               x'
+
+                                           c'
+       x
+               c                a'   e'     y'        b'
+   a                    e
+           b                               d'
+               d        y
+        z                             z'
+       Graphe G=(X,E)         Graphe G'=(X',E')
+
+
+
+
+Graphes                                          19
+               Théorie des Graphes
+2.4. Isomorphismes et graphes non étiquetés
+Exemple. Graphes isomorphes                    x'
+
+                                                c'
+       x
+               c                     a'   e'     y'    b'
+   a                    e
+           b                                    d'
+               d        y
+        z                                  z'
+       Graphe G=(X,E)              Graphe G'=(X',E')
+L'isomorphisme est défini par deux bijections:
+Ф : X→X'                                Ѱ : E → E'
+x → x', y → y', z → z'                    a→a', b→b', c→c', d→d',
+                                        e→e'
+Graphes                                          20
+             Théorie des Graphes
+2.4. Isomorphismes et graphes non étiquetés
+Rmq. Deux graphes isomorphes sont en fait identiques quant à
+ leurs structures de graphe:
+●
+    ils ont exactement les mêmes propriétés
+●
+    ils ne se distinguent que par leurs ensembles d'éléments,
+    sommets et arêtes, concrètement par les noms ou étiquettes
+    donnés à ces éléments.
+
+
+
+
+Graphes                                       21
+             Théorie des Graphes
+2.4. Isomorphismes et graphes non étiquetés
+Rmq. Deux graphes isomorphes sont en fait identiques quant à
+ leurs structures de graphe:
+●
+    ils ont exactement les mêmes propriétés
+●
+    ils ne se distinguent que par leurs ensembles d'éléments,
+    sommets et arêtes, concrètement par les noms ou étiquettes
+    donnés à ces éléments.
+
+Ici on ne s'intéresse qu'aux propriétés des graphes en tant que
+graphes, et donc on ne distingue pas deux graphes isomorphes.
+Et on considère toujours ce qu'on appelle des graphes non
+étiquetés.
+
+
+Graphes                                        22
+             Théorie des Graphes
+2.5. Graphes planaires
+G est un graphe planaire si G admet une représentation plane tel
+  que deux arêtes ne se coupent pas, en dehors d'extrémités
+  communes
+
+
+
+
+Graphes                                          23
+             Théorie des Graphes
+2.5. Graphes planaires
+G est un graphe planaire si G admet une représentation plane tel
+  que deux arêtes ne se coupent pas, en dehors d'extrémités
+  communes
+Exemple. Un graphe planaire.
+
+
+
+
+Graphes                                          24
+             Théorie des Graphes
+2.5. Graphes planaires
+G est un graphe planaire si G admet une représentation plane tel
+  que deux arêtes ne se coupent pas, en dehors d'extrémités
+  communes
+Exemple. Et ce graphe?
+
+
+
+
+Graphes                                          25
+             Théorie des Graphes
+2.5. Graphes planaires
+G est un graphe planaire si G admet une représentation plane tel
+  que deux arêtes ne se coupent pas, en dehors d'extrémités
+  communes
+Exemple. Oui, voici sa représentation planaire
+
+
+
+
+Graphes                                          26
+             Théorie des Graphes
+2.5. Graphes planaires
+G est un graphe planaire si G admet une représentation plane tel
+  que deux arêtes ne se coupent pas, en dehors d'extrémités
+  communes
+Exemple. Et ce graphe?
+
+
+
+
+Graphes                                          27
+            Théorie des Graphes
+2.5. Graphes complets
+Les graphes complets sont les graphes simples tels que deux
+  sommets distincts quelconques sont reliés par une arête.
+
+
+
+
+Graphes                                        28
+            Théorie des Graphes
+2.5. Graphes complets
+Les graphes complets sont les graphes simples tels que deux
+  sommets distincts quelconques sont reliés par une arête.
+
+Exemple. Graphe complet à 5 sommets.
+
+
+
+
+Graphes                                        29
+            Théorie des Graphes
+2.5. Graphes complets
+Comme graphe non étiqueté, un graphe complet est simplement
+  déterminé par son nombre de sommets n, et on le note d'une
+  façon générale
+
+
+
+
+Graphes                                       30
+            Théorie des Graphes
+2.5. Graphes complets
+Comme graphe non étiqueté, un graphe complet est simplement
+  déterminé par son nombre de sommets n, et on le note d'une
+  façon générale
+Exemple. Graphe complet
+Nombre de sommets 5
+Nombre d'arêtes
+
+
+
+
+Graphes                                       31
+              Théorie des Graphes
+2.5. Graphes complets
+Comme graphe non étiqueté, un graphe complet est simplement
+  déterminé par son nombre de sommets n, et on le note d'une
+  façon générale
+Exemple. Graphe complet
+Nombre de sommets 5
+Nombre d'arêtes
+
+En général,
+
+
+
+
+Graphes                                       32
+              Théorie des Graphes
+2.5. Graphes complets
+Comme graphe non étiqueté, un graphe complet est simplement
+  déterminé par son nombre de sommets n, et on le note d'une
+  façon générale
+Exemple. Graphe complet
+Nombre de sommets 5
+Nombre d'arêtes
+
+En général,
+
+Corollaire. Dans un graphe simple G, on a l'inégalité suivante
+
+
+
+Graphes                                           33
+               Théorie des Graphes
+3. Sous-graphes
+Soit G=(X,E) un graphe. Un sous-graphe de G est un graphe
+  G'=(X',E') où
+●
+    X' est inclus dans X
+●
+    E' est inclus dans E
+●
+    Toute arête de E' a ses extrémités dans X'
+
+
+
+
+Graphes                                          34
+               Théorie des Graphes
+3. Sous-graphes
+Soit G=(X,E) un graphe. Un sous-graphe de G est un graphe
+  G'=(X',E') où
+●
+    X' est inclus dans X
+●
+    E' est inclus dans E
+●
+    Toute arête de E' a ses extrémités dans X'
+
+Exemple.
+
+
+
+
+                G=(X,E)               G'=(X',E')
+Graphes                                            35
+             Théorie des Graphes
+3. Sous-graphes
+Un sous-graphe G'=(X',E') de G=(X,E) est dit engendré (ou induit)
+par un ensemble de sommets X' si
+E' est l'ensemble des arêtes de E qui ont leurs extrémités dans X'.
+On note ce sous-graphe engendré
+
+Exemple.
+
+
+
+
+              G=(X,E)                 G'=(X',E')
+                                 n'est pas engendré
+                                      pourquoi?
+Graphes                                          36
+             Théorie des Graphes
+3. Sous-graphes
+Un sous-graphe G'=(X',E') de G=(X,E) est dit engendré (ou induit)
+par un ensemble de sommets X' si
+E' est l'ensemble des arêtes de E qui ont leurs extrémités dans X'.
+On note ce sous-graphe engendré
+
+
+
+
+Graphes                                           37
+             Théorie des Graphes
+3. Sous-graphes
+Un sous-graphe G'=(X',E') de G=(X,E) est dit engendré (ou induit)
+par un ensemble de sommets X' si
+E' est l'ensemble des arêtes de E qui ont leurs extrémités dans X'.
+On note ce sous-graphe engendré
+
+Exemple.
+
+
+
+
+              G=(X,E)
+                            le sous-graphe engendré par X'
+Graphes                                           38
+             Théorie des Graphes
+3. Sous-graphes
+Un sous-graphe G'=(X',E') de G=(X,E) est dit couvrant si X'=X
+On dit aussi que G' est un graphe partiel de G
+
+
+
+
+Graphes                                          39
+             Théorie des Graphes
+3. Sous-graphes
+Un sous-graphe G'=(X',E') de G=(X,E) est dit couvrant si X'=X
+On dit aussi que G' est un graphe partiel de G
+On peut préciser le graphe partiel engendré par E', c'est le graphe
+  (X,E') et on le note
+
+
+
+
+Graphes                                           40
+             Théorie des Graphes
+3. Sous-graphes
+Un sous-graphe G'=(X',E') de G=(X,E) est dit couvrant si X'=X
+On dit aussi que G' est un graphe partiel de G
+On peut préciser le graphe partiel engendré par E', c'est le graphe
+  (X,E') et on le note
+
+Exemple.
+
+
+
+
+              G=(X,E)                 G'=(X',E')
+                                   n'est pas partiel
+                                      pourquoi?
+Graphes                                            41
+             Théorie des Graphes
+3. Sous-graphes
+Un sous-graphe G'=(X',E') de G=(X,E) est dit couvrant si X'=X
+On dit aussi que G' est un graphe partiel de G
+On peut préciser le graphe partiel engendré par E', c'est le graphe
+  (X,E') et on le note
+
+Exemple.
+
+
+
+
+              G=(X,E)
+                           le graphe partiel engendré par E'
+Graphes                                           42
+             Théorie des Graphes
+3.1. Notations courantes
+Soit un graphe G=(X,E) et X' inclus dans X, E' inclus dans E.
+  G-X' désigne le sous-graphe de G engendré par X-X'
+  G-E' désigne le graphe partiel de G engendré par E-E'
+  En particulier, on écrira G-x et G-e.
+
+
+
+
+Graphes                                           43
+             Théorie des Graphes
+3.1. Notations courantes
+Soit un graphe G=(X,E) et X' inclus dans X, E' inclus dans E.
+  G-X' désigne le sous-graphe de G engendré par X/X'
+  G-E' désigne le graphe partiel de G engendré par E/E'
+  En particulier, on écrira G-x et G-e.
+Exercice. Déterminez G-X' et G-E' dans l'exemple suivant
+
+
+
+
+                  G=(X,E)           (X',E')
+Graphes                                           44
+             Théorie des Graphes
+3.1. Notations courantes
+Soit un graphe G=(X,E) et X' inclus dans X, E' inclus dans E.
+  G-X' désigne le sous-graphe de G engendré par X/X'(X-X')
+  G-E' désigne le graphe partiel de G engendré par E/E' (E-E')
+  En particulier, on écrira G-x et G-e.
+Exercice. Déterminez G-X' et G-E' dans l'exemple suivant
+
+
+
+
+          G=(X,E)          (X',E')        G-X'          G-E'
+Graphes                                           45
+                  X={A,B,C,D,E}
+                  X'={B,D,E}
+
+                  G-X' est le sous graphe engendré par
+                  l'ensemble de sommets X-X'={A,C}
+
+         G(X,E)   E'={BE,DE}
+                  G-E' est le graphe partiel engendré par
+                  L'ensemble d'arêtes E-E'
+
+
+  G-E'
+                                                  G-X'
+
+
+
+Graphes                                  46
+    UNION des Graphes Simples
+
+
+
+
+   G1          G2
+                             G1 Union G2
+
+
+Graphes                 47
+

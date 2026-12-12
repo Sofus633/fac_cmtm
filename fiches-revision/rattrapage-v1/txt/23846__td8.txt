@@ -1,0 +1,140 @@
+                        TD8 Codage, compression, cryptographie
+                                      Chiffrement RSA
+
+ 1 : Le codage RSA (Rivest – Shamir – Adleman)
+RSA est une méthode de cryptographie asymétrique et se base ainsi sur une paire clé privée
+(pour déchiffrer des messages) et clé publique (pour chiffrer). Contrairement à la
+cryptographie symétrique, les méthodes asymétriques permettent d’engager un échange
+sécurisé avec n’importe quel correspondant avant d’être assuré d’une clé commune. La
+cryptographie symétrique, appelée aussi cryptographie à clé secrète, impose une clé secrète
+partagée par chaque paire de correspondants soient environ 31 * 1018 clés privées si tout
+être humain voulait pouvoir correspondre avec tout autre humain. La cryptographie
+asymétrique de type RSA, appelée aussi cryptographie à clé publique, impose simplement
+que chaque correspondant dispose de sa paire de clés : soient « seulement » 8 * 109 paires
+de clés, une par être humain. Nous allons apprendre les bases mathématiques de son
+fonctionnement, et aussi les limites de sa résistance aux attaques c’est-à-dire d’utilisations
+imprévues et malveillantes qui enfreignent les propriétés de sécurité.
+
+La cryptographie RSA ne sert pas à compresser ou corriger des erreurs de transmission. Mais
+à protéger la confidentialité, l’intégrité d’un message ou authentifier son auteur, plus
+précisément le propriétaire de la clé privée. Du point de vue d’un utilisateur, disons appelé
+Alice (A) et d’un correspondant potentiel appelé Bob (B), un système RSA est une paire (clé
+privée de déchiffrement, clé publique de chiffrement) créées par A et telles que A connaît
+les deux clés et B ne connaît que la clé publique. Nous décrivons maintenant la création
+mathématique des clés et leur utilisation, en version dite « Carmichael » (indicateur lambda)
+plutôt que « Euler » (indicateur phi).
+
+ 2 : Constitution et application du cryptosystème
+Pour créer une paire de clés RSA :
+    1. On choisit deux grands nombres premiers p et q. La sécurité dépend de leur taille.
+    2. On calcule ensuite n= p*q puis λ(n) = ppcm(p-1, q-1).
+    3. On choisit e < λ(n) qui est premier avec λ(n). L’exposant de chiffrement (encrypt).
+   4. On choisit d < λ(n), d= e-1 (mod λ(n)). L’exposant de déchiffrement (decrypt).
+
+Le code RSA d’Alice est constitué de la clé privée (d,p,q) et de la clé publique (e,p,q).
+ 3 : Confidentialité : B → A
+Les messages échangés m sont vus comme des entiers entre 0 et n-1. Par exemple si n~264,
+alors les messages peuvent être constitués de 64 bits. Mathématiquement m : {0, …, n-1}.
+Si B veut envoyer m de manière confidentielle à A :
+    1. B calcule c= me modulo n.
+   2. B envoie c à A.
+   3. A calcule cd modulo n, qui est algébriquement égal au message en clair m.
+Un attaquant qui intercepte le message chiffré c= me ne peut le lire en clair (obtenir m) que
+© G.J.D.R. Hains 2026
+s’il connaît ou peut reconstituer d. Ce serait possible s’il connaissait (p,q) comme lors de la
+constitution légitime des clés. Cela revient à factoriser n=p*q qui est un problème de calcul
+très lourd. Actuellement on suggère d’utiliser n=2048 pour qu’il soit pratiquement
+impossible. Il existe un algorithme pour ordinateur quantique qui fera cette factorisation
+(attaque) très facilement dans le futur.
+
+ 4 : Authentification : A → B
+Si A veut envoyer un message m à B qui soit signé par elle :
+                        d
+    1. A calcule s= m (puisqu’elle connaît d, sa clé privée)
+    2. A envoie s à B.
+                   e
+    3. B calcule s (puisqu’il connaît e qui est connue de tous) = message clair m.
+                                                                  d
+    4. De plus : seule A pouvait avoir envoyé ce message s= m car sans utilisation de d il
+        est extrêmement improbable que se ait donné un message lisible.
+
+ 5 : Calculs sur de petits exemples
+Pour illustrer les opérations RSA, nous faisons des calculs sur de petits entier. Ceux-ci ne
+sont pas du tout appropriés à une application de sécurité puisque la factorisation de n est
+alors à la portée de tous. Il faut aussi éviter d’autres failles de sécurité pouvant mener à
+reconstituer la clé privée si elle n’est pas produite avec précaution. En pratique il faut aussi
+minimiser complexité (temps) des opérations pour les utilisateurs légitimes, tout en
+maximisant la complexité de la factorisation de n ou de toute autre attaque.
+
+5.1 Exemple 1
+
+Soient (p,q) = (11, 17) et donc n= 187.
+λ(n) = ppcm(10, 16) = 80, car 5*16=80 et les multiples précédents de 16 ne sont pas
+multiples de 10.
+On peut choisir e=7 qui est premier avec 80 (7 étant premier).
+Dans ce cas d= l’inverse modulo 80 de 7 => d=23 car 7*23= 161 = 1 mod 80.
+Les clés sont donc (d,p,q)=(23, 11, 17) et (e,p,q)= (7, 11, 17).
+
+Supposons un message m= 42 à envoyer en secret de B à A.
+B calcule 42^e = 42^7 (mod 187) par puissances successives.
+42^2 = 1764 = 81 (mod 187)
+42^3 = 42 * 81 (mod 187) = 3402 = 36 (mod 187)
+42^4 = (42^2)^2 = 81^2 (mod 187) = 16 (mod 187)
+42^7 = (42^3)*(42^4) = 36*16 = 576 = 15 (mod 187).
+B envoie 15 à A.
+A déchiffre alors en calculant 15^d = 15^23 (mod n) = 15^(16+4+2+1) (mod 187).
+15^2 = 225 = 38 (mod 187)
+15^4 = 38^2 (mod 187) = 1444 = 135 (mod 187).
+15^8= 135^2 (mod 187) = 86 (mod 187)
+15^16 = 86^2 (mod 187) = 103 (mod 187)
+15^23 = 15^16*15^4*15^2*15= (103*135*38*15) (mod 187) = 7925850 = 42 (mod 187)= m.
+© G.J.D.R. Hains 2026
+5.2 Exemple 2
+On peut modifier le choix arbitraire de e.
+Soient (p,q) = (11, 17) et donc n= 187.
+λ(n) = ppcm(10, 16) = 80 comme ci-dessus.
+On peut choisir e=3 qui est premier avec 80 (3 étant premier).
+Dans ce cas d= l’inverse modulo 80 de 3 => d=27 car 3*27= 81 = 1 mod 80.
+Les clés sont donc (d,p,q)=(27, 11, 17) et (e,p,q)= (3, 11, 17).
+
+Supposons un message m= 63 à signer par A pour envoyer à B.
+A calcule 63^d = 63^27 (mod 187).
+63^27 = 63^(16+8+2+1) = 63*63^2*63^8*63^16 (mod 187)
+63^2 = 3969 = 42 (mod 187)
+63^8 = (63^2)^4 = (42*42*42*42) (mod 187) = 3111696 = 16 (mod 187).
+63^16 = (16*16) (mod 187) = 256 (mod 187) = 69 (mod 187)
+63^27 = (63* 63^2 * 63^8 * 63^16) = (63 * 42 * 16 * 69) (mod 187) = 57 (mod 187).
+A envoie 57 à B.
+B souhaite vérifier (avec e) la signature (faite par A avec d) : c’est l’inverse de l’exemple 1.
+B calcule 57^e (mod n) :
+57^e = 57^3 (mod 187) = 185193 = 63 qui est bien le message d’origine.
+
+5.3 Observation sur l’exemple 1
+Reprenons le système RSA de l’exemple 1 : (d,p,q)=(23, 11, 17), (e,p,q)= (7, 11, 17), n=187.
+B envoie le message m=42 après l’avoir chiffré il devient m’=m^e=15 (voir plus haut).
+Il envoie m’=15 vers A mais un agent malveillant E l’intercepte.
+Sauf que E (Ève) ne connait pas d. Soit elle essaie de déchiffrer avec une valeur d prise au
+hasard. Disons par exemple d=2 : E calculerait m’^2 = 15^2 (mod 187) = 38 qui n’est pas le
+message m d’origine. Soit E s’en rend compte (car ce « texte » est mal structuré) soit elle
+croit avoir déchiffré le message et garde cette information fausse 38 (ce qui convient bien à
+la confidentialité entre A et B). Sinon E devrait essayer les 80 valeurs possibles pour d (e et d
+sont des inverses modulo λ(n) = 80 donc des valeurs entre 0 et 79). C’est ce qu’on appelle
+une attaque de force brute. Sur de très grandes valeurs comme en pratique, cela voudrait
+dire essayer 2^1000 ~ 10^300 ou plus d’exponentiations ce qui est normalement
+impraticable.
+
+5.3 Observation sur l’exemple 2
+Reprenons le système RSA de l’exemple 1: (d,p,q)=(27, 11, 17), (e,p,q)= (3, 11, 17), n=187.
+E tente de se faire passer pour A en envoyant le message m=63. Mais elle ne connait pas la
+clé privée de A qui est d=27. Elle prend une valeur au hasard, disons d’=2. Alors elle envoie
+le message m’=m^d’ = 63^2 (mod 187) = 42 (mod 187) à B. Mais lorsque B souhaite vérifier
+la signature il calcule 42^e (mod n) :
+42^3 (mod 187) = 74088 mod 187 = 36 qui n’est pas du tout le message m=63. Le plus
+probable est alors que B s’en aperçoit car le message 36 est illisible ou mal structuré. Soit,
+par un grand hasard, 36 est lisible mais dit quelque chose de différent. E ne peut pas
+facilement transmettre le message voulu par A et à la fois « forger » sa signature.
+Comme pour l’exemple 1, l’attaquante E peut en principe essayer toutes les valeurs
+possibles pour d et observer les résultats. Mais en pratique cela demande trop de calcul.
+
+© G.J.D.R. Hains 2026
+

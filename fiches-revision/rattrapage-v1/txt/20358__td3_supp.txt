@@ -1,0 +1,36 @@
+   Fiche n°3 : Couples de variables aléatoires discrètes
+                    J. Corujo / O. Bouët-Willaumez / I. Sossou
+                                   November 13, 2026
+
+
+Exercice 10 (supplémentaire) : Avant chaque mise en production, un logiciel passe
+deux contrôles automatiques. On note X le nombre d’avertissements relevés par l’analyseur
+de code (X ∈ {0, 1, 2}), et Y la variable égale à 1 si les tests d’intégration échouent et à 0
+sinon. Sur un grand nombre de mises en production, on a estimé la loi du couple (X, Y ) :
+
+                                      X\Y     0    1
+                                       0     0,30 0,10
+                                       1     0,15 0,15
+                                       2     0,05 a
+
+  1. Déterminer la valeur de a.
+
+  2. Donner les lois marginales de X et de Y .
+
+  3. X et Y sont-elles indépendantes ?
+
+  4. Déterminer la loi de X sachant Y = 1. La comparer à la loi de X et interpréter.
+
+  5. Calculer E[X], E[Y ] et Cov(X, Y ). Interpréter le signe de la covariance.
+
+  6. On note S = X + Y le nombre total d’alertes. Déterminer la loi de S, puis vérifier que
+     E[S] = E[X] + E[Y ].
+
+  7. Calculer Var(S) de deux façons : avec la loi de S, puis avec la formule Var(X + Y ) =
+     Var(X) + Var(Y ) + 2Cov(X, Y ).
+
+
+
+
+                                              1
+

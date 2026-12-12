@@ -1,0 +1,976 @@
+              Programmation JAVA : 3 – L2              JAVA3 – 2026-2027
+
+
+
+
+         Programmation JAVA : 3
+                      Licence 2
+
+Héritage, polymorphisme, abstraction et interfaces
+
+
+                  Youssouf OUALHADJ
+
+            Année universitaire 2026–2027 – Java 25+
+
+
+
+
+                               1
+Table des matières
+1 Héritage et polymorphisme . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .           3
+  1.1 Objectifs et fil directeur . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .    3
+  1.2 Héritage avec extends . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .       3
+  1.3 Constructeur de la classe mère et mot-clé super . . . . . . . . . . . . . . . . . .         4
+  1.4 Redéfinition de méthodes — @Override . . . . . . . . . . . . . . . . . . . . . .            4
+  1.5 Polymorphisme . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .       5
+  1.6 Exercice — Une ménagerie polymorphe . . . . . . . . . . . . . . . . . . . . . . .           5
+  1.7 Correction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .    6
+  1.8 Exercice avancé — Système de notification polymorphe . . . . . . . . . . . . . .            7
+  1.9 Abstraction et interfaces pour structurer les hiérarchies de classes . . . . . . . .        9
+  1.10 Polymorphisme et instanceof . . . . . . . . . . . . . . . . . . . . . . . . . . .         12
+  1.11 Système de notifications sans instanceof . . . . . . . . . . . . . . . . . . . . .        13
+  1.12 Interfaces et méthodes par défaut . . . . . . . . . . . . . . . . . . . . . . . . . .     14
+  1.13 Synthèse : ce qu’il faut savoir faire . . . . . . . . . . . . . . . . . . . . . . . . .   17
+
+
+
+
+                                                2
+                                    Programmation JAVA : 3 – L2                      JAVA3 – 2026-2027
+
+
+     1    Héritage et polymorphisme
+
+     1.1 Objectifs et fil directeur
+
+     Comprendre les mécanismes d’héritage en Java, la redéfinition de méthodes, l’utilisation du
+     mot-clé super, et le polymorphisme. Ces outils permettent de construire des hiérarchies de
+     classes réutilisables et évolutives, en s’appuyant sur des comportements communs.
+     Pour cette séance, le fil directeur est le suivant :
+         1. partir de plusieurs classes qui partagent une même idée ;
+         2. factoriser ce qui est commun grâce à l’héritage ;
+         3. permettre aux classes filles de spécialiser un comportement avec @Override ;
+         4. manipuler plusieurs objets différents à travers un même type grâce au polymorphisme ;
+         5. structurer ensuite la hiérarchie avec des classes abstraites et des interfaces.
+
+
+     1.2 Héritage avec extends
+
+     L’héritage permet de définir une nouvelle classe, dite classe fille, à partir d’une classe existante,
+     dite classe mère. La classe fille récupère les membres accessibles de la classe mère et peut ajouter
+     ou spécialiser son propre comportement.
+     On peut lire :
+
+            Chien extends Animal         comme      « un Chien est un Animal plus spécialisé ».
+
+     Cette relation est souvent appelée relation est-un (is-a).
+                                                                                                             
+ 1 // Animal.java
+ 2 public class Animal {
+ 3     protected String nom;
+ 4
+ 5        public Animal(String nom) {
+ 6            this.nom = nom;
+ 7        }
+ 8
+ 9        public void parler() {
+10            IO.println("Cet animal fait un bruit.");
+11        }
+12   }
+                                                                                                             
+ 1   // Chien.java
+ 2   public class Chien extends Animal {
+ 3
+
+ 4        public Chien(String nom) {
+ 5            super(nom); // appel au constructeur de la classe mère
+ 6        }
+ 7
+ 8        @Override
+ 9        public void parler() {
+10            IO.println(nom + " dit : Woof !");
+11        }
+12   }
+
+
+
+                                                       3
+                                    Programmation JAVA : 3 – L2                     JAVA3 – 2026-2027
+
+
+     La classe Chien n’a pas besoin de redéclarer le champ nom. Elle le reçoit de Animal. Elle redéfinit
+     en revanche la méthode parler() afin de fournir un comportement plus précis.
+
+
+     Remarque sur protected. Le champ nom est ici déclaré protected pour rendre visible le
+     mécanisme d’héritage : une sous-classe peut y accéder directement. Dans un programme plus
+     important, on préfère souvent conserver les champs private et fournir des méthodes adaptées
+     pour y accéder. Nous reviendrons sur l’encapsulation dans les architectures plus riches.
+
+
+     1.3 Constructeur de la classe mère et mot-clé super
+
+     Quand on construit un Chien, la partie Animal de l’objet doit elle aussi être initialisée. Le
+     constructeur de la classe fille appelle donc le constructeur de la classe mère :
+                                                                                                            
+ 1 public Chien(String nom) {
+ 2     super(nom);
+ 3 }
+
+
+
+
+     Il faut distinguer deux écritures :
+         — super(...) appelle un constructeur de la classe mère ;
+         — super.methode(...) appelle explicitement une méthode de la classe mère.
+     Cette distinction est importante pour la suite.
+
+
+     1.4 Redéfinition de méthodes — @Override
+
+     Une classe fille peut modifier le comportement d’une méthode héritée en la redéfinissant. On
+     utilise l’annotation @Override pour signaler au compilateur et au lecteur que cette méthode
+     remplace une méthode héritée de même signature.
+                                                                                                            
+ 1   // Chat.java
+ 2   public class Chat extends Animal {
+ 3
+ 4        public Chat(String nom) {
+ 5            super(nom);
+ 6        }
+ 7
+
+ 8        @Override
+ 9        public void parler() {
+10            super.parler(); // appel explicite à la version de Animal
+11            IO.println(nom + " dit : Miaou !");
+12        }
+13   }
+
+
+     Ici, super.parler() est facultatif. Si on l’enlève, seule la version définie dans Chat est exécutée.
+
+
+     Pourquoi écrire @Override ? Ce n’est pas obligatoire pour que la redéfinition fonctionne,
+     mais c’est fortement recommandé. Si on se trompe dans le nom ou dans les paramètres de la
+     méthode, le compilateur peut immédiatement signaler que l’on ne redéfinit en réalité aucune
+     méthode héritée.
+
+
+
+
+                                                       4
+                                  Programmation JAVA : 3 – L2                    JAVA3 – 2026-2027
+
+
+    1.5 Polymorphisme
+
+    Le polymorphisme permet de traiter des objets de classes différentes à travers un même type
+    commun. C’est l’une des idées centrales de la programmation orientée objet.
+    Considérons le programme compact suivant :
+                                                                                                     
+1 // Main.java
+2 void main() {
+3     Animal a1 = new Chien("Rex");
+4     Animal a2 = new Chat("Garfield");
+5
+6        a1.parler(); // appelle parler() de Chien
+7        a2.parler(); // appelle parler() de Chat
+8   }
+
+
+    Deux types interviennent pour chaque variable :
+        — le type déclaré de a1 est Animal ;
+        — le type réel de l’objet référencé par a1 est Chien.
+    Lors de l’appel a1.parler(), Java choisit la méthode en fonction du type réel de l’objet.
+    C’est pourquoi la méthode de Chien est appelée même si la variable a été déclarée avec le type
+    Animal.
+
+                                          référence
+                   variable a1 : Animal                   objet réel : new Chien("Rex")
+
+
+    Et var ? var permet à Java d’inférer le type d’une variable locale à partir de l’expression
+    placée à droite :
+                                                                                                     
+1   var rex = new Chien("Rex"); // type inféré : Chien
+
+
+    Cette écriture est correcte, mais elle ne montre plus le même exemple de polymorphisme :
+    le type déclaré de rex est alors Chien. Pour cette raison, dans l’exemple précédent, on écrit
+    volontairement :
+                                                                                                     
+1   Animal a1 = new Chien("Rex");
+
+
+    Le type Animal fait partie de l’idée que l’on veut enseigner. var est utile quand le type est
+    évident et que l’écrire n’apporte rien ; il ne faut pas l’utiliser mécaniquement partout.
+
+
+    1.6 Exercice — Une ménagerie polymorphe
+
+    Créer une classe Animal avec une méthode parler(). Puis créer au moins deux classes qui en
+    héritent (Oiseau, Poisson) en redéfinissant parler().
+    Créer une liste d’animaux et utiliser une boucle for-each pour faire parler tous les animaux,
+    sans tester leur type.
+
+
+    Contraintes pédagogiques :
+        — Utilisation de l’héritage avec extends.
+
+
+                                                      5
+                                    Programmation JAVA : 3 – L2             JAVA3 – 2026-2027
+
+
+         — Redéfinition de méthodes avec @Override.
+         — Usage du polymorphisme : liste contenant des éléments de type Animal.
+         — Aucun test sur le type concret des animaux.
+
+
+     1.7 Correction
+
+     Les classes peuvent être placées dans des fichiers séparés.
+                                                                                                
+ 1 // Animal.java
+ 2 public class Animal {
+ 3     protected String nom;
+ 4
+ 5        public Animal(String nom) {
+ 6            this.nom = nom;
+ 7        }
+ 8
+ 9        public void parler() {
+10            IO.println("...");
+11        }
+12   }
+                                                                                                
+ 1 // Oiseau.java
+ 2 public class Oiseau extends Animal {
+ 3     public Oiseau(String nom) {
+ 4         super(nom);
+ 5     }
+ 6
+
+ 7        @Override
+ 8        public void parler() {
+ 9            IO.println(nom + " chante : Cui-cui !");
+10        }
+11   }
+                                                                                                
+ 1 // Poisson.java
+ 2 public class Poisson extends Animal {
+ 3     public Poisson(String nom) {
+ 4         super(nom);
+ 5     }
+ 6
+ 7        @Override
+ 8        public void parler() {
+ 9            IO.println(nom + " fait des bulles.");
+10        }
+11   }
+
+
+     Le programme principal peut rester compact :
+                                                                                                
+ 1 // Main.java
+ 2 import java.util.ArrayList;
+ 3 import java.util.List;
+
+ 4
+ 5 void main() {
+ 6     List<Animal> animaux = new ArrayList<>();
+ 7     animaux.add(new Oiseau("Titi"));
+ 8     animaux.add(new Poisson("Nemo"));
+ 9
+
+10        for (var a : animaux) {
+
+
+                                                     6
+                                    Programmation JAVA : 3 – L2                     JAVA3 – 2026-2027
+
+
+11            a.parler(); // comportement dynamique selon le type réel
+12        }
+13   }
+
+
+     Dans la boucle, le type de a est inféré comme Animal. Ici, var évite une répétition sans masquer
+     l’idée importante.
+     On aurait également pu écrire :
+                                                                                                            
+ 1 for (Animal a : animaux) {
+ 2     a.parler();
+ 3 }
+
+
+
+
+     Les deux écritures sont équivalentes du point de vue du typage de a.
+
+
+     Commentaires. Ce modèle illustre un principe fondamental : on peut programmer contre une
+     abstraction ou une classe mère, et laisser les classes filles fournir les comportements spécifiques.
+     Cela permet d’ajouter de nouveaux types d’animaux sans modifier la boucle qui les utilise.
+
+
+     Compilation et exécution.         Avec Java 25+, on peut compiler les fichiers puis exécuter le
+     programme compact :
+                                                                                                            
+ 1 javac Animal.java Oiseau.java Poisson.java Main.java
+ 2 java Main
+
+
+
+
+     1.8 Exercice avancé — Système de notification polymorphe
+
+     Contexte. Vous développez un système de notifications permettant d’envoyer des messages
+     via différents canaux (console, fichier, etc.). Cet exercice permet de manipuler l’héritage, la
+     redéfinition de méthodes et le polymorphisme de manière fonctionnelle, dans un cadre orienté
+     service.
+
+
+     Objectifs.
+         — Utiliser l’héritage pour factoriser le comportement commun.
+         — Redéfinir des méthodes dans des classes dérivées.
+         — Utiliser le polymorphisme pour traiter de manière uniforme plusieurs types de notifica-
+           teurs.
+         — Préparer l’introduction des classes abstraites et des interfaces.
+
+
+     Énoncé.
+         1. Créez une classe Notifier avec une méthode send(String message) qui affiche
+            "Message envoyé (méthode de base)".
+         2. Créez deux classes qui héritent de Notifier :
+             — ConsoleNotifier : affiche le message sur la console.
+             — FileNotifier : simule l’écriture dans un fichier avec un affichage "Écriture dans
+                 le fichier : ...".
+         3. Créez un programme principal dans lequel :
+
+                                                      7
+                                  Programmation JAVA : 3 – L2                    JAVA3 – 2026-2027
+
+
+            — vous créez une ArrayList<Notifier> ou une List<Notifier> contenant plusieurs
+              notificateurs ;
+            — vous envoyez un message commun à chaque notificateur en utilisant une boucle
+              for-each.
+
+     Code de départ possible :
+                                                                                                        
+ 1 // Notifier.java
+ 2 public class Notifier {
+ 3     public void send(String message) {
+ 4         IO.println("Message envoyé (méthode de base).");
+ 5     }
+ 6 }
+
+
+                                                                                                        
+ 1 // ConsoleNotifier.java
+ 2 public class ConsoleNotifier extends Notifier {
+ 3     @Override
+ 4     public void send(String message) {
+ 5         IO.println("Console: " + message);
+ 6     }
+ 7 }
+
+
+                                                                                                        
+ 1 // FileNotifier.java
+ 2 public class FileNotifier extends Notifier {
+ 3     @Override
+ 4     public void send(String message) {
+ 5         IO.println("Fichier: écriture de '" + message + "'");
+ 6     }
+ 7 }
+
+
+                                                                                                        
+ 1 // Main.java
+ 2 import java.util.ArrayList;
+
+ 3 import java.util.List;
+ 4
+ 5 void main() {
+ 6     List<Notifier> notifiers = new ArrayList<>();
+ 7     notifiers.add(new ConsoleNotifier());
+ 8     notifiers.add(new FileNotifier());
+ 9
+10       var message = "Alerte système : disque plein !";
+11
+12       for (var n : notifiers) {
+13           n.send(message);
+14       }
+15   }
+
+
+
+     Pourquoi ne pas écrire var notifiers = ... ici ?          On pourrait écrire :
+                                                                                                        
+ 1   var notifiers = new ArrayList<Notifier>();
+
+
+     Le type inféré serait alors ArrayList<Notifier>. Dans l’exemple principal, on conserve vo-
+     lontairement List<Notifier> pour montrer que le programme dépend d’une abstraction de
+     collection plutôt que d’une implémentation particulière. Les deux écritures sont correctes, mais
+     elles ne mettent pas l’accent sur la même idée.
+
+                                                    8
+                                   Programmation JAVA : 3 – L2                 JAVA3 – 2026-2027
+
+
+    Remarques.
+      — Ce design montre l’intérêt du polymorphisme : on manipule une collection d’objets divers
+        comme s’ils étaient de même type.
+      — La classe Notifier pourrait avantageusement être rendue abstraite dans une évolution
+        ultérieure.
+
+
+    Prolongements possibles.
+      — Ajouter une classe EmailNotifier.
+      — Enregistrer dans un journal chaque notification envoyée.
+      — Utiliser une interface pour les objets journalisables.
+
+
+    1.9 Abstraction et interfaces pour structurer les hiérarchies de classes
+
+    Pourquoi structurer davantage ? Dans le prolongement précédent, nous avons uti-
+    lisé l’héritage pour construire plusieurs types de Notifier, comme ConsoleNotifier ou
+    EmailNotifier. Mais ce système reste fragile :
+      — Rien n’empêche de créer un objet Notifier directement, bien qu’il soit peu utile dans
+        notre modèle.
+      — Si certains notifiers veulent enregistrer une trace (journalisation), il n’existe pas encore
+        de mécanisme pour exprimer explicitement cette capacité.
+      — Une simple classe mère concrète ne permet pas toujours de distinguer clairement ce qui
+        est un comportement obligatoire de ce qui est une capacité optionnelle.
+    Pour résoudre ces limites, Java propose deux mécanismes essentiels : les classes abstraites et
+    les interfaces.
+
+
+    1.9.1 Classes abstraites
+
+    Une classe abstraite sert de base pour d’autres classes, mais ne peut pas être instanciée
+    directement. Elle peut :
+      — contenir des méthodes abstraites (abstract) que les sous-classes concrètes devront im-
+        plémenter ;
+      — contenir du code concret : méthodes déjà implémentées, champs, constructeurs, etc.
+                                                                                                       
+1 public abstract class Notifier {
+2     public abstract void send(String message);
+3 }
+
+
+
+
+    Il devient alors impossible d’écrire :
+                                                                                                       
+1   var n = new Notifier(); // erreur : Notifier est abstraite
+
+
+    Avantage : cette approche impose aux sous-classes concrètes de fournir leur propre implémen-
+    tation de la méthode send.
+
+
+
+
+                                                   9
+                                 Programmation JAVA : 3 – L2                    JAVA3 – 2026-2027
+
+
+    1.9.2 Interfaces
+
+    Une interface définit un contrat que des classes peuvent implémenter, quelle que soit leur place
+    dans une hiérarchie de classes.
+    Une interface peut notamment contenir :
+      — des méthodes abstraites ;
+      — des méthodes default avec une implémentation ;
+      — des méthodes static ;
+      — des constantes.
+    Pour commencer, retenons surtout l’idée de contrat : une classe qui déclare implements
+    Loggable promet de fournir les opérations demandées par Loggable.
+                                                                                                       
+1 public interface Loggable {
+2     void log(String message);
+3 }
+
+
+
+
+    Avantage : on peut exprimer une capacité supplémentaire sans modifier l’arbre d’héritage
+    principal.
+
+
+    1.9.3 Classe abstraite ou interface ?
+
+    Les deux outils sont complémentaires :
+
+
+                                   Classe abstraite                Interface
+      Idée principale              Base commune d’une famille Contrat ou capacité
+                                   de classes
+      État / champs d’instance     Oui                        Non pour l’état propre de
+                                                              chaque objet
+      Constructeur                 Oui                        Non
+      Héritage                     Une seule classe mère      Plusieurs interfaces possibles
+      Exemple ici                  Notifier                   Loggable
+
+    Une règle pratique pour cette séance :
+      — extends quand on spécialise une même famille d’objets ;
+      — implements quand on ajoute un contrat ou une capacité.
+
+
+    1.9.4 Application au système de notifications
+
+    Voici comment on applique ces deux concepts dans notre système :
+      — La classe Notifier devient abstraite : elle définit le contrat de base.
+      — Des classes concrètes comme EmailNotifier héritent de Notifier et fournissent un
+        comportement.
+      — Si un Notifier souhaite aussi conserver une trace des messages envoyés, il peut implé-
+        menter Loggable.
+
+
+
+                                                  10
+                                  Programmation JAVA : 3 – L2                  JAVA3 – 2026-2027
+
+
+     1.9.5 Exemple : implémentation pas à pas
+
+     Étape 1 : classe abstraite
+                                                                                                      
+ 1 public abstract class Notifier {
+ 2     public abstract void send(String message);
+ 3 }
+
+
+
+
+     Étape 2 : interface Loggable
+                                                                                                      
+ 1 public interface Loggable {
+ 2     void log(String message);
+ 3 }
+
+
+
+
+     Étape 3 : une classe concrète
+                                                                                                      
+ 1   public class EmailNotifier extends Notifier implements Loggable {
+ 2       private String address;
+ 3
+ 4       public EmailNotifier(String address) {
+ 5           this.address = address;
+ 6       }
+ 7
+ 8       @Override
+ 9       public void send(String message) {
+10           IO.println("Email à " + address + ": " + message);
+11           log(message);
+12       }
+13
+14       @Override
+15       public void log(String message) {
+16           IO.println("[LOG] Email envoyé : " + message);
+17       }
+18   }
+
+
+     Étape 4 : usage polymorphe
+     La version suivante est volontairement intermédiaire. Elle montre qu’une variable de
+     type Notifier peut contenir un EmailNotifier, puis introduit le pattern matching avec
+     instanceof :
+                                                                                                      
+ 1 void main() {
+ 2     Notifier n = new EmailNotifier("admin@example.com");
+ 3     n.send("Maintenance programmée");
+ 4
+ 5       if (n instanceof Loggable loggable) {
+ 6           loggable.log("Message archivé");
+ 7       }
+ 8   }
+
+
+     Dans le bloc du if, la variable loggable est directement de type Loggable. Il n’est donc pas
+     nécessaire d’écrire un cast explicite.
+     Nous allons toutefois voir que, dans notre système de notifications, on peut souvent organiser
+     les responsabilités de façon à ne pas avoir besoin de ce test dans le programme principal.
+
+
+
+
+                                                  11
+                                 Programmation JAVA : 3 – L2                   JAVA3 – 2026-2027
+
+
+    1.10 Polymorphisme et instanceof
+
+    instanceof n’est pas interdit en programmation objet. Il est utile lorsqu’un programme doit
+    réellement vérifier qu’un objet possède un type ou une capacité donnée. Le problème apparaît
+    surtout lorsqu’on l’utilise à répétition pour choisir manuellement quel comportement exécuter
+    à la place du polymorphisme.
+
+
+    Exemple : test d’une capacité. Le code précédent :
+                                                                                                      
+1 for (var n : notifiers) {
+2     if (n instanceof Loggable loggable) {
+3         loggable.log("Journalisation manuelle.");
+4     }
+5 }
+
+
+
+
+    peut être légitime si l’objectif du programme est explicitement : « journaliser tous les objets
+    qui savent être journalisés ». Ajouter une nouvelle classe qui implémente Loggable ne nécessite
+    alors pas de modifier cette boucle.
+
+
+    Mauvaise habitude : remplacer le polymorphisme par une cascade de tests.                    En
+    revanche, ce code contourne clairement le polymorphisme :
+                                                                                                      
+1 for (var n : notifiers) {
+2     if (n instanceof ConsoleNotifier console) {
+3         console.send("Alerte");
+4     } else if (n instanceof FileNotifier file) {
+5         file.send("Alerte");
+6     } else if (n instanceof EmailNotifier email) {
+7         email.send("Alerte");
+8     }
+9 }
+
+
+
+
+    Il suffit d’écrire :
+                                                                                                      
+1 for (var n : notifiers) {
+2     n.send("Alerte");
+3 }
+
+
+
+
+    Problèmes d’une cascade de tests de type :
+      — Le code connaît trop de classes concrètes.
+      — Ajouter un nouveau type peut obliger à modifier les cascades de tests existantes.
+      — Le polymorphisme est contourné : on choisit explicitement le comportement à l’extérieur
+        de l’objet.
+      — La maintenance devient plus coûteuse.
+
+
+    À retenir. Le bon réflexe n’est donc pas « ne jamais utiliser instanceof », mais plutôt : ne
+    pas utiliser des tests de type pour faire ce que le polymorphisme sait déjà faire.
+    Dans les exemples de cette UE, nous privilégierons autant que possible la résolution dynamique
+    des comportements.
+
+
+
+                                                  12
+                                    Programmation JAVA : 3 – L2                   JAVA3 – 2026-2027
+
+
+     1.11 Système de notifications sans instanceof
+
+     Problématique. Dans notre version intermédiaire, le main pouvait vérifier si un Notifier
+     était Loggable afin d’effectuer la journalisation. Si la journalisation fait partie intégrante de
+     l’action d’envoi pour certains notificateurs, cette responsabilité peut être placée directement
+     dans ces classes.
+
+
+     Solution. On déplace la responsabilité de la journalisation dans chaque classe concernée.
+     Ainsi, chaque Notifier sait s’il doit loguer un message et comment le faire, ce qui simplifie le
+     main.
+
+
+     1.11.1 Architecture proposée
+
+         — Notifier : classe abstraite de base avec la méthode send.
+         — Loggable : interface optionnelle pour les notifiers qui savent journaliser.
+         — Chaque notifier concret gère sa propre journalisation si celle-ci fait partie de son compor-
+           tement d’envoi.
+
+
+     1.11.2 Code des notifiers
+
+     ConsoleNotifier et FileNotifier
+                                                                                                          
+ 1 // ConsoleNotifier.java
+ 2 public class ConsoleNotifier extends Notifier {
+ 3     @Override
+ 4     public void send(String message) {
+ 5         IO.println("Console: " + message);
+ 6     }
+ 7 }
+
+
+                                                                                                          
+ 1 // FileNotifier.java
+ 2 public class FileNotifier extends Notifier implements Loggable {
+ 3     @Override
+ 4     public void send(String message) {
+ 5         IO.println("Fichier: écriture de '" + message + "'");
+ 6         log(message); // log intégré au comportement d'envoi
+ 7     }
+ 8
+ 9        @Override
+10        public void log(String message) {
+11            IO.println("[LOG] FileNotifier a envoyé : " + message);
+12        }
+13   }
+
+
+     EmailNotifier
+                                                                                                          
+ 1   public class EmailNotifier extends Notifier implements Loggable {
+ 2       private String address;
+ 3
+ 4        public EmailNotifier(String address) {
+ 5            this.address = address;
+ 6        }
+ 7
+
+
+
+
+                                                     13
+                                   Programmation JAVA : 3 – L2                   JAVA3 – 2026-2027
+
+
+ 8        @Override
+ 9        public void send(String message) {
+10            IO.println("Email à " + address + ": " + message);
+11            log(message); // log intégré directement
+12        }
+13
+
+14        @Override
+15        public void log(String message) {
+16            IO.println("[LOG] Email envoyé à " + address + " : " + message);
+17        }
+18   }
+
+
+
+     1.11.3 Programme principal
+                                                                                                        
+ 1 import java.util.ArrayList;
+ 2 import java.util.List;
+ 3
+ 4 void main() {
+ 5     List<Notifier> notifiers = new ArrayList<>();
+ 6     notifiers.add(new ConsoleNotifier());
+ 7     notifiers.add(new FileNotifier());
+ 8     notifiers.add(new EmailNotifier("admin@example.com"));
+ 9
+10        for (var n : notifiers) {
+11            n.send("Alerte critique !");
+12        }
+13        // Chaque notifier gère son propre comportement.
+14   }
+
+
+
+     1.11.4 Explications et avantages
+
+         — Le main reste simple et uniforme : il ne se soucie pas du type réel des notifiers.
+         — Chaque notifier est autonome pour sa journalisation lorsque celle-ci appartient à son
+           comportement d’envoi.
+         — On exploite pleinement le polymorphisme : le comportement approprié est résolu dyna-
+           miquement.
+         — Cette architecture facilite l’extension : de nouveaux notifiers peuvent être ajoutés sans
+           modifier le main.
+
+
+     Nuance de conception. L’interface Loggable reste utile si d’autres parties du programme
+     doivent manipuler explicitement les objets capables de journaliser. En revanche, si personne
+     n’appelle jamais log() en dehors de la classe elle-même, on pourra se demander dans un projet
+     plus avancé si cette interface est réellement nécessaire. Une interface doit exprimer un contrat
+     utile au reste du programme, et pas seulement ajouter une étiquette.
+
+
+     1.12 Interfaces et méthodes par défaut
+
+     Rappel. Une interface définit un contrat. Une classe qui implémente une interface doit
+     fournir les méthodes abstraites demandées par ce contrat.
+
+
+                                                    14
+                                  Programmation JAVA : 3 – L2                   JAVA3 – 2026-2027
+
+
+    Avant Java 8, ajouter une nouvelle méthode abstraite à une interface obligeait toutes les classes
+    qui l’implémentaient à être adaptées. Depuis Java 8, il est possible de définir des méthodes
+    par défaut avec le mot-clé default. Elles fournissent une implémentation réutilisable.
+
+
+    Attention au changement de modèle. Dans les exemples précédents, Notifier était une
+    classe abstraite. Dans cette sous-section, on étudie volontairement une autre conception
+    possible dans laquelle Notifier devient une interface. Il ne s’agit pas de déclarer à la fois
+    une classe et une interface portant ce nom dans le même programme ; ce sont deux variantes
+    successives du design.
+
+
+    1.12.1 Exemple sans méthode par défaut
+                                                                                                        
+1 // Notifier.java
+2 // Variante : Notifier est ici une interface.
+3 public interface Notifier {
+
+4     void send(String message);
+5 }
+
+
+                                                                                                        
+1 // ConsoleNotifier.java
+2 // Toute classe doit implémenter send().
+3 public class ConsoleNotifier implements Notifier {
+4     @Override
+5     public void send(String message) {
+6         IO.println("Console: " + message);
+7     }
+8 }
+
+
+
+
+    Ici, toute nouvelle méthode abstraite ajoutée dans Notifier devra être implémentée dans
+    ConsoleNotifier et dans toutes les autres classes concrètes.
+
+
+    1.12.2 Exemple avec méthode par défaut
+                                                                                                        
+1 // Notifier.java
+2 public interface Notifier {
+
+3     void send(String message);
+4
+5       // Méthode par défaut
+6       default void alert(String message) {
+7           send("[ALERTE] " + message);
+8       }
+9   }
+                                                                                                        
+1 // ConsoleNotifier.java
+2 // La classe n'a pas besoin de redéfinir alert().
+3 public class ConsoleNotifier implements Notifier {
+4     @Override
+5     public void send(String message) {
+6         IO.println("Console: " + message);
+7     }
+8 }
+
+
+
+
+    Le programme principal peut être compact :
+
+
+                                                   15
+                                   Programmation JAVA : 3 – L2                   JAVA3 – 2026-2027
+
+                                                                                                         
+1 void main() {
+2     Notifier n = new ConsoleNotifier();
+3     n.send("Bonjour");
+4     n.alert("Attention !"); // utilise la méthode par défaut
+5 }
+
+
+
+
+    L’appel à alert() exécute l’implémentation fournie directement par l’interface. Cette implé-
+    mentation appelle ensuite send(), et la version concrète de ConsoleNotifier est choisie poly-
+    morphiquement.
+
+
+    Avantages des méthodes par défaut.
+        — Elles permettent d’ajouter de nouvelles fonctionnalités aux interfaces sans casser les
+          implémentations existantes lorsque le comportement par défaut convient.
+        — Elles fournissent un comportement générique que les classes peuvent redéfinir si nécessaire.
+        — Exemple typique : plusieurs interfaces de l’API Java utilisent ce mécanisme, notamment
+          pour fournir des opérations génériques sur les collections.
+
+
+    1.12.3 Exercice guidé
+
+        — Créez une interface Loggable avec une méthode abstraite log(String message).
+        — Ajoutez une méthode par défaut warn(String message) qui appelle log("[WARN] " +
+          message).
+        — Implémentez l’interface dans une classe ConsoleLogger.
+        — Testez dans un programme principal compact :
+                                                                                                         
+1 void main() {
+2     Loggable logger = new ConsoleLogger();
+3     logger.log("Message classique");
+4     logger.warn("Attention, espace disque faible !");
+5 }
+
+
+
+
+    Correction attendue
+                                                                                                         
+1 public interface Loggable {
+2     void log(String message);
+3
+4        default void warn(String message) {
+5            log("[WARN] " + message);
+6        }
+7   }
+                                                                                                         
+1 public class ConsoleLogger implements Loggable {
+2     @Override
+3     public void log(String message) {
+4         IO.println("Log: " + message);
+5     }
+6 }
+
+
+
+
+    Pourquoi garder le type Loggable dans le main ? On pourrait écrire :
+
+
+                                                    16
+                                  Programmation JAVA : 3 – L2                JAVA3 – 2026-2027
+
+                                                                                                    
+1   var logger = new ConsoleLogger();
+
+
+    mais Loggable logger = ... montre explicitement que le programme a seulement besoin du
+    contrat Loggable. Une fois encore, var est un outil de lisibilité, pas une règle à appliquer
+    partout.
+
+
+    1.13 Synthèse : ce qu’il faut savoir faire
+
+    À la fin de cette partie, vous devez savoir :
+      — reconnaître une relation d’héritage pertinente et écrire extends ;
+      — appeler un constructeur de la classe mère avec super(...) ;
+      — redéfinir proprement une méthode avec @Override ;
+      — expliquer pourquoi Animal a = new Chien(...) est valide ;
+      — prévoir quelle version d’une méthode redéfinie sera appelée ;
+      — écrire une boucle polymorphe sans tester le type concret des objets ;
+      — distinguer le rôle d’une classe abstraite et celui d’une interface ;
+      — implémenter une interface avec implements ;
+      — comprendre l’intérêt d’une méthode default ;
+      — utiliser var lorsque le type local est évident, sans masquer une abstraction importante ;
+      — reconnaître les cas où une cascade de instanceof remplace inutilement le polymorphisme.
+
+
+    Idée centrale. Le polymorphisme permet au code appelant de demander quoi faire à travers
+    un type commun, tandis que chaque objet décide comment le faire. C’est cette séparation qui
+    rend une architecture orientée objet plus facile à étendre.
+
+
+
+
+                                                    17
+

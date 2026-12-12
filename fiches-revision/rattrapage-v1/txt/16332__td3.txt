@@ -1,0 +1,73 @@
+Benoît Barbot & Noé Ensarguet                   Réseau                         Mardi 3 février 2026
+1    Protocol ARP (Address Resolution Protocol)
+   Paquet ARP / EtherType (0x0806) : paquet de la couche réseau [3] qui est broadcasté sur la
+couche de liaison et qui demande à qui appartient une IPv4.
+Requête :
+1 0x0800 6 (taille réseau)      4 (taille liens) 1       S MAC S IP   NIL   D IP
+Réponse :
+1 0x0800 6 (taille réseau)      4 (taille liens) 2       S MAC S IP D MAC D IP
+
+
+2    TD : Trames Ethernet et ARP
+   On considère un petit réseau où toutes les machines sont configurées avec des adresses IP fixes.
+   On considère quatre machines avec une carte réseau chacune. Chacune connait sa propre adresse
+IP et son adresse MAC :
+   — M1 : MAC : D8:3B:8D:C1:BF:C9 - IP : 192.168.1.101/24
+   — M2 : MAC : 01:00:5E:7F:FF:FA - IP : 192.168.1.102/24
+   — M3 : MAC : 01:00:5E:7F:AE:15 - IP : 192.168.2.101/24
+   — M4 : MAC : 01:00:5E:FA:65:12 - IP : 192.168.2.102/24
+
+Question 1 Donnez la liste des sous-réseaux, et les machines qu’elles contiennent.
+
+Question 2 On suppose un câble Ethernet par sous-réseau qui connecte les machines correspon-
+dantes. Quelle trame ARP doit envoyer la machine M1 pour découvrir l’adresse MAC de la machine
+M2 ? Quelle trame ARP doit envoyer la machine M2 pour découvrir l’adresse MAC de la machine
+M3 ? Quelle trame ARP répond la machine M3 ? Décrire les trames octet par octet.
+
+Question 3 On donne deux adresse IPv4 : 143.2.128.1 et 143.2.131.1. Calculer un masque de sous
+réseaux tel que ces IP soient dans le même sous réseau mais pas 143.2.132.3
+
+Question 4     1. Mettez-vous en binôme Connectez vos ordinateurs au même wifi, par example
+     en partageant la connection d’un portable, n’utilisé pas eduroam.
+    2. Lancer Wireshark
+    3. Sur vos ordis, lancez python -m http.server (ou python SimpleHTTPServer) dans un réper-
+       toire contenant quelques fichiers que vous êtes prêts à rendre publics.
+    4. Consultez la page web de votre binôme http ://adresse-ip-de-l-ordi :8000/
+    5. Observez les requêtes ARP et HTTP.
+
+Question 5 On considère le réseau IPv4 constitué d’un routeurs R1 et 3 machines P11, P12, P2.
+Le routeur R1 est connecté à internet avec l’adresse IP 143.2.12.187 avec un routeur à 143.2.12.1
+et le masque de sous réseau 255.255.240.0 (/20), la topologie du réseau est décrite ci-dessous : pour
+chaque interface l’adresse IPv4 est soit donné soit manquante (?.?.?.?). Remplir les IPs manquantes
+avec les plus grandes adresses possibles.
+
+
+
+                                                     1
+Benoît Barbot & Noé Ensarguet               Réseau                                Mardi 3 février 2026
+
+                                                  Internet
+
+                    P11   143.2.128.1                   143.2.12.187/20
+                                                                   ?.?.?.?
+                                        ?.?.?.?       R1 143.2.132.1         P2
+                          143.2.131.1                          B
+                    P12             A
+
+
+3   MAC Spoofing
+Question 6 Comme dans la question 4, mais utiliser trois ordinateurs ou téléphones.
+    — L’un lance un serveur web (python -m http.server)
+    — L’un consulte la page web à l’adresse http ://adresse-ip-de-l-ordi :8000/
+    — Le dernier essaie de capturer les messages avec wireshark
+Vous ne devriez pas y arriver.
+    Maintenant, créez un wifi non protégé sur un de vos téléphone, la dernière machine va copier
+l’adresse MAC de la seconde machine : sur linux et max (sudo ifconfig <nom interface> ether
+<nouveau MAC>), sous Windows cherchez dans les menus réseau. Maintenant vous devriez y
+arriver.
+
+
+
+
+                                                  2
+

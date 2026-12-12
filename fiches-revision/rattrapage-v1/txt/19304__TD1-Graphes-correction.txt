@@ -1,0 +1,278 @@
+                       TD1-Graphes-Corrigé
+
+1-
+
+
+
+
+           Figure 1 – Graphe 1 (gauche) - Graphe 2 (droite)
+
+1. Déterminez si Graphe 1 et Graphe 2 sont des graphes simples ou non.
+   Justifiez votre réponse.
+       Il n’y a pas ni arête multiple ni boucle dans un graphe simple.
+       Graphe 1 n’est pas un graphe simple à cause des arêtes c, e dont les
+   extrémités sont les sommets B et E. Il s’agit donc des arêtes multiples.
+       Graphe 2 n’est pas un graphe simple, car il y a une boucle dans E.
+2. Déterminez si Graphe 1 est un sous graphe de Graphe 2 ou non. Justifiez
+   votre réponse.
+       Gs (Vs , Es ) est un sous graphe du graphe G(V, E) ssi
+
+                 Vs ⊆ V, Es ⊆ {(x, y) ∈ Es | x ∈ Vs ∧ y ∈ Vs }
+
+        Graphe 1 n’est pas un sous graphe de Graphe 2, car l’arête c du
+     Graphe 1 n’exsiste pas dans Graphe 2.
+3. Déterminez si Graphe 2 est un sous graphe de Graphe 1 ou non. Justifiez
+   votre réponse.
+       Non, la boucle c du Graphe 2 n’existe pas dans Graphe 1.
+4. Dessinez 2 sous graphes pour le Graphe 1.
+
+
+
+
+                                    1
+                  Figure 2 – 2 sous graphes pour Graphe
+
+   5. Pour Graphe 1, dessinez le sous graphe engendré par l’ensemble de som-
+      mets {A, B, E}.
+         On prend les sommets {A, B, E} et les arêtes dont les deux extrémités
+      sont dans cet ensemble.
+
+
+
+
+Figure 3 – Graphe engendré par l’ensemble de sommets {A, B, E} pour Graphe
+1
+
+   6. Pour Graphe 1, dessinez le sous graphe partiel (couvrant) engendré par
+      l’ensemble de d’arêtes {e, b, f }
+
+
+
+
+Figure 4 – Graphe partiel pour Graphe 1 engendré par par l’ensemble de
+d’arêtes {e, b, f }
+
+   7. Pour Graphe 1, déterminez si la chaı̂ne (chemin) A a B e E f C b D d B
+      1- est un cycle ou non ; 2- est une chaı̂ne simple ou non ; 3- est une chaı̂ne
+      élémentaire ou non
+
+
+                                        2
+        1- Non, car ce n’est pas fermé
+        2- Simple car pas de répétition d’arête
+        3 - Elle n’est pas élémentaire car il y a 2 fois le sommet B
+8. Pour Graphe 1, déterminez si la chaı̂ne (chemin) B e E f C b D d B
+   est un cycle élémentaire ou non
+       Oui, il n’y a pas de répétition de sommets (sauf B)
+2-
+1. Pour chaque couple de graphes suivants, montrez s’ils sont isomorphes et
+   justifier dans chaque cas.
+     (a) Premier couple
+
+
+
+
+     (b) Deuxième couple
+
+
+
+
+         Le premier couple ne peut pas être isomorphe car il y a 6 arêtes pour
+     le premier graphe et 5 arêtes pour le deuxième
+         Le deuxième couple est isomorphe car il y a ces bijections entre les
+     sommets et arêtes.
+
+                        Sommets                    Aretes
+                    Graphe1 Graphe2         Graphe1 Graphe2
+                    4       8               (4, 5)     (8, 9)
+                    5       9               (4, 1)     (8, 10)
+                    1       10              (4, 3)     (8, 7)
+                    3       7               (4, 2)     (8, 6)
+                    2       6               (5, 3)     (9, 7)
+                    −       −               (3, 2)     (7, 6)
+                    −       −               (1, 2)     (10, 6)
+
+
+                                      3
+      Remarquons que les bijections suivantes sont aussi possible.
+
+                     Sommets                   Aretes
+                 Graphe1 Graphe2        Graphe1 Graphe2
+                 4       8              (4, 5)     (8, 10)
+                 5       10             (4, 1)     (8, 9)
+                 1       9              (4, 3)     (8, 6)
+                 3       6              (4, 2)     (8, 7)
+                 2       7              (5, 3)     (10, 6)
+                 −       −              (3, 2)     (7, 6)
+                 −       −              (1, 2)     (9, 7)
+
+2. Trouvez tous les graphes simples non isomorphes à 4 sommets.
+
+
+
+
+        Nous pouvons les énumérer en fonction du nombre d’arêtes m =
+  0 · · · (4 ∗ 3)/2. (voir la question 2 pour le nombre max d’arêtes dans
+  un graphe avec n sommets qui est le nombre d’arêtes dans un graphe
+  complet ayant n sommets.)
+
+                            m   nombredegraphe
+                            0   1
+                            1   1
+                            2   2
+                            3   3
+                            4   2
+                            5   1
+                            6   1
+
+3. Déterminez si les graphes avec les matrices d’adjacence sont isomorphes
+   ou non ?
+
+
+                                  4
+           Premier couple :
+
+                                        0   0   1         0   1   1
+                                    "               # "               #
+                                        0   0   1    ,    1   0   0
+                                        1   1   0         1   0   0
+
+           Les graphes correspondant au premier couple sont isomorphes. On peut
+       associer les sommets de degré 2 ( les lignes ayant deux 1).
+           Les graphes correspondant au premier couple sont les suivants en numérotant
+       1,2,3 pour la première matrice et A,B,C pour la deuxième matrice. Comme il
+       s’agit des graphes non orientés, les matrices sont symétriques par rapport à la
+       diagonale. On peut remarquer que le nombre d’arêtes est le nombre de 1 dans
+       la matrice /2.
+
+
+
+
+           Deuxième couple :
+                                                                       
+                                0       1   0   1     0       1   1   1
+                               1       0   0   1   1       0   0   1 
+                               0                  ,
+                                        0   0   1   1       0   0   1 
+                                1       1   1   0     1       1   1   0
+
+   Par contre les graphes correspondant au deuxième couple ne sont pas iso-
+morphes. Dans le premier graphe, il y a 4 arêtes et dans le second 5. Par
+conséquent on ne peut pas trouver de bijections entre les sommets et les arêtes
+des graphes.
+   3- Pour un graphe simple G(X, E), on définit le graphe complémentaire G
+comme le graphe partiel (ayant les mêmes sommets que G et un sous ensemble
+de E comme arêtes) où les deux sommets sont adjacents (voisins) dans G si et
+seulement s’ils ne sont pas adjacents dans G.
+    1. Quel est le nombre d’arêtes pour un graphe complet avec 10 sommets.
+           Pour le premier graphe G(X,E) l’ensemble de sommets est X =
+       {1, 2, 3, 4} et l’ensemble d’arêtes est E = {(1, 3), (2, 3), (2, 4)}.
+           Le graphe complémentaire G(X, E ′ ) est le deuxième graphe où
+           E ′ = {(1, 2), (1, 4), (3, 4)}.
+           Le troisième graphe est le graphe complet avec 4 sommets, chaque
+       couple de sommets est relié par une arête. On peut remarquer que E ∪
+       E ′ = {(1, 2), (1, 3), (1, 4), (2, 3), (2, 4), (3, 4)} càd chaque couple de som-
+       mets est relié.
+
+
+                                                5
+      Calculons le nombre d’arêtes d’un graphe complet G(X, E) avec n
+   sommets. X = {s1 , s2 , s3 , · · · sn } avec | X |= n.
+      On commence par le sommet s1 et on relie avec les autres sommets
+   avec n − 1 arêtes. On prend sommet s2 qui est déjà relié à s1 et on relie
+   avec des autres sommets avec n − 2 arêtes. On continue avec les autres
+   sommets. Pour le sommet sn on n’ajoute pas d’arête car tous les sommets
+   sont déjà reliés. Le nombre d’arêtes m :
+                                         n−1
+                                         X          (n − 1)(n − 1 + 1)   (n − 1)n
+   m = (n − 1) + (n − 2) + · · · + 0 =         i=                      =
+                                         i=1
+                                                            2               2
+
+       Par conséquent pour le graphe complet avec 10 sommets, le nombre
+   d’arêtes est 10 ∗ 9/2 = 45.
+2. Si le graphe simple G a 15 arêtes et G a 13 arêtes, combien de sommets
+   y-a-t il dans G ?
+       Le nombre d’arêtes dans le graphe complet qui est l’union de G et G
+   est 15+13=28.
+       On doit trouver donc n tel que m = 28 dans l’équation précédente.
+
+                             28 ∗ 2 = 56 = n(n − 1)
+      On en déduit que n = 8 car 8 ∗ 7 = 56.
+4-
+1. Soit G(X, E) un graphe non orienté avec m arêtes. Prouvez l’égalité
+   suivante pour G(X, E) :
+                                  X
+                           2.m =      deg(x)
+                                         x∈X
+
+   — L’arête (a, b) ∈ E avec a ∈ X, b ∈ X et a ̸= b, ajoute +1 au degré du
+      sommet a et +1 à celui du sommet b.
+   — Une boucle sur un sommet a ajoute +2 au degré de a.
+   Dans tous les cas, chaque arête ajoute +2 à la somme des degrés de
+   sommets.
+      Par conséquent on somme les degrés des sommets on trouve 2 × m.
+                       X            X
+                           deg(x) =     2 = 2.|E] = 2.m
+                       x∈X            a∈E
+
+
+                                     6
+2. Nous disposons de 7 ordinateurs. Est-il possible que chacun de ces ordi-
+   nateurs soit relié avec exactement trois autres ordinateurs ?
+      Montrons par l’absurde que ceci est impossible.
+      Si chaque ordinateur est relié exactement à 3 autres, le degré de
+   chaque sommet doit être 3.
+                                X
+                                      deg(x) = 7.3 = 21
+                                x∈X
+
+
+        21 est un nombre impair, il est impossible de trouver m tel que 2.m =
+  21.
+
+
+
+
+      On peut représenter chaque ordinateur par un sommet et la connexion
+  entre deux ordinateur par une arête.
+      On peut voir les ordinateurs B, C, D, E, F, G sont reliés à 3 ordina-
+  teurs. Par exemple l’ordinateur G est relié aux ordinateurs F, E, C. On
+  peut voir que A est relié aux ordinateurs B, C et il est impossible de
+  relier à un autre ordinateur car les autres ont déjà reliés à 3 ordinateurs.
+      Il y a 13 joueurs d’échecs pendant une compétition. Est-il possible que
+  chaque joueur dispute exactement trois matches ? De même 13*3=39 est
+  un nombre impair, il n’est donc pas possible d’organiser une compétition
+  où chaque joueur ferait 3 matches.
+3. Démontrez que, pour tout graphe, le nombre de sommets de degré impair
+   est pair.
+       On définit 2 ensembles :
+       L’ensemble de sommets de degré pair : Xp = {x ∈ X, deg(x) =
+   2.k, k ∈ N }
+       L’ensemble de sommets de degré impair : Xi = {x ∈ X, deg(x) =
+   2.k + 1, k ∈ N }
+                  X               X                 X
+                       deg(x) =          deg(x) +          deg(x) = 2m
+                 x∈X              x∈Xp              x∈Xi
+
+  On réorganise         X                          X
+                                deg(x) = 2m −           deg(x)
+                         x∈Xi                   x∈Xp
+
+
+
+                                         7
+    La somme des nombres pairs est un nombre pair. De plus, si on sous-
+trait de 2.m un nombre pair (≤ 2m), on obtient un nombre pair (≥ 0)
+dans la partie droite de l’égalité. A gauche de l’égalité, deg(x), x ∈ Xi
+sont des nombres impairs. Si on somme un nombre pair des quantités
+impaires, le résultat est un nombre pair. Par exemple 3 + 5 + 1 + 7 = 16,
+mais 3 + 5 + 1 = 9.
+    On conclut qu’il faut que |Xi | soit un nombre pair, pour avoir un
+nombre pair à la gauche de l’égalité.
+
+
+
+
+                                  8
+

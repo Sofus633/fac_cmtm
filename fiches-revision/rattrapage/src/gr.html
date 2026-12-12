@@ -1,0 +1,70 @@
+<h1>Rattrapage – Graphes et Relations</h1>
+<div class="sub">L2 Informatique UPEC – S3 2026-2027 – ECUE « Combinatoire et graphes » (3 ECTS) – G. Hains / S. Tan · Mis à jour le 28/11/2026 · Sources : <code>eprel-cours/L2 S3 Graphes et Relations/</code>, <code>fac_cmtm-push/Graphes_et_relations/</code></div>
+
+<h2>Partie 1 – Ce que j'ai raté</h2>
+<table>
+<tr><th>Date</th><th>Fichier(s)</th><th>Contenu</th></tr>
+<tr><td>Sept.-oct.</td><td><code>graphe1_2025</code>, <code>graphe2_2026</code>, <code>graphe3_2026</code>, <code>CM-Graphes-Synthese</code>, <code>TD1</code>/<code>TD2-Graphes-correction</code></td><td>Graphes : degré, graphe simple ou complet, biparti, connexité, arbres, matrice d'adjacence, graphes orientés.</td></tr>
+<tr><td>14/10</td><td><code>Relations-Synthese_Signed.pdf</code> (CM2), <code>RelationSlide.pdf</code>, <code>TD3-CG.pdf</code>, <code>TD3-Relations-correction.pdf</code></td><td>Relations : propriétés, matrice, composition, équivalence, ordre, diagramme de Hasse.</td></tr>
+<tr><td>Mer. 04/11</td><td>(convocation L2GR, S. Tan / G. Hains)</td><td><b>Contrôle annulé</b> à cause du blocus, remplacé par du contenu en ligne sur les TD1-3. <b>Nouvelle date : pas encore fixée.</b></td></tr>
+<tr><td>18/11</td><td><code>TD4-avec-solutions.pdf</code>, <code>td4.txt</code></td><td><b>TD4 Relations d'équivalence et d'ordre</b> (ensembles, A×B, P(A), relation « Suivre », relations sur A×A, matrice).</td></tr>
+<tr><td>25/11</td><td><code>td5.pdf</code>, <code>td5-corriges.pdf</code></td><td><b>TD5 Relation binaire</b> (extraits du Pr P. Lainé, Lyon 1). Certains exercices sont masqués en noir ; restent les ex. 1, 2, 4, 7 (1-3), 8, 9, 10, 11 (1-2), 12 et 13.</td></tr>
+</table>
+<div class="box warn"><b class="t">Évaluation (<code>intro.pdf</code>)</b> <b>2 contrôles</b> + un <b>contrôle de seconde chance</b> pour ceux qui n'ont pas validé, avec une note <b>plafonnée à 10/20</b>. Le 1er contrôle (prévu le 04/11, sur les TD1-3) est reporté sans date. Le 2e portera vraisemblablement sur les relations (TD3-5). Rappel CFVU : seuls les contenus réellement enseignés peuvent être évalués.</div>
+{{COMMON}}
+<div class="box todo"><b class="t">À faire maintenant</b>
+<ul class="cb">
+<li>Refaire le contenu en ligne qui remplace le contrôle (TD1-3) et vérifier sur Eprel ou dans tes mails s'il y avait un rendu à faire.</li>
+<li>Faire le TD4 sans regarder la solution, puis comparer avec <code>TD4-avec-solutions.pdf</code>.</li>
+<li>TD5 : ex. 1, 2, 4 (équivalence), 8, 9, 10, 12 (ordre), puis vérifier avec <code>td5-corriges.pdf</code>.</li>
+<li>Relire les 2 pages de synthèse : <code>CM-Graphes-Synthese.pdf</code> et <code>Relations-Synthese_Signed.pdf</code>.</li>
+<li>Surveiller l'annonce de la nouvelle date du contrôle (mails de S. Tan et G. Hains).</li>
+</ul></div>
+
+<h2 class="part">Partie 2 – Fiche de révision</h2>
+<h3>1. Relation binaire : définitions et propriétés</h3>
+<div class="box def"><b class="t">Définition</b> Une relation R de A vers B est une partie de A × B (R ∈ P(A×B)). On écrit <i>a R b</i> pour (a,b) ∈ R. Une relation <b>dans</b> A est une partie de A×A ; on la dessine comme un graphe orienté (a → a'). <b>Matrice</b> : M[i][j] = 1 si a<sub>i</sub> R a<sub>j</sub>. Sa diagonale représente les boucles.</div>
+<table>
+<tr><th>Propriété</th><th>Définition</th><th>Lecture sur la matrice / le graphe</th><th>Contre-exemple à chercher</th></tr>
+<tr><td>Réflexive</td><td>∀a, a R a</td><td>diagonale entièrement à 1 (une boucle sur chaque sommet)</td><td>un a sans boucle</td></tr>
+<tr><td>Symétrique</td><td>a R b ⇒ b R a</td><td>matrice symétrique</td><td>un couple (a,b) sans (b,a)</td></tr>
+<tr><td>Antisymétrique</td><td>a R b ∧ b R a ⇒ a = b</td><td>jamais deux 1 en (i,j) et (j,i) avec i ≠ j</td><td>a ≠ b avec a R b et b R a</td></tr>
+<tr><td>Transitive</td><td>a R b ∧ b R c ⇒ a R c</td><td>tout chemin de longueur 2 a un « raccourci »</td><td>a R b, b R c, mais pas a R c</td></tr>
+</table>
+<p><b>Composition</b> : R2 ∘ R1 = {(a,c) | ∃b, a R1 b ∧ b R2 c} (on lit de droite à gauche, comme f∘g). R<sup>n</sup> = couples reliés par un chemin de longueur exactement n.</p>
+<div class="box warn"><b class="t">Pièges</b> Pour prouver une propriété, il faut un argument <b>pour tous</b> les éléments ; pour la réfuter, <b>un seul contre-exemple</b> suffit. Une relation peut être à la fois symétrique et antisymétrique (l'égalité, ou ∅) ; « non symétrique » ne veut pas dire « antisymétrique ». La relation vide sur A ≠ ∅ n'est pas réflexive.</div>
+
+<h3>2. Relations d'équivalence</h3>
+<div class="box def"><b class="t">Équivalence = réflexive + symétrique + transitive</b>
+Classe de a : [a] = {x | a R x}. Les classes forment une <b>partition</b> de A (disjointes, non vides, qui recouvrent A). <b>Ensemble quotient</b> A/R = ensemble des classes. Sur le graphe : des blocs (« cliques ») où tout est relié à tout.
+<ul><li><b>Congruence modulo n</b> sur ℤ : a ≡ b [n] ⇔ n | b − a. Il y a exactement n classes, [0], …, [n−1] (par la division euclidienne : le reste est unique, entre 0 et n−1).</li>
+<li><b>Noyau d'une application</b> f : E → F : x R x' ⇔ f(x) = f(x'). C'est toujours une équivalence, de classes [x] = f<sup>−1</sup>({f(x)}). L'application [x] ↦ f(x) est bien définie et injective (TD5 ex. 4).</li></ul></div>
+<div class="box ex"><b class="t">Exemple résolu (TD5 ex. 1)</b> E = {1,2,3,4}, Γ = {(1,1),(1,2),(2,1),(2,2),(3,3),(3,4),(4,3),(4,4)}. Réflexive : (1,1), (2,2), (3,3) et (4,4) sont présents. Symétrique : (1,2)↔(2,1) et (3,4)↔(4,3). Transitive : on vérifie à l'intérieur de chaque bloc. Classes : [1] = [2] = {1,2} et [3] = [4] = {3,4}, donc E/R = {{1,2},{3,4}}.<br>
+<b>TD4 Q3.1</b> : sur A×A avec A = {0,1,2,3}, (x,y) R (x',y') ⇔ x−y = x'−y' est une équivalence. Ses classes sont les « diagonales » x−y = k pour k ∈ {−3,…,3}, soit 7 classes ; par exemple la classe k = 0 vaut {(0,0),(1,1),(2,2),(3,3)}.</div>
+
+<h3>3. Relations d'ordre</h3>
+<div class="box def"><b class="t">Ordre = réflexive + antisymétrique + transitive</b>
+<b>Total</b> si deux éléments quelconques sont toujours comparables (a R b ou b R a), sinon <b>partiel</b>. Exemples : ≤ sur ℕ est total ; la divisibilité sur ℕ* est partielle ; l'inclusion ⊆ sur P(E) est partielle.
+<ul><li><b>Majorant</b> de X : un élément ≥ tous ceux de X (pas forcément dans X). <b>Plus grand élément</b> (max) : un majorant qui appartient à X ; il est unique s'il existe. Même chose pour minorant et min.</li>
+<li><b>Borne supérieure</b> (sup) : le plus petit des majorants. <b>Borne inférieure</b> (inf) : le plus grand des minorants.</li>
+<li><b>Diagramme de Hasse</b> : on ne garde que les arcs « immédiats », dessinés vers le haut, sans boucles ni flèches ; la transitivité est sous-entendue.</li>
+<li><b>Ordre produit</b> (x,y) ≤ (x',y') ⇔ x ≤ x' et y ≤ y' : un ordre <b>partiel</b> (TD4 Q3.3 : (2,3) et (3,2) sont incomparables). <b>Ordre lexicographique</b> (x,y) ≪ (x',y') ⇔ x &lt; x' ou (x = x' et y ≤ y') : un ordre <b>total</b> (TD5 ex. 10).</li></ul></div>
+<div class="box ex"><b class="t">Exemples résolus (TD5)</b>
+<b>Ex. 8</b>, divisibilité m ≪ n ⇔ ∃k ∈ ℕ*, n = km : réflexive (k = 1), antisymétrique (n = km et m = k'n donnent kk' = 1, donc k = k' = 1), transitive (produit des k). Dans ℕ*, le plus petit élément est 1 et il n'y a pas de plus grand élément. Pour A = {4,…,10} : ni max ni min (par exemple 4 ne divise pas 5, et aucun élément n'est multiple de tous les autres).<br>
+<b>Ex. 9</b>, x ≪ y ⇔ ∃n ∈ ℕ*, y = x<sup>n</sup>, avec A = {2,4,16} : 4 = 2², 16 = 2⁴ = 4². Donc min A = 2 et max A = 16.<br>
+<b>Ex. 12</b> sur ℝ : x&lt;y ✗ (pas réflexive) · x≤y ✓ · e<sup>x</sup> ≤ e<sup>y</sup> ✓ (équivaut à x ≤ y) · |x| ≤ |y| ✗ (pas antisymétrique : −1 et 1) · x−y ∈ ℕ ✓ (ordre partiel) · x−y ∈ ℤ ✗ (symétrique : c'est une équivalence, pas un ordre).</div>
+
+<h3>4. Rappels de graphes pour le contrôle reporté (TD1-3)</h3>
+<div class="box form"><b class="t">Formules clés (CM-Graphes-Synthese)</b>
+<ul><li>Somme des degrés : Σ d(x) = 2m (chaque arête est comptée à ses deux extrémités). Le nombre de sommets de degré impair est donc pair. Dans un graphe orienté : Σ d⁺ = Σ d⁻ = m.</li>
+<li>K<sub>n</sub> a C(n,2) = n(n−1)/2 arêtes ; tout graphe simple vérifie m ≤ C(n,2). K<sub>n1,n2</sub> a n1·n2 arêtes.</li>
+<li><b>Biparti</b> ⇔ les sommets sont 2-coloriables sans que deux voisins aient la même couleur ⇔ pas de cycle de longueur impaire. Méthode du TD2 : on place a dans V1, ses voisins dans V2, et ainsi de suite jusqu'à obtenir une contradiction ou une bipartition.</li>
+<li><b>Arbre</b> = graphe simple, connexe et sans cycle. Il a m = n − 1 arêtes. Une <b>forêt</b> est un graphe sans cycle non connexe.</li>
+<li>Matrice d'adjacence : symétrique pour un graphe non orienté ; pour un graphe valué, on met le coût, ou ∞ s'il n'y a pas d'arête.</li></ul></div>
+
+<h3>Auto-test</h3>
+<div class="qa"><div class="q">1. Sur A = {0,…,4}, R = {(x,y) | y = 4 − x}. Est-elle réflexive, symétrique, antisymétrique, transitive ?</div><div class="a">Pas réflexive (seule la boucle (2,2) existe) ; symétrique (y = 4−x ⇔ x = 4−y) ; pas antisymétrique (0R4 et 4R0) ; pas transitive (0R4 et 4R0, mais (0,0) ∉ R). Matrice : des 1 sur l'antidiagonale.</div></div>
+<div class="qa"><div class="q">2. « x suit y » (Suivre(x,y)) est-elle une relation d'ordre ? Est-elle symétrique ?</div><div class="a">Ni l'un ni l'autre (corrigé du TD4) : elle n'est pas transitive (si x suit y et y suit z, x ne reçoit pas les publications de z) et pas symétrique (suivre quelqu'un n'implique pas d'être suivi en retour). Elle n'est pas non plus réflexive.</div></div>
+<div class="qa"><div class="q">3. A = {a,b} : donne P(A). Si B = {0,1,2}, que vaut |A×B| ?</div><div class="a">P(A) = {∅, {a}, {b}, {a,b}} ; |A×B| = 2 × 3 = 6.</div></div>
+<div class="qa"><div class="q">4. Sur P(E), A ~ B ⇔ A ∩ B ≠ ∅ est-elle une équivalence ?</div><div class="a">Non : elle n'est pas réflexive (∅ ∩ ∅ = ∅). Elle n'est pas transitive non plus en général ({1} ~ {1,2} ~ {2}, mais {1} ∩ {2} = ∅).</div></div>
+<div class="qa"><div class="q">5. Combien de classes a la congruence modulo 5 sur ℤ ? Dans quelle classe est −7 ?</div><div class="a">5 classes. −7 = 5×(−2) + 3, donc −7 ∈ [3].</div></div>

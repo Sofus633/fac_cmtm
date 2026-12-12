@@ -1,0 +1,82 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{fiche}
+\RequirePackage[a4paper,margin=2.1cm,top=2cm,bottom=2.2cm]{geometry}
+\RequirePackage{fontspec}
+\RequirePackage{amsmath,amssymb}
+\RequirePackage{unicode-math}
+\setmainfont{Atkinson Hyperlegible}
+\setsansfont{Atkinson Hyperlegible}
+\setmonofont{DejaVu Sans Mono}[Scale=0.84]
+\setmathfont{TeX Gyre DejaVu Math}
+\RequirePackage[french]{babel}
+\RequirePackage{setspace}
+\setstretch{1.32}
+\RequirePackage{ragged2e}
+\RequirePackage{etoolbox}
+\RequirePackage{xcolor}
+\RequirePackage[most]{tcolorbox}
+\RequirePackage{enumitem}
+\RequirePackage{listings}
+\RequirePackage{titlesec}
+\RequirePackage{array,booktabs,tabularx}
+\RequirePackage{fancyhdr}
+\RequirePackage[hidelinks]{hyperref}
+\RequirePackage{bookmark}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\AtBeginDocument{\RaggedRight}
+\setlist{itemsep=0.25em,topsep=0.3em,leftmargin=1.4em}
+\frenchsetup{StandardItemLabels=true}
+% couleurs
+\definecolor{cbleu}{HTML}{1F5FAD}
+\definecolor{cvert}{HTML}{1E7B45}
+\definecolor{corange}{HTML}{C46A00}
+\definecolor{crouge}{HTML}{B3261E}
+\definecolor{cgris}{HTML}{F2F2F2}
+\definecolor{cviolet}{HTML}{6A3FA0}
+% titres
+\titleformat{\section}{\Large\bfseries\color{cbleu}}{\thesection.}{0.5em}{}[{\color{cbleu}\titlerule[1.2pt]}]
+\titleformat{\subsection}{\large\bfseries\color{cbleu}}{\thesubsection}{0.5em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries\color{cviolet}}{}{0em}{}
+\titlespacing*{\section}{0pt}{1.4em}{0.8em}
+\titlespacing*{\subsection}{0pt}{1.1em}{0.5em}
+% boites
+\tcbset{fbase/.style={enhanced,breakable,boxrule=0.8pt,arc=2mm,left=3mm,right=3mm,top=1.5mm,bottom=1.5mm,fonttitle=\bfseries,before skip=0.7em,after skip=0.7em}}
+\newtcolorbox{formule}[1][]{fbase,colback=cbleu!6,colframe=cbleu,title={Formule\ifblank{#1}{}{ : #1}}}
+\newtcolorbox{methode}[1][]{fbase,colback=cvert!6,colframe=cvert,title={Méthode\ifblank{#1}{}{ : #1}}}
+\newtcolorbox{exemple}[1][]{fbase,colback=cgris,colframe=black!45,title={Exemple\ifblank{#1}{}{ : #1}}}
+\newtcolorbox{attention}[1][]{fbase,colback=corange!8,colframe=corange,title={Attention\ifblank{#1}{}{ : #1}}}
+\newtcolorbox{horscours}[1][]{fbase,colback=crouge!6,colframe=crouge,title={HORS COURS\ifblank{#1}{}{ : #1}}}
+\newtcolorbox{source}{fbase,colback=white,colframe=black!25,fontupper=\small}
+\newtcolorbox{motcle}[1]{fbase,colback=cviolet!5,colframe=cviolet,title={Mot-clé : #1}}
+% code
+\lstset{basicstyle=\ttfamily\small,columns=fullflexible,keepspaces=true,breaklines=true,
+  backgroundcolor=\color{cgris},frame=single,rulecolor=\color{black!25},framesep=4pt,
+  xleftmargin=4pt,xrightmargin=4pt,aboveskip=0.6em,belowskip=0.6em,
+  keywordstyle=\color{cbleu}\bfseries,commentstyle=\color{cvert}\itshape,stringstyle=\color{crouge},
+  showstringspaces=false,upquote=true,tabsize=2,
+  literate={é}{{\'e}}1 {è}{{\`e}}1 {à}{{\`a}}1 {ê}{{\^e}}1 {ç}{{\c c}}1 {ù}{{\`u}}1 {ô}{{\^o}}1 {É}{{\'E}}1 {î}{{\^i}}1 {û}{{\^u}}1 {’}{{'}}1 {ë}{{\"e}}1 {ï}{{\"i}}1}
+\lstdefinelanguage{OCaml}{morekeywords={let,rec,in,function,fun,match,with,when,if,then,else,true,false,type,of,and,not,mod},
+  sensitive=true,morecomment=[n]{(*}{*)},morestring=[b]"}
+\lstdefinelanguage{Java25}[]{Java}{morekeywords={var,record,sealed,permits,yield,default,non-sealed}}
+\lstnewenvironment{java}{\lstset{language=Java25}}{}
+\lstnewenvironment{ocaml}{\lstset{language=OCaml}}{}
+\lstnewenvironment{code}{\lstset{language={}}}{}
+\newcommand{\cmd}[1]{\texttt{#1}}
+% en-tete
+\pagestyle{fancy}\fancyhf{}\setlength{\headheight}{15pt}
+\renewcommand{\headrulewidth}{0.4pt}
+\newcommand{\fichetitre}{}
+\fancyhead[L]{\small\color{black!60}\fichetitre}
+\fancyhead[R]{\small\color{black!60}L2 Info UPEC -- INFO 1}
+\fancyfoot[C]{\small\thepage}
+\newcommand{\pagetitre}[3]{%
+ \renewcommand{\fichetitre}{#1}%
+ \thispagestyle{plain}
+ \begin{tcolorbox}[enhanced,colback=cbleu,colframe=cbleu,arc=3mm,left=5mm,right=5mm,top=4mm,bottom=4mm]
+ {\color{white}\Huge\bfseries #1\par\vspace{0.3em}\Large #2\par}
+ \end{tcolorbox}
+ #3}
+\usepackage{needspace}
+\pretocmd{\section}{\needspace{9\baselineskip}}{}{}
+\pretocmd{\subsection}{\needspace{7\baselineskip}}{}{}

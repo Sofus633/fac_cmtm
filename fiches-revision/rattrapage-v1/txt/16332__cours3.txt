@@ -1,0 +1,559 @@
+                                Réseaux
+
+              Benoît Barbot (benoit.barbot@u-pec.fr)
+
+           Département informatique, Université Paris-Est Créteil, L3
+
+
+Jeudi 12 Novembre 2026, Cours 3 : Couche réseaux, Internet Protocol
+
+
+
+
+                                                                        1 / 14
+Couche Réseau
+
+
+
+1   Introduction
+
+
+2   Sous-couche de donnée
+
+
+3   Sous-couche de contrôle
+
+
+4   Internet Control Message Protocol
+
+
+
+
+                                        2 / 14
+La couche réseau[3] Internet Protocol v4 et v6
+Les messages de la couche réseau sont appelés des paquets.
+
+
+
+
+                                                             3 / 14
+La couche réseau[3] Internet Protocol v4 et v6
+Les messages de la couche réseau sont appelés des paquets.
+
+Étendue physique
+Mondial
+
+
+
+
+                                                             3 / 14
+La couche réseau[3] Internet Protocol v4 et v6
+Les messages de la couche réseau sont appelés des paquets.
+
+Étendue physique
+Mondial
+
+Service fourni aux couches supérieures
+Acheminement d’hôte à hôte global.
+Service au mieux (best effort) ⇒ aucune garantie
+
+
+
+
+                                                             3 / 14
+La couche réseau[3] Internet Protocol v4 et v6
+Les messages de la couche réseau sont appelés des paquets.
+
+Étendue physique
+Mondial
+
+Service fourni aux couches supérieures
+Acheminement d’hôte à hôte global.
+Service au mieux (best effort) ⇒ aucune garantie
+
+Sous-découpage
+• La sous-couche de contrôle (control-plane). Calcul les routes globales à
+  l’échelle de tout le réseau. Calcule les tables de routage.
+• La sous-couche de donnée (data-plane ou forwarding-plane). Au niveau
+  de chaque routeur retransmet (forward) chaque paquet en utilisant les
+  tables de routage.
+
+                                                                         3 / 14
+Services optionnels
+
+
+Certains services sont fournis mais pas garantis
+Une couche peut aider les couches supérieures à rendre un service sans les
+garanties.
+
+
+
+
+                                                                        4 / 14
+Services optionnels
+
+
+Certains services sont fournis mais pas garantis
+Une couche peut aider les couches supérieures à rendre un service sans les
+garanties.
+
+Fragmentation des paquets
+La couche de liens à une taille maximale de trames (MTU = 1500 octets
+en général), les paquets plus gros doivent être découpés et reconstruits, par
+chaque routeur intermédiaire en IPv4 par la source et la destination en IPv6
+
+
+
+
+                                                                          4 / 14
+Services optionnels
+
+
+Certains services sont fournis mais pas garantis
+Une couche peut aider les couches supérieures à rendre un service sans les
+garanties.
+
+Fragmentation des paquets
+La couche de liens à une taille maximale de trames (MTU = 1500 octets
+en général), les paquets plus gros doivent être découpés et reconstruits, par
+chaque routeur intermédiaire en IPv4 par la source et la destination en IPv6
+
+Gestion de congestion
+Retour sur l’état de saturation du réseau le long de la route.
+
+
+
+                                                                          4 / 14
+Adresse IP
+
+Adresse IPv4
+• Adresse 32 bits, 4 octets ≈ 4 milliards.
+• représenté par quatre octets ex 194.214.24.150
+
+• 194 214 24 150
+
+
+
+
+                                                   5 / 14
+Adresse IP
+
+Adresse IPv4
+• Adresse 32 bits, 4 octets ≈ 4 milliards.
+• représenté par quatre octets ex 194.214.24.150
+
+• 194 214 24 150
+
+Addresse IPv6
+• Adresse 128 bits, 16 octets ≈ 3 · 1038 .
+• représenté par 8 groupes de 2 octets écris comme 4 chiffres
+  hexadécimaux ex 2a00:1450:4007:8080:0000:0000:0000:2003 ou
+  2a00:1450:4007:808::2003
+
+•   2a00      1450      4007     8080        0000   0000   0000   2003
+
+
+
+                                                                         5 / 14
+En tête IPv4
+
+
+
+0           4         8       12        16       20        24       28     32
+    Version    IHL         DSCP      ECN        Taille totale du paquet
+          Identification fragment         Flags         Fragment offset
+     Durée de vie          Protocole        Somme de contrôle de l’en tête
+                            Addresse IPv4 de la source
+                          Addresse IPv4 de la destination
+                                    Options ...
+
+
+
+
+                                                                         6 / 14
+En tête IPv4
+0           4         8       12        16       20        24       28     32
+    Version    IHL         DSCP      ECN        Taille totale du paquet
+          Identification fragment         Flags         Fragment offset
+     Durée de vie          Protocole        Somme de contrôle de l’en tête
+                            Addresse IPv4 de la source
+                          Addresse IPv4 de la destination
+                                    Options ...
+
+
+Champs nécessaires au routage
+• Version = 4 = 0x4 ;
+• Taille totale ∈ [20;65535] octets ; en-tête + données
+• Durée de vie ∈ [1;255] nombre de routeurs pouvant être traversés ;
+• Protocole (ICMP(0x01),TCP(0x06), UDP(0x11), . . . ) Protocole de
+  l’en-tête suivant ;
+• Adresses 2 × 4 octets.
+
+                                                                         6 / 14
+En tête IPv4
+0           4         8       12        16       20        24       28     32
+    Version    IHL         DSCP      ECN        Taille totale du paquet
+          Identification fragment         Flags         Fragment offset
+     Durée de vie          Protocole        Somme de contrôle de l’en tête
+                            Addresse IPv4 de la source
+                          Addresse IPv4 de la destination
+                                    Options ...
+
+
+Fragmentation
+• Identification 2 octets ;
+• Flags = abc 3 bits, a inutilisé, b ne pas fragmenter, c = 1 si ce n’est pas
+  le dernier fragment.
+• Fragment offset 13bits, Décalage du contenu du fragment en multiple
+  de 8 octets.
+
+
+                                                                          6 / 14
+En tête IPv4
+0           4         8       12        16       20        24       28     32
+    Version    IHL         DSCP      ECN        Taille totale du paquet
+          Identification fragment         Flags         Fragment offset
+     Durée de vie          Protocole        Somme de contrôle de l’en tête
+                            Addresse IPv4 de la source
+                          Addresse IPv4 de la destination
+                                    Options ...
+
+
+Gestion de service
+• DSCP (Differentiated Service Code Point) Priorité (3 bits), attente (1
+  bit), débit (1 bit), fiabilité (1 bit).
+• ECN (Explicit Congestion Notification) 2 bits.
+
+Options max 40 octets
+ IHL ∈ [5;15] × 4 octets, Longeur de l’en-tête (Internet Header Length) ;
+très peu utilisé ni supporté, principalement du chiffrement
+                                                                            6 / 14
+En tête IPv6
+
+
+0          4         8       12      16       20         24       28       32
+    Version Qualité de service            Identification de flux
+            Taille des données             Protocole          Durée de vie
+
+                         Addresse IPv6 de la source
+
+
+
+                       Addresse IPv6 de la destination
+
+
+
+
+                                                                         7 / 14
+En tête IPv6
+0          4         8       12      16       20         24       28       32
+    Version Qualité de service            Identification de flux
+            Taille des données             Protocole          Durée de vie
+
+                          Addresse IPv6 de la source
+
+
+
+                       Addresse IPv6 de la destination
+
+
+
+Champs nécessaires au routage
+• Version = 6 = 0x6 ; • Taille des données ∈ [0;65535] octets ;
+• Durée de vie ∈ [0;255] nombre de routeurs pouvant être traversés ;
+• Protocole Protocole de l’en-tête suivant (comme pour IPv4 : 0x01 pour
+  ICMP, 0x06 pour TCP, 0x11 pour UDP...)
+•            2 × 16 octets.                                              7 / 14
+En tête IPv6
+0          4         8       12      16       20         24       28       32
+    Version Qualité de service            Identification de flux
+            Taille des données             Protocole          Durée de vie
+
+                         Addresse IPv6 de la source
+
+
+
+                       Addresse IPv6 de la destination
+
+
+
+Gestion de service
+• Qualité de service = DSCP + ECN
+• Identification de flux Un identifiant partagé par tous les paquets
+  appartenant au même flux.
+
+                                                                         7 / 14
+En tête IPv6
+0          4         8       12      16       20         24       28       32
+    Version Qualité de service            Identification de flux
+            Taille des données             Protocole          Durée de vie
+
+                         Addresse IPv6 de la source
+
+
+
+                       Addresse IPv6 de la destination
+
+
+
+Options
+• Services additionnels en utilisant des options avec un en-tête
+  supplémentaire.
+• Fragmentation, sécurité, ...
+• Peu utilisé.
+                                                                         7 / 14
+Table de routage
+Table associative où chaque entrée contient
+• Adresse d’un sous-réseau (ou défaut), contient l’adresse et le masque.
+• Adresse du routeur correspondant (next hop / gateway)
+• L’interface sur la machine.
+• Le coût d’utiliser cette route (souvent le nombre de routeurs).
+• Optionnellement une action (par example DROP), des drapeaux
+
+
+
+
+                                                                           8 / 14
+Table de routage
+Table associative où chaque entrée contient
+• Adresse d’un sous-réseau (ou défaut), contient l’adresse et le masque.
+• Adresse du routeur correspondant (next hop / gateway)
+• L’interface sur la machine.
+• Le coût d’utiliser cette route (souvent le nombre de routeurs).
+• Optionnellement une action (par example DROP), des drapeaux
+
+Conflit
+Si plusieurs règles s’appliquent, la plus précise avec le plus petit coût est
+choisie.
+
+
+
+
+                                                                                8 / 14
+Table de routage
+Table associative où chaque entrée contient
+• Adresse d’un sous-réseau (ou défaut), contient l’adresse et le masque.
+• Adresse du routeur correspondant (next hop / gateway)
+• L’interface sur la machine.
+• Le coût d’utiliser cette route (souvent le nombre de routeurs).
+• Optionnellement une action (par example DROP), des drapeaux
+
+Conflit
+Si plusieurs règles s’appliquent, la plus précise avec le plus petit coût est
+choisie.
+
+Table de retransmission
+La table de routage peut être "compilée" en table de retransmission
+(forwarding table) qui peut être interprétée directement par le matériel.
+
+                                                                                8 / 14
+Opération pour l’envoi d’un paquet
+Réception du paquet
+Fabriqué par un programme de l’ordinateur ou réception dans le cas d’un
+routeur.
+
+
+
+
+                                                                          9 / 14
+Opération pour l’envoi d’un paquet
+Réception du paquet
+Fabriqué par un programme de l’ordinateur ou réception dans le cas d’un
+routeur.
+
+À la lecture de l’en tête IP :
+1 Si le paquet est adressé à la machine, le paquet est donné aux couches
+  supérieures.
+2 Sinon regarder dans la table de routage si une règle locale s’applique (i.e.
+  IP dans le même sous réseau que nous) et transférer le message avec
+  comme adresse MAC l’adresse du destinataire
+3 Sinon regarder si une règle distante de routage s’applique, transférer au
+  routeur correspondant en utilisant son adresse MAC.
+4 Aucune règle ne s’applique, utilisez la règle par défaut.
+
+
+
+                                                                           9 / 14
+Opération pour l’envoi d’un paquet
+Réception du paquet
+Fabriqué par un programme de l’ordinateur ou réception dans le cas d’un
+routeur.
+
+À la lecture de l’en tête IP :
+1 Si le paquet est adressé à la machine, le paquet est donné aux couches
+  supérieures.
+2 Sinon regarder dans la table de routage si une règle locale s’applique (i.e.
+  IP dans le même sous réseau que nous) et transférer le message avec
+  comme adresse MAC l’adresse du destinataire
+3 Sinon regarder si une règle distante de routage s’applique, transférer au
+  routeur correspondant en utilisant son adresse MAC.
+4 Aucune règle ne s’applique, utilisez la règle par défaut.
+
+Attention
+Cette règle est plus précise que celle vue au cours précédent.
+                                                                           9 / 14
+Architecture d’Internet
+Système autonome (AS)
+Réseau (ensemble de sous-réseaux IPv4 et IPv6) contrôlé par une seule
+entité (entreprise ou état). En 2026, 80 000 AS relié par 1 000 000 routes.
+
+Définition
+Internet est le réseau des AS.
+
+
+
+
+                                                                        10 / 14
+Architecture d’Internet
+Système autonome (AS)
+Réseau (ensemble de sous-réseaux IPv4 et IPv6) contrôlé par une seule
+entité (entreprise ou état). En 2026, 80 000 AS relié par 1 000 000 routes.
+
+Définition
+Internet est le réseau des AS.
+
+Routage interne
+• Chaque AS est autonome sur sa manière de router les paquets dans son
+  réseau.
+• Chaque AS connait entièrement son réseau.
+• Chaque AS peut utiliser un algorithme différent.
+
+
+
+
+                                                                        10 / 14
+Architecture d’Internet
+Système autonome (AS)
+Réseau (ensemble de sous-réseaux IPv4 et IPv6) contrôlé par une seule
+entité (entreprise ou état). En 2026, 80 000 AS relié par 1 000 000 routes.
+
+Définition
+Internet est le réseau des AS.
+
+Routage interne
+• Chaque AS est autonome sur sa manière de router les paquets dans son
+  réseau.
+• Chaque AS connait entièrement son réseau.
+• Chaque AS peut utiliser un algorithme différent.
+
+Routage externe
+• Les AS ne connaissent pas le réseau des autres AS
+• nécessité un protocole d’échange de routage partagé par tout les AS.
+                                                                         10 / 14
+Les algorithmes de routages
+
+
+Problème
+On considère un graphe G = (N , E ) où les noeuds correspondent au routeur
+et les arêtes correspondent aux liens. Chaque lien est étiqueté du coût
+c : N × N → R (distance ou autre) d’utilisation du lien
+Pour chaque paire de noeuds u , v ∈ N on veut trouver le plus court chemin.
+
+
+
+
+                                                                       11 / 14
+Les algorithmes de routages
+
+
+Problème
+On considère un graphe G = (N , E ) où les noeuds correspondent au routeur
+et les arêtes correspondent aux liens. Chaque lien est étiqueté du coût
+c : N × N → R (distance ou autre) d’utilisation du lien
+Pour chaque paire de noeuds u , v ∈ N on veut trouver le plus court chemin.
+
+Link-State Routing Algorithme (LS)
+• Tous les noeuds doivent connaitre tout le (sous-)réseau.
+• Application de l’algorithme de Dijkstra (voir le cour d’algo).
+• Plusieurs implémentations, mais notamment par le protocole OSPF
+  (Open Shortest Path First).
+
+
+
+                                                                       11 / 14
+Algorithme Distance-Vecteur
+Propriété
+Itératif, asynchrone, distribué Basé sur Bellman-Ford (voir cours d’algo)
+
+
+
+
+                                                                            12 / 14
+Algorithme Distance-Vecteur
+Propriété
+Itératif, asynchrone, distribué Basé sur Bellman-Ford (voir cours d’algo)
+
+Initialisation du noeud x
+For y ∈ N :
+  Dx (y ) = c(x , y ) (= ∞ if (x , y ) ∉ E )
+For w ∈ N tel que (x , w ) ∈ E :
+  For y ∈ N : Dw (y ) =?
+  Envoyer Dx à w
+
+Boucle du noeud x
+While (true) :
+ Attendre de recevoir un vecteur ou que le coût d’un voisin ait changé.
+ For y ∈ N :
+    Dx (y ) = minv ∈N (c(x , v ) + Dv (y ))
+ If Dx est modifié For w ∈ N tel que (x , w ) ∈ E :
+    Envoyer Dx à w
+                                                                            12 / 14
+Border Gateway Protocol (BGP)
+
+Propriété
+• Protocole permettant d’échanger des tables de routage avec les AS
+  voisins.
+• Protocole permettant de calculer la meilleure route.
+• Utilisé par tous les AS.
+• Une partie du protocole est interne à l’AS et une autre externe.
+• Basé sur un algorithme de Chemin-Vecteur, variation de
+  Distance-Vecteur.
+
+Protocole critique d’Internet
+Les grosses pannes d’Internet sont souvent dues à un problème avec BGP
+Le protocole suppose que tous les participants sont honnêtes
+
+
+
+                                                                      13 / 14
+Internet Control Message Protocol (ICMP)
+Objectif
+Protocole de la couche Application [4] pour le contrôle d’Internet
+
+
+
+
+                                                                     14 / 14
+Internet Control Message Protocol (ICMP)
+Objectif
+Protocole de la couche Application [4] pour le contrôle d’Internet
+
+Type de message IPv4
+• Echo(0) et Ping(8)
+• Destination inaccessible(3)
+• Sollicitation de routeur(10), publication de routeur(9)
+• Temps dépassé
+• ...
+
+
+
+
+                                                                     14 / 14
+Internet Control Message Protocol (ICMP)
+Objectif
+Protocole de la couche Application [4] pour le contrôle d’Internet
+
+Type de message IPv4
+• Echo(0) et Ping(8)
+• Destination inaccessible(3)
+• Sollicitation de routeur(10), publication de routeur(9)
+• Temps dépassé
+• ...
+
+Type de message IPv6
+• Idem IPv4
+• Découverte de voisinage (remplace ARP)
+• Paquet trop gros
+• ...
+                                                                     14 / 14
+

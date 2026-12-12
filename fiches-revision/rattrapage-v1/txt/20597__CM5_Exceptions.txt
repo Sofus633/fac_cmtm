@@ -1,0 +1,882 @@
+Programmation JAVA : 3
+Exceptions : signaler, propager et traiter un échec
+
+Youssouf Oualhadj
+youssouf.oualhadj@u-pec.fr
+Licence 2 – UPEC
+Ce que nous allons apprendre
+
+
+    1. Comprendre ce qui se passe lorsqu’une opération échoue.
+    2. Traiter une exception avec try/catch.
+    3. Signaler un échec avec throw.
+    4. Suivre sa propagation et comprendre throws.
+    5. Fermer une ressource, même en cas d’échec.
+
+  Deux exemples pour la séance
+  Un compte qui refuse un retrait ; un fichier contenant un montant à lire.
+  Exemples avec IO.println et main compact : Java 25 ou ultérieur.
+  Les mécanismes d’exceptions présentés existent aussi dans les versions antérieures.
+
+
+
+                                                                                        2
+Une opération peut ne pas produire de résultat
+
+
+    1   int quotient(int a, int b) {
+    2     return a / b;
+    3   }
+    4
+    5   void main() {
+    6     IO.println("Début");
+    7     IO.println(quotient(10, 0));
+    8     IO.println("Fin");
+    9   }
+
+
+  Question
+  Quelles lignes sont affichées ? La méthode quotient renvoie-t-elle une valeur ?
+
+
+
+                                                                                    3
+Une exception interrompt le déroulement normal
+
+
+   ▶ "Début" est affiché.
+   ▶ La division entière par zéro déclenche une ArithmeticException.
+   ▶ quotient se termine sans renvoyer de valeur.
+   ▶ L’appelant ne peut pas terminer son IO.println(...).
+   ▶ Sans traitement, l’exception remonte ; ici le thread principal se termine et "Fin"
+     n’est pas affiché.
+
+  À retenir
+  Une exception est un objet qui représente un échec. Son déclenchement modifie le
+  chemin d’exécution.
+
+
+
+                                                                                          4
+Lire une stack trace
+
+       Exception in thread "main" java.lang.ArithmeticException: / by zero
+           at Calcul.quotient(Calcul.java:3)
+           at Calcul.afficher(Calcul.java:7)
+           at Calcul.main(Calcul.java:12)
+
+    ▶ Type : ArithmeticException.
+    ▶ Message : / by zero.
+    ▶ Première ligne de pile : lieu de l’échec, ici ligne 3.
+    ▶ Puis les appels qui ont conduit à ce lieu : main appelle afficher, qui appelle
+      quotient.
+
+   À retenir
+   Commencer par le type et le message, puis chercher la première ligne qui concerne
+   notre code.
+                                                                                       5
+Pourquoi ne pas renvoyer une valeur spéciale ?
+
+    1   int quotient(int a, int b) {
+    2     if (b == 0) {
+    3       return -1;
+    4     }
+    5     return a / b;
+    6   }
+
+
+  Question
+  Comment distinguer quotient(10, 0) de quotient(-10, 10) ?
+
+  Une sortie différente
+  Une exception distingue un résultat normal d’un échec et transporte une information
+  sur cet échec.
+
+                                                                                        6
+Un premier traitement avec try/catch
+
+
+    1   int a = 10;
+    2   int b = 0;
+    3   try {
+    4     int resultat = a / b;
+    5     IO.println("Résultat : " + resultat);
+    6   } catch (ArithmeticException e) {
+    7     IO.println("Division impossible : diviseur nul.");
+    8   }
+    9   IO.println("Suite du programme");
+
+    ▶ Le try contient l’opération susceptible d’échouer.
+    ▶ Le catch indique le type d’exception que l’on sait traiter.
+    ▶ e désigne l’objet exception intercepté.
+
+
+                                                                    7
+Deux chemins d’exécution
+
+
+                                   Opération dans le try
+                        réussite                           exception
+         Suite du try                                            catch compatible
+
+
+                                   Suite après try/catch
+
+  À retenir
+  Après un catch qui se termine normalement, on reprend après l’ensemble try/catch,
+  jamais au point de l’échec.
+
+
+
+                                                                                      8
+À vous : suivre les instructions
+
+
+     1   int diviseur = 0;
+     2   IO.println("A");
+     3   try {
+     4     IO.println("B");
+     5     IO.println(12 / diviseur);
+     6     IO.println("C");
+     7   } catch (ArithmeticException e) {
+     8     IO.println("D");
+     9   }
+    10   IO.println("E");
+
+
+   Question
+   Donner l’affichage pour diviseur = 0, puis pour diviseur = 3.
+
+
+                                                                   9
+Correction : suivre les instructions
+
+
+
+
+  Avec diviseur = 0                             Avec diviseur = 3
+  A, puis B, puis D, puis E.                    A, puis B, puis 4, puis C, puis E.
+  La division échoue. La fin du try, dont       Le try se termine normalement. Le
+  l’affichage de C, est sautée.                 catch n’est pas exécuté.
+
+   À retenir
+   Le catch n’est exécuté que lorsqu’une exception compatible lui est transmise.
+
+
+
+
+                                                                                     10
+Le type du catch compte
+
+    1   try {
+    2     int nombre = Integer.parseInt("douze");
+    3     IO.println(nombre);
+    4   } catch (ArithmeticException e) {
+    5     IO.println("Erreur de calcul");
+    6   }
+    7   IO.println("Suite");
+
+
+  Question
+  Ce catch traite-t-il l’échec de la conversion ?
+
+  Deux opérations, deux types d’échec
+  Integer.parseInt("douze") déclenche une NumberFormatException. Ce catch
+  ne l’intercepte pas : "Suite" n’est pas affiché.
+
+                                                                            11
+Plusieurs traitements possibles
+
+
+     1   try {
+     2     int a = Integer.parseInt(texteA);
+     3     int b = Integer.parseInt(texteB);
+     4     IO.println(a / b);
+     5   } catch (NumberFormatException e) {
+     6     IO.println("Les deux valeurs doivent être des entiers.");
+     7   } catch (ArithmeticException e) {
+     8     IO.println("Le second entier doit être non nul.");
+     9   }
+
+
+   À retenir
+   Pour un même échec, un seul catch est exécuté : le premier dont le type est
+   compatible.
+
+
+                                                                                 12
+Un même traitement : le multi-catch
+
+
+    1   try {
+    2     int a = Integer.parseInt(texteA);
+    3     int b = Integer.parseInt(texteB);
+    4     IO.println(a / b);
+    5   } catch (NumberFormatException | ArithmeticException e) {
+    6     IO.println("Calcul impossible : " + e.getMessage());
+    7   }
+
+   ▶ | énumère les types acceptés par ce catch.
+   ▶ Utile lorsque la réaction est la même pour plusieurs échecs.
+   ▶ Des catch séparés permettent des messages plus précis.
+
+
+
+                                                                    13
+Fil rouge : un compte et ses retraits
+
+     1   class Compte {
+     2     private int solde; // en centimes
+     3
+     4       Compte(int soldeInitial) {
+     5         if (soldeInitial < 0) {
+     6           throw new IllegalArgumentException("Solde initial négatif");
+     7         }
+     8         solde = soldeInitial;
+     9       }
+    10
+    11       int solde() {
+    12         return solde;
+    13       }
+    14   }
+
+   Contrat : un compte possède toujours un solde positif ou nul.
+
+                                                                                14
+throw : déclencher une exception
+
+
+    1   void retirer(int montant) {
+    2     if (montant <= 0) {
+    3       throw new IllegalArgumentException("Montant non positif");
+    4     }
+    5     if (montant > solde) {
+    6       throw new IllegalStateException("Solde insuffisant");
+    7     }
+    8     solde -= montant;
+    9   }
+
+    ▶ new construit l’objet ; throw le lance.
+    ▶ Le lancement interrompt immédiatement le chemin courant.
+    ▶ Toutes les vérifications précèdent la modification du solde.
+
+
+                                                                         15
+Une exception fait partie du contrat
+
+
+   Que garantit retirer ?
+   Si le montant est positif et le solde suffisant, le retrait est effectué.
+   Sinon, la méthode signale un échec et le solde est inchangé.
+
+    ▶ IllegalArgumentException : l’argument fourni ne convient pas.
+    ▶ IllegalStateException : l’état de l’objet ne permet pas l’opération.
+    ▶ Le message décrit le problème ; le type permet de choisir le traitement.
+
+   À retenir
+   Une méthode peut signaler un échec sans décider comment l’afficher à l’utilisateur.
+
+
+
+                                                                                         16
+Créer un type d’exception précis
+
+
+    1   class SoldeInsuffisantException extends RuntimeException {
+    2     SoldeInsuffisantException(int demande, int disponible) {
+    3       super("Retrait de " + demande
+    4           + " centimes ; solde disponible : " + disponible);
+    5     }
+    6   }
+
+    ▶ Une exception personnalisée est une classe.
+    ▶ L’héritage lui donne le comportement d’une exception.
+    ▶ super(...) transmet le message au constructeur de la superclasse.
+    ▶ getMessage() permet ensuite de consulter ce message.
+
+
+
+                                                                          17
+Lancer notre exception dans Compte
+
+
+    1   void retirer(int montant) {
+    2     if (montant <= 0) {
+    3       throw new IllegalArgumentException("Montant non positif");
+    4     }
+    5     if (montant > solde) {
+    6       throw new SoldeInsuffisantException(montant, solde);
+    7     }
+    8     solde -= montant;
+    9   }
+
+
+  À retenir
+  Le type SoldeInsuffisantException identifie précisément le refus du retrait, sans
+  analyser le texte du message.
+
+
+                                                                                      18
+L’appelant choisit comment réagir
+
+
+    1   var compte = new Compte(5_000);
+    2   try {
+    3     compte.retirer(7_000);
+    4     IO.println("Retrait effectué");
+    5   } catch (SoldeInsuffisantException e) {
+    6     IO.println("Retrait refusé : " + e.getMessage());
+    7   }
+    8   IO.println("Solde : " + compte.solde());
+
+
+  Question
+  Quel est le solde final ? Que se passe-t-il si on remplace 7_000 par -100 ?
+  Réponses : 5_000 ; avec -100, IllegalArgumentException se propage car ce catch ne la
+  traite pas.
+
+                                                                                         19
+À vous : préserver l’état de l’objet
+
+     1   void retirer(int montant) {
+     2     solde -= montant;
+     3     if (solde < 0) {
+     4       throw new SoldeInsuffisantException(montant, solde);
+     5     }
+     6   }
+
+
+   Question
+   Le solde vaut initialement 5_000. On tente un retrait de 7_000, puis l’appelant
+   intercepte l’exception. Quel est le problème ? Réécrire la méthode.
+
+   À retenir
+   Intercepter une exception n’annule pas les modifications déjà effectuées.
+
+                                                                                     20
+Correction : vérifier avant de modifier
+
+
+
+     1   void retirer(int montant) {
+     2     if (montant <= 0) {
+     3       throw new IllegalArgumentException("Montant non positif");
+     4     }
+     5     if (montant > solde) {
+     6       throw new SoldeInsuffisantException(montant, solde);
+     7     }
+     8     solde -= montant;
+     9   }
+
+   La version précédente laissait un solde de -2_000.
+   Cette version conserve 5_000 si le retrait est refusé.
+
+
+
+                                                                          21
+La propagation dépasse la méthode appelée
+
+    1   void effectuerRetrait(Compte compte) {
+    2     IO.println("B");
+    3     compte.retirer(7_000);
+    4     IO.println("C");
+    5   }
+    6
+    7   void main() {
+    8     var compte = new Compte(5_000);
+    9     IO.println("A");
+   10     try {
+   11       effectuerRetrait(compte);
+   12     } catch (SoldeInsuffisantException e) {
+   13       IO.println("D");
+   14     }
+   15     IO.println("E");
+   16   }
+
+
+                                                    22
+Suivre la remontée d’une exception
+
+
+    1. main affiche A et appelle effectuerRetrait.
+    2. effectuerRetrait affiche B et appelle retirer.
+    3. retirer lance une SoldeInsuffisantException.
+    4. Aucun catch ne la traite dans retirer, ni dans effectuerRetrait : ces appels
+       se terminent exceptionnellement.
+    5. Le catch de main l’intercepte et affiche D.
+    6. main poursuit et affiche E.
+
+  À retenir
+  Affichage : A, B, D, E. L’instruction qui affiche C n’est jamais exécutée.
+
+
+
+                                                                                      23
+Les exceptions appartiennent à une hiérarchie
+
+                                                    Throwable
+
+                                   Exception                      Error
+
+                IOException                         RuntimeException
+
+                                               IllegalArgumentException
+
+    ▶ Les flèches pointent vers les superclasses.
+    ▶ Un catch accepte aussi les sous-classes de son type.
+    ▶ Error représente généralement des problèmes graves que l’application ne cherche
+      pas à traiter.
+
+
+                                                                                        24
+L’ordre des catch : du précis au général
+
+
+     1   try {
+     2     lireMontant(chemin);
+     3   } catch (java.io.FileNotFoundException e) {
+     4     IO.println("Fichier introuvable");
+     5   } catch (java.io.IOException e) {
+     6     IO.println("Erreur de lecture : " + e.getMessage());
+     7   }
+
+   Ici, lireMontant utilise FileReader, comme dans la suite.
+
+   Conséquence de l’héritage
+   FileNotFoundException étend IOException.
+   Inverser ces deux catch rend le second inaccessible : le compilateur le refuse.
+
+   Dans un multi-catch, les types ne doivent pas être sous-types l’un de l’autre.
+
+
+                                                                                     25
+Checked et unchecked : une règle de compilation
+
+
+  Exceptions contrôlées : checked
+  Les sous-classes de Exception, sauf la branche RuntimeException.
+  Exemple : IOException. Le compilateur impose de les traiter ou déclarer.
+
+  Exceptions non contrôlées : unchecked
+  RuntimeException, Error et leurs sous-classes.
+  Aucune obligation de catch ou de déclaration throws.
+
+  À retenir
+  Les deux catégories se propagent de la même façon à l’exécution. La différence porte
+  sur les obligations vérifiées à la compilation.
+
+
+                                                                                         26
+Une lecture que le compilateur demande d’encadrer
+
+    1   import java.nio.file.Files;
+    2   import java.nio.file.Path;
+    3
+    4   String lireTexte(Path chemin) {
+    5     return Files.readString(chemin);
+    6   }
+
+
+  Ce code ne compile pas
+  Files.readString peut lancer une IOException, exception contrôlée. La méthode
+  ne la traite pas et ne la déclare pas.
+
+  Question
+  Qui doit décider quoi faire si le fichier ne peut pas être lu ?
+
+                                                                                  27
+throws : déclarer une possibilité d’échec
+
+     1   import java.io.IOException;
+     2   import java.nio.file.Files;
+     3   import java.nio.file.Path;
+     4
+     5   String lireTexte(Path chemin) throws IOException {
+     6     return Files.readString(chemin);
+     7   }
+
+    ▶ throws IOException figure dans la déclaration, après les paramètres.
+    ▶ La méthode laisse l’exception remonter à son appelant.
+    ▶ L’appelant doit à son tour la traiter ou la déclarer.
+
+   À retenir
+   throws ne lance aucune exception et n’effectue aucun traitement.
+
+                                                                             28
+Traiter au niveau qui peut prendre une décision
+
+    1   void afficherTexte(Path chemin) {
+    2     try {
+    3       String texte = lireTexte(chemin);
+    4       IO.println(texte);
+    5     } catch (IOException e) {
+    6       IO.println("Lecture impossible : " + chemin);
+    7       IO.println(e.getMessage());
+    8     }
+    9   }
+
+    ▶ lireTexte fournit un service ; elle laisse remonter l’échec.
+    ▶ afficherTexte gère l’échange avec l’utilisateur.
+    ▶ Un catch dans chaque méthode n’est pas nécessaire.
+  Imports : java.nio.file.Path, java.io.IOException.
+
+                                                                     29
+throw et throws : deux rôles différents
+
+
+                   throw                              throws
+    Où ?           Dans le corps d’une méthode.       Après ses paramètres.
+    Avec quoi ?    Un objet exception.                Un ou plusieurs types.
+    Effet ?        Déclenche l’exception.             Déclare qu’elle peut sortir.
+    Exemple        throw e;                           lire() throws IOException
+
+   À retenir
+   Déclarer une exception ne signifie pas qu’elle se produira à chaque appel.
+
+
+
+
+                                                                                     30
+À vous : compléter la propagation
+
+
+    1   String charger(Path chemin) /* à compléter */ {
+    2     return Files.readString(chemin);
+    3   }
+    4
+    5   void afficher(Path chemin) {
+    6     /* appeler charger et afficher le résultat ;
+    7        afficher "Lecture impossible" en cas d’IOException */
+    8   }
+
+
+  Question
+  Compléter sans renvoyer de texte de remplacement en cas d’échec. La méthode
+  charger doit propager ; afficher doit traiter.
+  Imports disponibles : IOException, Files, Path.
+
+                                                                                31
+Correction : un seul niveau de traitement
+
+     1   String charger(Path chemin) throws IOException {
+     2     return Files.readString(chemin);
+     3   }
+     4
+     5   void afficher(Path chemin) {
+     6     try {
+     7       IO.println(charger(chemin));
+     8     } catch (IOException e) {
+     9       IO.println("Lecture impossible");
+    10     }
+    11   }
+
+
+  À retenir
+  Le compilateur impose un choix pour une exception checked ; il n’impose pas de
+  l’intercepter immédiatement.
+
+                                                                                   32
+Choisir un type : quelques repères
+
+
+    ▶ Argument qui viole le contrat : souvent IllegalArgumentException.
+    ▶ Opération incompatible avec l’état : souvent IllegalStateException.
+    ▶ Lecture susceptible d’échouer : les API d’E/S utilisent des exceptions checked,
+      notamment IOException.
+    ▶ Exception personnalisée : étendre Exception impose traiter/déclarer ; étendre
+      RuntimeException ne l’impose pas.
+
+   Éviter une fausse équivalence
+   Unchecked ne signifie pas forcément ń bug ż. Une saisie non numérique peut produire
+   une NumberFormatException et être traitée par l’interface.
+
+
+
+                                                                                         33
+finally : une action lors de la sortie
+
+
+     1   try {
+     2     IO.println("Début du calcul");
+     3     IO.println(10 / diviseur);
+     4   } catch (ArithmeticException e) {
+     5     IO.println("Calcul impossible");
+     6   } finally {
+     7     IO.println("Fin de la tentative");
+     8   }
+     9   IO.println("Suite");
+
+    ▶ Le finally s’exécute en cas de réussite ou d’exception.
+    ▶ Il s’exécute aussi avant de poursuivre une propagation, ou un return.
+   Cela suppose que la JVM continue de fonctionner : un arrêt du processus peut l’empêcher.
+
+
+                                                                                              34
+À vous : return et finally
+
+     1   int calculer() {
+     2     try {
+     3       IO.println("A");
+     4       return 42;
+     5     } finally {
+     6       IO.println("B");
+     7     }
+     8   }
+     9
+    10   void main() {
+    11     IO.println(calculer());
+    12   }
+
+
+   Question
+   Quel est l’affichage ?
+
+                                     35
+Correction : le nettoyage précède le retour
+
+
+    1. calculer affiche A.
+    2. Le return prépare la valeur 42.
+    3. Le finally affiche B avant la sortie de la méthode.
+    4. L’appelant reçoit 42 et l’affiche.
+
+   À retenir
+   Affichage : A, B, 42. Un try/finally peut exister sans catch.
+
+   Pratique à conserver
+   Éviter return dans finally : il peut remplacer le résultat prévu ou masquer une
+   exception.
+
+
+                                                                                     36
+Une ressource doit être fermée
+
+
+  Exemple : un fichier ouvert pour la lecture
+  Un lecteur de fichier utilise une ressource du système. Après utilisation, il faut appeler
+  sa méthode close().
+    ▶ La lecture peut échouer avant l’appel de fermeture.
+    ▶ Un return peut faire sortir de la méthode plus tôt.
+    ▶ Le ramasse-miettes ne remplace pas la fermeture explicite.
+
+  Question
+  Comment garantir une tentative de fermeture sur tous ces chemins de sortie ?
+
+
+
+                                                                                               37
+Le piège : fermer seulement après la lecture
+
+
+     1   int lireMontant(String chemin) throws IOException {
+     2     var lecteur = new BufferedReader(new FileReader(chemin));
+     3     String ligne = lecteur.readLine();
+     4     int montant = Integer.parseInt(ligne);
+     5     lecteur.close();
+     6     return montant;
+     7   }
+
+
+   Deux interruptions possibles avant close
+   readLine() peut lancer une IOException.
+   parseInt(...) peut lancer une NumberFormatException.
+   Dans les deux cas, l’instruction close() est sautée.
+   Imports : java.io.BufferedReader, FileReader, IOException.
+
+                                                                       38
+Try-with-resources : fermer automatiquement
+
+    1   int lireMontant(String chemin) throws IOException {
+    2     try (var lecteur = new BufferedReader(new FileReader(chemin))) {
+    3       String ligne = lecteur.readLine();
+    4       if (ligne == null || ligne.isBlank()) {
+    5         throw new IllegalArgumentException("Montant absent");
+    6       }
+    7       return Integer.parseInt(ligne.trim());
+    8     }
+    9   }
+
+   ▶ La ressource est déclarée entre parenthèses après try.
+   ▶ Sa fermeture est automatique à la sortie du bloc, même avec return ou une
+     exception.
+   ▶ Aucun catch n’est nécessaire pour bénéficier de cette fermeture.
+
+                                                                                 39
+Ce que garantit le try-with-resources
+
+
+    ▶ Il s’applique aux objets dont le type implémente AutoCloseable.
+    ▶ Il appelle leur méthode close() à la sortie du bloc.
+    ▶ Fermer le BufferedReader ferme également le lecteur qu’il enveloppe.
+    ▶ Plusieurs ressources se déclarent en les séparant par ; ; elles sont fermées dans
+      l’ordre inverse de leur déclaration.
+
+   Fermer n’est pas traiter
+   Si la lecture ou la conversion échoue, le lecteur est fermé, puis l’exception continue sa
+   propagation.
+   Si le corps et la fermeture échouent, l’exception du corps est conservée ; l’autre est enregistrée
+   comme exception supprimée (getSuppressed()).
+
+
+                                                                                                        40
+Distinguer les échecs de lecture et de contenu
+
+   Situation dans lireMontant                     Conséquence
+   Le fichier ne peut pas être ouvert             FileNotFoundException
+   La lecture échoue                              IOException
+   Le fichier est vide : readLine() renvoie       Notre IllegalArgumentException
+   null
+   Première ligne vide ou blanche                 Notre IllegalArgumentException
+   La ligne vaut "douze"                          NumberFormatException
+   La ligne vaut " 1200 "                         Retourne l’entier 1200
+  L’absence de montant est refusée par notre méthode : ce n’est pas une exception
+  automatiquement lancée par readLine().
+
+
+                                                                                    41
+Transformer une exception en conservant sa cause
+
+    1   class ChargementException extends RuntimeException {
+    2     ChargementException(String message, Throwable cause) {
+    3       super(message, cause);
+    4     }
+    5   }
+    6
+    7   String chargerTexte(Path chemin) {
+    8     try {
+    9       return Files.readString(chemin);
+   10     } catch (IOException e) {
+   11       throw new ChargementException("Lecture de " + chemin, e);
+   12     }
+   13   }
+
+  La transformation peut adapter le contrat d’une API. Le second argument conserve l’origine de
+  l’échec, accessible par getCause() et visible dans la stack trace.
+
+                                                                                                  42
+Traiter, propager ou transformer ?
+
+   Traiter
+   Je peux décider d’une réaction : demander une autre saisie, afficher un refus,
+   abandonner une opération.
+
+   Propager
+   Je ne peux pas décider ici. Je laisse l’appelant choisir ; je déclare les exceptions checked
+   avec throws.
+
+   Transformer
+   Je veux exprimer l’échec au niveau de mon service : je lance une autre exception en
+   conservant la cause.
+
+   À retenir
+   Ne pas ajouter de catch uniquement pour faire disparaître une erreur de compilation.
+                                                                                                  43
+Éviter de faire passer un échec pour une réussite
+
+     1   int lireMontantOuZero(String chemin) {
+     2     try {
+     3       return lireMontant(chemin);
+     4     } catch (Exception e) {
+     5       return 0;
+     6     }
+     7   }
+
+
+   Question
+   Comment savoir si le fichier contient 0, s’il est absent ou si son contenu est invalide ?
+
+    ▶ Un catch vide ou un résultat de remplacement peut masquer l’échec.
+    ▶ Intercepter des types précis lorsque les réactions sont différentes.
+    ▶ Une valeur par défaut est pertinente seulement si le contrat la prévoit
+      explicitement.
+                                                                                               44
+Exercice de synthèse : un retrait lu dans un fichier
+
+     1   void retirerDepuisFichier(Compte compte, String chemin) {
+     2     // Lire le montant avec lireMontant(chemin).
+     3     // Effectuer le retrait.
+     4     // Afficher "Retrait effectué" seulement en cas de succès.
+     5   }
+
+   Compléter cette méthode avec un traitement distinct pour :
+    1. une IOException : afficher "Lecture impossible" ;
+    2. un montant invalide : afficher "Montant invalide" ;
+    3. un solde insuffisant : afficher "Solde insuffisant".
+   Les méthodes lireMontant et Compte.retirer sont celles de la séance.
+
+   Question
+   NumberFormatException étend IllegalArgumentException. Faut-il deux catch pour
+   traiter le montant invalide ?
+                                                                                   45
+Correction : un traitement pour chaque situation
+
+    1   void retirerDepuisFichier(Compte compte, String chemin) {
+    2     try {
+    3       int montant = lireMontant(chemin);
+    4       compte.retirer(montant);
+    5       IO.println("Retrait effectué");
+    6     } catch (IOException e) {
+    7       IO.println("Lecture impossible");
+    8     } catch (IllegalArgumentException e) {
+    9       IO.println("Montant invalide");
+   10     } catch (SoldeInsuffisantException e) {
+   11       IO.println("Solde insuffisant");
+   12     }
+   13   }
+
+  Le deuxième catch couvre le montant absent, non numérique ou non positif. Le lecteur est
+  déjà fermé lorsque le retrait est tenté.
+
+                                                                                             46
+Vérifier les chemins de l’exercice
+
+   Compte initial : 5_000 centimes ; chaque ligne suppose un nouvel essai.
+     Fichier / contenu                  Affichage                                Solde final
+     Fichier inexistant                   Lecture impossible                     5_000
+     Fichier vide                         Montant invalide                       5_000
+     douze                                Montant invalide                       5_000
+     -100                                 Montant invalide                       5_000
+     7000                                 Solde insuffisant                      5_000
+     1200                                 Retrait effectué                       3_800
+
+
+   À retenir
+   Le message de succès n’est atteint que si la lecture, la conversion et le retrait réussissent.
+
+
+                                                                                                    47
+Les points essentiels
+
+
+    1. Une exception interrompt le chemin courant et remonte jusqu’à un traitement
+       compatible.
+    2. throw lance un objet exception ; throws déclare un échec possible.
+    3. Une exception checked doit être traitée ou déclarée.
+    4. Un catch ne répare pas automatiquement l’état de l’objet.
+    5. Le try-with-resources assure la fermeture des ressources déclarées.
+    6. Traiter au bon niveau et conserver les informations utiles sur l’échec.
+
+   Question
+   Sauriez-vous expliquer pourquoi un try-with-resources peut être utile sans aucun
+   catch ?
+
+
+                                                                                      48
+Pour retrouver les règles et les API
+
+
+
+    ▶ Java Language Specification, chapitre 11 : exceptions.
+      https://docs.oracle.com/javase/specs/jls/se25/html/jls-11.html
+    ▶ Java Language Specification, section 14.20 : try, catch, finally, try-with-resources.
+      https:
+      //docs.oracle.com/javase/specs/jls/se25/html/jls-14.html#jls-14.20
+    ▶ API Java : Throwable, Exception, RuntimeException, AutoCloseable,
+      BufferedReader.
+      https://docs.oracle.com/en/java/javase/25/docs/api/
+
+
+
+
+                                                                                              49
+

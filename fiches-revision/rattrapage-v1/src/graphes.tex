@@ -1,0 +1,444 @@
+\documentclass[12pt]{article}
+\usepackage{fiche}
+\begin{document}
+\pagetitre{Graphes et Relations}{Fiche des automatismes et formules -- TD 1 à 5}{%
+\begin{source}
+\textbf{Comment lire cette fiche ?}
+\begin{itemize}
+\item Une partie = un TD.
+\item \textcolor{cbleu}{\textbf{Bleu}} = formule. \textcolor{cvert}{\textbf{Vert}} = méthode (automatisme). \textbf{Gris} = exemple. \textcolor{corange}{\textbf{Orange}} = piège.
+\item Les notations sont celles du cours (M. Hains) et des corrigés : $G=(X,E)$, $n=|X|$, $m=|E|$, $\deg(x)$, $V_1$, $V_2$, $(a,b)\in R$, $[a]_R$\dots
+\item Les exemples viennent des corrigés des TD.
+\end{itemize}
+\textbf{Sources utilisées :} CM-Graphes-Synthese, Relations-Synthese (M. Hains), TD1-Graphes-correction, TD2-Graphes-correction, TD2\_3.4\_demonstration (photo du tableau), TD3-Relations-correction, TD4-avec-solutions, td5 et td5-corriges (extraits de P. Lainé, Lyon 1).\\
+\textbf{Vidéos :} il existe aussi des vidéos de correction (TD1, TD3 ex.~8 à 11, TD4, TD5 ex.~1, 2, 4, 7). Je ne les ai pas regardées. Tous ces TD ont aussi un corrigé écrit : la fiche est faite à partir de l'écrit.
+\end{source}}
+
+\tableofcontents
+
+%======================================================
+\section{TD1 -- Graphes : vocabulaire, isomorphisme, degrés}
+
+\subsection{Graphe simple}
+\begin{formule}[définition]
+Un graphe est \textbf{simple} s'il n'a \textbf{ni boucle ni arête multiple}.\\
+Boucle = arête $\{x,x\}$. Arêtes multiples = plusieurs arêtes entre les mêmes sommets.
+\end{formule}
+\begin{methode}[dire si un graphe est simple]
+\begin{enumerate}
+\item Je cherche une boucle (une arête qui revient sur le même sommet).
+\item Je cherche deux arêtes qui ont les mêmes extrémités.
+\item Si je trouve l'un des deux : \textbf{pas simple}. Je cite l'arête en justification.
+\end{enumerate}
+\end{methode}
+\begin{exemple}[TD1, ex.~1.1]
+Graphe 1 n'est pas simple : les arêtes $c$ et $e$ ont les mêmes extrémités $B$ et $E$ (arêtes multiples).\\
+Graphe 2 n'est pas simple : il y a une boucle en $E$.
+\end{exemple}
+
+\subsection{Sous-graphe, sous-graphe engendré, graphe partiel}
+\begin{formule}[sous-graphe]
+$G_s(V_s,E_s)$ est un sous-graphe de $G(V,E)$ si et seulement si
+\[ V_s \subseteq V \quad\text{et}\quad E_s \subseteq \{(x,y)\in E \mid x\in V_s \wedge y\in V_s\}. \]
+\end{formule}
+\begin{formule}[sous-graphe engendré (ou induit)]
+Pour un ensemble de sommets $X''\subseteq X$ : on garde les sommets de $X''$ et \textbf{toutes} les arêtes dont les deux extrémités sont dans $X''$.
+\end{formule}
+\begin{formule}[graphe partiel (sous-graphe couvrant)]
+On garde \textbf{tous les sommets} ($X'=X$) et seulement certaines arêtes.
+\end{formule}
+\begin{exemple}[TD1, ex.~1.2 à 1.6]
+\begin{itemize}
+\item Graphe 1 n'est pas un sous-graphe de Graphe 2 : l'arête $c$ de Graphe 1 n'existe pas dans Graphe 2.
+\item Sous-graphe engendré par $\{A,B,E\}$ : on prend $A$, $B$, $E$ et les arêtes dont les 2 extrémités sont dans $\{A,B,E\}$.
+\item Graphe partiel engendré par les arêtes $\{e,b,f\}$ : tous les sommets, mais seulement les arêtes $e$, $b$, $f$.
+\end{itemize}
+\end{exemple}
+
+\subsection{Chaîne, cycle, simple, élémentaire}
+\begin{methode}[analyser une chaîne]
+\begin{itemize}
+\item \textbf{Cycle} ? La chaîne est-elle \textbf{fermée} (même sommet au début et à la fin) ?
+\item \textbf{Simple} ? Aucune \textbf{arête} n'est répétée.
+\item \textbf{Élémentaire} ? Aucun \textbf{sommet} n'est répété (sauf le début = la fin pour un cycle).
+\end{itemize}
+\end{methode}
+\begin{exemple}[TD1, ex.~1.7 et 1.8]
+$A\,a\,B\,e\,E\,f\,C\,b\,D\,d\,B$ : pas un cycle (pas fermée) ; simple (pas d'arête répétée) ; pas élémentaire ($B$ apparaît 2 fois).\\
+$B\,e\,E\,f\,C\,b\,D\,d\,B$ : c'est un cycle élémentaire (pas de sommet répété, sauf $B$ au début et à la fin).
+\end{exemple}
+
+\subsection{Isomorphisme}
+\begin{formule}[définition (CM)]
+$G_1=(X_1,E_1)$ et $G_2=(X_2,E_2)$ sont isomorphes s'il existe une bijection $\varphi : X_1\to X_2$ et une bijection $\psi : E_1 \to E_2$ telles que : si $e$ relie $\{x,y\}$ alors $\psi(e)$ relie $\{\varphi(x),\varphi(y)\}$.\\
+C'est un \og renommage \fg{} réversible du graphe.
+\end{formule}
+\begin{methode}[montrer que deux graphes sont isomorphes ou non]
+\begin{enumerate}
+\item Je compte les sommets et les arêtes. Si les nombres sont différents : \textbf{pas isomorphes}.
+\item Je compare les degrés (avec la matrice : nombre de 1 sur chaque ligne).
+\item Si tout colle, j'écris le tableau des bijections : sommets de $G_1$ $\to$ sommets de $G_2$, puis arêtes $\to$ arêtes.
+\end{enumerate}
+\end{methode}
+\begin{exemple}[TD1, ex.~2.1]
+Premier couple : 6 arêtes contre 5 arêtes $\Rightarrow$ pas isomorphes.\\
+Deuxième couple : isomorphes avec la bijection $4\mapsto 8$, $5\mapsto 9$, $1\mapsto 10$, $3\mapsto 7$, $2\mapsto 6$ ; arêtes : $(4,5)\mapsto(8,9)$, $(4,1)\mapsto(8,10)$, $(4,3)\mapsto(8,7)$, $(4,2)\mapsto(8,6)$, $(5,3)\mapsto(9,7)$, $(3,2)\mapsto(7,6)$, $(1,2)\mapsto(10,6)$.
+\end{exemple}
+\begin{exemple}[TD1, ex.~2.3 : avec les matrices d'adjacence]
+\[
+\begin{pmatrix}0&0&1\\0&0&1\\1&1&0\end{pmatrix}
+\quad\text{et}\quad
+\begin{pmatrix}0&1&1\\1&0&0\\1&0&0\end{pmatrix}
+\]
+Isomorphes : on associe les sommets de degré 2 (les lignes avec deux 1).\\
+Nombre d'arêtes = (nombre de 1 dans la matrice) / 2, car la matrice est symétrique.\\
+Deuxième couple du TD : 4 arêtes contre 5 $\Rightarrow$ pas isomorphes.
+\end{exemple}
+\begin{exemple}[TD1, ex.~2.2 : graphes simples non isomorphes à 4 sommets]
+On les classe par nombre d'arêtes $m = 0 \dots (4\times3)/2$ :\\
+$m$ : 0, 1, 2, 3, 4, 5, 6 $\;\to\;$ nombre de graphes : 1, 1, 2, 3, 2, 1, 1 (11 au total).
+\end{exemple}
+
+\subsection{Graphe complet et graphe complémentaire}
+\begin{formule}[nombre d'arêtes du graphe complet $K_n$]
+\[ m = (n-1)+(n-2)+\dots+0 = \sum_{i=1}^{n-1} i = \frac{(n-1)n}{2} = C(n,2) \]
+Pour tout graphe simple : $m(G) \le C(n,2)$.
+\end{formule}
+\begin{formule}[graphe complémentaire $\overline{G}$]
+Mêmes sommets que $G$. Deux sommets sont voisins dans $\overline{G}$ si et seulement s'ils ne sont \textbf{pas} voisins dans $G$.\\
+Donc : $E \cup E' =$ toutes les arêtes du graphe complet, et
+\[ m(G) + m(\overline{G}) = \frac{n(n-1)}{2}. \]
+\end{formule}
+\begin{exemple}[TD1, ex.~3]
+\begin{itemize}
+\item Graphe complet à 10 sommets : $10\times 9/2 = 45$ arêtes.
+\item $G$ a 15 arêtes et $\overline{G}$ a 13 arêtes : $15+13=28$. Je cherche $n$ avec $n(n-1)=56$. Donc $n=8$ (car $8\times7=56$).
+\end{itemize}
+\end{exemple}
+
+\subsection{Somme des degrés (lemme des poignées de main)}
+\begin{formule}[somme des degrés]
+\[ 2.m = \sum_{x\in X} \deg(x) \]
+Raison : chaque arête $(a,b)$ ajoute $+1$ au degré de $a$ et $+1$ au degré de $b$.
+\end{formule}
+\begin{methode}[prouver qu'une situation est impossible]
+\begin{enumerate}
+\item Je traduis : objets = sommets, liens = arêtes.
+\item Je calcule la somme des degrés.
+\item Si cette somme est \textbf{impaire}, c'est impossible (elle doit valoir $2m$, donc être paire).
+\end{enumerate}
+\end{methode}
+\begin{exemple}[TD1, ex.~4.2]
+7 ordinateurs reliés chacun à exactement 3 autres : $\sum \deg(x) = 7\times 3 = 21$, impair $\Rightarrow$ impossible.\\
+13 joueurs avec exactement 3 matches chacun : $13\times3=39$, impair $\Rightarrow$ impossible.
+\end{exemple}
+\begin{formule}[conséquence (TD1, ex.~4.3)]
+Dans tout graphe, le \textbf{nombre de sommets de degré impair est pair}.\\
+Preuve : $X_p$ = sommets de degré pair, $X_i$ = sommets de degré impair.
+$\sum_{x\in X_i}\deg(x) = 2m - \sum_{x\in X_p}\deg(x)$ est pair. Une somme de nombres impairs est paire seulement si on en additionne un nombre pair. Donc $|X_i|$ est pair.
+\end{formule}
+
+%======================================================
+\section{TD2 -- Biparti, connexité, matrice, arbres}
+
+\subsection{Graphe biparti}
+\begin{formule}[définition (CM)]
+$G(X,E)$ est biparti si $X = X_1 \cup X_2$ avec $X_1\cap X_2=\{\,\}$, et chaque arête a une extrémité dans $X_1$ et l'autre dans $X_2$ (dans le TD : $V_1$ et $V_2$).
+\end{formule}
+\begin{formule}[deux théorèmes du corrigé]
+\begin{enumerate}
+\item Un graphe simple est biparti $\iff$ on peut colorier ses sommets avec \textbf{2 couleurs} sans que deux voisins aient la même couleur.
+\item Un graphe simple est biparti $\iff$ il \textbf{ne contient pas de cycle de longueur impaire}.
+\end{enumerate}
+\end{formule}
+\begin{methode}[trouver $V_1$ et $V_2$]
+\begin{enumerate}
+\item Je mets un sommet quelconque dans $V_1$.
+\item Tous ses voisins vont dans $V_2$. Leurs voisins vont dans $V_1$. Etc.
+\item J'écris les contraintes : $a\in V_1 \to f\in V_2 \wedge e\in V_2 \dots$
+\item Si un sommet doit être à la fois dans $V_1$ et $V_2$ : \textbf{pas biparti}.
+\end{enumerate}
+\end{methode}
+\begin{exemple}[TD2, ex.~1]
+Premier graphe : $V_1=\{d,b,a\}$, $V_2=\{g,e,f,c\}$ $\Rightarrow$ biparti.\\
+Deuxième graphe : $a-f-e-a$ est un cycle de longueur 3 (impaire) $\Rightarrow$ pas biparti. Avec les couleurs : $f$ devrait être rouge et vert en même temps.
+\end{exemple}
+
+\subsection{Composantes fortement connexes (graphe orienté)}
+\begin{formule}[définition (CM)]
+Un graphe orienté est fortement connexe si pour tous $x,y\in X$ il y a un chemin de $x$ à $y$.\\
+Une composante fortement connexe = un groupe maximal de sommets où chacun peut aller vers chacun.
+\end{formule}
+\begin{methode}[trouver les composantes fortement connexes]
+Je prends un sommet. Je cherche les sommets qu'il peut atteindre \textbf{et} qui peuvent revenir vers lui en suivant les flèches. Ce groupe = une composante. Je recommence avec un sommet pas encore classé.
+\end{methode}
+\begin{exemple}[TD2, ex.~2]
+Graphe 1 : $CC_1=\{f,e,c\}$, $CC_2=\{b\}$, $CC_3=\{a\}$, $CC_4=\{d\}$.\\
+Graphe 2 : $CC_1=\{d,e,c,b,a\}$. \quad Graphe 3 : $CC_1=\{d,a,b\}$, $CC_2=\{c,e,f\}$.
+\end{exemple}
+
+\subsection{Matrice d'adjacence et nombre de chaînes}
+\begin{formule}[matrice d'adjacence]
+$A[i,j]=1$ s'il y a une arête entre $i$ et $j$, $0$ sinon. Pour un graphe non orienté, $A$ est symétrique.
+\end{formule}
+\begin{formule}[théorème : puissances de $A$]
+\[ A^{r+1} = A^r \times A, \qquad A^{r+1}[i,j] = \sum_{k} A^r[i,k]\times A[k,j] \]
+$A^{r}[i,j]$ = nombre de chaînes de longueur $r$ (avec $r$ arêtes) du sommet $i$ au sommet $j$.
+\end{formule}
+\begin{methode}[preuve par induction (récurrence)]
+\textbf{Init :} $A[i,j]=1$ s'il existe une arête entre $i$ et $j$ = nombre de chaînes de longueur 1.\\
+\textbf{Induction :} une chaîne de longueur $r+1$ de $i$ à $j$ = une chaîne de longueur $r$ de $i$ à $k$, puis une arête de $k$ à $j$. On somme sur tous les $k$.
+\end{methode}
+\begin{exemple}[TD2, ex.~3 : sous-graphe engendré par $\{a,b,e,c\}$]
+\[
+A=\begin{pmatrix}0&1&1&0\\1&0&1&1\\1&1&0&0\\0&1&0&0\end{pmatrix}
+\qquad
+A^2=\begin{pmatrix}2&1&1&1\\1&3&1&0\\1&1&2&1\\1&0&1&1\end{pmatrix}
+\]
+Par exemple $A^2[2,2]=3$ : il y a 3 chaînes de longueur 2 qui partent du 2\textsuperscript{e} sommet et y reviennent.
+\end{exemple}
+\begin{formule}[tester la connexité]
+Le graphe (à $n$ sommets) est connexe si $\displaystyle\sum_{i=1}^{n} A^i$ n'a \textbf{aucun 0}.
+\end{formule}
+
+\subsection{Graphes orientés associés}
+\begin{formule}[TD2, ex.~4.1]
+Un graphe non orienté à $m$ arêtes a $2^m$ graphes orientés associés (2 sens possibles pour chaque arête).
+\end{formule}
+
+\subsection{Arbres}
+\begin{formule}[définition et propriétés]
+Un arbre = graphe non orienté, simple, connexe, sans cycle. Un arbre à $n$ sommets a $n-1$ arêtes, donc $\sum \deg(x) = 2(n-1)$.\\
+Feuille = sommet de degré 1.
+\end{formule}
+\begin{methode}[preuve par contradiction : au moins 2 feuilles (TD2, ex.~4.2)]
+Pas de sommet de degré 0 (l'arbre est connexe). Si un seul sommet était de degré 1 et les $n-1$ autres de degré $\ge 2$ : $\sum\deg(x) \ge 2(n-1)+1$. Or $\sum\deg(x) = 2(n-1)$. Contradiction.
+\end{methode}
+\begin{exemple}[TD2, ex.~4.3]
+Avec 3 sommets étiquetés $A$, $B$, $C$ : 3 arbres possibles. Pour chaque arbre, 3 choix de racine $\Rightarrow$ $3\times 3 = 9$ arborescences.
+\end{exemple}
+\begin{formule}[arbre couvrant (TD2, ex.~5)]
+Graphe partiel qui couvre tous les sommets avec un nombre minimal d'arêtes : c'est un arbre, donc $n-1$ arêtes.
+\end{formule}
+
+\subsection{Degrés dans un graphe simple (TD2, ex.~6)}
+\begin{formule}[3 résultats]
+Pour $G=(X,E)$ simple avec $n>1$ sommets :
+\begin{enumerate}
+\item $\deg(x) \le n-1 < n$ (au plus relié aux $n-1$ autres).
+\item On ne peut pas avoir en même temps un sommet de degré 0 et un sommet de degré $n-1$.
+\item Donc il y a au moins deux sommets de même degré.
+\end{enumerate}
+\end{formule}
+\begin{methode}[idée de la preuve du point 3 (par l'absurde)]
+Si les degrés $d_1<d_2<\dots<d_n$ étaient tous différents, avec $d_1\ge0$ et $d_n\le n-1$, il faudrait $d_1=0$ et $d_n=n-1$. C'est impossible par le point 2.
+\end{methode}
+
+%======================================================
+\section{TD3 -- Relations : propriétés, équivalence, ordre}
+
+\subsection{Écrire une relation}
+\begin{formule}[définition (CM)]
+Une relation $R$ entre $A$ et $B$ est un ensemble de couples : $R\subseteq A\times B$. On écrit $aRb$ ou $(a,b)\in R$.
+\end{formule}
+\begin{exemple}[TD3, ex.~1 : $A=\{0,1,2,3,4\}$, $B=\{0,1,2,3\}$]
+$a=b$ : $R_a=\{(0,0),(1,1),(2,2),(3,3)\}$\\
+$a+b=4$ : $R_b=\{(1,3),(3,1),(2,2),(4,0)\}$\\
+$a>b$ : $R_c=\{(1,0),(2,0),(2,1),(3,0),(3,1),(3,2),(4,0),(4,1),(4,2),(4,3)\}$
+\end{exemple}
+
+\subsection{Les 4 propriétés}
+\begin{formule}[tableau du cours]
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\textbf{Réflexive} & $\forall a.\ (a,a)\in R$ \\
+\textbf{Symétrique} & $\forall a\,b.\ (a,b)\in R \Rightarrow (b,a)\in R$ \\
+\textbf{Antisymétrique} & $\forall a\,b.\ (a,b)\in R\ \&\ (b,a)\in R \Rightarrow a=b$ \\
+\textbf{Transitive} & $\forall a\,b\,c.\ (a,b)\in R\ \&\ (b,c)\in R \Rightarrow (a,c)\in R$
+\end{tabularx}
+\end{formule}
+\begin{methode}[vérifier chaque propriété sur une liste de couples]
+\begin{itemize}
+\item \textbf{Réflexive} : tous les $(a,a)$ sont-ils là ? Pour dire non, je donne un $(a,a)\notin R$.
+\item \textbf{Symétrique} : pour chaque $(a,b)$, est-ce que $(b,a)$ est là ? Pour dire non, je donne un contre-exemple.
+\item \textbf{Antisymétrique} : je cherche $(a,b)$ et $(b,a)$ avec $a\neq b$. Si j'en trouve : pas antisymétrique.
+\item \textbf{Transitive} : pour chaque chemin $(a,b),(b,c)$, est-ce que $(a,c)$ est là ? Un seul contre-exemple suffit pour dire non.
+\end{itemize}
+\end{methode}
+\begin{exemple}[TD3, ex.~2 : sur $A=\{1,2,3,4\}$]
+$R_3=\{(2,4),(4,2)\}$ : pas réflexive ($(1,1)\notin R_3$) ; symétrique ; pas antisymétrique ($(2,4)$ et $(4,2)$ avec $2\neq4$) ; pas transitive : $(2,4)\in R_3 \wedge (4,2)\in R_3$ mais $(2,2)\notin R_3$.\\[0.3em]
+$R_4=\{(1,2),(2,3),(3,4)\}$ : pas réflexive, pas symétrique, antisymétrique, pas transitive : $(1,2),(2,3)\in R_4$ mais $(1,3)\notin R_4$.
+\end{exemple}
+\begin{methode}[avec une matrice (TD3, ex.~4)]
+\begin{itemize}
+\item Réflexive $\iff$ la diagonale ne contient que des 1.
+\item Symétrique $\iff$ les 1 sont symétriques par rapport à la diagonale.
+\item Antisymétrique $\iff$ pour $i\neq j$ : $M[i,j]=1 \Rightarrow M[j,i]=0$.
+\end{itemize}
+\end{methode}
+\begin{exemple}[TD3, ex.~3 : relations sur $\mathbb{Z}$]
+$R_c$ : $xy\ge1$. Pas réflexive car $(0,0)\notin R_c$. Symétrique car $x.y\ge1 \to y.x\ge1$. Pas antisymétrique : $(3,5)$ et $(5,3)$. Transitive : $x,y,z$ sont non nuls et de même signe, donc $x.z\ge1$.\\[0.3em]
+$R_f$ : \og $x$ est multiple de $y$ \fg. Réflexive ($x=1.x$). Pas symétrique. Pas antisymétrique : $(2,-2)$ et $(-2,2)$. Transitive : $x=ky$ et $y=k'z$ donc $x=k.k'z$.
+\end{exemple}
+
+\subsection{Union et intersection de relations}
+\begin{formule}[rappel congruence]
+$a\equiv b \pmod m \iff \exists k\in\mathbb{Z} \mid (a-b)=k.m$
+\end{formule}
+\begin{exemple}[TD3, ex.~5]
+$R_1$ : $a\equiv b \pmod 3$ ; $R_2$ : $a\equiv b \pmod 4$.\\
+$R_1\cup R_2 = \{(a,b)\mid a\equiv b \pmod 3 \vee a\equiv b \pmod 4\}$, par exemple $(1,4)$ et $(2,6)$.\\
+$R_1\cap R_2 = \{(a,b)\mid a\equiv b \pmod{12}\}$, par exemple $(1,13)$.
+\end{exemple}
+
+\subsection{Relation d'équivalence et classes}
+\begin{formule}[définition (CM)]
+Relation d'équivalence = \textbf{réflexive + symétrique + transitive}.\\
+Classe de $a$ : $[a]_R = \{x \in A \mid aRx\}$. Les classes forment une \textbf{partition} de $A$ (disjointes, et leur union donne $A$).
+\end{formule}
+\begin{methode}[montrer une équivalence]
+J'écris 3 petites preuves : réflexive, puis symétrique, puis transitive. Souvent la relation dit \og même chose \fg{} (même début, même $x$\dots) : l'égalité est réflexive, symétrique, transitive.
+\end{methode}
+\begin{exemple}[TD3, ex.~6 : chaînes de 4 bits, mêmes 2 premiers caractères]
+$[0000]_{R_2}=\{0000,0001,0010,0011\}$, $[0100]_{R_2}=\{0100,0101,0110,0111\}$.\\
+Partition : $E_1=[0000]_{R_2}$, $E_2=[1100]_{R_2}$, $E_3=[0100]_{R_2}$, $E_4=[1000]_{R_2}$ ; $E_1\cup E_2\cup E_3\cup E_4=E$ et les $E_i$ sont disjoints deux à deux.
+\end{exemple}
+\begin{exemple}[TD3, ex.~7]
+$(x,y)R(x',y') \iff x=x'$. Classe de $(4,5)$ : $[(4,5)]_R=\{(4,1),(4,2),(4,3),(4,4),\dots\}$, infinie.
+\end{exemple}
+
+\subsection{Relation d'ordre, ordre total ou partiel}
+\begin{formule}[définition (CM)]
+Relation d'ordre = \textbf{réflexive + antisymétrique + transitive}.\\
+Ordre \textbf{total} : $\forall a\,a'.\ (aRa')$ ou $(a'Ra)$ (tout est comparable). Sinon : ordre \textbf{partiel}.
+\end{formule}
+\begin{exemple}[TD3, ex.~8 et 10]
+$G_2$ est un ordre partiel car $(2,3)\notin G_2 \wedge (3,2)\notin G_2$.\\
+$\subseteq$ sur les parties de $\{a,b,c\}$ : ordre partiel car $\{b\}\not\subseteq\{a,c\}$ et $\{a,c\}\not\subseteq\{b\}$.
+\end{exemple}
+\begin{methode}[ordre lexicographique (TD3, ex.~9) : antisymétrie et transitivité]
+$(a,b)\preceq(c,d) \iff (a<c)$ ou $((a=c)$ et $b\le d)$.\\
+Je sépare en cas : 1.1 $a<c$ ; 1.2 $a=c \wedge b\le d$ ; et pareil pour l'autre inégalité. Je combine les 4 cas et je vérifie chacun.
+Résultat : ordre total $(0,0)\preceq(0,1)\preceq(1,0)\preceq(1,1)$ ; minimum $(0,0)$, maximum $(1,1)$.
+\end{methode}
+
+\subsection{Diagramme de Hasse, majorants, minorants}
+\begin{formule}[définitions (CM)]
+\begin{itemize}
+\item \textbf{Majorant} de $E$ : élément plus grand ou égal à tous les éléments de $E$ (pas forcément dans $E$).
+\item \textbf{Minorant} de $E$ : plus petit ou égal à tous les éléments de $E$.
+\item \textbf{Plus grand élément} (max $E$) : un majorant qui est \textbf{dans} $E$. Il est unique s'il existe.
+\item \textbf{Plus petit élément} (min $E$) : un minorant qui est dans $E$.
+\item \textbf{Diagramme de Hasse} : on enlève les boucles et les arcs dus à la transitivité ; on dessine vers le haut, sans flèches.
+\end{itemize}
+\end{formule}
+\begin{exemple}[TD3, ex.~11]
+Ordre $\subseteq$ sur $E=\{\{1\},\{2\},\{4\},\{1,2\},\{1,4\},\{2,4\},\{3,4\},\{1,3,4\},\{2,3,4\}\}$, avec $E'=\{\{4\},\{2,4\}\}$.\\
+Majorants de $E'$ : $\{2,4\}$ et $\{2,3,4\}$. Minorants : $\{4\}$.\\
+Plus grand élément : $\{2,4\}$ (majorant qui est dans $E'$). Plus petit : $\{4\}$.\\
+Borne supérieure : $\{2,4\}$. Borne inférieure : $\{4\}$.
+\end{exemple}
+
+%======================================================
+\section{TD4 -- Ensembles, relations d'équivalence et d'ordre}
+
+\begin{exemple}[TD4, ex.~1 : opérations sur les ensembles]
+$A=\{a,b\}$, $B=\{0,1,2\}$ :
+$A\times B=\{(a,0),(a,1),(a,2),(b,0),(b,1),(b,2)\}$ ;
+$A\cup B=\{a,b,0,1,2\}$ ; $A\cap B=\{\,\}$ ;
+$P(A)=\{\{\},\{a\},\{b\},\{a,b\}\}$.
+\end{exemple}
+\begin{exemple}[TD4, ex.~2 : multiples]
+$A$ = multiples de 2, $B$ = multiples de 4 : $A\cup B = A$, $A\cap B = B$, $B-A=\{\,\}$, $B$ est infini.
+\end{exemple}
+\begin{exemple}[TD4, ex.~3 : réseau social \og Suivre(x,y) \fg]
+Ce n'est \textbf{pas une relation d'ordre} car elle n'est pas transitive ($x$ suit $y$ et $y$ suit $z$, mais les publications de $z$ ne vont pas à $x$). Elle n'est pas symétrique non plus.
+\end{exemple}
+\begin{methode}[relation sur des couples $A\times A$]
+Je regarde ce que la relation compare :
+\begin{itemize}
+\item une \textbf{égalité} ($x-y=x'-y'$) donne souvent une \textbf{équivalence} ;
+\item des $\le$ donnent souvent un \textbf{ordre} (à vérifier : antisymétrie !).
+\end{itemize}
+\end{methode}
+\begin{exemple}[TD4, ex.~4 à 6 : $A=\{0,1,2,3\}$]
+\begin{itemize}
+\item $(x,y)R(x',y')$ si $x-y=x'-y'$ : équivalence. Classes : les points avec $x-y=k$, pour $k\in\{-3,\dots,3\}$.
+\item $(x,y)R(x',y')$ si $x\le x'$ : réflexive, mais pas symétrique et \textbf{pas antisymétrique} : $(2,3)R(2,2)$ et $(2,2)R(2,3)$ alors que les points sont différents. Ni équivalence, ni ordre.
+\item $(x,y)R(x',y')$ si $x\le x'$ et $y\le y'$ : relation d'ordre, mais pas totale : $(2,3)$ et $(3,2)$ ne sont pas comparables.
+\end{itemize}
+\end{exemple}
+\begin{exemple}[TD4, ex.~7-8 : $R=\{(x,y)\mid y=4-x\}$ sur $\{0,\dots,4\}$]
+Pas réflexive (seule boucle : $(2,2)$). Symétrique car $y=4-x\iff x=4-y$, donc pas antisymétrique. Pas transitive : $0R4$ et $4R0$ mais $(0,0)\notin R$.\\
+Matrice : $[\,0\,0\,0\,0\,1\,;\ 0\,0\,0\,1\,0\,;\ 0\,0\,1\,0\,0\,;\ 0\,1\,0\,0\,0\,;\ 1\,0\,0\,0\,0\,]$.
+\end{exemple}
+
+%======================================================
+\section{TD5 -- Relations binaires (extraits de P. Lainé)}
+\begin{attention}[notations de ce TD]
+Le TD5 vient d'un autre prof (P. Lainé, Lyon 1). Ses notations : $x\mathcal{R}y$, classe $\dot{x}$, ensemble quotient $E/\mathcal{R}$, relation notée $\ll$ ou $\sim$. Je garde ses notations ici. Seuls les exercices non masqués du sujet sont traités : 1, 2, 4, 7 (1 à 3), 8, 9, 10, 11 (1-2), 12, 13.
+\end{attention}
+
+\subsection{Équivalence : méthodes du corrigé}
+\begin{exemple}[ex.~1 : à partir du graphe]
+$E=\{1,2,3,4\}$, $\Gamma=\{(1,1),(1,2),(2,1),(2,2),(3,3),(3,4),(4,3),(4,4)\}$.\\
+Réflexive : $n\mathcal{R}n$ pour tout $n$. Symétrique : $1\mathcal{R}2$ et $2\mathcal{R}1$, $3\mathcal{R}4$ et $4\mathcal{R}3$. Transitive.\\
+Deux classes : $E_1=\{1,2\}$, $E_2=\{3,4\}$, donc $E/\mathcal{R}=\{E_1,E_2\}$.
+\end{exemple}
+\begin{formule}[ex.~2 : congruence modulo $n$]
+$a\equiv b\ [n] \iff n$ divise $b-a$. C'est une équivalence sur $\mathbb{Z}$ :
+\begin{itemize}
+\item réflexive : $a-a=0=k n$ avec $k=0$ ;
+\item symétrique : $b-a=kn \Rightarrow a-b=(-k)n$ ;
+\item transitive : $b-a=kn$ et $c-b=ln$ $\Rightarrow$ $c-a=(k+l)n$.
+\end{itemize}
+Il y a exactement $n$ classes : $\{\overline{0},\overline{1},\dots,\overline{n-1}\}$ (par la division euclidienne $m=qn+r$).
+\end{formule}
+\begin{formule}[ex.~4 : relation définie par une application $f$]
+$x\mathcal{R}x' \iff f(x)=f(x')$ est une équivalence (l'égalité est réflexive, symétrique, transitive).\\
+Classe : $\dot{x}=\{y\in E,\ f(y)=f(x)\}$. L'application $\varphi(\dot{x})=f(x)$ est bien définie et injective.
+\end{formule}
+\begin{exemple}[ex.~7 : relations sur $\mathcal{P}(E)$]
+$A\sim B \iff A=B$ : équivalence.\\
+$A\sim B \iff A\subset B$ : réflexive et transitive mais pas symétrique (si $A\subsetneq B$, on a $A\sim B$ mais pas $B\sim A$) $\Rightarrow$ pas une équivalence.
+\end{exemple}
+
+\subsection{Ordre : méthodes du corrigé}
+\begin{exemple}[ex.~8 : $m\ll n$ s'il existe $k\in\mathbb{N}^*$ tel que $n=km$]
+Réflexive ($k=1$). Antisymétrique : $n=km$ et $m=k'n$ donne $kk'=1$, donc $k=k'=1$. Transitive : $n=k'kl$.\\
+Ordre \textbf{partiel} : ni $2\ll3$ ni $3\ll2$.\\
+$\mathbb{N}^*$ n'a pas de plus grand élément ($N\ll 2N$). Le plus petit élément est 1 (car $n=n\times1$).\\
+$A=\{4,\dots,10\}$ : ni plus petit ni plus grand élément.
+\end{exemple}
+\begin{exemple}[ex.~9 : $x\ll y$ s'il existe $n\in\mathbb{N}^*$ tel que $y=x^n$]
+Ordre partiel. Pour $A=\{2,4,16\}$ : $4=2^2$ et $16=2^4$ donc 2 est le plus petit ; $16=4^2$ donc 16 est le plus grand. Sur $A$ l'ordre est total.
+\end{exemple}
+\begin{exemple}[ex.~10 : ordre lexicographique sur $\mathbb{R}^2$]
+$(x,y)\ll(x',y') \iff x<x'$ ou ($x=x'$ et $y\le y'$). C'est un ordre \textbf{total}.\\
+$X=\{(a,b),(c,d)\}$ : si $a<c$ alors $\inf(X)=(a,b)$ et $\sup(X)=(c,d)$ ; si $a=c$ on compare $b$ et $d$.
+\end{exemple}
+\begin{methode}[ex.~11 et 12 : montrer un ordre avec des systèmes]
+J'écris les hypothèses en accolade, puis je déduis :
+\[
+\begin{cases}x\mathcal{R}y\\ y\mathcal{R}x\end{cases}\Rightarrow
+\begin{cases}x\le y\\ y\le x\end{cases}\Rightarrow x=y \quad\text{(antisymétrie)}
+\]
+\[
+\begin{cases}x\mathcal{R}y\\ y\mathcal{R}z\end{cases}\Rightarrow
+\begin{cases}x\le y\\ y\le z\end{cases}\Rightarrow x\le z \Rightarrow x\mathcal{R}z \quad\text{(transitivité)}
+\]
+\end{methode}
+\begin{exemple}[ex.~12 : relations sur $\mathbb{R}$]
+\begin{enumerate}
+\item $x<y$ : pas réflexive ($x<x$ faux) $\Rightarrow$ pas un ordre.
+\item $x\le y$ : ordre total.
+\item $e^x\le e^y$ : ordre total.
+\item $|x|\le|y|$ : pas antisymétrique, contre-exemple $1\mathcal{R}(-1)$ et $(-1)\mathcal{R}1$ avec $-1\neq1$.
+\item $x-y\in\mathbb{N}$ : ordre partiel ($\tfrac32$ et $1$ ne sont pas en relation).
+\item $x-y\in\mathbb{Z}$ : pas antisymétrique $\Rightarrow$ pas un ordre (mais transitive).
+\end{enumerate}
+\end{exemple}
+\begin{formule}[ex.~13]
+$x\mathcal{R}y \iff f(x)\le f(y)$ est une relation d'ordre quand $f$ est strictement monotone (donc injective) : l'injectivité donne l'antisymétrie.
+\end{formule}
+
+\end{document}

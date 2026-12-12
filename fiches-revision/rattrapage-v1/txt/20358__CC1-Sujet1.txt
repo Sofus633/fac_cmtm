@@ -1,0 +1,129 @@
+Université Paris-Est Créteil                                                   L2 Informatique
+UFR de Sciences et Technologie                                                       2024–2025
+Probabilités et Statistique                                                         Semestre 3
+S. Laruelle / J. Nicod / I. Sossou / J. Verwee
+
+                 Correction du Contrôle Continu no 1 (1h10)
+                                Mercredi 23 Octobre 2024
+
+
+
+Exercice 1. Dans une compagnie d’assurance, la probabilité qu’un client souscrive une assu-
+rance automobile (événement noté A) est de 0, 5. Celle qu’il souscrive une assurance habitation
+(événement noté B) est de 0, 4. Enfin, la probabilité qu’il souscrive une assurance habitation
+mais pas d’assurance automobile est de 0, 1.
+
+   1. Quelle est la probabilité qu’un client souscrive les deux assurances ?
+   2. Quelle est la probabilité qu’il souscrive au moins l’une des deux ?
+   3. Quelle est la probabilité qu’il souscrive l’assurance automobile sachant qu’il n’a pas
+      souscrit l’assurance habitation ?
+   4. Sachant que 30% des clients de l’assurance habitent en Île de France et que 70% des
+      franciliens ont souscrit l’assurance habitation, quelle est la probabilité qu’un client ayant
+      souscrit l’assurance habitation n’habite pas en Île de France ?
+
+
+Corrigé 1. D’après l’énoncé, on a P(A) = 0, 5, P(B) = 0, 4 et P(A ∩ B) = 0, 1.
+   1. P(A ∩ B) = P(B) − P(A ∩ B) = 0, 4 − 0, 1 = 0, 3.
+   2. P(A ∪ B) = P(A) + P(B) − P(A ∩ B) = 0, 5 + 0, 4 − 0, 3 = 0, 6.
+                 P(A ∩ B)   P(A) − P(A ∩ B)   0, 5 − 0, 3
+   3. P(A|B) =            =                 =             = 1/3.
+                   P(B)        1 − P(B)        1 − 0, 4
+   4. Soit F l’événement « le client habite en Île de France ». D’après l’énoncé, on a alors que
+      P(F ) = 0, 3 et P(B|F ) = 0, 7. D’où, par la formule des probabilités conditionnelles et
+      que la probabilité conditionnelle est une probabilité,
+                                               P(B|F )P(F )     0, 3 × 0, 7
+                P(F |B) = 1 − P(F |B) = 1 −                 =1−             = 0, 475.
+                                                  P(B)              0, 4
+
+
+Exercice 2. Une urne contient 5 boules indiscernables au toucher numérotées de 1 à 5.
+   1. On tire simultanément 3 boules.
+      (a) Quel est le nombre de triplets possibles ?
+      (b) Combien de triplets contiennent exactement 2 nombres impairs ?
+      (c) Combien de triplets contiennent au moins 2 nombres pairs ?
+
+   2. On effectue maintenant deux tirages sans remise. On note X la variable aléatoire modé-
+      lisant la somme des deux numéros des boules ainsi tirées.
+
+      (a) Quel est l’ensemble des valeurs possibles pour X ?
+
+
+                                                1
+      (b) Donner les probabilités élémentaires de X.
+      (c) Calculer son espérance et sa variance.
+
+
+Corrigé 2.      1. (a) C53 = 10.
+     (b) Comme il y a 3 nombres impairs et 2 nombres pairs, le résultat est C32 ·C21 = 3×2 = 6.
+     (c) Comme il n’y a que deux nombres pairs, cela revient à avoir exactement deux nombres
+         pairs. Ainsi on a C22 · C31 = 1 × 3 = 3.
+   2. On tire successivement deux boules sans remise, on a donc 5 possibilités pour la première
+      et 4 pour la seconde, soit 20 possibilités. Chaque couple obtenu est équiprobable, donc
+      avec probabilité 1/20.
+      (a) Au minimum pour la somme, on tire 1 et 2 (peu importe l’ordre), au maximum, on
+          tire 4 et 5, donc la somme est à valeurs dans X(Ω) = {3, 4, 5, 6, 7, 8, 9}.
+      (b) Pour obtenir la loi de X, il suffit de compter le nombre de possibilités pour chaque
+          valeur de la somme et de diviser par 20 pour obtenir la probabilité :
+          — il y a 2 façons d’obtenir 3 (1 puis 2, ou 2 puis 1) : P(X = 3) = 2/20 = 0, 1 ;
+          — il y a 2 façons d’obtenir 4 (1 puis 3, ou 3 puis 1) : P(X = 4) = 2/20 = 0, 1 ;
+          — il y a 4 façons d’obtenir 5 (1 puis 4, ou 4 puis 1, ou 2 puis 3, ou 3 puis 2) :
+              P(X = 5) = 4/20 = 0, 2 ;
+          — il y a 4 façons d’obtenir 6 (1 puis 5, ou 5 puis 1, ou 2 puis 4, ou 4 puis 2) :
+              P(X = 6) = 4/20 = 0, 2 ;P(X = 4) = 3/16 ;
+          — il y a 4 façons d’obtenir 7 (2 puis 5, ou 5 puis 2, ou 3 puis 4, ou 4 puis 3) :
+              P(X = 7) = 4/20 = 0, 2 ;
+          — il y a 2 façons d’obtenir 8 (3 puis 5, ou 5 puis 3) : P(X = 8) = 2/20 = 0, 1 ;
+          — il y a 2 façons d’obtenir 9 (4 puis 5, ou 5 puis 4) : P(X = 9) = 2/20 = 0, 1.
+      (c) La loi de X étant symétrique par rapport à 6, on a alors E[X] = 6. Ensuite
+                            X
+               V(X) =            (x − E[X])2 P(X = x)
+                          x∈X(Ω)
+
+                      = (3 − 6)2 × 0, 1 + (4 − 6)2 × 0, 1 + (5 − 6)2 × 0, 2 + (6 − 6)2 × 0, 2
+                        +(7 − 6)2 × 0, 2 + (8 − 6)2 × 0, 1 + (9 − 6)2 × 0, 1
+                      = 9 × 0, 1 × 2 + 4 × 0, 1 × 2 + 1 × 0, 2 × 2 = 3.
+
+
+
+Exercice 3. Dans une usine qui fabrique des vis, le pourcentage de pièces défectueuses est de
+5%.
+
+   1. On prélève au hasard un échantillon de 100 vis. Soit X la variable aléatoire représentant
+      le nombre de vis non défectueuses dans cet échantillon.
+      (a) Quelle est la loi de X ? Exprimer les probabilités élémentaires de X, donner son
+          espérance et sa variance.
+      (b) Quelle est la probabilité qu’il y ait au moins une vis défectueuse ?
+
+   2. Au bout de la chaîne de fabrication, on vérifie une à une les vis. Soit Y la variable
+      aléatoire représentant le nombre de vis à vérifier pour avoir une vis défectueuse.
+      (a) Quelle est la loi de Y ? Donner ses probabilités élémentaires, son espérance et sa
+          variance.
+
+
+                                               2
+     (b) Quelle est la probabilité que la première vis défectueuse trouvée soit dans les 10
+         premières ?
+
+
+Corrigé 3.     1. On a un échantillon de 100 vis avec une probabilité d’être non défectueuse
+      de p = 95%.
+      (a) X ∼ B(100; 0, 95). Donc pour tout k ∈ {0, . . . , 100},
+                                                k
+                                    P(X = k) = C100 0, 95k (0, 05)100−k .
+
+         D’où E[X] = 100 × 0, 95 = 95 et V(X) = 100 × 0, 95 × 0, 05 = 4, 75.
+     (b) On veut au moins une vis défectueuse, c’est-à-dire que le nombre de vis non défec-
+         tueuses est inférieur à 99. D’où P(X ≤ 99) = 1 − P(X = 100) = 1 − 0, 95100 ≈ 0, 994.
+   2. On a alors Y ∼ G(0, 05). D’où
+
+                                ∀k ∈ N∗ ,   P(Y = k) = 0, 05(0, 95)k−1 ,
+                                             0, 95
+      avec E[Y ] = 1/0, 05 = 20 et V(Y ) =          = 380.
+                                             0, 052
+   3. P(Y ≤ 10) = 1 − (0, 95)10 ≈ 0, 401.
+
+
+
+
+                                                3
+

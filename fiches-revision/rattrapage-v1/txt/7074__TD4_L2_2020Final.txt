@@ -1,0 +1,104 @@
+L2 INFO
+2020-2021
+
+                            TD 4 : PROTECTION CONTRE LES ERREURS
+
+
+
+
+Exercice 1
+On utilise un code de répétition. Les bits sont envoyés 5 fois avec chaque fois une probabilité p d'être mal
+transmis.
+    1. Dans un tel paquet de 5 bits (c.a.d. 5 répétitions du bit de signal)
+        a. Quelle est la probabilité que 0, 1, 2,..., ou 4 des ces 5 bits sont changés lors de la transmission?
+        b. Quelle est la probabilité que l'erreur de transmission soit détectée ?
+        c. Quelle est la probabilité que l'erreur soit transmise sans être détectée ?
+    2. Coder le message suivant : 01110
+    3. Décoder le message suivant : 00100111110001011001
+    4. Quel est le taux de transmission (rendement) d'un tel code ?
+Pour améliorer la fiabilité, on décide d'utiliser un code avec 9 répétitions.
+     5. Quel est le taux de transmission d'un tel code ?
+     6. Quelle est la probabilité de faire 5 erreurs ?
+
+
+
+Exercice 2
+Considérons le cas de la transmission de caractères ASCII et supposons que l'unité à protéger est le caractère.
+Ce dernier est codé sur 7 bits (m = 7). On ajoute alors un bit de contrôle (r = 1), qui vérifie la propriété
+suivante : « le nombre de bits à 1 du code du caractère est pair ». C'est ce qu'on appelle le bit de parité ou
+VRC (Vertical Redundancy Checking). On a alors un code de contrôle de parité paire. (On définit de façon
+similaire un code de contrôle de parité impaire.)
+Une autre façon de détecter les erreurs consiste à raisonner sur des blocs de k*n bits. Les k–1 premières
+lignes sont chacune constituées d’un mot de code de n bits, dans lequel le dernier bit est un bit de parité. La
+dernière ligne contient un mot de contrôle de n bits dans lequel chaque bit contrôle la parité des bits de même
+rang des mots de code de la séquence. C'est ce que l'on appelle la parité bidimentionelle ou LRC
+(Longitudinal Redunduncy Checking). A nouveau, la parité de ces codes correcteurs peut, par convention,
+être paire ou impaire.
+
+
+    1. Calcul du LRC et VRC : Dans l'alphabet CCITT n°5, le mot « OSI », se code par les trois caractères
+        de 7 bits suivants : O = « 1001111 », S = « 1010011 », I = « 1000011 ». Donner le mot de code sur
+        8 bits associé à chaque caractère VRC puis le LRC correspondant en utilisant une parité paire.
+    2. Un code LRC permet-il de détecter des erreurs simples, doubles ou triples, sur l’ensemble du bloc ?
+    3. Trouver un cas de figure où 4 bits en erreurs (sur l'ensemble du bloc) ne sont pas détectés ?
+                                                                                             Module Réseaux
+
+
+
+Exercice 3
+                                                æ101100ö
+                                                ç             ÷
+Un code linéaire a pour matrice de contrôle H = ç 1 1 0 0 1 0 ÷
+                                                ç010001÷
+                                                è             ø
+    1. Préciser la longueur n des mots de code et la longueur k des mots d'information.
+
+    2. Les messages suivants sont-ils des mots du code ?
+
+             a. m1 = (1 1 1 0 1 1)
+
+             b. m2 = (1 0 0 1 1 0)
+
+    3. Donner la matrice génératrice du code et le codage de chaque mot d'information.
+
+
+
+
+Exercice 4
+Soit le code cyclique C(6,3) défini par la matrice génératrice suivante :
+                          1      0      0     1      1      1
+             G=           0      1      0     1      1      0
+                          0      0      1     0      1      1
+    1. Déterminer le polynôme générateur g(x) de ce code.
+    2. Montrer que chaque ligne de G peut s’écrire sous la forme d’un produit de polynômes p(x)g(x).
+    3. On veut envoyer la séquence 110 sur la ligne de transmission. Quelle est la suite binaire que doit
+        restituer le codeur ?
+    4. Calculer le syndrome du vecteur v = 10 00 11 reçu par le récepteur ? Ce vecteur représente-t-il un mot
+        de code ?
+
+
+
+
+Exercice 5
+On considère un code C, comprenant uniquement les mots suivants :
+M1=0000000000
+M2=0000011111
+M3=1111100000
+M4=1111111111
+    1. Calculer la distance de Hamming
+    2. Le récepteur reçoit le mot 0000000111, peut-il détecter l’erreur ? et peut-il le corriger
+                                                                                                   Module Réseaux
+
+
+
+
+Exercice 6
+On désire transmettre les chiffres hexadécimaux « 6B96», le premier chiffre transmis étant le chiffre « 6 » de
+    la gauche. La protection contre les erreurs se fait en utilisant un CRC sur 16 bits dont le polynôme
+    générateur est le polynôme normalisé par l’avis V41.
+    1. Donner la suite binaire complète transmise au récepteur (mot de code).
+    2. En utilisant le circuit de calcul approprié, représenter à l’aide d’un tableau les restes successifs trouvés
+        pas à pas par l’émetteur.
+    3. Par suite d’une erreur d’une transmission, le récepteur inverse le 14ème bit, effectuer la division
+        polynomiale faite par le récepteur et donner le reste.
+

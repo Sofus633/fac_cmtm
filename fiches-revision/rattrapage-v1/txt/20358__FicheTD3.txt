@@ -1,0 +1,97 @@
+Université Paris-Est Créteil                                                          L2 Informatique
+UFR de Sciences et Technologie                                                              2026–2027
+Analyse et Probabilités pour l’Informatique                                                Semestre 3
+J. Corujo / O. Bouet-Willaumez / I. Sossou
+
+           Fiche no 3 : Couples de Variables Aléatoires Discrets
+
+
+Exercice 1. Soit X et Y deux variables aléatoires discrètes à valeurs dans {−1, 0, +1} toutes
+les deux. La loi du couple (X, Y ) est donnée par le tableau suivant
+
+                                       Y
+                                               −1        0          1
+                                  X
+                                      −1    1/5          0         1/5
+                                       0    1/15        1/15       1/15
+                                       1    1/5          0         1/5
+
+    1. Donner les lois marginales de X et de Y .
+    2. Calculer la covariance du couple (X, Y ).
+    3. X et Y sont-elles indépendantes ?
+
+Exercice 2. Soient X et Y deux variables aléatoires réelles et soient y ̸= −1 et a deux para-
+mètres réels, tels que laloi du couple X ,Y soit donnée par le tableau joint :
+                                           Y
+                                                    −1         y
+                                      X
+                                       −2       1/6          2/18
+                                       −1       1/9            0
+                                        1        0             a
+                                        2       1/18          2/6
+
+    1. Quelle est la valeur du paramètre a ?
+    2. Déterminer les lois marginales de X et de Y . Ces variables aléatoires sont-elles indépen-
+       dantes ?
+    3. Calculer E(X) et E(Y ).
+    4. Déterminer y de sorte que E(XY ) = 0.
+                                                                                          X
+    5. On pose désormais y = 1, et on considère les variables aléatoires U = Y et V =       .
+                                                                                          Y
+       Déterminer le tableau de la loi de probabilité du couple (U, V ). Que peut-on dire des
+       variables aléatoires U et V ?
+
+Exercice 3. Soit (X, Y ) un couple de variables aléatoires discrètes. X prend les valeurs 0 et 1
+avec probabilité 1/2 et Y prend les valeurs 0 et 2 avec probabilités 1/3 et 2/3 respectivement.
+On note p = P(X = 0, Y = 0).
+    1. Calculer en fonction de p les probabilités suivantes
+
+                      P(X = 0, Y = 2),      P(X = 1, Y = 0),              P(X = 1, Y = 2).
+
+                                                    1
+    2. Entre quelles bornes peut varier p ?
+Exercice 4. Une enquête a été effectuée auprès de foyers disposant d’un ou deux postes de
+télévision. La probabilité qu’un foyer soit abonné à Canal+ est de 0,4 si le foyer possède un
+seul poste de télévision et de 0,9 s’il en possède deux. D’autre part, la probabilité qu’un foyer
+ne possède qu’un seul poste est de 0,8.
+    1. Quelle est la probabilité qu’un foyer possède un seul poste sachant qu’il est abonné à
+       Canal+ ?
+    2. Soit X la variable aléatoire égale au nombre de postes que possède un foyer donné et Y
+       la variable aléatoire égale à 1 si le foyer est abonné à Canal+ et 0 sinon.
+       Calculer le coefficient de corrélation entre X et Y .
+Exercice 5. Soit X et Y deux variables aléatoires discrètes à valeurs dans {1, 2, 3} et {1, 2, 3, 4}
+respectivement. La loi du couple (X, Y ) est donnée par le tableau suivant
+                                       y
+                                            1      2      3      4
+                                   x
+                                       1   0,08   0,04   0,16   0,12
+                                       2   0,04   0,02   0,08   0,06
+                                       3   0,08   0,04   0,16   0,12
+    1. Donner les lois marginales de X et de Y et indiquer si ces variables sont indépendantes.
+    2. Déterminer la loi du couple (min(X, Y ), max(X, Y )).
+Exercice 6. Un sac contient 7 jetons : trois no 0 et quatre no 1. On effectue deux tirages d’un
+jeton sans remise. Soit X le numéro sorti au 1er tirage et Y celui du 2nd .
+Calculer
+    1. La loi du couple (X, Y ).
+    2. Les lois marginales.
+    3. Les lois conditionnelles.
+    4. La loi de la somme X + Y .
+Exercice 7. Soient X ∼ Bernoulli(p) et Y ∼ Géométrique(a) deux variables aléatoires indé-
+pendantes. On définit la variable aléatoire U de la façon suivante
+                                         
+                                             0 si X = 0
+                                    U=                     .
+                                            Y si X = 1
+Donner la loi de U , son espérance et sa variance.
+Exercice 8. Soient X1 ∼ Binomial(n1 ; p) et X2 ∼ Binomial(n2 ; p) deux variables aléatoires
+binomiales indépendantes.
+    1. Quelle est la loi de X1 + X2 ? Interpréter le résultat.
+    2. Déterminer la loi de X1 sachant que X1 + X2 = m pour m ∈ N.
+Exercice 9. On lance un dé à six faces. La variable aléatoire X représente le chiffre obtenu.
+Si celui-ci est pair, la variable aléatoire Y prend la valeur 1, sinon elle prend la valeur 0.
+    1. Déterminer la loi du couple (X, Y ). Les variables X et Y sont-elles indépendantes ?
+    2. Calculer Var(X), Var(Y ) et Var(X + Y ).
+
+
+                                                   2
+

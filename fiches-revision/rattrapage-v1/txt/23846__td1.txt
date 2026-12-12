@@ -1,0 +1,94 @@
+J. Cervelle, J. Grange, G. Hains          CCC - TD 1                             17 septembre 2026
+
+
+Question 1. Écrivez les nombres suivants en base 2, en base 16 puis en base 64 :
+        10
+  1. 37      (37 en base 10)
+                     2
+  2. 100011010
+              16
+  3. 1F C2
+Pour rappel, l’énumération des symboles de la base 64 est A⋯Za⋯z0⋯9+/.
+
+Dans la suite, on fixera comme ensemble de données D = {♠, ♥, ♦, ♣}. On rappelle qu’un
+code est une injection de D dans l’ensemble des suites binaires finies. Considérons les trois
+codes suivants :
+                              ⎧
+                              ⎪ ♠↦0            ⎧
+                                               ⎪♠↦1                  ⎧
+                                                                     ⎪ ♠↦1
+                              ⎪
+                              ⎪                ⎪
+                                               ⎪                     ⎪
+                                                                     ⎪
+                              ⎪
+                              ⎪                ⎪
+                                               ⎪                     ⎪
+                                                                     ⎪
+                              ⎪♥ ↦ 10          ⎪♥ ↦ 01               ⎪♥ ↦ 10
+                         C1 ∶ ⎪
+                              ⎨
+                              ⎪           C2 ∶ ⎪
+                                               ⎨
+                                               ⎪                C3 ∶ ⎪
+                                                                     ⎨
+                                                                     ⎪
+                              ⎪
+                              ⎪ ♦ ↦ 110        ⎪
+                                               ⎪♦ ↦ 000              ⎪
+                                                                     ⎪ ♦ ↦ 000
+                              ⎪
+                              ⎪                ⎪
+                                               ⎪                     ⎪
+                                                                     ⎪
+                              ⎪
+                              ⎪                ⎪
+                                               ⎪                     ⎪
+                                                                     ⎪
+                              ⎩♣ ↦ 100         ⎩♣ ↦ 001              ⎩♣ ↦ 100
+Question 2. Déterminez quels codes parmi C1 , C2 et C3 sont des codes préfixes.
+
+Question 3. Déterminez, en justifiant votre réponse, quels codes parmi C1 , C2 et C3 peuvent
+être décodés de manière non-ambiguë.
+
+Question 4. Déterminez la distance de Hamming entre les paires de suites binaires sui-
+vantes :
+  1. 110010 et 100110
+             64            64
+  2. Z +j         et b/j
+
+Considérons les codes de taille fixe suivants :
+                                     ⎧
+                                     ⎪♠ ↦ 001              ⎧
+                                                           ⎪ ♠ ↦ 000000
+                                     ⎪
+                                     ⎪                     ⎪
+                                                           ⎪
+                                     ⎪
+                                     ⎪                     ⎪
+                                                           ⎪
+                                     ⎪♥ ↦ 101              ⎪♥ ↦ 000111
+                                C4 ∶ ⎪
+                                     ⎨
+                                     ⎪                C5 ∶ ⎪
+                                                           ⎨
+                                                           ⎪
+                                     ⎪
+                                     ⎪♦ ↦ 110              ⎪
+                                                           ⎪ ♦ ↦ 111000
+                                     ⎪
+                                     ⎪                     ⎪
+                                                           ⎪
+                                     ⎪
+                                     ⎪                     ⎪
+                                                           ⎪
+                                     ⎩♣ ↦ 100              ⎩♣ ↦ 111111
+Question 5. Déterminez combien d’erreurs peuvent détecter les codes C4 et C5 .
+
+Question 6. Déterminez combien d’erreurs peuvent corriger les codes C4 et C5 .
+
+
+
+
+                                                  1
+

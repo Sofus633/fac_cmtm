@@ -1,0 +1,623 @@
+           Réseau, couche intermédiaire
+
+
+             Benoît Barbot (benoit.barbot@u-pec.fr)
+
+          Département informatique, Université Paris-Est Créteil, L3
+
+
+Jeudi 19 novembre 2026, Cours 4 : Couche Transport, UDP & TCP
+
+
+
+
+                                                                       1 / 16
+Outline
+
+
+
+
+1   Introduction
+
+
+
+2   UDP
+
+
+
+3   TCP
+
+
+
+
+                   2 / 16
+Transport et couches réseaux
+  HTTP, DNS, FTP, NTP, . . .     5 – Couche Application
+
+       TCP, UDP, (· · · )        4 – Couche Transport
+
+           IP v4/v6              3 – Couche Réseaux
+        Ethernet,ppp,
+                                 2 – Couche Liens
+      GSM, ADSL,· · ·
+   Cables, Radios, Fibres, ...   1 – Couche Physique
+
+
+
+
+                                                          3 / 16
+Transport et couches réseaux
+  HTTP, DNS, FTP, NTP, . . .       5 – Couche Application
+
+        TCP, UDP, (· · · )         4 – Couche Transport
+
+            IP v4/v6               3 – Couche Réseaux
+         Ethernet,ppp,
+                                   2 – Couche Liens
+       GSM, ADSL,· · ·
+    Cables, Radios, Fibres, ...    1 – Couche Physique
+
+Garanties
+• Les implémentations de la couche de transport fournissent des services
+  différents aux couches supérieures.
+• La couche IP n’a pas besoin de savoir quelle couche de transport est
+  utilisée.
+                                                                           3 / 16
+La couche transport[4] principalement TCP et UDP.
+
+
+
+
+                                                    4 / 16
+La couche transport[4] principalement TCP et UDP.
+Les messages de la couche de transport sont appelés des segments (et
+souvent, datagrammes pour UDP).
+
+Service fourni aux couches supérieures : Multiplexage
+Extension de la communication hôte vers hôte à processus vers processus
+
+
+
+
+                                                                       4 / 16
+La couche transport[4] principalement TCP et UDP.
+Les messages de la couche de transport sont appelés des segments (et
+souvent, datagrammes pour UDP).
+
+Service fourni aux couches supérieures : Multiplexage
+Extension de la communication hôte vers hôte à processus vers processus
+
+En pratique uniquement TCP et UDP transitent sur internet.
+
+
+
+
+                                                                       4 / 16
+La couche transport[4] principalement TCP et UDP.
+Les messages de la couche de transport sont appelés des segments (et
+souvent, datagrammes pour UDP).
+
+Service fourni aux couches supérieures : Multiplexage
+Extension de la communication hôte vers hôte à processus vers processus
+
+En pratique uniquement TCP et UDP transitent sur internet.
+
+Services à la demande, en fonction des protocoles.
+Intégrité, ordre de réception, mode connecté ...
+
+
+
+
+                                                                       4 / 16
+La couche transport[4] principalement TCP et UDP.
+Les messages de la couche de transport sont appelés des segments (et
+souvent, datagrammes pour UDP).
+
+Service fourni aux couches supérieures : Multiplexage
+Extension de la communication hôte vers hôte à processus vers processus
+
+En pratique uniquement TCP et UDP transitent sur internet.
+
+Services à la demande, en fonction des protocoles.
+Intégrité, ordre de réception, mode connecté ...
+
+Garanties et absence de garanties de la couche inférieure.
+• La couche inférieure (IP) fournit une communication bidirectionnelle
+  d’hôte à hôte non fiable : perte, modification, duplication et
+  réordonnancement de paquet.
+• Les sommes de contrôle permettent de détecter les paquets modifiés.
+                                                                         4 / 16
+Multiplexage et Ports
+Sur une machine comment savoir à quelle application délivrer les
+données ?
+⇒ Ajouter des identifiants pour les distinguer.
+
+
+
+
+                                                                   5 / 16
+Multiplexage et Ports
+Sur une machine comment savoir à quelle application délivrer les
+données ?
+⇒ Ajouter des identifiants pour les distinguer.
+
+Ports
+• Identifiant sur 16 bits (0-65535)
+• Unique par machine, par adresse IP et par protocole de transport
+• ⇒ un segment à un port de départ et un port de destination
+
+
+
+
+                                                                     5 / 16
+Multiplexage et Ports
+Sur une machine comment savoir à quelle application délivrer les
+données ?
+⇒ Ajouter des identifiants pour les distinguer.
+
+Ports
+• Identifiant sur 16 bits (0-65535)
+• Unique par machine, par adresse IP et par protocole de transport
+• ⇒ un segment à un port de départ et un port de destination
+
+Les ports sont gérés par le système d’exploitation
+• Mécanisme pour un programme de recevoir les messages à destination
+  d’un port particulier ⇒ socket.
+• Les 1024 premiers ports sont réservés a un usage particulier (ex http :80,
+  ssh :22, ...) L’OS peut réguler leurs usages.
+
+                                                                         5 / 16
+Le protocole UDP : User Datagram Protocol
+En tête UDP :
+ 0       4        8      12        16       20      24         28         32
+             Port source                      Port destination
+              Longueur                       Somme de contrôle
+Port source optionnel (0 si non renseigné), Somme de contrôle optionnel
+en IPv4, Longueur taille en octet de l’en-tête et des données.
+
+
+
+
+                                                                     6 / 16
+Le protocole UDP : User Datagram Protocol
+En tête UDP :
+ 0       4        8      12          16       20      24         28         32
+             Port source                        Port destination
+              Longueur                         Somme de contrôle
+Port source optionnel (0 si non renseigné), Somme de contrôle optionnel
+en IPv4, Longueur taille en octet de l’en-tête et des données.
+Garanties
+• Si la somme de contrôle est renseignée, intégrité des données.
+• Pas de fragmentation ou de fusion (un message est reçu tel qu’il a été
+  envoyé, il ne peut pas en manquer une partie)
+
+
+
+
+                                                                           6 / 16
+Le protocole UDP : User Datagram Protocol
+En tête UDP :
+ 0       4        8      12          16       20      24         28         32
+             Port source                        Port destination
+              Longueur                         Somme de contrôle
+Port source optionnel (0 si non renseigné), Somme de contrôle optionnel
+en IPv4, Longueur taille en octet de l’en-tête et des données.
+Garanties
+• Si la somme de contrôle est renseignée, intégrité des données.
+• Pas de fragmentation ou de fusion (un message est reçu tel qu’il a été
+  envoyé, il ne peut pas en manquer une partie)
+
+Absence de garanties : les mêmes que IP
+• Perte de segment
+• Répétition de segment
+• Non-conservation de l’ordre d’envoi
+                                                                           6 / 16
+Le protocole TCP : Transmission Control Protocol
+
+TCP un protocole de flux d’octets bidirectionnel ( ̸= message )
+Protocole connecté qui simule un circuit. Dans les deux sens.
+
+Garanties
+TCP est un flux d’octet fiable :
+• Intégrité
+• Accusé de réception (ou erreur)
+• Ordre des octets
+• Contrôle de congestion
+
+
+
+
+                                                                  7 / 16
+Le protocole TCP : Transmission Control Protocol
+
+TCP un protocole de flux d’octets bidirectionnel ( ̸= message )
+Protocole connecté qui simule un circuit. Dans les deux sens.
+
+Garanties
+TCP est un flux d’octet fiable :
+• Intégrité
+• Accusé de réception (ou erreur)
+• Ordre des octets
+• Contrôle de congestion
+
+Absence de garantie
+Présence de fragmentation et de fusion, pas de notion de message, des
+octets envoyés ensemble n’arrivent pas nécessairement ensemble.
+
+                                                                        7 / 16
+Le protocole TCP : Transmission Control Protocol
+
+
+
+En tête TCP :
+ 0        4        8      12     16       20        24        28    32
+             Port source                     Port destination
+                          Numéro de séquence
+                     Numéro d’acquittement (ACK)
+  Décalage 0 0 0 0     Drapeaux            Taille de la fenêtre
+          Somme de contrôle                Pointeur d’urgence
+                              Options ...
+
+
+
+
+                                                                   8 / 16
+Le protocole TCP : Transmission Control Protocol
+En tête TCP :
+ 0        4        8      12     16       20        24        28      32
+             Port source                     Port destination
+                          Numéro de séquence
+                     Numéro d’acquittement (ACK)
+  Décalage 0 0 0 0     Drapeaux            Taille de la fenêtre
+          Somme de contrôle                Pointeur d’urgence
+                              Options ...
+
+
+Champs nécéssaire au multiplexage et intégrité
+• Port source ;
+• Port destination ;
+• Décalage ∈ [5;15] : taille de l’en-tête en multiple de 4 octets.
+• Somme de contrôle .
+
+                                                                     8 / 16
+Le protocole TCP : Transmission Control Protocol
+En tête TCP :
+ 0        4        8      12     16       20        24        28         32
+             Port source                     Port destination
+                          Numéro de séquence
+                     Numéro d’acquittement (ACK)
+  Décalage 0 0 0 0     Drapeaux            Taille de la fenêtre
+          Somme de contrôle                Pointeur  d’urgence
+                              Options ...
+
+
+Gestion de la connection
+• Numéro de séquence 4 octets ; identifie l’ordre des segments.
+• Numéro d’acquittement 4 octets, identifiant du dernier octet reçu.
+• Drapeaux 8 bits, CWR, ECE, URG, ACK, PSH, RST, SYN, FIN .
+• Taille de la fenetre Quantité de données que la machine est prête à
+  recevoir.
+                                                                        8 / 16
+Le protocole TCP : Transmission Control Protocol
+
+En tête TCP :
+ 0        4        8      12     16       20        24        28             32
+             Port source                     Port destination
+                          Numéro de séquence
+                     Numéro d’acquittement (ACK)
+  Décalage 0 0 0 0     Drapeaux            Taille de la fenêtre
+          Somme de contrôle                Pointeur d’urgence
+                              Options ...
+
+
+Options
+• Pointeur d’urgence indique la position d’un octet urgent (peu utilisé).
+• Options en tête optionnel. Trés utilisé, notamment Timestamp,
+  WindowsScale, maximum segment size ...
+
+
+                                                                            8 / 16
+Échange de message
+   m1                       m2
+
+
+                     pkt0
+
+
+                     AK0
+
+                     pkt1
+
+
+                     AK1
+
+                     pkt2
+
+
+
+                                 9 / 16
+Échange de message avec perte
+
+      m1                            m2
+
+
+                          pkt0
+
+
+                          AK0
+
+                pkt1
+                            perdu
+timeout                   pkt1
+
+
+
+
+                                         9 / 16
+Échanges de message avec perte de l’accusé
+      m1                                     m2
+
+
+                           pkt0
+
+
+                           AK0
+
+                           pkt1
+
+
+                                      AK1
+                        perdu
+timeout                    pkt1
+
+
+
+                                                  9 / 16
+Échange de message avec plusieurs paquets en "vol"
+
+   m1                                          m2
+
+
+                         pkt0
+
+                                 AK0
+                         pkt1
+
+                                 AK1
+                         pkt2
+
+
+                         pkt3
+
+
+
+
+                                                     9 / 16
+Fenêtre d’envoi
+                    Numéro du prochain octet à envoyer (N)
+ 0                                                                      216 −1
+
+
+
+     Numéro du dernier octet accusé (NAKe )
+
+                         Taille de la fenêtre d’émisssion
+
+Légende
+•      déjà accusé ⇒ on est sûr que le destinataire a reçu le message
+•      envoyé ⇒ on ne sait pas si le message a été reçu ou s’il a été perdu.
+•      disponible ⇒ on peut envoyer des messages supplémentaires
+•      non disponible
+
+La taille de la fenêtre d’émission est bornée par la fenêtre du récepteur.
+
+                                                                             10 / 16
+Fenêtre de réception
+
+       Numéro prochain octet attendu (NAKr )
+ 0                                                                 216 −1
+
+
+
+      Numéro du dernier octet accusé
+
+                      Taille de la fenêtre de réception
+
+Légende
+•    déjà accusé ⇒ on a traité ces messages
+•    reçu ⇒ le message n’a pas encore été envoyé à la couche supérieure
+•    disponible.
+•    non disponible
+
+
+                                                                      11 / 16
+Algorithme TCP – appel depuis la couche Transport
+Données : le tableau des octets à envoyer TE (N,NAKe )
+le tableau des segments à la réception TR (NAKr )
+
+
+
+
+                                                         12 / 16
+Algorithme TCP – appel depuis la couche Transport
+Données : le tableau des octets à envoyer TE (N,NAKe )
+le tableau des segments à la réception TR (NAKr )
+
+   void ReceptionCoucheSup ( data ){
+     while (N - NAK_e > taille_fenetre ){ bloque };
+     TE [ N .. N + len ( data )] <- data ;
+     TCP_header = ( len ( data ) , check ( data ) ,N , NAK_r );
+     envoieCoucheInf ( TCP_header , TE [ N .. N + len ( data )]);
+     startTimeout ( TCP_header , t );
+     N ++;
+   }
+
+
+
+
+                                                             12 / 16
+Algorithme TCP – appel depuis la couche Transport
+Données : le tableau des octets à envoyer TE (N,NAKe )
+le tableau des segments à la réception TR (NAKr )
+
+   void ReceptionCoucheSup ( data ){
+     while (N - NAK_e > taille_fenetre ){ bloque };
+     TE [ N .. N + len ( data )] <- data ;
+     TCP_header = ( len ( data ) , check ( data ) ,N , NAK_r );
+     envoieCoucheInf ( TCP_header , TE [ N .. N + len ( data )]);
+     startTimeout ( TCP_header , t );
+     N ++;
+   }
+
+
+   void TimeOut ( TCP_header ){
+     envoieCoucheInf ( TCP_header , TE [ N .. N + len ( data )]);
+     timeout ( TCP_header , t );
+   }
+
+
+                                                             12 / 16
+Algorithme TCP – appel depuis la couche Transport
+Données : le tableau des octets à envoyer TE (N,NAKe )
+le tableau des segments à la réception TR (NAKr )
+
+   void ReceptionCoucheSup ( data ){
+     while (N - NAK_e > taille_fenetre ){ bloque };
+     TE [ N .. N + len ( data )] <- data ;
+     TCP_header = ( len ( data ) , check ( data ) ,N , NAK_r );
+     envoieCoucheInf ( TCP_header , TE [ N .. N + len ( data )]);
+     startTimeout ( TCP_header , t );
+     N ++;
+   }
+
+
+   void TimeOut ( TCP_header ){
+     envoieCoucheInf ( TCP_header , TE [ N .. N + len ( data )]);
+     timeout ( TCP_header , t );
+   }
+
+Trés simplifié, pas de fragmentation !, pas de buffer d’envoi !
+                                                                  12 / 16
+Algorithme TCP – Réception depuis couche IP
+   void ReceptionCoucheInf ( data , check , N2 , NAK_e2 ){
+     if ( valide ( data , check ( data ) , N2 , NAK_e2 )){
+        if ( N2 < NAK_r ){ // segment d é ja recu
+           envoieCoucheInf ( " " , NAK_r );
+        } else {
+           TR [ N2 .. N2 + len ( data )] < - data ;
+           Ncontigue = max_seg_recu_contigu ( TR , NAK_r );
+           if ( Ncontigue >= NAK_r ){
+              envoieCoucheSup ( TR [ NAK_r .. Ncontigue ]);
+              NAK_r = Ncontigue +1;
+              if ( data != " " ) envoieCoucheInf ( " " , NAK_r );
+           }
+        }
+        if ( NAK_e2 > NAK_e ){
+           NAK_e2 = NAK_e ;
+           removeTimeout ( NAK_e .. NAK_e2 );
+   }}}
+
+Ici aussi, trés simplifié
+                                                             13 / 16
+Algorithme TCP – établissement et clôture de la connexion
+         client                                 server
+
+                  SYN(segment number initial)
+                         SYN + ACK
+                             ACK
+
+
+
+
+                                                         14 / 16
+Algorithme TCP – établissement et clôture de la connexion
+         client                                 server
+
+                  SYN(segment number initial)
+                         SYN + ACK
+                             ACK
+
+
+          m1                                     m2
+
+                             FIN
+                             ACK
+                             FIN
+                             ACK
+
+
+                                                         14 / 16
+Contrôle de congestion
+
+
+Trois fenêtres
+• Fenêtre de réception, limitée par le récepteur.
+• Fenêtre de congestion, limitée par la capacité du réseau.
+• Fenêtre d’émission, minimum des deux précédentes.
+
+
+
+
+                                                              15 / 16
+Contrôle de congestion
+
+
+Trois fenêtres
+• Fenêtre de réception, limitée par le récepteur.
+• Fenêtre de congestion, limitée par la capacité du réseau.
+• Fenêtre d’émission, minimum des deux précédentes.
+
+Fenêtre de congestion
+• (Slow start) la fenêtre d’envoi est initialement à 1 segment et est
+  doublée après chaque accusé.
+• Les paquets perdus sont interprétés comme des congestions, la taille de
+  la fenêtre est réduite.
+
+
+
+
+                                                                        15 / 16
+TCP compromis
+
+
+Choix du timeout
+Le temps d’aller-retour (round trip time RTT) est estimé durant la
+connexion pour choisir un timeout approprié.
+
+
+
+
+                                                                     16 / 16
+TCP compromis
+
+
+Choix du timeout
+Le temps d’aller-retour (round trip time RTT) est estimé durant la
+connexion pour choisir un timeout approprié.
+
+Fragmentation
+TCP fragmente les segments pour que la couche réseau n’ait pas à le faire.
+
+
+
+
+                                                                       16 / 16
+TCP compromis
+
+
+Choix du timeout
+Le temps d’aller-retour (round trip time RTT) est estimé durant la
+connexion pour choisir un timeout approprié.
+
+Fragmentation
+TCP fragmente les segments pour que la couche réseau n’ait pas à le faire.
+
+Algorithme de Nagle
+TCP va essayer de fusionner les petits paquets reçus de la couche
+supérieure proche dans le temps. ⇒ augmente la latence.
+
+
+
+
+                                                                       16 / 16
+

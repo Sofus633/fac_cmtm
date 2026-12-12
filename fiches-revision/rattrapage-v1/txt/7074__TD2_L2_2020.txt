@@ -1,0 +1,77 @@
+L2 info
+2020-2021
+                                  TD2 : TRAITEMENT DU SIGNAL
+
+
+
+Exercice 1
+    1. Si la valeur de la bande passante correspond à une valeur parmi les valeurs suivantes : 10 dB, 3 dB, 40
+        dB, 37 dB, quelle aurait été la valeur réelle correspondante du rapport de la puissance du signal sur
+        la puissance du bruit.
+    2. Inversement, quelles sont les valeurs en dB relatives aux valeurs du rapport (signal/bruit) suivants :
+         2000, 500, 100 000
+
+
+
+
+Exercice 2
+    1. Donner la valeur du débit binaire d’une voie de transmission qui émet un signal binaire à chaque top
+       d’horloge sachant que la période de cette horloge est de 10 ms.
+    2. Donner la rapidité de modulation disponible sur un support en fonction de la valeur de l’intervalle
+       significatif t = 100 ms, entre deux signaux.
+    3. Sachant que le signal transmis sur le support précédent a une valence de 16, donner la valeur du
+       débit binaire disponible en ayant comme valeur de l’intervalle significatif entre deux signaux 10 ms.
+
+
+
+
+Exercice 3
+Soit une ligne de transmission de signaux binaires :
+    1. Donner la valeur de la rapidité de modulation nécessaire pour avoir un débit binaire de 2400 bit/s
+    2. Quelle est la valeur minimale du rapport signal/bruit si la largeur de la bande passante est de 1000
+       Hz
+
+
+
+
+Exercice 4
+    1. Quel est le débit maximal binaire d’un canal de transmission sans bruit ayant une bande passante de
+       3 kHz ?
+    2. Les canaux de télévision ont une bande passante de 6 MHz. Combien de bits par seconde peuvent
+       être envoyés si l’on utilise des signaux numériques à 4 niveaux et que l’on néglige le bruit ?
+    3. Si un signal binaire est envoyé sur un canal de bande passante 3 kHz, dont le rapport signal/bruit est
+       de 3 dB, quel peut être le débit maximum de ce canal ? Même question lorsque le rapport signal/bruit
+       est de 33 dB.
+                                                                                            Module Réseaux
+
+
+
+
+Exercice 5
+Les fréquences extrêmes d’une ligne téléphonique sont 300Hz et 3400 Hz
+    1. Ayant une rapidité de modulation de 1200 bauds avec un signal de valence 16, donner le débit
+       binaire disponible sur cette ligne.
+    2. Le gain de la bande passante d’une ligne téléphonique est de 34 dB, quelle est la capacité théorique
+       de cette ligne.
+
+
+
+
+Exercice 6
+Un support de transmission est assimilé à un filtre. Son gain est tel que :
+             1 si |f| < 3400 Hz
+             0 sinon
+
+
+
+
+                                  +1
+
+                                  0
+
+                                          d
+
+
+
+    1. Quelle est la décomposition en série de Fourrier.
+

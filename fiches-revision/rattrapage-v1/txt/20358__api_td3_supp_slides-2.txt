@@ -1,0 +1,1312 @@
+Fiche n°3 : Couples de variables aléatoires
+                discrètes
+      Exercice 10 (supplémentaire) – correction
+
+
+     J. Corujo / O. Bouët-Willaumez / I. Sossou
+
+
+
+
+                                                  1 / 12
+Rappel : variable aléatoire
+   Définition
+   On réalise une expérience aléatoire d’univers Ω (l’ensemble des
+   issues possibles).
+   Une variable aléatoire X associe un nombre X (ω) à chaque
+   issue ω ∈ Ω.
+   X (Ω) est l’ensemble des valeurs que peut prendre X .
+
+
+
+
+                                                                     2 / 12
+Rappel : variable aléatoire
+   Exemple : on lance deux dés
+   Ω = {(i, j) : i, j ∈ {1, . . . , 6}} : 36 issues équiprobables.
+   X = nombre de 6 obtenus.
+        (︁    )︁         (︁ )︁                  (︁     )︁
+    ▶ X (2, 5) = 0, X (6, 3) = 1,              X (6, 6) = 2
+     ▶ X (Ω) = {0, 1, 2} : plusieurs issues donnent la même valeur.
+
+
+
+
+                                                                      2 / 12
+Rappel : variable aléatoire
+   Exemple : on lance deux dés
+   Ω = {(i, j) : i, j ∈ {1, . . . , 6}} : 36 issues équiprobables.
+   X = nombre de 6 obtenus.
+        (︁    )︁         (︁ )︁                  (︁     )︁
+    ▶ X (2, 5) = 0, X (6, 3) = 1,              X (6, 6) = 2
+     ▶ X (Ω) = {0, 1, 2} : plusieurs issues donnent la même valeur.
+
+
+
+
+                                                                      2 / 12
+Rappel : variable aléatoire
+   Loi de X
+   La loi de X donne P(X = k) pour chaque valeur k ∈ X (Ω) :
+
+                            k        0   1    2
+                                    25   10    1
+                       P(X = k)
+                                    36   36   36
+   On vérifie : 25   10   1
+                36 + 36 + 36 = 1.
+
+
+
+
+                                                               2 / 12
+Énoncé
+  Avant chaque mise en production, un logiciel passe deux
+  contrôles automatiques.
+    ▶ X : nombre d’avertissements relevés par l’analyseur de
+       code, X ∈ {0, 1, 2}.
+    ▶ Y : vaut 1 si les tests d’intégration échouent, 0 sinon.
+  Sur un grand nombre de mises en production, on a estimé la
+  loi du couple (X , Y ) :
+
+                        X \Y     0    1
+                          0    0,30 0,10
+                          1    0,15 0,15
+                          2    0,05 a
+
+
+
+                                                                 3 / 12
+Énoncé
+  Avant chaque mise en production, un logiciel passe deux
+  contrôles automatiques.
+    ▶ X : nombre d’avertissements relevés par l’analyseur de
+       code, X ∈ {0, 1, 2}.
+    ▶ Y : vaut 1 si les tests d’intégration échouent, 0 sinon.
+  Sur un grand nombre de mises en production, on a estimé la
+  loi du couple (X , Y ) :
+
+                        X \Y     0    1
+                          0    0,30 0,10
+                          1    0,15 0,15
+                          2    0,05 a
+
+
+
+                                                                 3 / 12
+Énoncé
+  Avant chaque mise en production, un logiciel passe deux
+  contrôles automatiques.
+    ▶ X : nombre d’avertissements relevés par l’analyseur de
+       code, X ∈ {0, 1, 2}.
+    ▶ Y : vaut 1 si les tests d’intégration échouent, 0 sinon.
+  Sur un grand nombre de mises en production, on a estimé la
+  loi du couple (X , Y ) :
+
+                        X \Y     0    1
+                          0    0,30 0,10
+                          1    0,15 0,15
+                          2    0,05 a
+
+
+
+                                                                 3 / 12
+Énoncé
+  Avant chaque mise en production, un logiciel passe deux
+  contrôles automatiques.
+    ▶ X : nombre d’avertissements relevés par l’analyseur de
+       code, X ∈ {0, 1, 2}.
+    ▶ Y : vaut 1 si les tests d’intégration échouent, 0 sinon.
+  Sur un grand nombre de mises en production, on a estimé la
+  loi du couple (X , Y ) :
+
+                        X \Y     0    1
+                          0    0,30 0,10
+                          1    0,15 0,15
+                          2    0,05 a
+
+
+
+                                                                 3 / 12
+Les questions
+    1. Déterminer la valeur de a.
+
+    2. Donner les lois marginales de X et de Y .
+
+    3. X et Y sont-elles indépendantes ?
+
+    4. Déterminer la loi de X sachant Y = 1. La comparer à la loi
+       de X et interpréter.
+
+    5. Calculer E[X ], E[Y ] et Cov(X , Y ). Interpréter le signe de la
+       covariance.
+
+    6. On note S = X + Y le nombre total d’alertes. Déterminer la
+       loi de S, puis vérifier que E[S] = E[X ] + E[Y ].
+
+    7. Calculer Var(S) de deux façons : avec la loi de S, puis avec la
+       formule Var(X + Y ) = Var(X ) + Var(Y ) + 2Cov(X , Y ).
+
+                                                                          4 / 12
+Les questions
+    1. Déterminer la valeur de a.
+
+    2. Donner les lois marginales de X et de Y .
+
+    3. X et Y sont-elles indépendantes ?
+
+    4. Déterminer la loi de X sachant Y = 1. La comparer à la loi
+       de X et interpréter.
+
+    5. Calculer E[X ], E[Y ] et Cov(X , Y ). Interpréter le signe de la
+       covariance.
+
+    6. On note S = X + Y le nombre total d’alertes. Déterminer la
+       loi de S, puis vérifier que E[S] = E[X ] + E[Y ].
+
+    7. Calculer Var(S) de deux façons : avec la loi de S, puis avec la
+       formule Var(X + Y ) = Var(X ) + Var(Y ) + 2Cov(X , Y ).
+
+                                                                          4 / 12
+Les questions
+    1. Déterminer la valeur de a.
+
+    2. Donner les lois marginales de X et de Y .
+
+    3. X et Y sont-elles indépendantes ?
+
+    4. Déterminer la loi de X sachant Y = 1. La comparer à la loi
+       de X et interpréter.
+
+    5. Calculer E[X ], E[Y ] et Cov(X , Y ). Interpréter le signe de la
+       covariance.
+
+    6. On note S = X + Y le nombre total d’alertes. Déterminer la
+       loi de S, puis vérifier que E[S] = E[X ] + E[Y ].
+
+    7. Calculer Var(S) de deux façons : avec la loi de S, puis avec la
+       formule Var(X + Y ) = Var(X ) + Var(Y ) + 2Cov(X , Y ).
+
+                                                                          4 / 12
+Les questions
+    1. Déterminer la valeur de a.
+
+    2. Donner les lois marginales de X et de Y .
+
+    3. X et Y sont-elles indépendantes ?
+
+    4. Déterminer la loi de X sachant Y = 1. La comparer à la loi
+       de X et interpréter.
+
+    5. Calculer E[X ], E[Y ] et Cov(X , Y ). Interpréter le signe de la
+       covariance.
+
+    6. On note S = X + Y le nombre total d’alertes. Déterminer la
+       loi de S, puis vérifier que E[S] = E[X ] + E[Y ].
+
+    7. Calculer Var(S) de deux façons : avec la loi de S, puis avec la
+       formule Var(X + Y ) = Var(X ) + Var(Y ) + 2Cov(X , Y ).
+
+                                                                          4 / 12
+Les questions
+    1. Déterminer la valeur de a.
+
+    2. Donner les lois marginales de X et de Y .
+
+    3. X et Y sont-elles indépendantes ?
+
+    4. Déterminer la loi de X sachant Y = 1. La comparer à la loi
+       de X et interpréter.
+
+    5. Calculer E[X ], E[Y ] et Cov(X , Y ). Interpréter le signe de la
+       covariance.
+
+    6. On note S = X + Y le nombre total d’alertes. Déterminer la
+       loi de S, puis vérifier que E[S] = E[X ] + E[Y ].
+
+    7. Calculer Var(S) de deux façons : avec la loi de S, puis avec la
+       formule Var(X + Y ) = Var(X ) + Var(Y ) + 2Cov(X , Y ).
+
+                                                                          4 / 12
+Les questions
+    1. Déterminer la valeur de a.
+
+    2. Donner les lois marginales de X et de Y .
+
+    3. X et Y sont-elles indépendantes ?
+
+    4. Déterminer la loi de X sachant Y = 1. La comparer à la loi
+       de X et interpréter.
+
+    5. Calculer E[X ], E[Y ] et Cov(X , Y ). Interpréter le signe de la
+       covariance.
+
+    6. On note S = X + Y le nombre total d’alertes. Déterminer la
+       loi de S, puis vérifier que E[S] = E[X ] + E[Y ].
+
+    7. Calculer Var(S) de deux façons : avec la loi de S, puis avec la
+       formule Var(X + Y ) = Var(X ) + Var(Y ) + 2Cov(X , Y ).
+
+                                                                          4 / 12
+Les questions
+    1. Déterminer la valeur de a.
+
+    2. Donner les lois marginales de X et de Y .
+
+    3. X et Y sont-elles indépendantes ?
+
+    4. Déterminer la loi de X sachant Y = 1. La comparer à la loi
+       de X et interpréter.
+
+    5. Calculer E[X ], E[Y ] et Cov(X , Y ). Interpréter le signe de la
+       covariance.
+
+    6. On note S = X + Y le nombre total d’alertes. Déterminer la
+       loi de S, puis vérifier que E[S] = E[X ] + E[Y ].
+
+    7. Calculer Var(S) de deux façons : avec la loi de S, puis avec la
+       formule Var(X + Y ) = Var(X ) + Var(Y ) + 2Cov(X , Y ).
+
+                                                                          4 / 12
+Question 1 – Valeur de a
+                               X \Y    0       1
+                                 0    0,30   0,10
+  Question                       1    0,15   0,15
+  Déterminer la valeur de a.     2    0,05     a
+
+
+
+
+                                                    5 / 12
+Question 1 – Valeur de a
+                                              X \Y    0       1
+                                                0    0,30   0,10
+  Question                                      1    0,15   0,15
+  Déterminer la valeur de a.                    2    0,05     a
+
+  Notion de cours : couple aléatoire discret
+  Un couple aléatoire discret (X , Y ) est formé de deux variables
+  aléatoires discrètes définies sur le même univers Ω.
+  On note {X = x, Y = y } l’événement {X = x} ∩ {Y = y }.
+
+
+
+
+                                                                     5 / 12
+Question 1 – Valeur de a
+                                                 X \Y    0       1
+                                                   0    0,30   0,10
+  Question                                         1    0,15   0,15
+  Déterminer la valeur de a.                       2    0,05     a
+
+  Notion de cours : loi jointe
+  La loi du couple est donnée par les probabilités
+
+       PX ,Y (x, y ) = P(X = x, Y = y ),   x ∈ X (Ω), y ∈ Y (Ω),
+
+  rangées dans un tableau à double entrée (lignes : valeurs de X ,
+  colonnes : valeurs de Y ).
+
+
+
+
+                                                                      5 / 12
+Question 1 – Valeur de a
+                                           X \Y    0       1
+                                             0    0,30   0,10
+  Question                                   1    0,15   0,15
+  Déterminer la valeur de a.                 2    0,05     a
+
+  Notion de cours : loi jointe
+  Comme c’est une probabilité, la somme de toutes les cases du
+  tableau vaut 1 :
+                   ∑︂    ∑︂
+                                PX ,Y (x, y ) = 1.
+                  x∈X (Ω) y ∈Y (Ω)
+
+
+
+
+                                                                 5 / 12
+Question 1 – Valeur de a
+                                              X \Y      0       1
+                                                0      0,30   0,10
+  Question                                      1      0,15   0,15
+  Déterminer la valeur de a.                    2      0,05     a
+
+  Réponse
+    ▶ Le tableau donné est une loi jointe : on somme toutes les
+      probabilités du tableau, et cette somme doit valoir 1.
+    ▶ On obtient une somme dans laquelle a apparaît :
+                 0,30 + 0,10 + 0,15 + 0,15 + 0,05 + a = 1
+    ▶ On identifie la valeur de a :
+                      0,75 + a = 1    =⇒    a = 0,25
+
+
+                                                                     5 / 12
+Question 1 – Valeur de a
+                                              X \Y      0       1
+                                                0      0,30   0,10
+  Question                                      1      0,15   0,15
+  Déterminer la valeur de a.                    2      0,05     a
+
+  Réponse
+    ▶ Le tableau donné est une loi jointe : on somme toutes les
+      probabilités du tableau, et cette somme doit valoir 1.
+    ▶ On obtient une somme dans laquelle a apparaît :
+                 0,30 + 0,10 + 0,15 + 0,15 + 0,05 + a = 1
+    ▶ On identifie la valeur de a :
+                      0,75 + a = 1    =⇒    a = 0,25
+
+
+                                                                     5 / 12
+Question 1 – Valeur de a
+                                              X \Y      0       1
+                                                0      0,30   0,10
+  Question                                      1      0,15   0,15
+  Déterminer la valeur de a.                    2      0,05     a
+
+  Réponse
+    ▶ Le tableau donné est une loi jointe : on somme toutes les
+      probabilités du tableau, et cette somme doit valoir 1.
+    ▶ On obtient une somme dans laquelle a apparaît :
+                 0,30 + 0,10 + 0,15 + 0,15 + 0,05 + a = 1
+    ▶ On identifie la valeur de a :
+                      0,75 + a = 1    =⇒    a = 0,25
+
+
+                                                                     5 / 12
+Question 2 – Lois marginales
+                                          X \Y    0       1
+                                            0    0,30   0,10
+  Question                                  1    0,15   0,15
+  Donner les lois marginales de X et de     2    0,05     a
+  Y.
+
+
+
+
+                                                               6 / 12
+Question 2 – Lois marginales
+                                                  X \Y       0       1
+                                                    0       0,30   0,10
+  Question                                          1       0,15   0,15
+  Donner les lois marginales de X et de             2       0,05     a
+  Y.
+
+  Notion de cours : lois marginales
+  On retrouve la loi de X seule en sommant chaque ligne du tableau,
+  et celle de Y en sommant chaque colonne :
+                               ∑︂
+                 P(X = x) =          P(X = x, Y = y ),
+                             y ∈Y (Ω)
+                              ∑︂
+               P(Y = y ) =              P(X = x, Y = y ).
+                             x∈X (Ω)
+
+
+
+                                                                          6 / 12
+Question 2 – Lois marginales
+                                           X \Y    0     1
+                                             0    0,30 0,10
+  Question                                   1    0,15 0,15
+  Donner les lois marginales de X et de      2    0,05   a
+  Y.
+
+  Loi de X : on somme chaque ligne
+    ▶ P(X = 0) = 0,30 + 0,10 = 0,40
+
+    ▶ P(X = 1) = 0,15 + 0,15 = 0,30
+
+    ▶ P(X = 2) = 0,05 + 0,25 = 0,30   (avec a = 0,25)
+
+
+
+
+                                                              6 / 12
+Question 2 – Lois marginales
+                                           X \Y    0     1
+                                             0    0,30 0,10
+  Question                                   1    0,15 0,15
+  Donner les lois marginales de X et de      2    0,05   a
+  Y.
+
+  Loi de X : on somme chaque ligne
+    ▶ P(X = 0) = 0,30 + 0,10 = 0,40
+
+    ▶ P(X = 1) = 0,15 + 0,15 = 0,30
+
+    ▶ P(X = 2) = 0,05 + 0,25 = 0,30   (avec a = 0,25)
+
+
+
+
+                                                              6 / 12
+Question 2 – Lois marginales
+                                           X \Y    0       1
+                                             0    0,30   0,10
+  Question                                   1    0,15   0,15
+  Donner les lois marginales de X et de      2    0,05     a
+  Y.
+
+  Loi de X : on somme chaque ligne
+    ▶ P(X = 0) = 0,30 + 0,10 = 0,40
+
+    ▶ P(X = 1) = 0,15 + 0,15 = 0,30
+
+    ▶ P(X = 2) = 0,05 + 0,25 = 0,30   (avec a = 0,25)
+
+
+
+
+                                                                6 / 12
+Question 2 – Lois marginales
+                                               X \Y     0       1
+                                                 0     0,30   0,10
+  Question                                       1     0,15   0,15
+  Donner les lois marginales de X et de          2     0,05     a
+  Y.
+
+  Loi de X
+                      x       0    1    2
+                   P(X = x) 0,40 0,30 0,30
+  On vérifie que c’est bien une loi de probabilité :
+  0,40 + 0,30 + 0,30 = 1.
+
+
+
+
+                                                                     6 / 12
+Question 2 – Lois marginales
+                                             X \Y    0       1
+                                               0    0,30   0,10
+  Question                                     1    0,15   0,15
+  Donner les lois marginales de X et de        2    0,05     a
+  Y.
+
+  Loi de Y : on somme chaque colonne
+    ▶ P(Y = 0) = 0,30 + 0,15 + 0,05 = 0,50
+
+    ▶ P(Y = 1) = 0,10 + 0,15 + 0,25 = 0,50
+
+
+
+
+                                                                  6 / 12
+Question 2 – Lois marginales
+                                             X \Y    0     1
+                                               0    0,30 0,10
+  Question                                     1    0,15 0,15
+  Donner les lois marginales de X et de        2    0,05   a
+  Y.
+
+  Loi de Y : on somme chaque colonne
+    ▶ P(Y = 0) = 0,30 + 0,15 + 0,05 = 0,50
+
+    ▶ P(Y = 1) = 0,10 + 0,15 + 0,25 = 0,50
+
+
+
+
+                                                                6 / 12
+Question 2 – Lois marginales
+                                               X \Y     0       1
+                                                 0     0,30   0,10
+  Question                                       1     0,15   0,15
+  Donner les lois marginales de X et de          2     0,05     a
+  Y.
+
+  Loi de Y
+                          y       0    1
+                       P(Y = y ) 0,50 0,50
+  On vérifie que c’est bien une loi de probabilité :
+  0,50 + 0,50 = 1.
+
+
+
+
+                                                                     6 / 12
+Question 3 – Indépendance
+                                      X \Y    0       1
+                                        0    0,30   0,10
+  Question                              1    0,15   0,15
+  X et Y sont-elles indépendantes ?     2    0,05     a
+
+
+
+
+                                                           7 / 12
+Question 3 – Indépendance
+                                             X \Y    0       1
+                                               0    0,30   0,10
+  Question                                     1    0,15   0,15
+  X et Y sont-elles indépendantes ?            2    0,05     a
+
+
+  Notion de cours : indépendance
+  X et Y sont indépendantes si, pour toutes les valeurs x et y ,
+
+             P(X = x, Y = y ) = P(X = x) P(Y = y ).
+
+  Pour montrer que X et Y ne sont pas indépendantes, il suffit
+  donc de trouver une seule case où l’égalité est fausse.
+
+
+
+
+                                                                   7 / 12
+Question 3 – Indépendance
+                                             X \Y    0       1
+                                               0    0,30   0,10
+  Question                                     1    0,15   0,15
+  X et Y sont-elles indépendantes ?            2    0,05     a
+
+
+  Réponse
+   ▶ Nous constatons que P(X = 0, Y = 0) = 0,30, et dans le
+     même temps P(X = 0) = 0,40 et P(Y = 0) = 0,50.
+   ▶ Alors
+         P(X = 0) P(Y = 0) = 0,20 ̸= 0,30 = P(X = 0, Y = 0).
+      Ainsi, X et Y ne sont pas indépendantes.
+
+
+
+
+                                                                  7 / 12
+Question 3 – Indépendance
+                                             X \Y    0       1
+                                               0    0,30   0,10
+  Question                                     1    0,15   0,15
+  X et Y sont-elles indépendantes ?            2    0,05     a
+
+
+  Réponse
+   ▶ Nous constatons que P(X = 0, Y = 0) = 0,30, et dans le
+     même temps P(X = 0) = 0,40 et P(Y = 0) = 0,50.
+   ▶ Alors
+         P(X = 0) P(Y = 0) = 0,20 ̸= 0,30 = P(X = 0, Y = 0).
+      Ainsi, X et Y ne sont pas indépendantes.
+
+
+
+
+                                                                  7 / 12
+Question 4 – Loi de X sachant Y = 1
+                                        X \Y    0       1
+                                          0    0,30   0,10
+  Question                                1    0,15   0,15
+  Déterminer la loi de X sachant          2    0,05     a
+  Y = 1. La comparer à la loi de X et
+  interpréter.
+
+
+
+
+                                                             8 / 12
+Question 4 – Loi de X sachant Y = 1
+                                               X \Y    0       1
+                                                 0    0,30   0,10
+  Question                                       1    0,15   0,15
+  Déterminer la loi de X sachant                 2    0,05     a
+  Y = 1. La comparer à la loi de X et
+  interpréter.
+
+  Notion de cours : loi conditionnelle
+  La loi conditionnelle de X sachant Y = y est donnée, pour tout x,
+  par
+                                     P(X = x, Y = y )
+                P(X = x | Y = y ) =                   .
+                                        P(Y = y )
+  En pratique, on prend la colonne Y = y du tableau et on la divise
+  par sa somme.
+
+                                                                      8 / 12
+Question 4 – Loi de X sachant Y = 1
+                                            X \Y     0     1
+                                              0     0,30 0,10
+  Question                                    1     0,15 0,15
+  Déterminer la loi de X sachant              2     0,05   a
+  Y = 1. La comparer à la loi de X et
+  interpréter.
+
+  Calcul
+   ▶ On regarde la colonne Y = 1 ; sa somme vaut
+     P(Y = 1) = 0,50 (question 2, avec a = 0,25).
+   ▶ P(X = 0 | Y = 1) = 0,10
+                        0,50 = 0,20
+
+                        0,15
+   ▶ P(X = 1 | Y = 1) = 0,50 = 0,30
+                        0,25
+   ▶ P(X = 2 | Y = 1) = 0,50 = 0,50
+                                                                8 / 12
+Question 4 – Loi de X sachant Y = 1
+                                            X \Y     0     1
+                                              0     0,30 0,10
+  Question                                    1     0,15 0,15
+  Déterminer la loi de X sachant              2     0,05   a
+  Y = 1. La comparer à la loi de X et
+  interpréter.
+
+  Calcul
+   ▶ On regarde la colonne Y = 1 ; sa somme vaut
+     P(Y = 1) = 0,50 (question 2, avec a = 0,25).
+   ▶ P(X = 0 | Y = 1) = 0,10
+                        0,50 = 0,20
+
+   ▶ P(X = 1 | Y = 1) = 0,15
+                        0,50 = 0,30
+
+                        0,25
+   ▶ P(X = 2 | Y = 1) = 0,50 = 0,50
+                                                                8 / 12
+Question 4 – Loi de X sachant Y = 1
+                                            X \Y     0     1
+                                              0     0,30 0,10
+  Question                                    1     0,15 0,15
+  Déterminer la loi de X sachant              2     0,05   a
+  Y = 1. La comparer à la loi de X et
+  interpréter.
+
+  Calcul
+   ▶ On regarde la colonne Y = 1 ; sa somme vaut
+     P(Y = 1) = 0,50 (question 2, avec a = 0,25).
+   ▶ P(X = 0 | Y = 1) = 0,10
+                        0,50 = 0,20
+
+   ▶ P(X = 1 | Y = 1) = 0,15
+                        0,50 = 0,30
+
+   ▶ P(X = 2 | Y = 1) = 0,25
+                        0,50 = 0,50
+                                                                8 / 12
+Question 4 – Loi de X sachant Y = 1
+                                            X \Y     0     1
+                                              0     0,30 0,10
+  Question                                    1     0,15 0,15
+  Déterminer la loi de X sachant              2     0,05   a
+  Y = 1. La comparer à la loi de X et
+  interpréter.
+
+  Calcul
+   ▶ On regarde la colonne Y = 1 ; sa somme vaut
+     P(Y = 1) = 0,50 (question 2, avec a = 0,25).
+   ▶ P(X = 0 | Y = 1) = 0,10
+                        0,50 = 0,20
+
+   ▶ P(X = 1 | Y = 1) = 0,15
+                        0,50 = 0,30
+
+   ▶ P(X = 2 | Y = 1) = 0,25
+                        0,50 = 0,50
+                                                                8 / 12
+Question 4 – Loi de X sachant Y = 1
+                                               X \Y     0     1
+                                                 0     0,30 0,10
+  Question                                       1     0,15 0,15
+  Déterminer la loi de X sachant                 2     0,05   a
+  Y = 1. La comparer à la loi de X et
+  interpréter.
+
+  Loi de X sachant Y = 1
+                      x           0    1    2
+               P(X = x | Y = 1) 0,20 0,30 0,50
+  On vérifie que c’est bien une loi de probabilité :
+  0,20 + 0,30 + 0,50 = 1.
+
+
+
+                                                                   8 / 12
+Question 4 – Loi de X sachant Y = 1
+                                         X \Y      0     1
+                                           0      0,30 0,10
+  Question                                 1      0,15 0,15
+  Déterminer la loi de X sachant           2      0,05   a
+  Y = 1. La comparer à la loi de X et
+  interpréter.
+
+  Comparaison et interprétation
+                       x           0    1   2
+                   P(X = x)      0,40 0,30 0,30
+                P(X = x | Y = 1) 0,20 0,30 0,50
+  Que constate-t-on ?
+
+
+
+                                                              8 / 12
+Question 4 – Loi de X sachant Y = 1
+                                              X \Y    0     1
+                                                0    0,30 0,10
+  Question                                      1    0,15 0,15
+  Déterminer la loi de X sachant                2    0,05   a
+  Y = 1. La comparer à la loi de X et
+  interpréter.
+
+  Interprétation
+  Sachant que les tests d’intégration échouent, on constate que
+  la probabilité que plusieurs avertissements aient été relevés
+  augmente considérablement par rapport à la loi de X seule
+  (0,30 → 0,50 pour X = 2).
+  Les deux contrôles sont liés : quand les tests échouent,
+  l’analyseur relève plus souvent plusieurs avertissements.
+                                                                  8 / 12
+Question 5 – Espérances et covariance
+                                           X \Y    0       1
+                                             0    0,30   0,10
+  Question                                   1    0,15   0,15
+  Calculer E[X ], E[Y ] et Cov(X , Y ).      2    0,05     a
+  Interpréter le signe de la covariance.
+
+
+
+
+                                                                9 / 12
+Question 5 – Espérances et covariance
+                                             X \Y    0       1
+                                               0    0,30   0,10
+  Question                                     1    0,15   0,15
+  Calculer E[X ], E[Y ] et Cov(X , Y ).        2    0,05     a
+  Interpréter le signe de la covariance.
+
+  Notion de cours : espérance
+  Pour une variable aléatoire discrète X :
+                              ∑︂
+                    E[X ] =         x P(X = x).
+                             x∈X (Ω)
+
+
+
+
+                                                                  9 / 12
+Question 5 – Espérances et covariance
+                                                 X \Y    0       1
+                                                   0    0,30   0,10
+  Question                                         1    0,15   0,15
+  Calculer E[X ], E[Y ] et Cov(X , Y ).            2    0,05     a
+  Interpréter le signe de la covariance.
+
+  Notion de cours : espérance du produit
+                           ∑︂ ∑︂
+                E[XY ] =           x y P(X = x, Y = y ).
+                           x   y
+
+  En pratique, on parcourt toutes les cases du tableau et on multiplie
+  la probabilité de la case par le produit x y correspondant. Les cases
+  où x = 0 ou y = 0 ne contribuent pas.
+
+
+
+                                                                          9 / 12
+Question 5 – Espérances et covariance
+                                                X \Y     0       1
+                                                  0     0,30   0,10
+  Question                                        1     0,15   0,15
+  Calculer E[X ], E[Y ] et Cov(X , Y ).           2     0,05     a
+  Interpréter le signe de la covariance.
+
+  Notion de cours : covariance
+                  Cov(X , Y ) = E[XY ] − E[X ] E[Y ].
+
+    ▶ Cov(X , Y ) > 0 : X et Y sont grands en même temps.
+
+    ▶ Cov(X , Y ) < 0 : lorsque X est grand, Y est petit, et
+      inversement.
+    ▶ Cov(X , Y ) = 0 : ne veut pas dire indépendance !
+                                                                      9 / 12
+Question 5 – Espérances et covariance
+                                             X \Y    0       1
+                                               0    0,30   0,10
+  Question                                     1    0,15   0,15
+  Calculer E[X ], E[Y ] et Cov(X , Y ).        2    0,05     a
+  Interpréter le signe de la covariance.
+
+  E[X ] à partir de la loi de X
+                       x       0    1    2
+                    P(X = x) 0,40 0,30 0,30
+
+           E[X ] = 0 × 0,40 + 1 × 0,30 + 2 × 0,30 = 0,90
+
+
+
+
+                                                                  9 / 12
+Question 5 – Espérances et covariance
+                                              X \Y     0       1
+                                                0     0,30   0,10
+  Question                                      1     0,15   0,15
+  Calculer E[X ], E[Y ] et Cov(X , Y ).         2     0,05     a
+  Interpréter le signe de la covariance.
+
+  E[Y ] à partir de la loi de Y
+                          y        0    1
+                       P(Y = y ) 0,50 0,50
+
+                 E[Y ] = 0 × 0,50 + 1 × 0,50 = 0,50
+
+
+
+
+                                                                    9 / 12
+Question 5 – Espérances et covariance
+                                                 X \Y    0       1
+                                                   0    0,30   0,10
+  Question                                         1    0,15   0,15
+  Calculer E[X ], E[Y ] et Cov(X , Y ).            2    0,05     a
+  Interpréter le signe de la covariance.
+
+  E[XY ] à partir de la loi jointe
+  Seules les cases avec x ̸= 0 et y ̸= 0 contribuent, donc la colonne
+  Y = 1 sans la ligne X = 0 :
+
+            E[XY ] = 1 × 1 × 0,15 + 2 × 1 × 0,25 = 0,65
+
+
+
+
+                                                                        9 / 12
+Question 5 – Espérances et covariance
+                                           X \Y     0       1
+                                             0     0,30   0,10
+  Question                                   1     0,15   0,15
+  Calculer E[X ], E[Y ] et Cov(X , Y ).      2     0,05     a
+  Interpréter le signe de la covariance.
+
+  Cov(X , Y )
+
+     Cov(X , Y ) = E[XY ] − E[X ] E[Y ] = 0,65 − 0,90 × 0,50
+
+                Cov(X , Y ) = 0,65 − 0,45 = 0,20
+
+
+
+
+                                                                 9 / 12
+Question 5 – Espérances et covariance
+                                              X \Y    0       1
+                                                0    0,30   0,10
+  Question                                      1    0,15   0,15
+  Calculer E[X ], E[Y ] et Cov(X , Y ).         2    0,05     a
+  Interpréter le signe de la covariance.
+
+  Interprétation du signe
+  Comme Cov(X , Y ) = 0,20 est strictement positive, X et Y
+  ont tendance à être grands en même temps.
+  Cela corrobore le résultat de la question précédente avec la loi
+  de X sachant Y = 1.
+
+
+
+
+                                                                     9 / 12
+Question 6 – Loi de S = X + Y
+                                      X \Y    0       1
+                                        0    0,30   0,10
+  Question                              1    0,15   0,15
+  On note S = X + Y . Déterminer la     2    0,05     a
+  loi de S, puis vérifier que
+  E[S] = E[X ] + E[Y ].
+
+
+
+
+                                                           10 / 12
+Question 6 – Loi de S = X + Y
+                                                X \Y    0       1
+                                                  0    0,30   0,10
+  Question                                        1    0,15   0,15
+  On note S = X + Y . Déterminer la               2    0,05     a
+  loi de S, puis vérifier que
+  E[S] = E[X ] + E[Y ].
+
+  Notion de cours : loi de la somme
+  Z = X + Y prend les valeurs x + y , et
+                           ∑︂
+             P(Z = z) =        P(X = x, Y = z − x).
+                              x
+
+  En pratique, on additionne les cases du tableau pour lesquelles
+  x + y = z.
+
+                                                                     10 / 12
+Question 6 – Loi de S = X + Y
+                                          X \Y    0       1
+                                            0    0,30   0,10
+  Question                                  1    0,15   0,15
+  On note S = X + Y . Déterminer la         2    0,05     a
+  loi de S, puis vérifier que
+  E[S] = E[X ] + E[Y ].
+
+  Loi de S à partir de la loi jointe
+   ▶ P(S = 0) = P(X = 0, Y = 0) = 0,30
+   ▶ P(S = 1) = P(X = 0, Y = 1) + P(X = 1, Y = 0)
+                                         = 0,10 + 0,15 = 0,25
+   ▶ P(S = 2) = P(X = 1, Y = 1) + P(X = 2, Y = 0)
+                                         = 0,15 + 0,05 = 0,20
+   ▶ P(S = 3) = P(X = 2, Y = 1) = 0,25
+                                                                10 / 12
+Question 6 – Loi de S = X + Y
+                                          X \Y    0       1
+                                            0    0,30   0,10
+  Question                                  1    0,15   0,15
+  On note S = X + Y . Déterminer la         2    0,05     a
+  loi de S, puis vérifier que
+  E[S] = E[X ] + E[Y ].
+
+  Loi de S à partir de la loi jointe
+   ▶ P(S = 0) = P(X = 0, Y = 0) = 0,30
+   ▶ P(S = 1) = P(X = 0, Y = 1) + P(X = 1, Y = 0)
+                                         = 0,10 + 0,15 = 0,25
+   ▶ P(S = 2) = P(X = 1, Y = 1) + P(X = 2, Y = 0)
+                                         = 0,15 + 0,05 = 0,20
+   ▶ P(S = 3) = P(X = 2, Y = 1) = 0,25
+                                                                10 / 12
+Question 6 – Loi de S = X + Y
+                                          X \Y    0       1
+                                            0    0,30   0,10
+  Question                                  1    0,15   0,15
+  On note S = X + Y . Déterminer la         2    0,05     a
+  loi de S, puis vérifier que
+  E[S] = E[X ] + E[Y ].
+
+  Loi de S à partir de la loi jointe
+   ▶ P(S = 0) = P(X = 0, Y = 0) = 0,30
+   ▶ P(S = 1) = P(X = 0, Y = 1) + P(X = 1, Y = 0)
+                                         = 0,10 + 0,15 = 0,25
+   ▶ P(S = 2) = P(X = 1, Y = 1) + P(X = 2, Y = 0)
+                                         = 0,15 + 0,05 = 0,20
+   ▶ P(S = 3) = P(X = 2, Y = 1) = 0,25
+                                                                10 / 12
+Question 6 – Loi de S = X + Y
+                                          X \Y    0       1
+                                            0    0,30   0,10
+  Question                                  1    0,15   0,15
+  On note S = X + Y . Déterminer la         2    0,05     a
+  loi de S, puis vérifier que
+  E[S] = E[X ] + E[Y ].
+
+  Loi de S à partir de la loi jointe
+   ▶ P(S = 0) = P(X = 0, Y = 0) = 0,30
+   ▶ P(S = 1) = P(X = 0, Y = 1) + P(X = 1, Y = 0)
+                                         = 0,10 + 0,15 = 0,25
+   ▶ P(S = 2) = P(X = 1, Y = 1) + P(X = 2, Y = 0)
+                                         = 0,15 + 0,05 = 0,20
+   ▶ P(S = 3) = P(X = 2, Y = 1) = 0,25
+                                                                10 / 12
+Question 6 – Loi de S = X + Y
+                                               X \Y     0       1
+                                                 0     0,30   0,10
+  Question                                       1     0,15   0,15
+  On note S = X + Y . Déterminer la              2     0,05     a
+  loi de S, puis vérifier que
+  E[S] = E[X ] + E[Y ].
+
+  Loi de S
+                   s      0    1    2    3
+                P(S = s) 0,30 0,25 0,20 0,25
+  On vérifie que c’est bien une loi de probabilité :
+  0,30 + 0,25 + 0,20 + 0,25 = 1.
+
+
+
+                                                                     10 / 12
+Question 6 – Loi de S = X + Y
+                                            X \Y    0         1
+                                              0    0,30     0,10
+  Question                                    1    0,15     0,15
+  On note S = X + Y . Déterminer la           2    0,05       a
+  loi de S, puis vérifier que
+  E[S] = E[X ] + E[Y ].
+
+  E[S] à partir de la loi de S
+         E[S] = 0 × 0,30 + 1 × 0,25 + 2 × 0,20 + 3 × 0,25
+                E[S] = 0,25 + 0,40 + 0,75 = 1,40
+
+
+
+
+                                                                   10 / 12
+Question 6 – Loi de S = X + Y
+                                           X \Y    0       1
+                                             0    0,30   0,10
+  Question                                   1    0,15   0,15
+  On note S = X + Y . Déterminer la          2    0,05     a
+  loi de S, puis vérifier que
+  E[S] = E[X ] + E[Y ].
+
+  Vérification : E[S] = E[X ] + E[Y ]
+  D’après la question 5 :
+
+           E[X ] + E[Y ] = 0,90 + 0,50 = 1,40 = E[S].
+
+
+
+
+                                                                10 / 12
+Question 7 – Variance de S
+                                           X \Y    0       1
+                                             0    0,30   0,10
+  Question                                   1    0,15   0,15
+  Calculer Var(S) de deux façons :           2    0,05     a
+  avec la loi de S, puis avec la formule
+  de Var(X + Y ).
+
+
+
+
+                                                                11 / 12
+Question 7 – Variance de S
+                                                X \Y    0       1
+                                                  0    0,30   0,10
+  Question                                        1    0,15   0,15
+  Calculer Var(S) de deux façons :                2    0,05     a
+  avec la loi de S, puis avec la formule
+  de Var(X + Y ).
+
+  Notion de cours : variance d’une variable aléatoire
+                    Var(X ) = E[X 2 ] − E[X ]2 ,
+  avec (formule de transfert)
+                                ∑︂
+                    E[X 2 ] =        x 2 P(X = x).
+                                x
+
+
+
+                                                                     11 / 12
+Question 7 – Variance de S
+                                           X \Y    0       1
+                                             0    0,30   0,10
+  Question                                   1    0,15   0,15
+  Calculer Var(S) de deux façons :           2    0,05     a
+  avec la loi de S, puis avec la formule
+  de Var(X + Y ).
+
+  Notion de cours : variance d’une somme
+        Var(X + Y ) = Var(X ) + Var(Y ) + 2Cov(X , Y ).
+
+
+
+
+                                                                11 / 12
+Question 7 – Variance de S
+                                               X \Y    0       1
+                                                 0    0,30   0,10
+  Question                                       1    0,15   0,15
+  Calculer Var(S) de deux façons :               2    0,05     a
+  avec la loi de S, puis avec la formule
+  de Var(X + Y ).
+
+  Méthode 1 : avec la loi de S
+      s       0    1    2   3
+                                           E[S] = 1,40 (question 6)
+   P(S = s) 0,30 0,25 0,20 0,25
+
+    ▶ Formule de transfert avec s 2 :
+         E[S 2 ] = 0 × 0,30 + 1 × 0,25 + 4 × 0,20 + 9 × 0,25 = 3,30
+    ▶ Var(S) = E[S 2 ] − E[S]2 = 3,30 − 1,402 = 3,30 − 1,96 = 1,34
+                                                                      11 / 12
+Question 7 – Variance de S
+                                               X \Y    0       1
+                                                 0    0,30   0,10
+  Question                                       1    0,15   0,15
+  Calculer Var(S) de deux façons :               2    0,05     a
+  avec la loi de S, puis avec la formule
+  de Var(X + Y ).
+
+  Méthode 1 : avec la loi de S
+      s       0    1    2   3
+                                           E[S] = 1,40 (question 6)
+   P(S = s) 0,30 0,25 0,20 0,25
+
+    ▶ Formule de transfert avec s 2 :
+         E[S 2 ] = 0 × 0,30 + 1 × 0,25 + 4 × 0,20 + 9 × 0,25 = 3,30
+    ▶ Var(S) = E[S 2 ] − E[S]2 = 3,30 − 1,402 = 3,30 − 1,96 = 1,34
+                                                                      11 / 12
+Question 7 – Variance de S
+                                               X \Y    0       1
+                                                 0    0,30   0,10
+  Question                                       1    0,15   0,15
+  Calculer Var(S) de deux façons :               2    0,05     a
+  avec la loi de S, puis avec la formule
+  de Var(X + Y ).
+
+  Méthode 1 : avec la loi de S
+      s       0    1    2   3
+                                           E[S] = 1,40 (question 6)
+   P(S = s) 0,30 0,25 0,20 0,25
+
+    ▶ Formule de transfert avec s 2 :
+         E[S 2 ] = 0 × 0,30 + 1 × 0,25 + 4 × 0,20 + 9 × 0,25 = 3,30
+    ▶ Var(S) = E[S 2 ] − E[S]2 = 3,30 − 1,402 = 3,30 − 1,96 = 1,34
+                                                                      11 / 12
+Question 7 – Variance de S
+                                              X \Y    0        1
+                                                0    0,30    0,10
+  Question                                      1    0,15    0,15
+  Calculer Var(S) de deux façons :              2    0,05      a
+  avec la loi de S, puis avec la formule
+  de Var(X + Y ).
+
+  Méthode 2 : variance de X
+        x       0    1    2
+                                       E[X ] = 0,90 (question 5)
+     P(X = x) 0,40 0,30 0,30
+           E[X 2 ] = 0 × 0,40 + 1 × 0,30 + 4 × 0,30 = 1,50
+           Var(X ) = 1,50 − 0,902 = 1,50 − 0,81 = 0,69
+
+
+
+                                                                    11 / 12
+Question 7 – Variance de S
+                                              X \Y      0       1
+                                                0      0,30   0,10
+  Question                                      1      0,15   0,15
+  Calculer Var(S) de deux façons :              2      0,05     a
+  avec la loi de S, puis avec la formule
+  de Var(X + Y ).
+
+  Méthode 2 : variance de Y
+           y        0    1
+                                    E[Y ] = 0,50 (question 5)
+        P(Y = y ) 0,50 0,50
+                E[Y 2 ] = 0 × 0,50 + 1 × 0,50 = 0,50
+           Var(Y ) = 0,50 − 0,502 = 0,50 − 0,25 = 0,25
+
+
+
+                                                                     11 / 12
+Question 7 – Variance de S
+                                           X \Y    0       1
+                                             0    0,30   0,10
+  Question                                   1    0,15   0,15
+  Calculer Var(S) de deux façons :           2    0,05     a
+  avec la loi de S, puis avec la formule
+  de Var(X + Y ).
+
+  Méthode 2 : résultat
+  Avec Cov(X , Y ) = 0,20 (question 5) :
+
+            Var(S) = 0,69 + 0,25 + 2 × 0,20 = 1,34
+
+  On retrouve bien la même valeur qu’avec la méthode 1.
+
+
+
+                                                                11 / 12
+Question bonus – Coefficient de corrélation
+                                             X \Y    0       1
+                                               0    0,30   0,10
+  Question                                     1    0,15   0,15
+  Calculer le coefficient de corrélation       2    0,05     a
+  linéaire entre X et Y , l’interpréter et
+  faire le lien avec les questions
+  précédentes.
+
+
+
+
+                                                                  12 / 12
+Question bonus – Coefficient de corrélation
+                                                      X \Y    0       1
+                                                        0    0,30   0,10
+  Question                                              1    0,15   0,15
+  Calculer le coefficient de corrélation                2    0,05     a
+  linéaire entre X et Y , l’interpréter et
+  faire le lien avec les questions
+  précédentes.
+
+  Notion de cours : coefficient de corrélation
+                                      Cov(X , Y )
+                        ρ(X , Y ) =               ,
+                                        σX σY
+           √︁                  √︁
+  où σX = Var(X ) et σY = Var(Y ) sont les écarts types. On a
+  toujours −1 ≤ ρ(X , Y ) ≤ 1.
+
+
+                                                                           12 / 12
+Question bonus – Coefficient de corrélation
+                                                  X \Y    0       1
+                                                    0    0,30   0,10
+  Question                                          1    0,15   0,15
+  Calculer le coefficient de corrélation            2    0,05     a
+  linéaire entre X et Y , l’interpréter et
+  faire le lien avec les questions
+  précédentes.
+
+  Notion de cours : ce que dit ρ
+    ▶ Le signe de ρ est celui de la covariance.
+
+    ▶ Sa valeur absolue mesure l’intensité du lien linéaire : proche
+      de 1, lien fort ; proche de 0, lien faible.
+    ▶ Contrairement à la covariance, ρ ne dépend pas des unités :
+      on peut donc dire si le lien est fort ou faible.
+                                                                       12 / 12
+Question bonus – Coefficient de corrélation
+                                                   X \Y    0       1
+                                                     0    0,30   0,10
+  Question                                           1    0,15   0,15
+  Calculer le coefficient de corrélation             2    0,05     a
+  linéaire entre X et Y , l’interpréter et
+  faire le lien avec les questions
+  précédentes.
+
+  Écarts types (variances de la question 7)
+                 √︁                           √︁
+          σX =     0,69 ≈ 0,83,        σY =        0,25 = 0,50
+
+
+
+
+                                                                        12 / 12
+Question bonus – Coefficient de corrélation
+                                             X \Y    0       1
+                                               0    0,30   0,10
+  Question                                     1    0,15   0,15
+  Calculer le coefficient de corrélation       2    0,05     a
+  linéaire entre X et Y , l’interpréter et
+  faire le lien avec les questions
+  précédentes.
+
+  Coefficient de corrélation
+  Avec Cov(X , Y ) = 0,20 (question 5) :
+                                 0,20
+                 ρ(X , Y ) = √            ≈ 0,48
+                              0,69 × 0,50
+
+
+                                                                  12 / 12
+Question bonus – Coefficient de corrélation
+                                               X \Y    0       1
+                                                 0    0,30   0,10
+  Question                                       1    0,15   0,15
+  Calculer le coefficient de corrélation         2    0,05     a
+  linéaire entre X et Y , l’interpréter et
+  faire le lien avec les questions
+  précédentes.
+
+  Interprétation
+  ρ ≈ 0,48 : il y a un lien positif et d’intensité modérée entre les
+  deux contrôles.
+
+
+
+
+                                                                       12 / 12
+Question bonus – Coefficient de corrélation
+                                                 X \Y    0       1
+                                                   0    0,30   0,10
+  Question                                         1    0,15   0,15
+  Calculer le coefficient de corrélation           2    0,05     a
+  linéaire entre X et Y , l’interpréter et
+  faire le lien avec les questions
+  précédentes.
+
+  Lien avec les questions précédentes
+    ▶ Q3 : X et Y ne sont pas indépendantes ;
+    ▶ Q4 : sachant que les tests échouent, plusieurs avertissements
+      deviennent plus probables ;
+    ▶ Q5 : la covariance est positive ;
+    ▶ ici : ρ précise que ce lien est modéré, pas parfait.
+                                                                      12 / 12
+

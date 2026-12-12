@@ -1,0 +1,4 @@
+Les arbres de Huffman: une méthode de codage à longueur variable.
+Coder et décoder à partir d'un arbre donné.
+Créer l'arbre à partir des symboles et de leurs fréquences. Methode dite "en mémoire vive" càd avec une structure à pointeurs.
+

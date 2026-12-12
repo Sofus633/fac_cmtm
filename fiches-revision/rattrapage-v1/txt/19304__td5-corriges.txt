@@ -1,0 +1,459 @@
+Relation binaire                                                                                    Extraits du prof
+                                                                                                    Pascal Lainé
+                                              CORRECTIONS                                           (Univ. Lyon1)
+Correction exercice 1 :
+   1. D’après le graphe, on a :
+
+   Pour tout     {        } on a      donc la relation est réflexive. On a     et     d’une part et        et
+   ce qui montre que la relation est symétrique et évidemment elle est transitive, donc il s’agit d’une relation
+   d’équivalence.
+   2. Il y a deux classes d’équivalence        { } et          { } par conséquent
+                                                              {}
+
+
+
+Correction exercice 2 :
+   1.   divise              car existe        tel que         , il suffit de prendre       , par conséquent
+                                                                   [ ]
+         est réflexive.
+      Si          [ ] alors divise            , c'est-à-dire qu’il existe        tel que            , ce qui entraine
+      que             ( ) ,              donc          divise , autrement dit            [ ].
+         est symétrique.
+                   [ ]
+      Si {              alors il existe         et       tel que {             , en faisant la somme de ces deux
+                   [ ]
+      égalités                                               (       ) , comme             , divise       , autrement
+      dit         [ ].
+         est transitive.
+      Finalement est une relation d’équivalence.
+   2. Soit         , effectuons la division euclidienne de par . Il existe un unique couple
+      ( )            {                } tel que                , donc                autrement dit        [ ]. Il y a
+      exactement classes d’équivalence {                          }.
+
+Correction exercice 3 :
+   1.
+
+          est réflexive.                                            (     ) (     )
+
+                        ( ) ( )                                                           (       ) (    )
+          est symétrique.
+                       (  ) ( )
+                      {              {                                                        (   ) (        )
+                        ( ) ( )
+          est transitive.
+        Finalement est une relation d’équivalence.
+   2.
+                                 ( ) ( ̇ )       (     ) (     )
+      Si on pose               alors                , donc la classe de (   ) est le cercle de centre ( ) de
+      rayon . Si (    ) ( ) la classe de (        ) est réduite à ( ) (c’est un cercle un peu spécial).
+   3. On appelle cette « application », en fait cela sera une application lorsque l’on aura montré que lorsque
+      que l’on change de représentant la valeur de ne change pas, c’est ce que l’énoncé veut dire en
+      demandant de montrer que est bien définie.
+
+
+                                                          5
+Relation binaire                                                                                                 Pascal Lainé
+
+      Précisons un peu : si on a ( ̇ ) ( ̇ ) ce qui équivaut à (            ) (     ) (si ce n’est pas évident pour
+      vous, réfléchissez un peu et vous verrez c’est évident) et si (( ̇ ))       (( ̇ ) ) on voit bien que cela
+      pose un problème dans la définition de .
+      Si ( ̇ ) ( ̇ ) alors                             donc (( ̇ ))                                     (( ̇ ) ),
+      tout va bien est bien définie.
+Remarque :
+      Si (( ̇ ))          alors n’est pas une application.
+      Montrons que est une bijection.
+      Pout tout      [      [ il faut montrer qu’il existe une unique classe ( ̇ ) tel que         (( ̇ ) )
+                                                    (( ̇ ) )
+       Soit il est évident que tous les couples (    ) qui vérifie                             sont dans la même classe, soit on
+       fait l’effort de le montrer, ce que nous allons faire.
+       Un couple solution est (√      ) car (√ )                    . Soit (     ) un autre couple solution on a alors
+
+
+       Mais comme (√ )                        on en déduit que (√ ̇ )                    ( ̇ ), cela montre qu’il n’y a qu’une
+       classe ( ̇ ) telle que        (( ̇ ) ), est bijective.
+
+
+
+Correction exercice 4 :
+   1.
+                                                         ( )        ( )
+          est réflexive.
+                                                  ( )         ( )         ( )        ( )
+          est symétrique.
+                                                   ( )         ( )
+                                 {            {                            ( )       (         )
+                                                  ( )          ( )
+        est transitive.
+      Finalement est une relation d’équivalence.
+   2. Pour tout       ̇,    et donc ( )        ( ) donc
+                                          ̇ {           ( )      ( )}
+   3. Notons cette « application », c’est le même problème que dans l’exercice précédent, pour une classe
+      on doit le même résultat quel que soit le représentant de la classe, si on a ̇ ̇ a-t-on forcément
+         ( ̇)    ( ̇)?
+        ̇    ̇    ( )     ( ) donc ( ̇ )               ( )     ( )         ( ̇ ), tout va bien, est bien définie,
+       autrement dit est une application.
+       Montrons que est injective.
+                                      ( ̇)             ( ̇)         ( )        ( )         ̇       ̇
+       Donc est injective.
+
+
+
+Correction exercice 5 :
+
+Ici on ne demande pas de montrer que        est une relation d’équivalence.
+    1.
+                                        ̇                                            }
+                                                   ̇     {          ( )
+
+                                                               6
+Relation binaire
+
+
+
+
+        On a coché en jaune les cases des couples (      ) en relation.
+        On a         et      et pourtant    n’est pas en relation avec .
+        Remarque :
+        Pour trouver un contre-exemple il faut qu’il y ait au moins deux cases cochées en jaune autre que celle
+        de la case      , donc sur ce tableau l’exemple cité est le seul contre-exemple, pour en trouver d’autre il
+        faudrait faire un tableau plus grand.
+
+
+Correction exercice 7 :
+   1.                   donc      est réflexive
+                                               donc       est symétrique.
+        {          {                               donc    est transitive.
+        Cette relation est une relation d’équivalence.
+
+   2.                     donc    est réflexive.
+        {          {                               donc    est transitive.
+      Mais si          alors        mais         donc on n’a pas           donc la relation n’est pas symétrique.
+      Cette relation n’est pas une relation d’équivalence.
+Remarque : il était inutile de montrer que cette relation était réflexive et transitive
+.
+  3. Si          alors             donc cette relation n’est pas réflexive.
+      Donc ce n’est pas une relation d’équivalence, on va tout de même regarder les deux autres propriétés.
+                                                        donc cette relation est symétrique.
+                                              {             {
+        Cela n’entraine pas que              , prenons un exemple            {   },   {   } et   {   }.
+        Cette relation n’est pas transitive.
+
+   4. Il vaut mieux réfléchir un peu avant de se lancer, comment peuvent être deux ensembles et qui ne
+      vérifient pas            ? C’est clair il faut que ces deux ensembles soient tous les deux égal à
+      l’ensemble vide, mais alors              . Il semble bien que pour tout ensemble et on ait          ,
+      démontrons cela.
+      Soient et deux ensembles :
+      Si        alors             et donc         .
+      Si        alors             et donc         .
+      La relation binaire est une relation d’équivalence, si vous n’êtes pas convaincu :
+              donc est réflexive.
+      Si        alors        (        étant vraie pour tout et pour tout ). Donc est symétrique.
+      Si        et si       alors         (         étant vraie pour tout et pour tout ). Donc est transitive.
+                                                            8
+Relation binaire
+
+Remarque :
+      Il n’y a qu’une seule classe d’équivalence.
+
+   5. Si       alors                     et donc on n’a pas       , n’est pas réflexive.
+      Par conséquent             n’est pas une relation d’équivalence.
+
+   6. Soit          ,                     ( ),                                     (                                                                )
+                                ou                                            donc                       , ce qui signifie que est réflexive.
+                (                                                             ) (                                             )         , la relation                                                            est donc
+       symétrique.
+            {               {                                                                               ((                  )       (                   ))           ((             )        (               ))
+       Or
+       (        )       (            )    (                   )           (                )        (                   )       (                   )                    (             )        (            )
+                                 (                )           (                )
+       De même
+                                                      (                    )       (                 )           (                  )       (                )
+       Donc
+         ((         )       (            ))           ((                   )        (                ))              ((                 )           (                ))           ((             )       (             ))
+                                     (                )           (                )        (                )          (               )
+                                     ((                   )           (                ))        ((                     )       (                   ))           (            (             ))       (            (         ))
+
+                                     (                )           (            (                ))          ((                  )               )        (                                  )
+                                              (               (                ))           ((                  )           )           ((                   )           (             ))
+                                     (            (                   ))       ((                   )               )       (                )           (                         )        ((               )        )
+                                     (                            )        (                            )
+       Or                                  et                                                                                                                    donc
+                  (                        ) (                                         )        (                )          (               )           (           ) (                         )
+       Par conséquence :
+                                                                                           (                )        (                  )
+       Et alors
+
+       Ce qui montre que                 est transitive et finalement                                            est une relation d’équivalence.
+
+
+Correction exercice 8 :
+
+   1. Il existe          tel que                                  , il suffit de prendre                                            , donc                           .
+          est réflexive.
+       Si {             alors il existe                                    tels que {                                    , d’où                                  , en simplifiant par                                 ,
+                .
+         et sont deux entiers positifs, la seul solution est                                                                                        , on en déduit que                                   .
+          est antisymétrique.
+
+
+                                                                                                            9
+Relation binaire                                                                                                   Pascal Lainé
+
+        Si {          alors il existe             tels que {               , d’où              , comme              on a .
+           est transitive.
+        Finalement est une relation d’ordre partiel.
+        Remarque :
+           n’est pas une relation d’ordre totale car il y a des couples de               qui ne sont pas en relation, par
+        exemple on a ni            ni         .
+    2. Supposons que          admette un plus grand élément noté alors                    avec               donc
+                   ce qui signifie que        est plus grand (au sens de ) que ce qui est contradictoire puisque
+        est le plus grand, donc il n’y a pas de plus grand élément.
+Remarque préliminaire : si              alors          puisque          avec          donc         .
+S’il y a un plus petit élément cela ne peut être que le plus petit élément de         au sens de , c'est-à-dire . Est-
+ce que est le plus petit élément au sens de ?
+        Pour tout          , il existe               tel que            donc         , c’est bon est le plus petit
+        élément de .
+Remarque :
+      { }, c’est-à-dire l’ensemble des entiers supérieur ou égal à n’a pas de plus petit élément puisque ne
+vérifie pas                          avec           pour tout         .
+    3. Avec la remarque préliminaire du 2. le seul plus petit élément de possible est 4 mais il n’existe pas de
+                 tel que :             . Il n’y a pas de plus petit élément (On a pris mais on aurait pu prendre
+                 ou .
+        De même le seul plus grand élément possible serait            mais il n’existe pas de         tel que
+          (on a pris mais on aurait pu prendre                ou .
+ :
+
+Correction exercice 9 :
+   1. Pour tout
+      Il existe                   tel que         donc         .
+          est réflexive.
+
+        S’il existe               tels que {         alors          (      )             donc            , comme     et      sont des
+
+        entiers positifs, la seule solution est                , par conséquent                 .
+           est antisymétrique.
+
+        Si {          il existe             tels que {             alors       (     )              comme             on a          .
+
+           est une relation d’ordre partiel.
+Remarque :
+Ce n’est pas une relation d’ordre totale car il y a des couples (              ) qui ne sont pas en relation, par exemple on a
+ni        ni        .
+   2. Remarque : si            alors         car il existe      (                  ) tel que                                 car
+               .
+       Le seul plus petit élément possible est .
+
+
+
+        Donc est le plus petit élément de {              }
+        Le seul plus grand élément est .
+
+
+
+                                                               10
+Relation binaire
+
+       Donc       est le plus grand élément de {   }
+Remarque :
+{      } est un ensemble totalement ordonné pour la relation d’ordre                          , autrement dit        est une relation
+d’ordre totale (sur cet ensemble).
+:
+
+Correction exercice 10 :
+   1. (                 ) donc (   )             (       ).
+         est réflexive.
+            (     ) (       )                            (                    )
+           {                     {
+            (      ) (      )                            (                    )
+                                 {                   {                            {                              {
+
+                                 {                                    {       (           )    (     )
+
+           est antisymétrique.
+           (    ) (        )                              (                       )
+       {                             {
+         (      ) (          )                           (                            )
+                          {                  {                                    {                              {
+                          (              )   (                            )       (                          )       (                  )
+                          (              )   (                            )   (           )     (        )
+          est transitive.
+      Finalement est une relation d’ordre (partiel).
+      Est-ce que cette relation est une relation d’ordre total ?
+      Considérons deux couples (       ) et (      ).
+      Il y a plusieurs cas :
+      Si          alors (    ) (       )
+      Si          alors (      ) (     )
+      Si          et         alors (  ) (         )
+      Si          et        alors (    ) (        )
+      Si          et         alors (  ) (        ) (on a (    ) (       ) et (     ) (       ))
+      Tous les couples sont comparables, est une relation d’ordre total.
+   2. On cherche tous les couples (      ) tels que (    ) (     ), ce sont les couples qui vérifient :
+                                                              {
+
+
+
+
+                                                         (        )
+
+
+
+
+       Il s’agit d’un quart de plan limité en bas par la demi-droite                (demi-droite comprise) et à
+       gauche par la demi-droite                     (demi-droite non comprise).
+       L’ensemble des couples (       ) tel que (   ) (       ) est le complémentaire de ce quart de plan.
+                                                         11
+Relation binaire
+
+     3.             {(     )(     )}
+           Si            alors    ( ) (    ) et ( ) ( ).
+           Si            alors    ( ) ( ) et    ( ) (   ).
+           Si            et        alors ( ) (   ) et ( )                                     (     ).
+           Si            et        alors ( ) ( ) et   ( )                                     (     ).
+           Si            et        alors ( )    ( ) (   )                                     (     ).
+A:
+
+Correction exercice 11 :
+   1.                la relation est réflexive.
+           {             {                        la relation est antisymétrique.
+
+           {             {                                   la relation est transitive.
+           Il s’agit bien d’une relation d’ordre.
+
+     2.                          la relation est réflexive.
+           {             {                        , la relation est antisymétrique.
+
+           {             {                                   la relation est transitive.
+           Il s’agit bien d’une relation d’ordre.
+:
+     3.               donc on n’a pas           , la relation n’est pas réflexive, et ce n’est pas une relation
+           d’équivalence.
+           Regardons tout de même les deux autres propriétés.
+                {            {                           (        )       (               )                              (           )       (       )
+
+
+           On ne peut avoir              et           donc la relation n’est pas antisymétrique.
+          {{                              {                                                   , la relation est transitive.
+
+
+     4.                          donc         , la relation est réflexive.
+                                                              {                   {
+
+           On est mal parti pour en déduire que , il faut trouver un contre exemple.
+           Soient contenant et contenant , et tel que ne soit pas inclus dans et que                                                         ne soit pas inclus
+           dans .
+                                 donc         ,                           donc                    et pourtant            . La relation n’est pas
+           antisymétrique.
+           Donc la relation n’est pas une relation d’ordre, regardons tout de même la transitivité.
+               {             {                       (        )       (               )       (          )   (       )       (           )       (       )
+
+                                     (        )      (        )               (               )    (         )   (           )   (               )
+
+
+
+
+           Donc
+                                                                                  12
+Relation binaire
+
+                                  (        )       (           )   (           )
+        On en déduit que                  , on a alors             . La relation est transitive.
+
+
+Correction exercice 12 :
+    1.        est faux donc la relation n’est pas réflexive, ce n’est pas une relation d’équivalence.
+Allez à : Exercice 12 :
+    2.                 , la relation est réflexive.
+        {          {                  , la relation est antisymétrique.
+
+        {          {                               , la relation est transitive.
+        est une relation d’ordre.
+Remarque : cette relation est une relation d’ordre totale puisque pour tout                        et pour tout       , soit        ,
+      soit       .
+
+   3.                        , la relation est réflexive.
+        {          {                                           , la relation est antisymétrique.
+
+        {          {                                       , la relation est transitive.
+        est une relation d’ordre.
+Remarque : cette relation est une relation d’ordre totale puisque pour tout                        et pour tout       , soit
+               , soit :        .
+
+   4. | |     | |         , la relation est réflexive.
+                                                       | | | |
+                                            {         {              | | | |
+                                                       | | | |
+        C’est mal parti pour affirmer que          , il faut trouver un contre exemple.
+                                                ( ) ( )          | | | |
+                                              {                 {
+                                                ( ) ( )          | | | |
+        Et évidemment            , la relation n’est pas antisymétrique.
+
+   5.                    donc         , la relation est réflexive.
+               {         {                     {                                       (       )   (     )
+
+        Si la somme de deux entiers positifs est nul, c’est que ces deux entiers sont nuls, par conséquent
+                  .
+        Donc                     . La relation est antisymétrique.
+                                                           {           {
+                (      ) (         )                           , la relation est transitive.
+        Finalement est une relation d’ordre.
+Remarque : Cette relation n’est pas une relation d’ordre totale car et                     (par exemple) ne sont pas en relation,
+        c’est une relation d’ordre partielle.
+
+   6.                   donc          , la relation est réflexive.
+                                      {                {                   {
+                                                                       13
+Relation binaire
+
+       C’est mal parti, rien n’indique que              , prenons un contre-exemple.
+
+
+                                        {               {                          {
+
+
+       Et pourtant       . La relation n’est pas antisymétrique.
+       Ce n’est pas une relation d’ordre. Regardons si elle est transitive (par curiosité).
+                                                   {              {
+                                ()()                   , la relation est transitive.
+:
+
+Correction exercice 13 :
+        ( )       ( ) entraine que      , la relation est réflexive.
+      Si        et      alors ( )      ( ) et ( )          ( ) alors ( )    ( ), est strictement monotone donc
+         est injective, par conséquent         , ce qui signifie que est antisymétrique.
+      Si        et      alors ( )      ( ) et ( )         ( ) donc ( )     ( ) ce qui signifie que  , est
+      transitive. On pourrait montrer que c’est une relation d’ordre totale.
+
+
+Correction exercice 14 :
+   1.                     donc est réflexive.
+   Si      alors                    alors                    alors       donc est symétrique.
+   Si      et       alors                    et                  , en additionnant ces deux égalités on trouve
+                      . est transitive.
+   Finalement est une relation d’équivalence.
+   2. Soit       ̇ si      c’est-à-dire si                                             autrement dit si est
+      solution de l’équation du second degré                            , évidemment est solution, le produit des
+      solutions est               (      ) donc l’autre solution est       . Donc ̇ {           } sauf si
+              ̇
+      alors      { }.
+   3. L’ensemble quotient est l’ensemble des classes d’équivalence :
+                                                            {{             }       }
+
+    On est obligé de considérer             (ou        ) car pour              ,        donc si on considère         , on
+    écrirait deux fois chaque classe.
+
+
+Correction exercice 15 :
+   1. | | | |          , la relation est réflexive.
+              | | | | | | | |                    , la relation est symétrique.
+                   | | | |
+      {          {                | | | |               , la relation est transitive, il s’agit donc d’une relation
+                  | | | |
+      d’équivalence.
+:
+    2. Il y a un piège parce que sur        ,| |            | |       | | et on vient de voir au 1°) qu’il s’agit une relation
+        d’équivalence, le problème est en              . La réflexivité dit que pour tout          , on a     , ce qui est faux
+        pour        car | | n’a pas de sens.
+       Ce n’est pas une relation d’équivalence.
+                                                                 14
+

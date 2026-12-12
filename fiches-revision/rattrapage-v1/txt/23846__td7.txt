@@ -1,0 +1,136 @@
+                TD7 Codage, compression, cryptographie
+                  Codes correcteurs d’erreur (ECC) :
+                      Hamming étendu - SECDED
+
+ Sujet 1 : Codes correcteurs d’erreurs (ECC)
+
+Dans un chapitre précédent on a vu comment l’ajout d’un ou deux bits de contrôles à un
+message peuvent permettre de détecter/corriger une erreur d’un ou deux bits. Dans le cas
+où cela corrige l’erreur on appelle cela un code correcteur d’erreur (error-correcting code,
+ECC en anglais). Le principe de base est basé sur l’image du graphe hypercube des 2^b
+messages possible de b bits. On voit ici par exemple les 16 mots de 4 bits :
+
+
+
+
+Rappel : la distance de Hamming est la longueur du plus court chemin entre deux mots. Le
+« diamètre », la plus longue distance, est évidemment de 4 puisqu’en modifiant chacun des
+4 bits on peut passer de tout point en tout autre, et qu’il n’est pas possible de passer de
+0000 à 1111 en moins de 4 étapes.
+
+Le code sert à détecter et/ou corriger des erreurs de transmissions. Il fonctionne par
+redondance, en ajoutant des bits « redondants » comme en Français les accords et
+conjugaisons sont des mots/lettres redondants : on dit « il est » et « ils sont » pour éviter
+que « il est » et « ils est » ne portent à confusion. Le code remplace un message (mot) par
+un mot plus long et envoie ce message plus long pour que les erreurs de transmission qu’il
+subit puissent être détectées ou corrigées. Géométriquement, cela revient à « plonger » des
+messages à b bits dans l’espace des messages à b+1, b+2 ou plus de bits.
+
+Imaginons dans l’hypercube des mots de 4 bits que les messages soient sur b=2 bits et que
+le plongement « code » soit celui-ci : 00 -> 0000, 01 -> 0111, 10 -> 1010, 11 -> 1101.
+
+
+
+
+© G.J.D.R. Hains 2026
+Ces quatre points (0000, 0111, 1010, 1101) sont les messages encodés et les autres points
+de l’hypercube sont des valeurs que le destinataire d’un message pourrait recevoir s’il y a eu
+erreur de transmission. Si on reçoit un message « correct » on de détecte/corrige rien. Si on
+reçoit un message « incorrect », par exemple 0001, on peut au moins détecter qu’il y eu
+erreur et si le message reçu était plus proche d’une valeur correcte que toute autre, alors on
+« corrige » l’erreur de transmission en remplaçant 0001 par 0000 (message 00). Encore sur
+notre exemple, si le message reçu était 0010, on pourrait toujours détecter l’erreur mais pas
+la corriger car on se trouverait à distance égale de 1 de deux messages corrects 0000 et
+1010.
+
+Sur l’exemple ci-dessus, les distances entre le messages encodés sont variables. 0000 et
+1010 sont à distance 2 l’un de l’autre. De même pour 1101 et 0111. Mais 1010 et 0111 sont
+à distance 3 etc. On dit que la distance minimale est de 2, et c’est cette distance qui
+détermine les capacités du code. Ici détection d’une erreur et aucune correction d’erreur.
+
+Si dans un autre codage la distance entre deux points « corrects » était toujours de 3 on
+trouverait nécessairement un message « incorrect » qui est à distance 1 d’un point
+« correct » et à distance 2 des autres, donc on pourrait corriger l’erreur :
+
+
+
+
+C’est le cas du code de Hamming (simple) qui a une distance minimale 3 entre deux points
+corrects et peut ainsi détecter une erreur, la corriger et parfois en détecter deux. La distance
+3 ne permet pas de corriger deux erreurs car cela causerait une ambiguïté.
+
+© G.J.D.R. Hains 2026
+S’il y a eu deux erreurs, on ne peut savoir quel est le bon message, mais on détecte bien
+qu’il y a eu une ou deux erreur(s).
+
+ Sujet 2 : ECC de Hamming (simple)
+
+Un message codé Hamming transporte k bits de données (le message initial) et r bits
+supplémentaires appelés bits de contrôle, qui réalisent le plongement dans un espace
+redondant à plus de dimensions. Le message codé est de longueur n = k + r.
+
+La construction du code de Hamming produit comme conséquence, très utile, les formules
+suivantes. On peut produire un code de Hamming avec r bits de contrôle sur des messages
+codés de longueur exponentiellement plus grande 𝑛 = 2𝑟 − 1. Par construction ils auront
+un plongement de distance minimale 3 dans l’espace des mots de n bits.
+Ces mots codés contiennent 𝑘 = 𝑛 − 𝑟 = 2𝑟 − 𝑟 − 1 bits de données.
+La part de bits utiles, appelé taux de rendement, k/n = (2𝑟 − 𝑟 − 1 ) / 2𝑟 − 1 tend
+rapidement vers 100% lorsque r augmente. Par exemple lorsque r=8, le code de Hamming
+appelé (n, k) = (255,247) a un taux de rendement de 97%.
+
+
+  Sujet 3 : ECC Hamming étendu SECDED
+Le code de Hamming étendu est dit « correcteur d’une erreur (1 bit) et détecteur de deux
+erreurs » (Single-error correction, double-error detection, SECDED en anglais). Il permet
+d’encoder des messages de longueur 𝑛 = 2𝑟 toujours avec r bits de contrôle.
+Il est obtenu en ajoutant un bit de parité (la somme XOR de tous les bits du message
+encodé) au même message encodé.
+
+Ses mots codés contiennent 𝑘 = 𝑛 − 𝑟 = 2𝑟 − 𝑟 bits de données et son taux de rendement
+     𝑘
+est 𝑟 = (2𝑟 − 𝑟)/2𝑟 qui tend toujours aussi rapidement vers 100% lorsque r augmente.
+
+Mais la principale qualité de ce code est que son plongement dans l’hypercube de
+dimension n (l’espace des messages de n bits) a une distance minimale 4 (et non plus 3)
+
+© G.J.D.R. Hains 2026
+entre les points « corrects ». Il peut à la fois corriger une erreur unique puisque le message
+reçu est alors à distance 1 d’un unique point correct. Il peut aussi détecter deux erreurs
+puisqu’on se retrouve alors à distance 2 de deux points corrects, et non pas à distance 1
+d’un point correct qui n’est pas le bon et distance 2 du point correct d’origine. Voici la
+comparaison pour r=3.
+
+                               Hamming simple                      Hamming étendu
+Paramètres (n, k)            (2𝑟 − 1, 2𝑟 − 𝑟 − 1)                     (2𝑟 , 2𝑟 − 𝑟)
+Distance minimale                       3                                    4
+Capacité                     corrige 1 ou détecte 2         corrige 1 et détecte 2 (SECDED)
+Exemple type                          (7,4)                                (8,4)
+
+
+Si le codage de Hamming étendu utilise r=7 bits de contrôle, il peut encoder des messages
+de longueur 2^7 = 128 dont 2^7 – 7 = 121 bits de données. Une application courante de
+cette méthode est de prendre des messages de 64 bits, auxquels on ajoute les 7 bits de
+contrôle Hamming, ce qui fait 64+7 = 71 bits de message encodé. Le code obtenu a une
+distance minimale de 4 (comme tout code de Hamming étendu) et donc SECDED : correction
+d’une erreur et détection de deux erreurs :
+
+
+
+
+Sans bit de parité la distance minimale serait 3 (vu plus haut) et on ne pourrait pas
+distinguer une erreur simple d’une erreur double. Mais le code de Hamming étendu a une
+distance minimale 4 et une double erreur y apparaît comme à distance 2 des messages
+codés valides les plus proches. C’est détectable mais pas corrigible, car on ne peut savoir
+duquel des deux plus proches messages codés corrects il provient.
+S’il y a eu une seule erreur, le bit de parité aura changé de 1. Sinon il aura changé de 0 (en
+binaire). Cela mène au tableau du polycopié qui indique quoi conclure d’un message reçu
+codé en Hamming-étendu :
+
+
+
+
+Ici le « syndrome » est le résultat du calcul matriciel du code de Hamming et vise à indiquer
+quel bit (qu’on souhaiterait unique) est ou n’est pas une erreur.
+
+© G.J.D.R. Hains 2026
+

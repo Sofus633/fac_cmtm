@@ -1,0 +1,48 @@
+Rappel: écriture des nombres et bases
+Un code est une fonction d'un ensemble d'informations vers {0,1}*
+qui doit être injective, cela permet de l'inverser pour "décoder".
+
+Un code est dit préfixe si aucune valeur codée n'est un préfixe d'une autre.
+Cela permet de décoder (sans ambiguité) de gauche à droite.
+Explications sur la capacité à détecter / corriger une ou plusieurs erreurs.
+ Explications de la solution aux questions 3.1 et 3.2
+
+
+Les deux questions 3.1 et 3.2 réfèrent au code C1 qui s'applique à un bit d'information
+et le recopie trois fois pour obtenir sa valeur codée.
+
+
+
+
+3.1 La question suppose qu'on ne code qu'un seul bit.
+Si on utilise la stratégie qui consiste à décoder un message (contenant une erreur)
+par la valeur bien encodée la plus proche, quelle est la probabilité de se tromper, la
+probabilité d'un inversion de bit étant p ?
+
+Réponse: Au vu du graphe des distances entre les 8 mots de {0,1}^3, on voit que:
+les mots 000 et 111 (bien encodés) sont à distance 3 l'un de l'autre, sont à distance
+1 de trois mots qu'on appellera "voisinage" et à distance 2 du voisinage de l'autre.
+S'il y a eu zéro ou une seule erreur, alors le message reçu sera dans le voisinage
+du message correct, et le décodage "au plus près" donnera donc ce mot correct,
+qu'on peut inverser sans se tromper.
+S'il y a eu exactement deux erreurs, on recevra un message dans le voisinage
+de l'autre message correct, et le décodage "au plus près" se trompera. Par exemple
+si Alice envoie 000 et que le message reçu est 011, on décodera cela comme
+étant 111 (donc 1 décodé) ce qui est une erreur. Cette situation se produit avec
+probabilité calculée sur les trois bits: deux sont inversés (proba= p^2) et un ne
+l'est pas (proba= (1-p)) donc la situation se produit avec proba = p^2 * (1-p).
+S'il y a eu exactement trois inversions de bits, le décodage sera aussi faux et
+cela se passe avec probabilité p^3.
+Au total il y a erreur avec probabilité p^2*(1-p) + p^3.
+
+
+
+3.2 On se réfère au code C1 mais qui encode ici un message de n bits.
+Quelle est la probabilité que Bob décode sans erreur un message de n bits,
+encodés chacuns avec C1 et transmis avec proba(erreur)=p sur chaque bit.
+
+Réponse: On sait par 3.1 que la probabilité de décoder _sans_ erreur un
+message d'un bit est 1 - p^2*(1-p) + p^3. La probabilité que cela se passe
+n fois de manière indépendante est donc le produit
+  [ 1 - p^2*(1-p) + p^3 ] ^n
+

@@ -1,0 +1,843 @@
+   Fiche n°3 : Couples de variables aléatoires discrètes
+                       J. Corujo / O. Bouët-Willaumez / I. Sossou
+                                      November 13, 2026
+
+
+Notions pour les exercices 1 et 2 : Un couple aléatoire discret (X, Y ) est formé de
+deux variables aléatoires discrètes définies sur le même univers Ω. On note {X = x, Y = y}
+l’événement {X = x} ∩ {Y = y}.
+
+  1. Loi jointe. La loi du couple est donnée par les probabilités
+
+                   PX,Y (x, y) = P(X = x, Y = y),                   x ∈ X(Ω), y ∈ Y (Ω),
+
+     que l’on range dans un tableau à double entrée (lignes : valeurs de X, colonnes : valeurs
+     de Y ). Comme c’est une probabilité, la somme de toutes les cases du tableau vaut 1 :
+                                   ∑︂     ∑︂
+                                               PX,Y (x, y) = 1.
+                                      x∈X(Ω) y∈Y (Ω)
+
+
+  2. Lois marginales. On retrouve la loi de X seule en sommant chaque ligne du tableau,
+     et celle de Y en sommant chaque colonne :
+                       ∑︂                                   ∑︂
+         P(X = x) =       P(X = x, Y = y),      P(Y = y) =       P(X = x, Y = y).
+                        y∈Y (Ω)                                            x∈X(Ω)
+
+
+  3. Espérance d’une fonction du couple (formule de transfert). Pour une fonction
+     g,                          ∑︂   ∑︂
+                   E[g(X, Y )] =           g(x, y) P(X = x, Y = y).
+                                        x∈X(Ω) y∈Y (Ω)
+
+     En particulier,                         ∑︂ ∑︂
+                                  E[XY ] =                x y P(X = x, Y = y).
+                                             x    y
+
+     En pratique, on parcourt toutes les cases du tableau et on multiplie la probabilité de la
+     case par le produit x y correspondant. Les cases où x = 0 ou y = 0 ne contribuent pas.
+     De même, la loi de g(X, Y ) s’obtient en regroupant les cases du tableau qui donnent la
+     même valeur de g(x, y) :
+                                                ∑︂
+                        P(g(X, Y ) = z) =             P(X = x, Y = y).
+                                                 (x,y) : g(x,y)=z
+
+
+                                                      1
+  4. Covariance.
+                               Cov(X, Y ) = E[XY ] − E[X] E[Y ].
+  5. Indépendance. X et Y sont indépendantes si, pour toutes les valeurs x et y,
+                            P(X = x, Y = y) = P(X = x) P(Y = y).
+     Autrement dit, chaque case du tableau doit être égale au produit de sa marginale en
+     ligne et de sa marginale en colonne. Pour montrer que X et Y ne sont pas indépen-
+     dantes, il suffit donc de trouver une seule case où l’égalité est fausse. Une case nulle
+     alors que les deux marginales correspondantes sont non nulles suffit.
+     Si X et Y sont indépendantes, alors Cov(X, Y ) = 0. Attention : la réciproque est
+     fausse. Une covariance nulle ne garantit pas l’indépendance.
+
+Exercice 1 : Soit X et Y deux variables aléatoires discrètes à valeurs dans {−1, 0, +1}
+toutes les deux. La loi du couple (X, Y ) est donnée par le tableau suivant :
+                                 X\Y      −1    0    1
+                                  −1     1/5   0    1/5
+                                  0      1/15 1/15 1/15
+                                  1      1/5   0    1/5
+  1. Donner les lois marginales de X et de Y .
+  2. Calculer la covariance du couple (X, Y ).
+  3. X et Y sont-elles indépendantes ?
+
+Corrigé 1 : On peut d’abord vérifier que le tableau définit bien une loi de probabilité :
+                                    1      1  4 1
+                               4×     +3×    = + = 1.
+                                    5     15  5 5
+  1. Lois marginales
+     On somme chaque ligne pour obtenir la loi de X :
+                                          1         1     2
+                               P(X = −1) =   +0+ = ,
+                                          5         5     5
+                                           1      1     1    1
+                              P(X = 0) =      +     +       = ,
+                                          15 15 15           5
+                                          1         1     2
+                              P(X = 1) = + 0 + = .
+                                          5         5     5
+     On somme chaque colonne pour obtenir la loi de Y :
+                                             1    1  1   7
+                                P(Y = −1) =    +    + = ,
+                                             5 15 5     15
+                                                 1      1
+                                  P(Y = 0) = 0 +    +0= ,
+                                                 15    15
+                                             1    1  1   7
+                                  P(Y = 1) = +      + = .
+                                             5 15 5     15
+
+                                             2
+     On résume dans les tableaux :
+                  x     −1 0     1                        y      −1    0    1
+               P(X = x) 2/5 1/5 2/5                    P(Y = y) 7/15 1/15 7/15
+
+     On vérifie que chaque loi somme bien à 1.
+
+  2. Covariance
+     On calcule d’abord les espérances :
+                     2      1     2                                   7      1       7
+     E[X] = (−1) ×     + 0 × + 1 × = 0,              E[Y ] = (−1) ×      +0×    +1×    = 0.
+                     5      5     5                                   15     15     15
+     (On pouvait le voir directement : les deux lois sont symétriques par rapport à 0.)
+     On calcule ensuite E[XY ] avec la formule de transfert. Seules les quatre cases « coins »
+     (où x ̸= 0 et y ̸= 0) contribuent :
+                          1         1         1        1 1 1 1 1
+         E[XY ] = (−1)(−1) + (−1)(1) + (1)(−1) + (1)(1) = − − + = 0.
+                          5         5         5        5 5 5 5 5
+     Ainsi,
+                       Cov(X, Y ) = E[XY ] − E[X] E[Y ] = 0 − 0 × 0 = 0.
+
+  3. Indépendance
+     On regarde la case (X = −1, Y = 0) :
+                                                                           2   1    2
+      P(X = −1, Y = 0) = 0         alors que        P(X = −1) P(Y = 0) =     ×   =    ̸= 0.
+                                                                           5 15    75
+     Donc X et Y ne sont pas indépendantes.
+     Cet exercice illustre que la réciproque de « indépendantes ⇒ covariance nulle » est
+     fausse : ici Cov(X, Y ) = 0 mais X et Y ne sont pas indépendantes. Intuitivement,
+     savoir que X = ±1 nous apprend que Y ̸= 0.
+
+Exercice 2 : Soient X et Y deux variables aléatoires réelles et soient y ̸= −1 et a deux
+paramètres réels, tels que la loi du couple (X, Y ) soit donnée par le tableau suivant :
+
+                                     X\Y        −1   y
+                                      −2        1/6 2/18
+                                      −1        1/9  0
+                                       1         0   a
+                                       2       1/18 2/6
+
+  1. Quelle est la valeur du paramètre a ?
+
+  2. Déterminer les lois marginales de X et de Y . Ces variables aléatoires sont-elles in-
+     dépendantes ?
+
+  3. Calculer E(X) et E(Y ).
+
+                                                3
+  4. Déterminer y de sorte que E(XY ) = 0.
+                                                                                        X
+  5. On pose désormais y = 1, et on considère les variables aléatoires U = Y et V =       .
+                                                                                        Y
+     Déterminer le tableau de la loi de probabilité du couple (U, V ). Que peut-on dire des
+     variables aléatoires U et V ?
+
+Corrigé 2 : Pour simplifier les calculs, on écrit toutes les probabilités avec le dénominateur
+commun 18 :
+                                    X\Y −1           y
+                                     −2 3/18 2/18
+                                     −1 2/18         0
+                                      1       0      a
+                                      2     1/18 6/18
+  1. Valeur de a
+     La somme de toutes les cases doit valoir 1 :
+          3+2+2+0+0+1+6                                    14                       4   2
+                        +a=1                       ⇐⇒         +a=1       ⇐⇒    a=      = .
+                18                                         18                       18  9
+     On vérifie que a ∈ [0, 1], ce qui est bien le cas.
+
+  2. Lois marginales et indépendance
+     On somme les lignes pour la loi de X :
+
+                                   x      −2   −1    1   2
+                                P(X = x) 5/18 2/18 4/18 7/18
+
+     et les colonnes pour la loi de Y :
+                       3+2+0+1   6   1                                 2+0+4+6   12  2
+        P(Y = −1) =            =    = ,                   P(Y = y) =           =    = .
+                          18     18  3                                    18     18  3
+     On regarde la case (X = −1, Y = y) :
+                                                                                2  2
+          P(X = −1, Y = y) = 0         alors que        P(X = −1) P(Y = y) =      × ̸= 0.
+                                                                               18 3
+     Donc X et Y ne sont pas indépendantes.
+
+  3. Espérances
+                         5        2      4     7    −10 − 2 + 4 + 14   6   1
+          E[X] = (−2)      + (−1) + 1 ×    +2×    =                  =    = ,
+                        18       18     18     18         18           18  3
+                                                 1    2  2y − 1
+                                E[Y ] = (−1) ×     +y× =        .
+                                                 3    3     3
+
+
+
+                                               4
+4. Valeur de y telle que E[XY ] = 0
+  On applique la formule de transfert en traitant les deux colonnes séparément.
+  Colonne Y = −1 :
+           [︃                           ]︃
+                3     2               1             −6 − 2 + 2   6   1
+      (−1) (−2) + (−1) + 1 × 0 + 2 ×       = (−1) ×            =    = .
+                18    18             18                18        18  3
+
+  Colonne Y = y :
+           [︃                               ]︃
+                   2               4     6         −4 + 4 + 12  2y
+          y (−2) + (−1) × 0 + 1 ×    +2×       =y×             = .
+                  18              18     18            18        3
+
+  Donc
+                       1 2y       1 + 2y                                1
+            E[XY ] =     +     =         ,     et    E[XY ] = 0 ⇐⇒ y = − .
+                       3     3       3                                  2
+  Cette valeur est bien différente de −1, elle est donc admissible.
+
+5. Loi du couple (U, V ) pour y = 1
+  Avec y = 1, Y prend les valeurs −1 et 1, donc V = X/Y est bien défini. On calcule U
+  et V pour chaque case du tableau :
+
+                        X    Y U =Y             V = X/Y   probabilité
+                        −2   −1 −1                  2        3/18
+                        −1   −1 −1                  1        2/18
+                         1   −1 −1                 −1          0
+                         2   −1 −1                 −2        1/18
+                        −2    1  1                 −2        2/18
+                        −1    1  1                 −1          0
+                         1    1  1                  1        4/18
+                         2    1  1                  2        6/18
+
+  La valeur V = −1 n’est obtenue qu’avec probabilité 0 ; on peut donc la retirer. On
+  obtient le tableau de la loi du couple (U, V ), avec les lois marginales en marge :
+
+               U \V       −2          1          2       P(U = u)
+                −1       1/18       2/18       3/18     6/18 = 1/3
+                 1       2/18       4/18       6/18    12/18 = 2/3
+             P(V = v) 3/18 = 1/6 6/18 = 1/3 9/18 = 1/2       1
+
+  On teste l’indépendance case par case :
+                       1 1  1         1 1 2               1 1  3
+                        × = ,          × = ,               × = ,
+                       3 6 18         3 3 18              3 2 18
+                       2 1       2    2 1      4     2 1      6
+                         × = ,          × = ,          × = .
+                       3 6      18    3 3     18     3 2     18
+  Chaque case est égale au produit des marginales : U et V sont indépendantes.
+
+                                            5
+Notions pour l’exercice 3 :
+  1. Marginales et cases manquantes. Les lois marginales sont les sommes des lignes
+     et des colonnes du tableau de la loi jointe. Lorsque l’on connaît les marginales et une
+     seule case d’un tableau 2 × 2, on peut donc retrouver toutes les autres cases : chaque
+     ligne et chaque colonne doit sommer à la marginale correspondante.
+  2. Contraintes sur les cases. Chaque case du tableau est une probabilité, donc doit
+     vérifier
+                               0 ≤ P(X = x, Y = y) ≤ 1.
+
+Exercice 3 : Soit (X, Y ) un couple de variables aléatoires discrètes. X prend les valeurs 0 et
+1 avec probabilité 1/2 et Y prend les valeurs 0 et 2 avec probabilités 1/3 et 2/3 respectivement.
+On note p = P(X = 0, Y = 0).
+  1. Calculer en fonction de p les probabilités suivantes :
+                  P(X = 0, Y = 2),        P(X = 1, Y = 0),        P(X = 1, Y = 2).
+
+  2. Entre quelles bornes peut varier p ?
+
+Corrigé 3 : On place ce que l’on connaît dans le tableau de la loi jointe :
+                                 X\Y     0   2 P(X = x)
+                                  0      p   ?   1/2
+                                  1      ?   ?   1/2
+                               P(Y = y) 1/3 2/3   1
+  1. Calcul des probabilités
+      La ligne X = 0 doit sommer à 1/2 :
+                                            1                                 1
+                   p + P(X = 0, Y = 2) =             =⇒   P(X = 0, Y = 2) =     − p.
+                                            2                                 2
+      La colonne Y = 0 doit sommer à 1/3 :
+                                            1                                 1
+                   p + P(X = 1, Y = 0) =             =⇒   P(X = 1, Y = 0) =     − p.
+                                            3                                 3
+      La ligne X = 1 doit sommer à 1/2 :
+                                                    (︃      )︃
+                                                1      1         1
+                            P(X = 1, Y = 2) = −          − p = + p.
+                                                2      3         6
+      On peut vérifier avec la colonne Y = 2 : 21 − p + 61 + p = 32 . ✓
+                                              (︁     )︁ (︁     )︁
+
+      Le tableau complet est donc :
+                                      X\Y          0       2
+                                       0           p    1/2 − p
+                                       1        1/3 − p 1/6 + p
+
+                                                 6
+  2. Bornes pour p
+     Chacune des quatre cases doit être une probabilité, donc positive (elles sont automa-
+     tiquement inférieures à 1 puisque leur somme vaut 1) :
+                                     1                   1               1
+                       p ≥ 0,          − p ≥ 0,            − p ≥ 0,        + p ≥ 0.
+                                     2                   3               6
+     C’est-à-dire
+                                         1          1             1
+                            p ≥ 0,   p≤ ,       p≤ ,       p≥− .
+                                         2          3             6
+     La contrainte la plus forte à gauche est p ≥ 0, et la plus forte à droite est p ≤ 13 .
+     Finalement,
+                                                 1
+                                          0≤p≤ .
+                                                 3
+     Remarque : les marginales ne suffisent donc pas à déterminer la loi du couple : il y a une
+     infinité de lois jointes possibles. Parmi elles, le cas p = P(X = 0) P(Y = 0) = 12 × 13 = 16
+     est celui où X et Y sont indépendantes.
+
+Notions pour l’exercice 4 :
+
+  1. Probabilité conditionnelle. Pour deux événements A et B avec P(B) > 0,
+
+                                P(A ∩ B)
+                 P(A | B) =              ,        donc       P(A ∩ B) = P(B) P(A | B).
+                                  P(B)
+
+  2. Formule des probabilités totales. Si B et B forment une partition de Ω,
+
+                                P(A) = P(A | B) P(B) + P(A | B) P(B).
+
+  3. Formule de Bayes. Elle permet d’« inverser » le conditionnement :
+
+                                                       P(A | B) P(B)
+                                      P(B | A) =                     .
+                                                           P(A)
+
+  4. Variance.                                                        √︁
+                         Var(X) = E[X 2 ] − E[X]2 ,            σX =     Var(X).
+     Si Y ne prend que les valeurs 0 et 1 (loi de Bernoulli de paramètre q), alors Y 2 = Y ,
+     donc E[Y ] = q et Var(Y ) = q(1 − q).
+
+  5. Coefficient de corrélation.
+                                                Cov(X, Y )
+                                   ρ(X, Y ) =              ∈ [−1, 1].
+                                                  σX σY
+     Il mesure la dépendance linéaire entre X et Y : il est positif lorsque X et Y ont
+     tendance à être grandes en même temps.
+
+                                                   7
+Exercice 4 : Une enquête a été effectuée auprès de foyers disposant d’un ou deux postes
+de télévision. La probabilité qu’un foyer soit abonné à Canal+ est de 0,4 si le foyer possède
+un seul poste de télévision et de 0,9 s’il en possède deux. D’autre part, la probabilité qu’un
+foyer ne possède qu’un seul poste est de 0,8.
+
+  1. Quelle est la probabilité qu’un foyer possède un seul poste sachant qu’il est abonné à
+     Canal+ ?
+
+  2. Soit X la variable aléatoire égale au nombre de postes que possède un foyer donné et
+     Y la variable aléatoire égale à 1 si le foyer est abonné à Canal+ et 0 sinon. Calculer le
+     coefficient de corrélation entre X et Y .
+
+Corrigé 4 : On note S l’événement « le foyer possède un seul poste » et C l’événement
+« le foyer est abonné à Canal+ ». L’énoncé donne :
+
+            P(S) = 0,8,     P(S) = 0,2,       P(C | S) = 0,4,     P(C | S) = 0,9.
+
+  1. Probabilité d’avoir un seul poste sachant l’abonnement
+     On cherche P(S | C). On calcule d’abord P(C) avec la formule des probabilités totales
+     :
+
+       P(C) = P(C | S) P(S) + P(C | S) P(S) = 0,4 × 0,8 + 0,9 × 0,2 = 0,32 + 0,18 = 0,5.
+
+     Puis, par la formule de Bayes :
+
+                                          P(C | S) P(S)   0,32
+                            P(S | C) =                  =      = 0,64.
+                                             P(C)         0,5
+
+  2. Coefficient de corrélation
+     On a X(Ω) = {1, 2} et Y (Ω) = {0, 1}. On construit la loi du couple avec P(A ∩ B) =
+     P(B) P(A | B) :
+
+          P(X = 1, Y = 1) = 0,8 × 0,4 = 0,32,       P(X = 1, Y = 0) = 0,8 × 0,6 = 0,48,
+
+          P(X = 2, Y = 1) = 0,2 × 0,9 = 0,18,       P(X = 2, Y = 0) = 0,2 × 0,1 = 0,02.
+     D’où le tableau :
+                                  X\Y     0    1 P(X = x)
+                                   1     0,48 0,32  0,8
+                                   2     0,02 0,18  0,2
+                                P(Y = y) 0,5 0,5     1
+
+     Espérances et variances.
+
+             E[X] = 1 × 0,8 + 2 × 0,2 = 1,2,       E[X 2 ] = 12 × 0,8 + 22 × 0,2 = 1,6,
+
+                     Var(X) = 1,6 − 1,22 = 1,6 − 1,44 = 0,16,        σX = 0,4.
+
+
+                                               8
+     Y suit une loi de Bernoulli de paramètre 0,5, donc
+
+                     E[Y ] = 0,5,     Var(Y ) = 0,5 × 0,5 = 0,25,               σY = 0,5.
+
+     Covariance. Seules les cases où Y = 1 contribuent à E[XY ] :
+
+                           E[XY ] = 1 × 1 × 0,32 + 2 × 1 × 0,18 = 0,68,
+
+                    Cov(X, Y ) = E[XY ] − E[X] E[Y ] = 0,68 − 1,2 × 0,5 = 0,08.
+
+     Corrélation.
+                                          Cov(X, Y )     0,08
+                             ρ(X, Y ) =              =           = 0,4.
+                                            σX σY      0,4 × 0,5
+     La corrélation est positive : les foyers qui ont deux postes ont davantage tendance à
+     être abonnés à Canal+, ce qui est cohérent avec l’énoncé (0,9 > 0,4).
+
+Notions pour l’exercice 5 :
+
+  1. Indépendance à partir d’un tableau. On reprend la méthode des exercices 1 et 2
+     : on calcule les marginales, puis on compare chaque case du tableau au produit de sa
+     marginale en ligne et de sa marginale en colonne. Les variables sont indépendantes si
+     et seulement si l’égalité est vraie pour toutes les cases.
+     Une astuce pratique : X et Y sont indépendantes lorsque toutes les lignes du tableau
+     sont proportionnelles entre elles (chaque ligne est un multiple de la loi de Y ).
+
+  2. Loi d’une fonction du couple. Pour déterminer la loi d’un couple (g(X, Y ), h(X, Y )),
+     on calcule pour chaque case (x, y) du tableau les valeurs g(x, y) et h(x, y), puis on re-
+     groupe (on additionne) les probabilités des cases qui donnent le même couple de valeurs
+     :         (︁                         )︁           ∑︂
+             P g(X, Y ) = u, h(X, Y ) = v =                       P(X = x, Y = y).
+                                                   (x,y) : g(x,y)=u, h(x,y)=v
+
+
+Exercice 5 : Soit X et Y deux variables aléatoires discrètes à valeurs dans {1, 2, 3} et
+{1, 2, 3, 4} respectivement. La loi du couple (X, Y ) est donnée par le tableau suivant :
+
+                                X\Y      1    2     3   4
+                                 1      0,08 0,04 0,16 0,12
+                                 2      0,04 0,02 0,08 0,06
+                                 3      0,08 0,04 0,16 0,12
+
+  1. Donner les lois marginales de X et de Y et indiquer si ces variables sont indépendantes.
+
+  2. Déterminer la loi du couple (min(X, Y ), max(X, Y )).
+
+
+
+
+                                               9
+Corrigé 5 :
+  1. Lois marginales et indépendance
+     On somme les lignes pour la loi de X et les colonnes pour la loi de Y :
+                             X\Y     1    2     3   4 P(X = x)
+                              1     0,08 0,04 0,16 0,12  0,4
+                              2     0,04 0,02 0,08 0,06  0,2
+                              3     0,08 0,04 0,16 0,12  0,4
+                           P(Y = y) 0,2 0,1 0,4 0,3       1
+     On compare chaque case au produit des marginales. Pour la ligne X = 1 :
+       0,4 × 0,2 = 0,08,      0,4 × 0,1 = 0,04,      0,4 × 0,4 = 0,16,      0,4 × 0,3 = 0,12.
+     Pour la ligne X = 2 :
+       0,2 × 0,2 = 0,04,      0,2 × 0,1 = 0,02,      0,2 × 0,4 = 0,08,      0,2 × 0,3 = 0,06.
+     La ligne X = 3 est identique à la ligne X = 1, avec la même marginale 0,4. Toutes les
+     cases sont égales au produit des marginales : X et Y sont indépendantes.
+     (On pouvait le voir directement : chaque ligne est un multiple de la ligne (0,2; 0,1; 0,4; 0,3),
+     qui est la loi de Y .)
+  2. Loi du couple (min(X, Y ), max(X, Y ))
+     On note U = min(X, Y ) et V = max(X, Y ). On a U (Ω) = {1, 2, 3} et V (Ω) =
+     {1, 2, 3, 4}, et toujours U ≤ V . On calcule U et V pour chacune des 12 cases :
+                                     X Y     U V     probabilité
+                                     1 1     1 1        0,08
+                                     1 2     1 2        0,04
+                                     1 3     1 3        0,16
+                                     1 4     1 4        0,12
+                                     2 1     1 2        0,04
+                                     2 2     2 2        0,02
+                                     2 3     2 3        0,08
+                                     2 4     2 4        0,06
+                                     3 1     1 3        0,08
+                                     3 2     2 3        0,04
+                                     3 3     3 3        0,16
+                                     3 4     3 4        0,12
+     On regroupe les cases qui donnent le même couple (U, V ). Trois couples sont obtenus
+     deux fois :
+         P(U = 1, V = 2) = P(X = 1, Y = 2) + P(X = 2, Y = 1) = 0,04 + 0,04 = 0,08,
+         P(U = 1, V = 3) = P(X = 1, Y = 3) + P(X = 3, Y = 1) = 0,16 + 0,08 = 0,24,
+         P(U = 2, V = 3) = P(X = 2, Y = 3) + P(X = 3, Y = 2) = 0,08 + 0,04 = 0,12.
+
+                                              10
+     Les autres couples ne sont obtenus qu’une fois, et les couples avec U > V sont impos-
+     sibles. On obtient :
+                                 U \V    1     2      3      4
+                                   1    0,08 0,08 0,24 0,12
+                                   2     0 0,02 0,12 0,06
+                                   3     0     0 0,16 0,12
+     On vérifie que la somme vaut bien 1 : 0,52 + 0,20 + 0,28 = 1.
+
+Notions pour l’exercice 6 :
+
+  1. Probabilités composées. Pour construire la loi jointe lors de tirages successifs, on
+     utilise
+                     P(X = x, Y = y) = P(X = x) P(Y = y | X = x).
+     On connaît la loi du premier tirage, puis la loi du second tirage sachant le résultat du
+     premier (la composition de l’urne a changé).
+
+  2. Lois conditionnelles. La loi conditionnelle de Y sachant X = x est donnée, pour
+     tout y, par
+                                               P(X = x, Y = y)
+                          P(Y = y | X = x) =                   .
+                                                  P(X = x)
+     En pratique, on prend la ligne X = x du tableau et on la divise par sa somme. Il y a
+     une loi conditionnelle de Y pour chaque valeur de X (et réciproquement, on divise une
+     colonne par sa somme pour la loi de X sachant Y = y).
+
+  3. Loi de la somme. Z = X + Y prend les valeurs x + y, et
+                                    ∑︂
+                         P(Z = z) =    P(X = x, Y = z − x).
+                                           x
+
+     En pratique, on additionne les cases du tableau pour lesquelles x + y = z.
+
+Exercice 6 : Un sac contient 7 jetons : trois no 0 et quatre no 1. On effectue deux tirages
+d’un jeton sans remise. Soit X le numéro sorti au 1er tirage et Y celui du 2nd . Calculer :
+
+  1. la loi du couple (X, Y ) ;
+
+  2. les lois marginales ;
+
+  3. les lois conditionnelles ;
+
+  4. la loi de la somme X + Y .
+
+
+
+
+                                               11
+Corrigé 6 :
+  1. Loi du couple
+     Au premier tirage, il y a 3 jetons no 0 et 4 jetons no 1 sur 7 :
+                                             3                    4
+                                P(X = 0) = ,         P(X = 1) = .
+                                             7                    7
+     Au second tirage, il ne reste que 6 jetons, et la composition dépend du premier jeton
+     tiré :
+        • si X = 0, il reste deux jetons 0 et quatre jetons 1 ;
+        • si X = 1, il reste trois jetons 0 et trois jetons 1.
+     Par la formule des probabilités composées :
+                            3 2         6    1                      3 4  12  2
+        P(X = 0, Y = 0) = × =              = ,     P(X = 0, Y = 1) = × =    = ,
+                            7 6        42    7                      7 6  42  7
+                            4 3        12    2                      4 3  12  2
+        P(X = 1, Y = 0) = × =              = ,     P(X = 1, Y = 1) = × =    = .
+                            7 6        42    7                      7 6  42  7
+     D’où le tableau :
+                                          X\Y    0    1
+                                           0   1/7 2/7
+                                           1   2/7 2/7
+     On vérifie que 17 + 27 + 27 + 27 = 1.
+  2. Lois marginales
+     En sommant les lignes et les colonnes :
+                           x      0   1                    y      0   1
+                        P(X = x) 3/7 4/7                P(Y = y) 3/7 4/7
+     On remarque que X et Y ont la même loi : sans information sur le premier tirage, le
+     second jeton a la même probabilité d’être un 0 que le premier.
+  3. Lois conditionnelles
+     Loi de Y sachant X. On divise chaque ligne par sa somme.
+               y                0            1               y              0         1
+                            1/7   1    2/7   2                           2/7   1   2/7   1
+      P(Y = y | X = 0)          =          =          P(Y = y | X = 1)       =         =
+                            3/7   3    3/7   3                           4/7   2   4/7   2
+     On retrouve bien les compositions du sac au second tirage : 2 jetons 0 sur 6 si X = 0,
+     et 3 sur 6 si X = 1.
+     Loi de X sachant Y . On divise chaque colonne par sa somme.
+               x           0               1                 x             0           1
+                       1/7    1        2/7    2                        2/7    1    2/7    1
+      P(X = x | Y = 0)      =               =         P(X = x | Y = 1)      =           =
+                       3/7    3        3/7    3                        4/7    2    4/7    2
+     Comme P(Y = 0 | X = 0) = 13 ̸= 37 = P(Y = 0), les variables X et Y ne sont pas
+     indépendantes, ce qui est attendu pour des tirages sans remise.
+
+                                                 12
+  4. Loi de la somme
+     S = X + Y prend les valeurs 0, 1 et 2 :
+                                             1
+                 P(S = 0) = P(X = 0, Y = 0) = ,
+                                             7
+                                                                        2 2 4
+                 P(S = 1) = P(X = 0, Y = 1) + P(X = 1, Y = 0) =          + = ,
+                                                                        7 7 7
+                                             2
+                 P(S = 2) = P(X = 1, Y = 1) = .
+                                             7
+                                        s      0   1   2
+                                     P(S = s) 1/7 4/7 2/7
+
+Notions pour l’exercice 7 :
+
+  1. Loi de Bernoulli. X ∼ Bernoulli(p) si X(Ω) = {0, 1}, P(X = 1) = p et P(X = 0) =
+     1 − p. Comme X 2 = X,
+
+                            E[X] = E[X 2 ] = p,      Var(X) = p(1 − p).
+
+  2. Loi géométrique. Y ∼ Géométrique(a) (rang du premier succès dans une suite
+     d’épreuves indépendantes de probabilité de succès a) si Y (Ω) = N∗ et
+                                                              1                    1−a
+             P(Y = k) = (1 − a)k−1 a,      k ≥ 1,      E[Y ] = ,       Var(Y ) =       .
+                                                              a                     a2
+
+  3. Variables indépendantes. Si X et Y sont indépendantes, alors
+
+             P(X = x, Y = y) = P(X = x) P(Y = y)           et      E[XY ] = E[X] E[Y ].
+
+     De plus, des fonctions de X et de Y restent indépendantes : par exemple X 2 et Y 2
+     sont indépendantes, donc E[X 2 Y 2 ] = E[X 2 ] E[Y 2 ].
+
+  4. Événements incompatibles. Si A ∩ B = ∅, alors P(A ∪ B) = P(A) + P(B).
+
+    Voir aussi l’exemple 3.7 du cours, qui traite le même problème avec une loi de Poisson à
+la place de la loi géométrique.
+
+Exercice 7 : Soient X ∼ Bernoulli(p) et Y ∼ Géométrique(a) deux variables aléatoires
+indépendantes. On définit la variable aléatoire U de la façon suivante :
+                                         {︄
+                                           0 si X = 0,
+                                   U=
+                                           Y si X = 1.
+
+Donner la loi de U , son espérance et sa variance.
+
+
+
+                                             13
+Corrigé 7 : On prend ici la loi géométrique à valeurs dans N∗ = {1, 2, 3, . . . }.
+
+  1. Loi de U
+     Si X = 0, U = 0. Si X = 1, U = Y ≥ 1. Donc U (Ω) = N.
+     Valeur 0. Comme Y ≥ 1, on ne peut avoir U = 0 que si X = 0 :
+
+                                  P(U = 0) = P(X = 0) = 1 − p.
+
+     (Dans l’exemple 3.7 du cours, la loi de Poisson peut valoir 0, d’où un terme supplémen-
+     taire P(X = 1, Y = 0) ; ici ce terme est nul.)
+     Valeurs k ≥ 1. On a U = k si et seulement si X = 1 et Y = k. Par indépendance :
+
+              P(U = k) = P(X = 1, Y = k) = P(X = 1) P(Y = k) = p (1 − a)k−1 a.
+                    ∑︂                        ∑︂
+     Vérification :    P(U = k) = (1 − p) + p    P(Y = k) = (1 − p) + p = 1.
+                    k≥0                            k≥1
+
+  2. Espérance
+     On remarque que, dans tous les cas, U = X Y : si X = 0, le produit vaut 0 ; si X = 1,
+     il vaut Y . Comme X et Y sont indépendantes :
+                                                                 1  p
+                             E[U ] = E[XY ] = E[X] E[Y ] = p ×     = .
+                                                                 a  a
+
+  3. Variance
+     On calcule E[U 2 ] = E[X 2 Y 2 ]. Les variables X 2 et Y 2 sont indépendantes, et X 2 = X,
+     donc
+                                  E[U 2 ] = E[X 2 ] E[Y 2 ] = p E[Y 2 ].
+     Pour la loi géométrique,
+                                                         1−a    1   2−a
+                          E[Y 2 ] = Var(Y ) + E[Y ]2 =      2
+                                                              + 2 =     .
+                                                          a    a     a2
+     Donc
+                                                   p(2 − a) p2   p (2 − a − p)
+                    Var(U ) = E[U 2 ] − E[U ]2 =        2
+                                                           − 2 =               .
+                                                      a     a          a2
+
+Notions pour l’exercice 8 :
+
+  1. Loi binomiale. X ∼ Binomial(n; p) compte le nombre de succès dans n épreuves
+     indépendantes de probabilité de succès p :
+                                   (︃ )︃
+                                     n k
+                      P(X = k) =         p (1 − p)n−k , k ∈ {0, . . . , n}.
+                                     k
+
+
+
+
+                                              14
+  2. Loi de la somme de deux variables indépendantes. Si X1 et X2 sont indépen-
+     dantes, la loi de X1 + X2 est le produit de convolution des lois marginales :
+                                           ∑︂
+                        P(X1 + X2 = m) =       P(X1 = k) P(X2 = m − k).
+                                              k
+
+     On somme sur les k pour lesquels les deux probabilités ont un sens (voir l’exemple 3.6
+     du cours avec deux lois de Poisson).
+  3. Formule de Vandermonde.
+                         ∑︂ (︃n1 )︃(︃ n2 )︃ (︃n1 + n2 )︃
+                                           =             .
+                          k
+                              k      m − k       m
+
+     Justification : choisir m personnes dans un groupe de n1 + n2 personnes, c’est choisir
+     k personnes parmi les n1 premières
+                                    (︁n)︁ et m − k parmi les n2 autres, pour une valeur de k
+     quelconque. (Par convention, k = 0 si k < 0 ou k > n.)
+  4. Probabilité conditionnelle.
+                                                   P(A ∩ B)
+                                      P(A | B) =            .
+                                                     P(B)
+
+Exercice 8 : Soient X1 ∼ Binomial(n1 ; p) et X2 ∼ Binomial(n2 ; p) deux variables aléatoires
+binomiales indépendantes.
+  1. Quelle est la loi de X1 + X2 ? Interpréter le résultat.
+  2. Déterminer la loi de X1 sachant que X1 + X2 = m pour m ∈ N.
+
+Corrigé 8 :
+  1. Loi de X1 + X2
+     On note S = X1 + X2 . Comme X1 ∈ {0, . . . , n1 } et X2 ∈ {0, . . . , n2 }, on a S(Ω) =
+     {0, . . . , n1 + n2 }.
+     Soit m ∈ {0, . . . , n1 + n2 }. Par indépendance (convolution) :
+                                ∑︂
+               P(S = m) =            P(X1 = k) P(X2 = m − k)
+                               k
+                             ∑︂ (︃n1 )︃                (︃
+                                                           n2
+                                                              )︃
+                                                 n1 −k
+                           =            k
+                                       p (1 − p)                 pm−k (1 − p)n2 −m+k .
+                              k
+                                  k                       m−k
+
+     Les puissances de p et de 1 − p ne dépendent pas de k :
+                 pk pm−k = pm ,      (1 − p)n1 −k (1 − p)n2 −m+k = (1 − p)n1 +n2 −m .
+     On peut donc les sortir de la somme, puis appliquer la formule de Vandermonde :
+                                        ∑︂ (︃n1 )︃(︃ n2 )︃ (︃n1 + n2 )︃
+                              n1 +n2 −m
+                    m
+      P(S = m) = p (1 − p)                                =             pm (1 − p)n1 +n2 −m .
+                                         k
+                                             k      m−k         m
+
+                                              15
+     Ainsi,
+                                 X1 + X2 ∼ Binomial(n1 + n2 ; p).
+     Interprétation. X1 compte les succès dans une première série de n1 épreuves, et X2 dans
+     une seconde série de n2 épreuves, indépendante de la première et avec la même proba-
+     bilité de succès p. X1 + X2 compte donc les succès dans n1 + n2 épreuves indépendantes
+     de probabilité p : c’est bien une loi binomiale de paramètres (n1 + n2 ; p).
+     Attention : ce résultat utilise le fait que les deux binomiales ont le même paramètre p.
+  2. Loi de X1 sachant X1 + X2 = m
+     Soit m ∈ {0, . . . , n1 + n2 } (sinon P(S = m) = 0 et le conditionnement n’a pas de sens).
+     Pour k entier :
+                                         P(X1 = k, S = m)          P(X1 = k, X2 = m − k)
+              P(X1 = k | S = m) =                               =                            .
+                                             P(S = m)                       P(S = m)
+     Par indépendance de X1 et X2 , et avec la question 1 :
+                                        (︃ )︃                  (︃        )︃
+                                          n1 k          n1 −k       n2
+                                              p (1 − p)                    pm−k (1 − p)n2 −m+k
+                                          k                       m−k
+            P(X1 = k | S = m) =                   (︃          )︃                               .
+                                                    n1 + n 2 m              n  +n  −m
+                                                                 p (1 − p) 1 2
+                                                       m
+     Les puissances de p et de 1 − p se simplifient exactement :
+                                                               (︃ )︃(︃          )︃
+                                                                  n1       n2
+                                                                  k     m−k
+                             P(X1 = k | X1 + X2 = m) = (︃                     )︃ ,
+                                                                     n1 + n 2
+                                                                        m
+     pour k tel que 0 ≤ k ≤ n1 et 0 ≤ m − k ≤ n2 , c’est-à-dire max(0, m − n2 ) ≤ k ≤
+     min(n1 , m). Cette probabilité vaut 0 pour les autres valeurs de k.
+     Interprétation. Cette loi ne dépend plus de p. On sait qu’il y a eu m succès au total
+     parmi les n1 + n2 épreuves, et toutes les façons de les répartir sont équiprobables. On
+     compte combien de ces m succès tombent dans les n1 premières épreuves : c’est comme
+     tirer sans remise m jetons dans une urne contenant n1 jetons « premiers » et n2 jetons
+     « seconds ». Cette loi s’appelle la loi hypergéométrique.
+
+Notions pour l’exercice 9 :
+  1. Loi uniforme sur {1, . . . , n}. Si P(X = k) = n1 pour k ∈ {1, . . . , n}, alors
+                                      n+1                   n2 − 1
+                               E[X] =      ,    Var(X) =           .
+                                        2                     12
+     On peut aussi tout recalculer directement avec E[X 2 ] = k k 2 P(X = k).
+                                                              ∑︁
+
+  2. Variance d’une somme.
+                         Var(X + Y ) = Var(X) + Var(Y ) + 2 Cov(X, Y ).
+     Si X et Y sont indépendantes, Cov(X, Y ) = 0 et on a simplement Var(X + Y ) =
+     Var(X) + Var(Y ). Ce n’est pas le cas en général.
+
+                                              16
+Exercice 9 : On lance un dé à six faces. La variable aléatoire X représente le chiffre
+obtenu. Si celui-ci est pair, la variable aléatoire Y prend la valeur 1, sinon elle prend la
+valeur 0.
+
+  1. Déterminer la loi du couple (X, Y ). Les variables X et Y sont-elles indépendantes ?
+
+  2. Calculer Var(X), Var(Y ) et Var(X + Y ).
+
+Corrigé 9 : On suppose le dé équilibré : P(X = k) = 61 pour k ∈ {1, . . . , 6}.
+
+  1. Loi du couple et indépendance
+     Y est entièrement déterminée par X : Y = 1 si X est pair, Y = 0 sinon. Donc
+                        {︄                                          {︄
+                           1
+                             si k est pair,                            0 si k est pair,
+     P(X = k, Y = 1) = 6                        P(X = k, Y = 0) = 1
+                          0 si k est impair,                           6
+                                                                          si k est impair.
+
+                                     X\Y       0       1 P(X = x)
+                                      1       1/6      0   1/6
+                                      2        0      1/6  1/6
+                                      3       1/6      0   1/6
+                                      4        0      1/6  1/6
+                                      5       1/6      0   1/6
+                                      6        0      1/6  1/6
+                                   P(Y = y)   1/2     1/2   1
+     On regarde la case (X = 1, Y = 1) :
+                                                                             1 1   1
+         P(X = 1, Y = 1) = 0         alors que        P(X = 1) P(Y = 1) =     × =    ̸= 0.
+                                                                             6 2  12
+     Donc X et Y ne sont pas indépendantes, ce qui est logique puisque Y est une
+     fonction de X.
+
+  2. Variances
+     Variance de X.
+              1+2+3+4+5+6   21  7                                   1 + 4 + 9 + 16 + 25 + 36  91
+     E[X] =               =    = ,                      E[X 2 ] =                            = ,
+                   6         6  2                                              6               6
+                                         91 49   182 − 147  35
+                             Var(X) =      −   =           = .
+                                         6   4       12     12
+                               2
+     (On retrouve la formule n 12−1 avec n = 6.)
+     Variance de Y . Y ∼ Bernoulli(1/2), donc
+                                     1                       1 1 1
+                              E[Y ] = ,          Var(Y ) =    × = .
+                                     2                       2 2 4
+
+
+                                                 17
+Variance de X + Y . Comme X et Y ne sont pas indépendantes, il faut calculer la
+covariance. Seules les cases où Y = 1 contribuent à E[XY ] :
+                         1                                                 7 1 1
+E[XY ] = (2 + 4 + 6) ×     = 2,   Cov(X, Y ) = E[XY ] − E[X] E[Y ] = 2 −    × = .
+                         6                                                 2 2 4
+Ainsi,
+                                                      35   3   6   44  11
+    Var(X + Y ) = Var(X) + Var(Y ) + 2 Cov(X, Y ) =      +   +   =    = .
+                                                      12 12 12     12  3
+
+
+
+
+                                      18
+

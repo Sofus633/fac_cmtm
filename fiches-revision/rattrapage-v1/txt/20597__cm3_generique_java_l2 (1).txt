@@ -1,0 +1,648 @@
+Programmation JAVA : 3
+Généricité, ordre naturel et comparateurs
+
+Youssouf Oualhadj
+youssouf.oualhadj@u-pec.fr
+Licence 2 – UPEC
+Objectif de la séance
+
+
+   On veut comprendre une notation déjà rencontrée :
+
+   List<String>               List<Integer>            Map<String,Integer>
+   Ce n’est pas seulement une écriture plus précise.
+   C’est un mécanisme qui permet d’écrire du code :
+    ▶ réutilisable pour plusieurs types ;
+    ▶ vérifié par le compilateur ;
+    ▶ sans conversions forcées dans le programme.
+
+
+
+
+                                                                             2
+Premier besoin : stocker une valeur
+
+     1   public class CaseString {
+     2       private String valeur;
+     3
+     4       public CaseString(String valeur) {
+     5           this.valeur = valeur;
+     6       }
+     7
+     8       public String get() {
+     9           return valeur;
+    10       }
+    11   }
+
+
+  Question
+  Que faire si on veut maintenant une case pour un entier, puis pour un autre type ?
+
+                                                                                       3
+Première idée : utiliser Object
+
+     1   public class CaseObject {
+     2       private Object valeur;
+     3
+     4       public CaseObject(Object valeur) {
+     5           this.valeur = valeur;
+     6       }
+     7
+     8       public Object get() {
+     9           return valeur;
+    10       }
+    11   }
+
+
+   À retenir
+   Object permet de stocker n’importe quelle référence.
+
+                                                          4
+Le prix à payer : on perd l’information de type
+
+
+
+     1   CaseObject c = new CaseObject("Alice");
+     2
+     3   String nom = (String) c.get();
+
+
+   Le programmeur doit faire un cast.
+   Le compilateur ne peut pas vérifier que ce cast est correct.
+     1   CaseObject c = new CaseObject(42);
+     2
+     3   String nom = (String) c.get(); // erreur à l’exécution
+
+
+
+
+                                                                  5
+Ce que l’on veut vraiment
+
+
+
+  On veut écrire une seule classe, mais garder l’information :
+
+      Case<String>                Case<Integer>                  Case<Personne>
+  Dans chaque cas, le compilateur doit savoir quel type est stocké.
+
+  À retenir
+  La généricité sert à paramétrer une classe, une interface ou une méthode par un type.
+
+
+
+
+                                                                                          6
+Une classe générique
+
+
+    1   public class Case<T> {
+    2       private T valeur;
+    3
+    4       public Case(T valeur) {
+    5           this.valeur = valeur;
+    6       }
+    7
+    8       public T get() {
+    9           return valeur;
+   10       }
+   11   }
+
+
+  T est un paramètre de type.
+
+
+                                        7
+Utiliser une classe générique
+
+
+
+     1   Case<String> caseNom = new Case<>("Alice");
+     2   String nom = caseNom.get();
+     3
+     4   Case<Integer> caseAge = new Case<>(20);
+     5   Integer age = caseAge.get();
+
+
+   Ici, on n’a pas besoin de cast.
+   Le compilateur connaît le type associé à chaque case.
+
+
+
+
+                                                           8
+Le type est vérifié
+
+
+
+     1   Case<String> caseNom = new Case<>("Alice");
+     2
+     3   String nom = caseNom.get(); // OK
+     4   Integer age = caseNom.get(); // erreur de compilation
+
+
+   À retenir
+   L’intérêt principal n’est pas de gagner quelques caractères, mais de déplacer les erreurs
+   de l’exécution vers la compilation.
+
+
+
+
+                                                                                               9
+Lire List<String>
+
+
+  Maintenant, on peut relire un type connu :
+
+                                    List<String>
+  Cela signifie :
+   ▶ une liste paramétrée par le type String ;
+   ▶ les éléments lus sont des String ;
+   ▶ on ne peut pas ajouter un Integer dans cette liste.
+
+  À retenir
+  Le type entre < > fait partie du contrat de la collection.
+
+
+                                                               10
+Le diamant <>
+
+
+  On peut éviter de répéter le type à droite de new.
+    1   List<String> noms = new ArrayList<String>();
+
+
+    1   List<String> noms = new ArrayList<>();
+
+
+  Le compilateur déduit le type à partir du contexte.
+
+  À retenir
+  <> ne veut pas dire type inconnu : il veut dire déduis le type ici.
+
+
+
+
+                                                                        11
+À éviter : les raw types
+
+
+   Un raw type est une classe générique utilisée sans paramètre de type.
+     1   List valeurs = new ArrayList();
+     2   valeurs.add("Alice");
+     3   valeurs.add(42);
+     4
+     5   String nom = (String) valeurs.get(1);
+
+
+   Le compilateur ne peut plus bien protéger le programme.
+
+   À retenir
+   Écrire List au lieu de List<String> ou List<Integer> revient à abandonner une
+   partie du typage.
+
+
+                                                                                   12
+Classe générique ou méthode générique ?
+
+
+  Il faut distinguer deux idées.
+
+  Classe générique
+  Le type paramètre toute la classe.
+
+  Méthode générique
+  Le type paramètre seulement une méthode.
+
+  À retenir
+  Une méthode placée dans une classe générique n’a pas forcément besoin de déclarer
+  son propre <T>.
+
+
+                                                                                      13
+Méthode non générique dans une classe générique
+
+
+    1   public class Case<T> {
+    2       private T valeur;
+    3
+    4       public T get() {
+    5           return valeur;
+    6       }
+    7
+    8       public void afficher() {
+    9           IO.println(valeur);
+   10       }
+   11   }
+
+
+  La méthode afficher utilise le T de la classe.
+  Elle ne déclare pas un nouveau <T>.
+
+                                                   14
+Une vraie méthode générique
+
+
+
+  Ici, la méthode définit son propre paramètre de type.
+    1   public static <T> T premier(List<T> elements) {
+    2       return elements.get(0);
+    3   }
+
+
+  Le même T relie le type des éléments de la liste et le type du résultat.
+    1   String s = premier(List.of("a", "b"));
+    2   Integer n = premier(List.of(10, 20));
+
+
+
+
+                                                                             15
+Un exemple plus utile : copier un élément sur deux
+
+
+    1   public static <T> List<T> copieUnSurDeux(List<T> source) {
+    2       List<T> resultat = new ArrayList<>();
+    3       boolean copier = true;
+    4
+    5       for (T element : source) {
+    6           if (copier) {
+    7               resultat.add(element);
+    8           }
+    9           copier = !copier;
+   10       }
+   11
+   12       return resultat;
+   13   }
+
+
+
+
+                                                                     16
+Pourquoi cette méthode est vraiment générique ?
+
+
+  La méthode précédente conserve une relation de type :
+
+                               List<T> −→ List<T>
+  Elle ne dit pas simplement : j’accepte n’importe quoi.
+  Elle dit :
+       si on me donne une liste d’un certain type, je retourne une liste du même type.
+
+  À retenir
+  Une méthode générique est utile quand le même type apparaît à plusieurs endroits de
+  la signature.
+
+
+
+                                                                                         17
+Ce que l’on sait faire avec un T
+   Avec une méthode générique qui introduit un type T, par exemple :
+
+                                    static <T> ...
+   on sait que T représente un même type tout au long de la signature et du corps de la
+   méthode.
+   En revanche, on ne sait rien des opérations propres à ce type.
+   Dans copieUnSurDeux
+   Cela suffit : on manipule des valeurs de type T, on les copie et on retourne une liste
+   contenant des valeurs du même type.
+   On n’a besoin d’aucune opération particulière sur les éléments.
+
+   Question
+   Mais si l’algorithme doit comparer deux valeurs de type T, comment savoir que cette
+   comparaison est possible ?
+                                                                                            18
+Une tentative : écrire plusGrand
+
+
+  On aimerait écrire une méthode valable pour plusieurs types :
+    1   public static <T> T plusGrand(T a, T b) {
+    2       if (a > b) {
+    3           return a;
+    4       }
+    5       return b;
+    6   }
+
+
+  Mais ce code ne compile pas.
+
+  À retenir
+  L’opérateur > ne fonctionne pas sur des objets quelconques.
+
+
+
+                                                                  19
+Deuxième tentative : appeler une méthode
+
+
+  On pourrait imaginer utiliser une méthode de comparaison :
+    1   public static <T> T plusGrand(T a, T b) {
+    2       if (a.compareTo(b) >= 0) {
+    3           return a;
+    4       }
+    5       return b;
+    6   }
+
+
+  Mais là encore, le compilateur refuse.
+  Question
+  Pourquoi ? Rien ne garantit qu’un T quelconque possède une méthode compareTo.
+
+
+
+                                                                                  20
+Exprimer une capacité supplémentaire
+
+  Le problème n’est pas la généricité.
+  Le problème est que notre algorithme demande une propriété de plus :
+
+      les valeurs manipulées doivent savoir se comparer entre elles.
+  En Java, cette capacité est exprimée par une interface :
+
+                                   Comparable<T>
+
+  À retenir
+  On passe de n’importe quel type à n’importe quel type comparable.
+
+
+                                                                         21
+Ordre naturel : Comparable<T>
+
+
+  Une classe implémente Comparable<T> quand ses objets savent se comparer entre eux.
+
+        class Personne implements Comparable<Personne>
+  La classe doit fournir :
+
+                       int compareTo(Personne autre)
+
+  À retenir
+  Comparable<T> définit l’ordre naturel d’un type.
+
+
+
+                                                                                       22
+Exemple : ordre naturel par âge
+
+    1   public class Personne implements Comparable<Personne> {
+    2       private String nom;
+    3       private int age;
+    4
+    5       @Override
+    6       public int compareTo(Personne autre) {
+    7           return Integer.compare(this.age, autre.age);
+    8       }
+    9   }
+
+
+  La méthode retourne :
+   ▶ une valeur négative si l’objet courant est avant ;
+    ▶ zéro si les deux sont considérés égaux ;
+    ▶ une valeur positive si l’objet courant est après.
+
+                                                                  23
+Borne de type : demander cette capacité
+
+
+  On peut maintenant préciser la signature de plusGrand.
+
+                         <T extends Comparable<T»
+  Cela signifie :
+       T peut être n’importe quel type, à condition que les objets de type T soient
+       comparables entre eux.
+
+  À retenir
+  La borne donne une garantie au compilateur : on aura le droit d’appeler compareTo.
+
+
+
+
+                                                                                       24
+Méthode générique avec borne
+
+
+
+    1   public static <T extends Comparable<T>> T plusGrand(T a, T b) {
+    2       if (a.compareTo(b) >= 0) {
+    3           return a;
+    4       }
+    5       return b;
+    6   }
+
+
+  Cette fois, l’appel à compareTo est autorisé.
+    1   Integer n = plusGrand(3, 7);
+    2   String mot = plusGrand("java", "foo");
+
+
+
+
+                                                                          25
+Retour aux collections : le trie
+
+
+   Trier une liste pose le même problème que chercher le plus grand élément.
+   Pour trier, il faut pouvoir comparer les éléments deux à deux.
+
+                            Collections.sort(liste)
+   Cette méthode peut trier une liste lorsque les éléments possèdent un ordre naturel.
+
+   À retenir
+   Si les éléments sont Comparable, Java sait utiliser leur compareTo pour les ordonner.
+
+
+
+
+                                                                                           26
+Trier selon l’ordre naturel
+
+
+
+
+     1   List<Personne> personnes = new ArrayList<>();
+     2   personnes.add(new Personne("Alice", 21));
+     3   personnes.add(new Personne("Bob", 19));
+     4   personnes.add(new Personne("Chloe", 20));
+     5
+     6   Collections.sort(personnes);
+
+
+   Ici, le tri utilise l’ordre naturel défini dans compareTo.
+
+
+
+
+                                                                27
+Un seul ordre naturel ne suffit pas toujours
+
+
+   Pour une même classe, on peut vouloir plusieurs tris :
+    ▶ par âge ;
+    ▶ par nom ;
+    ▶ par longueur du nom ;
+    ▶ dans l’ordre inverse.
+
+   On ne peut pas mettre tous ces ordres dans compareTo.
+
+   À retenir
+   compareTo décrit l’ordre naturel. Les autres ordres se décrivent avec des comparateurs.
+
+
+
+                                                                                             28
+Ordre externe : Comparator<T>
+
+
+
+  Un Comparator<T> est un objet qui sait comparer deux objets de type T.
+
+                             int compare(T a, T b)
+  Il retourne :
+     ▶ une valeur négative si a doit être avant b ;
+   ▶ zéro si les deux sont équivalents pour cet ordre ;
+   ▶ une valeur positive si a doit être après b.
+
+
+
+
+                                                                           29
+Un comparateur nommé
+
+
+
+
+    1   public class ComparateurNom implements Comparator<Personne> {
+    2       @Override
+    3       public int compare(Personne p1, Personne p2) {
+    4           return p1.getNom().compareTo(p2.getNom());
+    5       }
+    6   }
+
+
+  Ce comparateur définit un ordre alphabétique sur les noms.
+
+
+
+
+                                                                        30
+Utiliser un comparateur
+
+
+
+
+    1   List<Personne> personnes = new ArrayList<>();
+    2
+    3   personnes.sort(new ComparateurNom());
+
+
+  Ici, on ne modifie pas l’ordre naturel de Personne.
+  On fournit simplement un ordre de tri au moment où on en a besoin.
+
+
+
+
+                                                                       31
+Lire un type composé
+
+
+
+  Les types génériques peuvent s’imbriquer.
+
+                        Map<String, List<Integer»
+  On lit de l’intérieur vers l’extérieur :
+   ▶ List<Integer> : une liste d’entiers ;
+   ▶ Map<String, List<Integer» : une table qui associe une chaîne à une liste
+     d’entiers.
+
+
+
+
+                                                                                32
+La structure Map<K,V>
+
+
+
+  Une Map<K,V> associe des clés de type K à des valeurs de type V.
+
+                            Map<String, Integer>
+  Exemple d’idée : compter le nombre d’apparitions de mots.
+   ▶ clé : un mot, donc String ;
+    ▶ valeur : un compteur, donc Integer.
+
+
+
+
+                                                                     33
+Quand le type exact n’est pas important : <?>
+
+
+
+  Parfois, on veut manipuler une structure sans connaître son type exact.
+
+                                        List<?>
+  Cela signifie :
+       une liste d’éléments d’un certain type, mais ce type n’est pas connu ici.
+
+  À retenir
+  ? n’est pas un type universel. C’est un type inconnu.
+
+
+
+
+                                                                                   34
+Exemple avec une classe générique
+
+
+    1   public class Emplacement<T> {
+    2       private T contenu;
+    3
+    4       public Emplacement(T contenu) {
+    5           this.contenu = contenu;
+    6       }
+    7
+    8       public T getContenu() {
+    9           return contenu;
+   10       }
+   11   }
+
+
+  On peut avoir Emplacement<String>, Emplacement<Integer>, etc.
+
+
+                                                                  35
+Une liste de types différents
+
+
+
+     1   List<Emplacement<?>> emplacements = new ArrayList<>();
+     2
+     3   emplacements.add(new Emplacement<>("Alice"));
+     4   emplacements.add(new Emplacement<>(42));
+     5
+     6   for (Emplacement<?> e : emplacements) {
+     7       IO.println(e.getContenu());
+     8   }
+
+
+   Chaque emplacement a un type interne, mais la liste ne connaît pas un type unique
+   commun plus précis.
+
+
+
+                                                                                       36
+Conclusion
+
+
+
+  La généricité n’est pas une collection de syntaxes à apprendre par cœur.
+  Elle sert à dire clairement :
+
+       ce code fonctionne pour plusieurs types, mais pas n’importe
+                               comment.
+  Les paramètres de type permettent au compilateur de vérifier cette promesse.
+
+
+
+
+                                                                                 37
+

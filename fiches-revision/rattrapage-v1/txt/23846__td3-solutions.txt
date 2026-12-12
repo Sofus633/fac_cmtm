@@ -1,0 +1,122 @@
+                                                                                      jeudi 15 octobre 2026 15:23
+
+TD3 Codage, compression, cryptographie
+
+Les nombres premiers entre 2 et 100 sont les suivants:
+2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97
+
+---
+Exercice 1 : Nombres premiers
+
+Pour déterminer si n est premier, il suffit suffit d'énumérer les facteurs
+premiers possibles entre 2 et sqrt(n) la racine carrée de n.
+
+a) sqrt(89)~ 9,4 on vérifie si 2, 3, 5, 7 divisent 89 ou pas. Ce n'est pas le cas donc 89 est
+premier.
+b) sqrt(1263)~ 35,5 on vérifie si 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31 divisent 1263 ou pas.
+On trouve immédiatement que 3*421=1263 donc 1263 n'est _pas_ premier.
+c) sqrt(729)= 27 ce qui montre que 729=27^2 et n'est donc _pas_ un nombre premier.
+
+
+---
+Exercice 2 : Décomposition en nombres premiers
+On peut ici aussi procéder par division par des nombres premiers jusqu'à sqrt(n)
+
+a) sqrt(891)~ 29,8 les candidats facteurs premiers sont donc 2, 3, 5, 7, 11, 13, 17, 19, 23 puisque
+29 lui-même
+ne divise pas 891 (sinon la racine carrée serait un entier).
+On trouve que 891 = 3*297, 297=3*99, 99=3*33, 33=3*11 et 11 est premier.
+On a donc 891= 3^4 * 11
+
+b) sqrt(1111)~ 33,3 les candidats facteurs premiers sont donc 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31.
+On trouve que 1111= 11*101, et que 101 est un nombre premier.
+La décomposition est donc 1111= 11*101.
+
+c) sqrt(729)= 27 donc 729= 27^2 = (3^3)^2 = 3^6.
+
+---
+Exercice 3 : Multiplications modulo
+
+a) 75 * 17 (mod 11)
+75= 77-2 = (7*11)-2 = -2 (mod 11)
+17= 11+6 = 6 (mod 11)
+Donc 75*17 = (-2)*6 (mod 11) = -12 (mod 11) = -11-1 (mod 11) = -1 (mod 11) = 10 (mod 11).
+
+b) 87 x 23 (mod 89)
+87 = 89-2 = -2 (mod 89)
+87 * 23 = (-2) * 23 (mod 89) = -46 (mod 89) = 89-46 = 43 (mod 89).
+
+c) Il est 14h, quelle heure sera-t-il dans 33 * 8h ?
+Il sera 14 + 33*8 (mod 24). On doit d'abord calculer 33*8 (mod 24).
+33= 24+9 (mod 24) = 9 (mod 24).
+Donc 33*8= 9*8 (mod 24) = 72 (mod 24) = 3*24 (mod 24) = 0 (mod 24).
+Le résultat recherché est ainsi
+14 + 33*8 = 14 + 0 (mod 24) = 14 (mod 24).
+Il sera encore 14h.
+
+d) 33^4 (mod 89)
+On utilise l'exponentiation rapide c'est-à-dire 33 -> 33^2 -> (33^2)^2 = 33^4.
+33^2 = 33*33 = 1089 = 1068 + 21 = (12*89)+21 = 0+21 (mod 89) = 21 (mod 89).
+33^4 = 21^2 (mod 89) = 21*21 (mod 89)
+     = 441 (mod 89) = (4*89=356) + 85 (mod 89) = 0 + 85 (mod 89) = 85 (mod 89).
+
+---
+Exercice 4 : PGCD et PPCM
+Trouvez les PGCD(a, b) et PPCM (a, b) ces nombres
+a = 2 * 3 * 5 * 7 * 11 * 13 et b = 211 * 39 * 11 * 17.
+Pour ce calcul il est préférable d'avoir une décomposition en nombre premiers.
+C'est bien le cas de a = 2 * 3 * 5 * 7 * 11 * 13, mais le facteur 39 de b
+n'est pas premier, il faut écrire plutôt
+
+                                                   -1-
+                                                                                       jeudi 15 octobre 2026 15:23
+
+a = 2 * 3 * 5 * 7 * 11 * 13
+b = 3 * 11 * 13 * 17 * 211.
+Le PGCD est obtenu par le minimum de chaque puissance de facteur premier:
+pgcd(a,b) = 3 * 11 * 13 = 429.
+Le PPCM par le maximum de chaque puissance de facteur premier:
+ppcm(a,b) = 2 * 3 * 5 * 7 * 11 * 13 * 17 * 211 = 107717610.
+
+---
+Exercice 5 : Inverse modulo n
+    Calculer l’inverse de a modulo n pour les paires suivantes, ou si l’inverse n’existe pas expliquer
+    pourquoi :
+1. a = 4, n = 9.
+4^(-1) mod 9 ne peut se calcule rpar le thérème de Fermat car à n'est pas premier.
+Les nombres sont si petits qu'on peut rechercher cet inverse par énumération.
+0 ne peut être un inverse.
+1*4 = 4 (mod 9)
+2*4 = 8 (mod 9)
+3*4 = 12 = 3 (mod 9)
+4*4 = 16 = 4 (mod 9)
+5*4 = 20 = 11 = 2 (mod 9)
+6*4 = 24 = 2 (mod 9)
+7*4 = 28 = 27+1 = (3*9)+1 = 1 (mod 9)
+Donc 7 est l'inverse de 4:    4^(-1) = 7 (mod 9).
+
+3. a = 17, n = 41.
+41 étant un nombre premier, on peut appliquer le théorème de Fermat qui dit
+que 17^(n-2) est l'inverse de 17.
+Il faut donc calculer 17^39 modulo 41.
+Pour utiliser l'exponentiation rapide il faut décomposer la puissance 39 en
+binaire, 39= 32+4+2+1 on a donc besoin des puissances 1,2,4,32 de 17.
+17^1 = 17
+17^2 = 289 = 2 (mod 41)
+17^4 = (17^2)^2 = 2^2 (mod 41) = 4 (mod 41)
+17^8 = 4^2 (mod 42) = 16 (mod 41)
+17^16 = 16^2 (mod 41) = 10 (mod 41)
+17^32 = 10^2 (mod 41) = 100 (mod 41) = 18 (mod 41).
+Donc
+17^39 = 17^(1+2+4+32) = 17 * 17^2 * 17^4 * 17* 32
+      = 17 * 2 * 4 * 18 (mod 41)
+      = ...
+      = 29 (mod 41).
+On peut vérifier que c'est bien l'inverse:
+17 * 29 = 493 = 1 (mod 41).
+
+
+
+
+                                                   -2-
+

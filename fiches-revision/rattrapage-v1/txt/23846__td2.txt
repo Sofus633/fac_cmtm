@@ -1,0 +1,51 @@
+J. Cervelle, J. Grange, G. Hains          CCC - TD 2                             24 septembre 2026
+
+
+Considérons le code correcteur suivant, opérant sur l’ensemble de données D1 ∶= {0, 1} :
+
+                                                   0 ↦ 000
+                                          C1 ∶ {
+                                                   1 ↦ 111
+
+Question 1. Combien d’erreurs C1 peut-il détecter ? Combien d’erreurs C1 peut-il corriger ?
+
+Question 2. Supposons que Bob reçoive le message 010110111. Quelle conclusion peut-il
+tirer de cette transmission ?
+
+Question 3. Sur le canal de transmission utilisé par Alice pour envoyer son message à Bob,
+la probabilité qu’un bit soit transmis de manière erronée est p. Cette probabilité s’applique
+indépendamment sur chaque bit du message.
+  1. Si Bob utilise la stratégie consistant à corriger au plus proche, quelle est la probabilité
+     qu’il se trompe en décodant une donnée codée et envoyée par Alice ?
+  2. Quelle est la probabilité que Bob arrive à décoder sans erreur un message résultant du
+     codage et de la transmission d’une séquence de N données ?
+
+Pour tout entier n, l’ensemble de données Dn est composé de toutes les séquences de bits de
+longueur n.
+                                ′
+Considérons le code correcteur Cn qui, à la donnée b1 b2 ⋯bn , associe la séquence b1 b1 b2 b2 ⋯bn bn p
+où p ∶= b1 ⊕ b2 ⊕ ⋯ ⊕ bn est appelé bit de parité.
+
+Question 4. Déterminez C4 (0110).
+                               ′
+
+
+Question 5. Supposons n = 3. Quelle doit être la réaction de Bob en recevant les messages
+suivants ?
+  1. 0011001
+  2. 1011110
+  3. 1011010
+                                              ′
+Question 6. Combien d’erreurs le code Cn peut-il détecter ? Combien d’erreurs ce code peut-
+il corriger ? On détaillera les algorithmes de détection et de correction.
+
+Question 7. Définissons, pour tout entier n, le code Cn comme l’extension naturelle de C1
+à Dn – c’est-à-dire que Cn associe à la donnée b1 b2 ⋯bn la séquence b1 b1 b1 b2 b2 b2 ⋯bn bn bn .
+                           ′
+Comparez les codes Cn et Cn .
+
+
+
+
+                                                   1
+

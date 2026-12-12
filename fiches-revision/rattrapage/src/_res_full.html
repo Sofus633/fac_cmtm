@@ -1,0 +1,108 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Rattrapage_Reseaux</title><style>@page { size: A4; margin: 14mm 13mm 14mm 13mm; }
+body { font-family: 'DejaVu Sans', Arial, sans-serif; font-size: 9.6pt; line-height: 1.38; color: #1b1b1b; }
+h1 { font-size: 17pt; margin: 0 0 2px 0; color: #fff; background: #1a4c8b; padding: 8px 12px; border-radius: 4px; }
+.sub { color: #444; font-size: 9pt; margin: 4px 0 10px 2px; }
+h2 { font-size: 13pt; color: #1a4c8b; border-bottom: 2px solid #1a4c8b; margin: 16px 0 6px 0; padding-bottom: 2px; }
+h3 { font-size: 11pt; color: #0f3563; margin: 12px 0 4px 0; }
+h4 { font-size: 10pt; margin: 8px 0 3px 0; color: #333; }
+p { margin: 3px 0 5px 0; }
+ul, ol { margin: 2px 0 6px 0; padding-left: 20px; }
+li { margin: 1px 0; }
+table { border-collapse: collapse; width: 100%; margin: 4px 0 8px 0; font-size: 9pt; }
+th, td { border: 1px solid #9aa7b8; padding: 3px 6px; vertical-align: top; text-align: left; }
+th { background: #e6edf6; }
+.box { border-left: 4px solid #1a4c8b; background: #eef3fa; padding: 5px 9px; margin: 6px 0; border-radius: 3px; page-break-inside: avoid; }
+.def { border-left-color: #1a4c8b; background: #eef3fa; }
+.form { border-left-color: #2e7d32; background: #edf7ee; }
+.warn { border-left-color: #e08a00; background: #fff5e5; }
+.ex { border-left-color: #6a3fa0; background: #f4effa; }
+.todo { border-left-color: #c62828; background: #fdeeee; }
+.info { border-left-color: #555; background: #f3f3f3; font-size: 9pt; }
+.box b.t { display: block; margin-bottom: 2px; }
+pre { font-family: 'DejaVu Sans Mono', monospace; font-size: 8.4pt; background: #f6f8fa; border: 1px solid #d0d7de; border-radius: 3px; padding: 5px 7px; margin: 4px 0 7px 0; white-space: pre-wrap; page-break-inside: avoid; line-height: 1.3; }
+code { font-family: 'DejaVu Sans Mono', monospace; font-size: 8.7pt; background: #f1f3f5; padding: 0 2px; border-radius: 2px; }
+pre code { background: none; padding: 0; }
+.cb li { list-style: none; margin-left: -14px; }
+.cb li::before { content: "☐ "; color: #c62828; font-weight: bold; }
+.qa { margin: 3px 0 6px 0; }
+.qa .q { font-weight: bold; }
+.qa .a { color: #234; margin-left: 10px; }
+.part { page-break-before: always; }
+.small { font-size: 8.5pt; color: #555; }
+.two { display: flex; gap: 10px; } .two > div { flex: 1; }
+.tag { display:inline-block; font-size:8pt; padding:0 5px; border-radius:3px; background:#1a4c8b; color:#fff; }
+.tagr { background:#c62828; } .tago { background:#e08a00; } .tagg { background:#2e7d32; }
+</style></head><body><h1>Rattrapage – Réseaux</h1>
+<div class="sub">L2 Informatique UPEC – S3 2026-2027 – 6 ECTS, note seuil 7 – B. Barbot (TD avec N. Ensarguet) · Mis à jour le 28/11/2026 · Sources : <code>eprel-cours/Reseaux L2/</code> (Eprel 16332, « Réseau, couche intermédiaire ») et <code>eprel-cours/L2 Reseaux Couches Basses/</code> (= <code>fac_cmtm-push/Reseaux/</code>)</div>
+
+<h2>Partie 1 – Ce que j'ai raté</h2>
+<p>Deux espaces Eprel. <b>« L2 Réseaux Couches Basses »</b> contient des supports de 2020-2021 (Cours1, Cours2, <code>Cours3_erreurs</code>, <code>L2_MAC2021</code>, TD1-5) et correspond à la 1<sup>re</sup> partie du semestre, avant le blocus. <b>« Réseaux L2 »</b> est la partie actuelle, assurée par B. Barbot : 6 CM le jeudi de 15h00 à 16h30 et 10 TD/TP le lundi matin (d'après <code>cours1.pdf</code>).</p>
+<table>
+<tr><th>Date</th><th>Fichier</th><th>Contenu</th></tr>
+<tr><td>Jeu. 22/10</td><td><code>cours1.pdf</code></td><td>CM1 : introduction, commutation de paquets, pile IP, encapsulation</td></tr>
+<tr><td>Jeu. 05/11</td><td><code>cours2.pdf</code></td><td>CM2 : couche liens (trames, MAC, Ethernet, Wifi), rappels checksum et CRC</td></tr>
+<tr><td>Jeu. 12/11</td><td><code>cours3.pdf</code></td><td>CM3 : couche réseau, IPv4/IPv6, en-tête, fragmentation (MTU), ICMP, routage (distance-vecteur)</td></tr>
+<tr><td>Jeu. 19/11</td><td><code>cours4.pdf</code></td><td>CM4 : couche transport, ports, UDP, TCP (séquence, ACK, fenêtres, connexion, congestion)</td></tr>
+<tr><td>TD (énoncés de l'an dernier)</td><td><code>td2</code> (Wireshark), <code>td3</code> (ARP / Ethernet), <code>td4</code> (IP)</td><td>Énoncés datés de janvier-février 2026, réutilisés cette année</td></tr>
+<tr><td>16/11</td><td><code>corrige_td_ip 1.pdf</code></td><td>Corrigé du TD4 IP (binaire, CIDR, adressage, tables de routage)</td></tr>
+<tr><td>17/11</td><td><code>td5.pdf</code> + <code>corrige_td5.pdf</code></td><td>TD5 Routage IP : algorithme distance-vecteur, tables de A et B</td></tr>
+<tr><td>Lun. 23/11</td><td><code>td7.pdf</code> (sans corrigé)</td><td><b>TD7 Transport I et II</b> : UDP ou TCP pour 2000 octets, trame Ethernet complète, Wireshark</td></tr>
+</table>
+<p class="small">Pas de <code>td6</code> dans les fichiers. Les CM5-6 (à partir du 26/11) ne sont pas encore en ligne.</p>
+<div class="box warn"><b class="t">Évaluations</b> Les fichiers ne donnent <b>aucune modalité d'évaluation</b> pour Réseaux (nombre de CC, dates, TP notés). Contrôle continu intégral par défaut : <b>demande-les à B. Barbot</b>, ainsi que les éventuels CC manqués pendant le blocus.</div>
+<div class="box info"><b class="t">Contexte général L2 (rappel)</b>
+L2 Info UPEC = <b>contrôle continu intégral</b> : pas d'examen terminal ni de rattrapage, évaluations en CM/TD/TP, mécanisme de <b>seconde chance</b>, modalités propres à chaque cours (<code>presentation_L2.pdf</code>, J. Grange, 09/09/2026). Validation : ECUE ≥ 10, UE ≥ 10 avec notes seuils. <b>Blocus</b> (mi-novembre 2026) : communiqué de l'université du 24/11, mesures exceptionnelles votées par la CFVU le 23/11 : « règle du SUP » (la note de CC ne compte que si elle est meilleure que la note de l'épreuve finale) et <b>seuls les contenus réellement enseignés peuvent être évalués</b>.</div>
+
+<div class="box todo"><b class="t">À faire maintenant</b>
+<ul class="cb">
+<li>Lire les CM2 → CM4 (liens, IP, transport) avec la fiche ci-dessous.</li>
+<li>TD4 IP : refaire les questions 1-2 (CIDR), puis comparer avec <code>corrige_td_ip 1.pdf</code>.</li>
+<li>TD5 : dérouler l'algorithme distance-vecteur jusqu'au point fixe et comparer avec <code>corrige_td5.pdf</code>.</li>
+<li>TD7 : questions 1-3 et 5 sur papier, puis vérifier avec Wireshark (<code>head -c 2000 /dev/zero | nc www.example.com 80</code>).</li>
+<li>Installer Wireshark et refaire les manipulations des TD2-3 si tu ne les as pas faites.</li>
+<li>Écrire à B. Barbot pour connaître les modalités d'évaluation et le calendrier.</li>
+</ul></div>
+
+<h2 class="part">Partie 2 – Fiche de révision</h2>
+<h3>1. Couches et encapsulation</h3>
+<table>
+<tr><th>Couche</th><th>Exemples</th><th>Unité de données</th><th>Adressage / rôle</th></tr>
+<tr><td>5 Application</td><td>HTTP, DNS, FTP, NTP</td><td>message</td><td>noms, URL</td></tr>
+<tr><td>4 Transport</td><td>TCP, UDP</td><td>segment (datagramme pour UDP)</td><td><b>ports</b> 16 bits : communication de processus à processus</td></tr>
+<tr><td>3 Réseau</td><td>IPv4, IPv6, ICMP</td><td>paquet</td><td><b>adresse IP</b> : acheminement d'hôte à hôte dans le monde, « au mieux » (best effort)</td></tr>
+<tr><td>2 Liens</td><td>Ethernet, Wifi, PPP</td><td>trame (frame)</td><td><b>adresse MAC</b> 48 bits : acheminement local et contrôle d'accès au médium</td></tr>
+<tr><td>1 Physique</td><td>câble, radio, fibre</td><td>bits</td><td>—</td></tr>
+</table>
+<p><b>Encapsulation</b> : chaque couche ajoute son en-tête devant les données de la couche supérieure. Exemple : Ethernet [ IP [ TCP [ HTTP ] ] ]. Un équipement ne lit que l'en-tête de sa couche : un switch lit la trame, un routeur lit le paquet IP.</p>
+
+<h3>2. Couche liens : Ethernet et ARP (CM2, TD3)</h3>
+<div class="box def"><b class="t">Trame Ethernet</b> <code>MAC destination (6 o) | MAC source (6 o) | EtherType (2 o) | données (46 à 1500 o) | FCS (CRC-32, 4 o)</code>. EtherType : 0x0800 = IPv4, 0x0806 = ARP, 0x86DD = IPv6. La <b>MTU</b> vaut en général 1500 octets. Le schéma du TD7 montre « MAC source » avant « MAC destination », mais dans la trame réelle <b>la destination vient en premier</b> : vérifie-le dans Wireshark.<br>
+<b>ARP</b> : pour envoyer à une adresse IP de son sous-réseau, la machine diffuse une requête « qui a l'IP X ? » à FF:FF:FF:FF:FF:FF ; le propriétaire de X répond avec son adresse MAC. Pour une adresse IP <b>hors</b> du sous-réseau, on fait la requête ARP pour la <b>MAC du routeur</b>, et la trame est envoyée au routeur.</div>
+
+<h3>3. IP : adresses, CIDR, routage (CM3, TD4, TD5)</h3>
+<div class="box form"><b class="t">Calcul d'un sous-réseau</b> IPv4 = 32 bits, notés en 4 octets décimaux. <b>a.b.c.d/k</b> : les k premiers bits forment le préfixe réseau. Masque /k = k bits à 1 (par exemple /20 = 255.255.240.0). <b>Adresse du réseau = IP ET masque</b> (on met à 0 les bits d'hôte). Adresse de diffusion : tous les bits d'hôte à 1. Il y a 2<sup>32−k</sup> − 2 hôtes possibles. Deux adresses sont dans le même sous-réseau /k si leurs k premiers bits sont égaux. IPv6 = 128 bits, 8 groupes hexadécimaux ; <code>::</code> remplace une suite de groupes nuls.</div>
+<div class="box ex"><b class="t">Corrigé du TD4 (vérifié)</b> 85.170.85.171 = 01010101.10101010.01010101.10101011. /4 → 80.0.0.0 · /8 → 85.0.0.0 · /16 → 85.170.0.0 · /20 → 85.170.80.0 (le 3<sup>e</sup> octet 0101 0101 garde ses 4 premiers bits : 0101 0000 = 80) · /24 → 85.170.85.0 · /28 → 85.170.85.160 (171 = 1010 1011 devient 1010 0000).<br>
+Q2 : 170.85.170.85 et 170.85.171.85 ont leurs 23 premiers bits en commun (170 = …1010, 171 = …1011) : elles sont dans le même sous-réseau en /8, /16 et jusqu'à <b>/23</b>, mais pas en /24.</div>
+<div class="box form"><b class="t">Table de routage et distance-vecteur</b> Une table de routage contient des lignes (sous-réseau, interface, next hop ou « local »), plus une route par défaut <code>*</code>. On applique la route la plus spécifique (préfixe le plus long).<br>
+<b>Distance-vecteur</b> (Bellman-Ford) : au départ, d<sub>x</sub>(y) = c(x,y) pour un lien direct et ∞ sinon. À chaque itération, <b>d<sub>x</sub>(y) ← min<sub>w</sub> [ c(x,w) + d<sub>w</sub>(y) ]</b>, en retenant le next hop w. On s'arrête au <b>point fixe</b>, quand une itération ne change plus rien. Corrigé du TD5, résultat final pour A : B à 3 via C, C à 1, D à 5 via C, E à 6 via C. La table de A se résume donc à « réseau local sur l'interface 4 » et « * → C ».</div>
+<p><b>Fragmentation</b> : un paquet plus grand que la MTU est découpé. En IPv4, ce sont les routeurs intermédiaires qui fragmentent ; en IPv6, seule la source le fait. La reconstruction est faite par la destination. <b>ICMP</b> sert aux messages de contrôle et d'erreur (par exemple <code>ping</code>).</p>
+
+<h3>4. Transport : UDP et TCP (CM4, TD7)</h3>
+<table>
+<tr><th></th><th>UDP</th><th>TCP</th></tr>
+<tr><td>En-tête</td><td>8 octets : port source, port destination, longueur, somme de contrôle</td><td>20 octets minimum : ports, n° de séquence (32 bits), n° d'ACK (32 bits), décalage, drapeaux (SYN, ACK, FIN, RST, PSH, URG, ECE, CWR), fenêtre, somme de contrôle, pointeur urgent, options</td></tr>
+<tr><td>Garanties</td><td>intégrité (si la somme est renseignée) ; un message arrive entier ou pas du tout. Pertes, doublons et désordre restent possibles</td><td><b>flux d'octets fiable</b> : intégrité, accusés de réception, retransmissions, ordre, contrôle de flux et de congestion. Pas de notion de message (découpage et fusion possibles)</td></tr>
+<tr><td>Connexion</td><td>aucune</td><td>ouverture : <b>SYN → SYN+ACK → ACK</b> ; fermeture : FIN/ACK dans chaque sens</td></tr>
+</table>
+<div class="box def"><b class="t">Mécanismes TCP</b> Le <b>numéro de séquence</b> identifie la position des octets dans le flux. Le <b>numéro d'ACK</b> indique le prochain octet attendu. La <b>fenêtre d'émission</b> vaut min(fenêtre de réception annoncée, fenêtre de congestion). Le <b>slow start</b> commence avec 1 segment et double la fenêtre à chaque accusé ; une perte est interprétée comme une congestion, et la fenêtre est alors réduite. Le <b>timeout</b> est calculé à partir du RTT mesuré.</div>
+<div class="box ex"><b class="t">TD7, question 1 (raisonnement)</b> 2000 octets en UDP font <b>1 datagramme</b> de 8 + 2000 = 2008 octets, donc un paquet IP de 2028 octets, plus grand que la MTU de 1500. IP le découpe en <b>2 fragments</b> : 20 + 1480 octets, puis 20 + 528 octets (les données de chaque fragment, sauf le dernier, sont un multiple de 8). <b>Si un fragment est perdu, tout le datagramme est perdu</b> : UDP ne retransmet rien.<br>
+<b>Question 2, en TCP</b> : avec une MSS ≈ 1460 octets, il faut 2 segments de données (1460 + 540), plus l'ouverture (3 segments), les ACK et la fermeture (FIN/ACK dans les deux sens). On arrive à une dizaine de paquets ; le nombre exact dépend des ACK groupés. Avec des pertes, il faut ajouter les retransmissions déclenchées par les timeouts.</div>
+<div class="box warn"><b class="t">Pièges</b> Confondre MAC (locale, couche 2) et IP (globale, couche 3) · oublier qu'on envoie à la MAC du <b>routeur</b> pour une adresse IP distante · mal convertir en binaire (fais toujours l'octet complet sur 8 bits) · oublier les adresses de réseau et de diffusion dans le nombre d'hôtes · confondre le n° de séquence et le n° d'ACK (l'ACK annonce le prochain octet attendu, après SYN : ISN + 1) · croire qu'UDP fragmente lui-même (c'est IP qui le fait).</div>
+
+<h3>Auto-test</h3>
+<div class="qa"><div class="q">1. Adresse du réseau, adresse de diffusion et nombre d'hôtes pour 192.168.10.77/26 ?</div><div class="a">Le masque vaut 255.255.255.192. 77 = 0100 1101, et 77 ET 192 = 64. Réseau 192.168.10.64, diffusion 192.168.10.127, 62 hôtes.</div></div>
+<div class="qa"><div class="q">2. (TD3 Q3) Donne un masque qui met 143.2.128.1 et 143.2.131.1 dans le même sous-réseau, mais pas 143.2.132.3.</div><div class="a">128 = 1000 0000, 131 = 1000 0011, 132 = 1000 0100. Le préfixe commun à 128 et 131 fait 6 bits dans le 3<sup>e</sup> octet, et 132 diffère au 6<sup>e</sup> bit. Il faut donc /22 = 255.255.252.0.</div></div>
+<div class="qa"><div class="q">3. Quel champ permet de délivrer un segment à la bonne application ? Quelle est sa taille ?</div><div class="a">Le port de destination, sur 16 bits (0 à 65535).</div></div>
+<div class="qa"><div class="q">4. Dans le distance-vecteur, quand arrête-t-on les itérations ?</div><div class="a">Au point fixe : quand une itération ne modifie plus aucune distance (ni aucun next hop).</div></div>
+<div class="qa"><div class="q">5. Quelle est la différence entre la fenêtre de réception et la fenêtre de congestion ?</div><div class="a">La fenêtre de réception est limitée par le récepteur (sa place libre) ; la fenêtre de congestion est limitée par la capacité du réseau. TCP émet selon le minimum des deux.</div></div>
+</body></html>

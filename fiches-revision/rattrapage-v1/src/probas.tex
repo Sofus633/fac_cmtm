@@ -1,0 +1,298 @@
+\documentclass[12pt]{article}
+\usepackage{fiche}
+\newcommand{\indep}{\mathrel{\perp\!\!\!\perp}}
+\begin{document}
+\pagetitre{Analyse et Probabilités}{Formules des TD 1 et 2 + explication du corrigé du TD 3}{%
+\begin{source}
+\textbf{Comment lire cette fiche ?} \textcolor{cbleu}{\textbf{Bleu}} = formule du cours. \textcolor{cvert}{\textbf{Vert}} = méthode. \textbf{Gris} = exemple. \textcolor{corange}{\textbf{Orange}} = piège ou erreur dans une source.\\[0.3em]
+\textbf{Notations du cours} (Corujo, Bouët-Willaumez, Sossou) : $\Omega$, $\mathrm{Card}(A)$, $A^c$, $P(A\mid B)$, $A_n^p$, $C_n^p$, $A\indep B$, $E[X]$, $\mathrm{Var}(X)$, $\sigma_X$, $F_X$.\\[0.3em]
+\textbf{Sources utilisées :} Ch1-IntroProba, Ch2-VADiscretes, Ch3-CouplesVADiscretes ; FicheTD1 (sujet) ; FicheTD2 et FicheTD2-Corrigé ; FicheTD3 et td3\_correc (13/11/2026).\\[0.3em]
+\textbf{Ce qui manque :} il n'y a \textbf{pas de corrigé du TD1}. Les exemples du TD1 sont calculés par moi avec les formules du cours (c'est indiqué). Pas de vidéo pour cette matière.
+\end{source}}
+
+\tableofcontents
+
+%======================================================
+\section{TD1 -- Introduction aux probabilités}
+
+\subsection{Univers et équiprobabilité}
+\begin{formule}[équiprobabilité (Ch1)]
+Si toutes les issues de $\Omega$ ont la même probabilité :
+\[ P(A) = \frac{\mathrm{Card}(A)}{\mathrm{Card}(\Omega)} \]
+\end{formule}
+\begin{methode}[choisir le bon $\Omega$]
+Dés \textbf{discernables} : on note des couples $(i,j)$, ordre important, $\mathrm{Card}(\Omega)=6\times6=36$. Dés \textbf{identiques} : on ne distingue pas $(1,2)$ et $(2,1)$. Pour calculer une probabilité avec la formule ci-dessus, on prend un $\Omega$ où tout est équiprobable (dés discernables).
+\end{methode}
+
+\subsection{Dénombrement}
+\begin{formule}[Ch1]
+\begin{itemize}
+\item Permutations de $n$ objets : $n!$
+\item Arrangements (ordre important, sans répétition) : $A_n^p = \dfrac{n!}{(n-p)!}$
+\item Combinaisons (ordre sans importance) : $C_n^p = \dfrac{n!}{p!\,(n-p)!}$
+\item Tirages avec remise, ordre important : $n^p$. \quad $\mathrm{Card}(\mathcal{P}(\Omega)) = 2^n$.
+\end{itemize}
+\end{formule}
+\begin{exemple}[TD1, ex.~8 (Loto) -- calculé par moi]
+5 bons numéros parmi 49 : $P = \dfrac{1}{C_{49}^5} = \dfrac{1}{1\,906\,884}$.
+\end{exemple}
+
+\subsection{Règles de calcul}
+\begin{formule}[Ch1]
+\begin{itemize}
+\item $P(A^c) = 1-P(A)$ ; \quad $P(\emptyset)=0$.
+\item $A$ et $B$ \textbf{incompatibles} si $A\cap B=\emptyset$ ; alors $P(A\cup B)=P(A)+P(B)$.
+\item En général : $P(A\cup B) = P(A)+P(B)-P(A\cap B)$.
+\item $P(A\cap B^c) = P(A)-P(A\cap B)$.
+\item Si $A\subset B$ alors $P(A)\le P(B)$.
+\end{itemize}
+\end{formule}
+\begin{exemple}[TD1, ex.~5 (Météo) -- calculé par moi]
+$P(A)=\tfrac34$ (vent), $P(B)=\tfrac12$ (pluie), $P(A\cap B)=\tfrac25$.
+\begin{itemize}
+\item Incompatibles ? Non, car $P(A\cap B)\neq0$. Indépendants ? $P(A)P(B)=\tfrac38\neq\tfrac25$ : non.
+\item $C=A\cup B$ : $P(C)=\tfrac34+\tfrac12-\tfrac25=\tfrac{17}{20}$.
+\item $D=A\cap B$ : $\tfrac25$. \quad $E=A^c\cap B^c=C^c$ : $1-\tfrac{17}{20}=\tfrac{3}{20}$.
+\item $F=B\cap A^c$ : $\tfrac12-\tfrac25=\tfrac1{10}$. \quad $G=(A\cup B)\cap(A\cap B)^c$ : $\tfrac{17}{20}-\tfrac{8}{20}=\tfrac{9}{20}$. \quad $H=B$ : $\tfrac12$.
+\end{itemize}
+\end{exemple}
+\begin{exemple}[TD1, ex.~6 -- calculé par moi]
+$P(A)=\tfrac34$, $P(B)=\tfrac25$. Maximum : $A\cap B\subset B$ donc $P(A\cap B)\le\tfrac25$.
+Minimum : $P(A\cap B)=P(A)+P(B)-P(A\cup B)\ge\tfrac34+\tfrac25-1=\tfrac{3}{20}$.
+\end{exemple}
+
+\subsection{Probabilités conditionnelles, Bayes}
+\begin{formule}[Ch1]
+\[ P(B\mid A) = \frac{P(A\cap B)}{P(A)} \qquad P(A\cap B) = P(A\mid B)\cdot P(B) = P(B\mid A)\cdot P(A) \]
+\textbf{Bayes I} : $P(B\mid A) = \dfrac{P(A\mid B)\,P(B)}{P(A)}$.\\[0.3em]
+\textbf{Probabilités totales} : pour une partition $(B_i)_{1\le i\le n}$ de $\Omega$,
+$P(A)=\sum_{i=1}^n P(A\cap B_i) = \sum_{i=1}^n P(A\mid B_i)\,P(B_i)$.\\[0.3em]
+\textbf{Bayes II} : $P(B_i\mid A) = \dfrac{P(A\mid B_i)\,P(B_i)}{\sum_{j=1}^n P(A\mid B_j)\,P(B_j)}$.
+\end{formule}
+\begin{methode}[problème de type \og test \fg{} ou \og usine \fg]
+\begin{enumerate}
+\item Je nomme les événements (ex. $M$ = malade, $T$ = test positif).
+\item J'écris ce que donne l'énoncé : $P(M)$, $P(T\mid M)$, $P(T\mid M^c)$.
+\item Je calcule $P(T)$ avec les probabilités totales.
+\item Je calcule $P(M\mid T)$ avec Bayes.
+\end{enumerate}
+\end{methode}
+\begin{exemple}[TD1, ex.~15 et 16 -- calculé par moi]
+Test : $P(M)=0{,}001$, $P(T\mid M)=0{,}99$, $P(T\mid M^c)=0{,}02$.\\
+$P(T)=0{,}99\times0{,}001+0{,}02\times0{,}999=0{,}02097$. $P(M\mid T)=\dfrac{0{,}00099}{0{,}02097}\approx0{,}047$ : moins de 5\,\% !\\[0.3em]
+Magasins : $P(A)=0{,}2$, $P(B)=0{,}3$, $P(C)=0{,}5$.\\
+$P(I)=0{,}05\times0{,}2+0{,}04\times0{,}3+0{,}01\times0{,}5=0{,}027$. \quad $P(A\mid I)=\dfrac{0{,}01}{0{,}027}\approx0{,}37$.
+\end{exemple}
+
+\subsection{Indépendance}
+\begin{formule}[Ch1]
+$A\indep B \iff P(A\cap B)=P(A)\cdot P(B)$.\\
+Si $A\indep B$ alors aussi $A\indep B^c$, $A^c\indep B$, $A^c\indep B^c$.\\
+$A,B,C$ \textbf{deux à deux} indépendants : chaque paire l'est. \textbf{Mutuellement} indépendants : en plus $P(A\cap B\cap C)=P(A)P(B)P(C)$.\\
+Tirages avec remise : indépendants. Sans remise : pas indépendants.
+\end{formule}
+\begin{exemple}[TD1, ex.~4 (32 cartes) -- calculé par moi]
+$A$ = roi : $\tfrac18$ ; $B$ = trèfle : $\tfrac14$ ; $C$ = noire : $\tfrac12$.\\
+$P(A\cap B)=\tfrac1{32}=P(A)P(B)$ ; $P(A\cap C)=\tfrac2{32}=P(A)P(C)$. Mais $B\cap C=B$ : $P(B\cap C)=\tfrac14\neq\tfrac18$. La famille n'est pas indépendante.
+\end{exemple}
+\begin{exemple}[TD1, ex.~3 (de Méré) -- calculé par moi]
+Au moins un six en 4 lancers : $1-(5/6)^4\approx0{,}518$.\\
+Au moins un double six en 24 lancers de 2 dés : $1-(35/36)^{24}\approx0{,}491$. Le premier est plus probable.
+\end{exemple}
+\begin{methode}[fiabilité d'un système (TD1, ex.~12-13)]
+\textbf{Série} : il faut que tout marche. $P=p\times p\times p$ (indépendance).\\
+\textbf{Parallèle} : il suffit qu'un marche. $P=1-P(\text{tous en panne})=1-(1-p)^3$.
+\end{methode}
+\begin{exemple}[calculé par moi]
+$p=0{,}9$ : série $0{,}9^3=0{,}729$ ; parallèle $1-0{,}1^3=0{,}999$.\\
+Ex.~13 : direct ($q=0{,}8$) en parallèle avec $A\to B\to C$ ($p^2=0{,}81$) : $1-(1-q)(1-p^2)=1-0{,}2\times0{,}19=0{,}962$.
+\end{exemple}
+
+%======================================================
+\section{TD2 -- Variables aléatoires discrètes}
+\subsection{Loi, fonction de répartition}
+\begin{formule}[Ch2]
+Loi de $X$ : les $P_X(x)=P(X=x)$, avec $P(X=x)\ge0$ et $\sum_x P(X=x)=1$.\\
+Fonction de répartition : $F_X(x)=P(X\le x)$. Pour une v.a. discrète, c'est une fonction \textbf{en escalier}.\\
+$P(a<X\le b)=F_X(b)-F_X(a)$.
+\end{formule}
+\begin{exemple}[TD2, ex.~1 (corrigé)]
+$X$ uniforme sur $\{-2,-1,0,1,2\}$ : $p_i=\tfrac15$. Loi de $Y=X^2$ : on regroupe les valeurs.\\
+$P(Y=0)=p_0=\tfrac15$ ; $P(Y=1)=p_{-1}+p_1=\tfrac25$ ; $P(Y=4)=p_{-2}+p_2=\tfrac25$.\\
+$F_Y(y)=0$ si $y<0$ ; $\tfrac15$ si $0\le y<1$ ; $\tfrac35$ si $1\le y<4$ ; $1$ si $y\ge4$.
+\end{exemple}
+
+\subsection{Espérance, variance}
+\begin{formule}[Ch2]
+\[ E[X]=\sum_x x\,P(X=x) \qquad E[g(X)]=\sum_x g(x)\,P(X=x) \ \text{(formule de transfert)} \]
+\[ \mathrm{Var}(X)=E[X^2]-E[X]^2 = \sum_x (x-E[X])^2P(X=x) \qquad \sigma_X=\sqrt{\mathrm{Var}(X)} \]
+\[ E[aX+b]=aE[X]+b \qquad \mathrm{Var}(aX+b)=a^2\,\mathrm{Var}(X) \]
+Sommes utiles : $\sum_{k=1}^n k=\dfrac{n(n+1)}2$, \quad $\sum_{k=1}^n k^2=\dfrac{n(n+1)(2n+1)}6$.
+\end{formule}
+\begin{exemple}[TD2, ex.~1 et 6 (corrigé)]
+Ex.~1 : $E[X]=0$, $E[X^2]=(4+1+0+1+4)\times\tfrac15=2$, donc $\mathrm{Var}(X)=2$.\\
+Ex.~6 : $E[F]=62$, $\mathrm{Var}(F)=0{,}9$. Avec $C=\tfrac59(F-32)$ : $E[C]=\tfrac59(E[F]-32)=\tfrac59\times30=\tfrac{50}{3}$ et $\mathrm{Var}(C)=\left(\tfrac59\right)^2\times0{,}9=\tfrac{5}{18}$.
+\end{exemple}
+\begin{attention}[TD2, ex.~6]
+Le corrigé écrit \og $E[C]=\tfrac59(E[F]-32)=62\cdot\tfrac59=\tfrac{310}9$ \fg. C'est faux : $\tfrac59(62-32)=\tfrac59\times30=\tfrac{50}{3}\approx16{,}7$ °C (c'est bien la valeur de $C$ pour $F=62$ dans le corrigé). La variance $\tfrac5{18}$ est juste.
+\end{attention}
+\begin{exemple}[TD2, ex.~4 (corrigé) : plus grand de 2 boules parmi $n$]
+$P(X\le k)=\dfrac{C_k^2}{C_n^2}=\dfrac{k(k-1)}{n(n-1)}$. Puis $P(X=k)=P(X\le k)-P(X\le k-1)=\dfrac{k-1}{C_n^2}$.\\
+$E[X]=\dfrac{1}{C_n^2}\sum_{k=2}^n k(k-1)=\dfrac23(n+1)$.
+\end{exemple}
+\begin{methode}[trouver la loi par $F_X$]
+Pour un \og maximum \fg, $P(X\le k)$ est facile (tout est $\le k$). Ensuite $P(X=k)=P(X\le k)-P(X\le k-1)$.
+\end{methode}
+
+\subsection{Lois usuelles (Ch2)}
+\begin{formule}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabularx}{\linewidth}{@{}lXll@{}}
+\toprule
+Loi & $P(X=k)$ & $E[X]$ & $\mathrm{Var}(X)$\\ \midrule
+$\mathrm{Unif}(\{1,\dots,n\})$ & $\tfrac1n$ & $\tfrac{n+1}2$ & $\tfrac{n^2-1}{12}$\\
+$\mathrm{Ber}(p)$ & $P(X=1)=p$, $P(X=0)=1-p$ & $p$ & $p(1-p)$\\
+$\mathrm{Bin}(n,p)$ & $C_n^k\,p^k(1-p)^{n-k}$ & $np$ & $np(1-p)$\\
+$\mathrm{Geom}(p)$, $k\ge1$ & $p(1-p)^{k-1}$ & $\tfrac1p$ & $\tfrac{1-p}{p^2}$\\
+Poisson $\mathcal{P}(\lambda)$ & $e^{-\lambda}\dfrac{\lambda^k}{k!}$ & $\lambda$ & $\lambda$\\ \bottomrule
+\end{tabularx}
+\end{formule}
+\begin{methode}[reconnaître la loi]
+\begin{itemize}
+\item On compte les succès sur $n$ essais indépendants, même $p$ : \textbf{binomiale}.
+\item On compte le nombre d'essais jusqu'au 1\textsuperscript{er} succès : \textbf{géométrique}.
+\item Un \og nombre d'arrivées \fg{} avec un paramètre moyen $\lambda$ : \textbf{Poisson}.
+\item Toutes les valeurs ont la même probabilité : \textbf{uniforme}.
+\end{itemize}
+\end{methode}
+\begin{exemple}[TD2, corrigé]
+Ex.~5 : nombre de 4 sur 3 urnes : $X\sim\mathrm{Bin}(3,\tfrac1{10})$. $P(X=0)=0{,}729$, $P(X=1)=0{,}243$, $P(X=2)=0{,}027$, $P(X=3)=0{,}001$ ; $E[X]=\tfrac3{10}$, $\mathrm{Var}(X)=\tfrac{27}{100}$.\\
+Ex.~11 : $X\sim\mathrm{Bin}(10;0{,}03)$ : $E=0{,}3$, $\mathrm{Var}=0{,}291$, $P(X=0)=0{,}97^{10}\approx0{,}737$, $P(X\ge1)\approx0{,}263$.\\
+Ex.~13 : boucle \og tant que ALEA $>p$ \fg{} : $P(X=k)=(1-p)^{k-1}p$, loi géométrique, $E=\tfrac1p$, $\mathrm{Var}=\tfrac{1-p}{p^2}$.\\
+Ex.~14 : $Y\sim B(100;0{,}9)$ ; $P(Y>98)=P(Y=99)+P(Y=100)\approx0{,}0003$.\\
+Ex.~16 : $N=10+10X$ avec $X\sim B(10;1-(1-p)^{10})$ ; $E[N]=10+100(1-0{,}9^{10})\approx75{,}13$.\\
+Ex.~17 : $X\sim U\{0,\dots,N\}$, $G=(a+b)X-bN$, $E[G]=N\tfrac{a-b}{2}$.\\
+Ex.~18 : transfert avec $\tfrac1{1+x}$ : $E\!\left[\tfrac1{1+X}\right]=\dfrac{1-e^{-\lambda}}{\lambda}$.
+\end{exemple}
+\begin{attention}[erreurs trouvées dans le corrigé du TD2]
+\begin{itemize}
+\item \textbf{Ex.~9} : le corrigé donne $\mathrm{Var}(X)\approx6\,654{,}40$. Avec ses propres valeurs ($E[X]=24$), le calcul donne $\approx\mathbf{1\,653{,}5}$ euros$^2$. ($136^2\times\tfrac3{190}+76^2\times\tfrac{51}{380}+36^2\times\tfrac{51}{380}+24^2\times\tfrac{68}{95}$.)
+\item \textbf{Ex.~15} : le corrigé trouve $P(X\ge11)\approx0{,}184$ puis écrit $P(A_k)\approx0{,}13$. C'est une coquille : avec $0{,}184$, $1-(1-0{,}184)^{10}\approx0{,}87$, le résultat du corrigé.
+\end{itemize}
+\end{attention}
+\begin{formule}[inégalités (Ch2)]
+Markov ($X\ge0$, $a>0$) : $P(X\ge a)\le\dfrac{E[X]}{a}$. \quad Bienaymé-Tchebychev : $P(|X-E[X]|\ge a)\le\dfrac{\mathrm{Var}(X)}{a^2}$.
+\end{formule}
+
+%======================================================
+\section{TD3 -- Couples de variables : le corrigé expliqué}
+\begin{source}
+Le corrigé du TD3 (td3\_correc) commence chaque groupe d'exercices par une partie \og Notions \fg. Je reprends ces notions puis j'explique chaque exercice étape par étape. Notations du TD3 : Bernoulli($p$), Géométrique($a$), Binomial($n;p$).
+\end{source}
+
+\subsection{Les outils (notions du corrigé)}
+\begin{formule}[loi jointe et marginales]
+$P_{X,Y}(x,y)=P(X=x,Y=y)$, rangée dans un tableau (lignes : $X$, colonnes : $Y$). Somme de toutes les cases $=1$.\\
+Loi de $X$ = somme de chaque \textbf{ligne}. Loi de $Y$ = somme de chaque \textbf{colonne}.
+\end{formule}
+\begin{formule}[transfert, covariance, corrélation]
+$E[g(X,Y)]=\sum_x\sum_y g(x,y)\,P(X=x,Y=y)$ ; en particulier $E[XY]=\sum_x\sum_y xy\,P(X=x,Y=y)$.\\
+$\mathrm{Cov}(X,Y)=E[XY]-E[X]E[Y]$. \quad $\rho(X,Y)=\dfrac{\mathrm{Cov}(X,Y)}{\sigma_X\sigma_Y}\in[-1,1]$.\\
+$\mathrm{Var}(X+Y)=\mathrm{Var}(X)+\mathrm{Var}(Y)+2\,\mathrm{Cov}(X,Y)$.
+\end{formule}
+\begin{formule}[indépendance]
+$X$ et $Y$ indépendantes $\iff$ pour \textbf{toutes} les cases : $P(X=x,Y=y)=P(X=x)P(Y=y)$.\\
+Pour dire \og non \fg, \textbf{une seule case} fausse suffit (souvent une case 0 avec des marginales non nulles).\\
+Astuce : indépendantes $\iff$ toutes les lignes du tableau sont proportionnelles.\\
+Indépendantes $\Rightarrow$ $\mathrm{Cov}=0$. \textbf{La réciproque est fausse.}
+\end{formule}
+\begin{formule}[conditionnel, somme]
+$P(Y=y\mid X=x)=\dfrac{P(X=x,Y=y)}{P(X=x)}$ : on divise la ligne par sa somme.\\
+$P(X+Y=z)=\sum_x P(X=x,Y=z-x)$. Si indépendantes : $P(X_1+X_2=m)=\sum_k P(X_1=k)P(X_2=m-k)$ (convolution).
+\end{formule}
+
+\subsection{Exercice 1 : covariance nulle mais pas indépendantes}
+\begin{exemple}
+Tableau : lignes $X=-1,0,1$ ; colonnes $Y=-1,0,1$ :
+$\begin{pmatrix}1/5&0&1/5\\1/15&1/15&1/15\\1/5&0&1/5\end{pmatrix}$.
+\begin{enumerate}
+\item Marginales : $X$ : $\tfrac25,\tfrac15,\tfrac25$ ; $Y$ : $\tfrac7{15},\tfrac1{15},\tfrac7{15}$.
+\item $E[X]=E[Y]=0$ (lois symétriques). $E[XY]$ : seuls les 4 coins comptent : $\tfrac15-\tfrac15-\tfrac15+\tfrac15=0$. Donc $\mathrm{Cov}=0$.
+\item Case $(X=-1,Y=0)$ : vaut 0, mais $\tfrac25\times\tfrac1{15}=\tfrac2{75}\neq0$. \textbf{Pas indépendantes.}
+\end{enumerate}
+\textbf{À retenir :} $\mathrm{Cov}=0$ ne prouve pas l'indépendance.
+\end{exemple}
+
+\subsection{Exercice 2 : paramètres, puis un nouveau couple}
+\begin{exemple}
+\begin{enumerate}
+\item Tout écrire sur 18. Somme des cases $=1$ : $\tfrac{14}{18}+a=1$, donc $a=\tfrac4{18}=\tfrac29$.
+\item Marginales : $X$ : $\tfrac5{18},\tfrac2{18},\tfrac4{18},\tfrac7{18}$ ; $Y$ : $\tfrac13,\tfrac23$. Case $(X=-1,Y=y)=0$ : pas indépendantes.
+\item $E[X]=\tfrac13$ ; $E[Y]=\tfrac{2y-1}3$.
+\item $E[XY]$ colonne par colonne : $\tfrac13+\tfrac{2y}3=\tfrac{1+2y}3=0 \iff y=-\tfrac12$.
+\item Avec $y=1$ : $U=Y$, $V=X/Y$. Je calcule $(U,V)$ pour chaque case et je regroupe. Tableau $U\backslash V$ ($-2,1,2$) : ligne $-1$ : $\tfrac1{18},\tfrac2{18},\tfrac3{18}$ ; ligne $1$ : $\tfrac2{18},\tfrac4{18},\tfrac6{18}$. Lignes proportionnelles : \textbf{$U$ et $V$ indépendantes}.
+\end{enumerate}
+\end{exemple}
+
+\subsection{Exercice 3 : compléter un tableau}
+\begin{exemple}
+$X\in\{0,1\}$ (proba $\tfrac12$ chacun), $Y\in\{0,2\}$ ($\tfrac13,\tfrac23$), $p=P(X=0,Y=0)$.
+\begin{enumerate}
+\item Ligne $X=0$ : $P(X=0,Y=2)=\tfrac12-p$. Colonne $Y=0$ : $P(X=1,Y=0)=\tfrac13-p$. Ligne $X=1$ : $P(X=1,Y=2)=\tfrac16+p$.
+\item Chaque case $\ge0$ : $p\ge0$ et $p\le\tfrac13$. Donc $0\le p\le\tfrac13$.
+\end{enumerate}
+Le cas indépendant : $p=\tfrac12\times\tfrac13=\tfrac16$. Les marginales seules ne donnent pas la loi jointe.
+\end{exemple}
+
+\subsection{Exercice 4 : Bayes, puis corrélation}
+\begin{exemple}
+$S$ = un seul poste, $C$ = abonné. $P(S)=0{,}8$, $P(C\mid S)=0{,}4$, $P(C\mid S^c)=0{,}9$.
+\begin{enumerate}
+\item Probabilités totales : $P(C)=0{,}4\times0{,}8+0{,}9\times0{,}2=0{,}5$. Bayes : $P(S\mid C)=0{,}32/0{,}5=0{,}64$.
+\item Loi du couple avec $P(A\cap B)=P(B)P(A\mid B)$ : lignes $X=1$ : $0{,}48$ ; $0{,}32$ et $X=2$ : $0{,}02$ ; $0{,}18$ (colonnes $Y=0$, $Y=1$).
+\item $E[X]=1{,}2$, $E[X^2]=1{,}6$, $\mathrm{Var}(X)=0{,}16$, $\sigma_X=0{,}4$. $Y\sim$ Bernoulli$(0{,}5)$ : $\sigma_Y=0{,}5$.
+\item $E[XY]=1\times0{,}32+2\times0{,}18=0{,}68$ ; $\mathrm{Cov}=0{,}68-1{,}2\times0{,}5=0{,}08$ ; $\rho=\dfrac{0{,}08}{0{,}4\times0{,}5}=0{,}4$.
+\end{enumerate}
+\end{exemple}
+
+\subsection{Exercice 5 : indépendance par les lignes, loi de (min, max)}
+\begin{exemple}
+Marginales : $X$ : $0{,}4$ ; $0{,}2$ ; $0{,}4$ et $Y$ : $0{,}2$ ; $0{,}1$ ; $0{,}4$ ; $0{,}3$. Chaque case = produit des marginales (lignes proportionnelles) : \textbf{indépendantes}.\\
+$U=\min$, $V=\max$ : je fais la liste des 12 cases, puis je regroupe les cases qui donnent le même $(U,V)$, par exemple $P(U=1,V=3)=P(1,3)+P(3,1)=0{,}16+0{,}08=0{,}24$.\\
+Résultat $U\backslash V$ (1 à 4) : ligne 1 : $0{,}08$ ; $0{,}08$ ; $0{,}24$ ; $0{,}12$ — ligne 2 : $0$ ; $0{,}02$ ; $0{,}12$ ; $0{,}06$ — ligne 3 : $0$ ; $0$ ; $0{,}16$ ; $0{,}12$.
+\end{exemple}
+
+\subsection{Exercice 6 : tirages sans remise}
+\begin{exemple}
+3 jetons n°0 et 4 jetons n°1, deux tirages sans remise. Probabilités composées : $P(X=x,Y=y)=P(X=x)P(Y=y\mid X=x)$.\\
+$P(0,0)=\tfrac37\times\tfrac26=\tfrac17$ ; $P(0,1)=\tfrac37\times\tfrac46=\tfrac27$ ; $P(1,0)=\tfrac27$ ; $P(1,1)=\tfrac47\times\tfrac36=\tfrac27$.\\
+Marginales : $\tfrac37,\tfrac47$ pour $X$ et pour $Y$. Conditionnelles : $Y\mid X=0$ : $\tfrac13,\tfrac23$ ; $Y\mid X=1$ : $\tfrac12,\tfrac12$.\\
+$P(Y=0\mid X=0)=\tfrac13\neq\tfrac37$ : pas indépendantes. Somme $S$ : $\tfrac17,\tfrac47,\tfrac27$.
+\end{exemple}
+
+\subsection{\texorpdfstring{Exercice 7 : $U=XY$ (Bernoulli $\times$ Géométrique)}{Exercice 7 : U=XY (Bernoulli × Géométrique)}}
+\begin{exemple}
+$X\sim$ Bernoulli$(p)$, $Y\sim$ Géométrique$(a)$, indépendantes. $U=0$ si $X=0$, $U=Y$ si $X=1$ : donc $U=XY$.
+\begin{itemize}
+\item $P(U=0)=1-p$ (car $Y\ge1$) ; $P(U=k)=p(1-a)^{k-1}a$ pour $k\ge1$.
+\item $E[U]=E[X]E[Y]=\dfrac pa$.
+\item $E[Y^2]=\mathrm{Var}(Y)+E[Y]^2=\dfrac{2-a}{a^2}$ ; $E[U^2]=E[X^2]E[Y^2]=p\dfrac{2-a}{a^2}$ ; $\mathrm{Var}(U)=\dfrac{p(2-a-p)}{a^2}$.
+\end{itemize}
+\end{exemple}
+
+\subsection{Exercice 8 : somme de deux binomiales}
+\begin{exemple}
+$X_1\sim$ Binomial$(n_1;p)$, $X_2\sim$ Binomial$(n_2;p)$ indépendantes.
+\begin{enumerate}
+\item Convolution, puis on sort $p^m(1-p)^{n_1+n_2-m}$ et on applique \textbf{Vandermonde} $\sum_k C_{n_1}^k C_{n_2}^{m-k}=C_{n_1+n_2}^m$ : $X_1+X_2\sim$ Binomial$(n_1+n_2;p)$ (même $p$ obligatoire).
+\item $P(X_1=k\mid X_1+X_2=m)=\dfrac{C_{n_1}^k\,C_{n_2}^{m-k}}{C_{n_1+n_2}^m}$ : loi \textbf{hypergéométrique}, qui ne dépend plus de $p$.
+\end{enumerate}
+\end{exemple}
+
+\subsection{Exercice 9 : dé et parité}
+\begin{exemple}
+$Y=1$ si $X$ pair. Case $(X=1,Y=1)=0\neq\tfrac16\times\tfrac12$ : pas indépendantes ($Y$ est une fonction de $X$).\\
+$\mathrm{Var}(X)=\tfrac{91}6-\tfrac{49}4=\tfrac{35}{12}$ ; $\mathrm{Var}(Y)=\tfrac14$ ; $E[XY]=(2+4+6)\times\tfrac16=2$ ; $\mathrm{Cov}=2-\tfrac72\times\tfrac12=\tfrac14$.\\
+$\mathrm{Var}(X+Y)=\tfrac{35}{12}+\tfrac3{12}+\tfrac6{12}=\tfrac{44}{12}=\tfrac{11}3$.
+\end{exemple}
+\end{document}

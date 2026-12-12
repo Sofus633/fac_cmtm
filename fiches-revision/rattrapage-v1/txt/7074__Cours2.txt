@@ -1,0 +1,838 @@
+Cours Réseaux
+
+Couche physique
+
+
+
+
+                  1
+               Transmission de l'information
+Les informations sont représentées par des signaux électriques sur le
+support physique. Le support physique est constitué de câbles de
+différents types:
+    ➢ Mécanique
+
+    ➢ Coaxial
+
+    ➢ Fibre optique
+
+    ➢ Satellite
+
+
+
+Le choix du support physique est influencé par les performances
+attendues du système à réaliser :
+    ➢ Débit attendu
+
+    ➢ Bande passante nécessaire
+
+    ➢ Coût
+
+    ➢ Le taux d'erreurs toléré
+
+    ➢ Distance maximale
+
+    ➢ Possibilité d'avoir des voies de secours en cas de panne
+
+                                                               2
+                    Les supports physiques
+
+La paire torsadée
+ ➢  constituée d'une paire de fils électriques agencés en spirale
+  ➢ convient à la transmission analogique et numérique
+
+  ➢ adaptée à la transmission d'information de courte distance
+
+➢support le plus utilisé : téléphonie
+
+
+
+
+Performances :
+ ➢ Débits courants : 1 Mbit/s, 4 Mbit/s, 10 Mbit/s, 16 Mbit/s,...
+
+ ➢ Portée sans régénération : 100 à 250 m
+
+
+
+
+Prix : faible
+
+        adoptée comme support physique des réseaux locaux
+              informatique comme "Token ring"
+
+                                                                    3
+                    Support de transmission
+Le cable coaxial
+ ➢ constitué de deux conducteurs cylindriques de même axe,
+   séparés par un isolant
+ ➢ convient à la transmission numérique et analogique
+
+ ➢ adaptée à la transmission d'information de longue distance
+
+ ➢ Les cables coaxiaux offerts sur le marché sont (cable 50 du type
+
+   Ethernet, le cable de 75 du type CATV : Community Antenna
+   Television)
+
+Performances :
+ ➢ Débits courants : 2 Mbit/s à 100 M bit/s
+
+ ➢ Portée sans régénération : 3 Km, 4,5 Km
+
+
+
+
+Coût : plus élevé
+
+
+
+                                                                      4
+                     Support de transmission
+La fibre optique
+ ➢   fibre de silicium (ou plastique)
+ ➢   utilise un faisceau optique modulé
+ ➢   permet une très large bande passante (de l'ordre de 1GHz pour 1
+     Km)
+ ➢   permet une très bonne qualité de la transmission
+Performances :
+ ➢   Débit courant : qq Gbits/s par Km
+ ➢   Portée sans régénération : 15 Km (L : 0.85 μ m), 500 Km (L : 1,3
+     μ m)
+
+
+
+                                                                   5
+                   Support de transmission
+
+Transmission terrestre sans support matériel
+ ➢   Courte distance
+     ➔ Rayons infrarouges et rayons laser
+
+     ➔ Transmission numérique
+
+
+
+ ➢   Longue distance
+     ➔ Faisceaux hertziens, ondes radios magnétiques
+
+     ➔ Problèmes des interférences
+
+     ➔ Partage de la bande passante admissible (2-40 GHz)
+
+     ➔ Application : réseaux de radio-télévision
+
+
+
+
+                                                            6
+                    Supports de transmission
+Les satellites de communication
+ ➢   Ondes à très hautes fréquences
+ ➢   Répéteurs à transposition de fréquences
+ ➢   Satellites géostationnaires (36000 Km par rapport à l'équateur)
+ ➢   Bandes de fréquences utilisables (4/6 GHz, 12/14 GHz)
+ ➢   Faible taux d'erreurs
+ ➢   Problèmes de confidentialité (cryptographie)
+
+
+
+
+                                                                       7
+                   Support de transmission
+Support de transmission n'est pas parfait à cause :
+
+ ➢ Distorsion de phase et affaiblissement
+ ➢ Bruits :
+
+    ➔ bruits impulsifs : interférence entre signaux, diaphonie
+
+      (transfert d'une partie de l'énergie du signal transmis d'un
+      circuit à un autre)
+    ➔ bruit gaussien : phénomène thermique à l'intérieur des
+
+      conducteurs (ou bruit blanc)
+
+                    Signal reçu ≠ signal émis -> Filtre
+
+
+
+
+                                                                     8
+             Phénomènes perturbateurs
+➢ Bruit blanc :
+   ➢ agitation thermique,
+
+   ➢ de faible puissance,
+
+   ➢ sur une large plage de fréquences.
+
+➢ Bruit impulsif :
+
+   ➢ organes électromécaniques,
+
+   ➢ micro-coupures,
+
+   ➢ forte puissance,
+
+   ➢ durée faible,
+
+   ➢ peu présent dans les réseaux numériques.
+
+➢ Diaphonie :
+
+   ➢ couplage parasite entre lignes voisines – influence
+
+     électromagnétique
+   ➢ placement des câbles, blindage, fibre optique !
+
+➢ Echo :
+
+   ➢ Réflexion du signal due à une désadaptation d’impédance
+
+     suppresseur d’écho.
+   ➢ Ex : câblage téléphonique 4 fils/2 fils
+
+
+
+                                                               9
+                         Filtrage linéaire
+Définition : Un filtrage linéaire est une opération qui transforme un
+signal d'entrée x(t) en un signal de sortie y(t). Cette transformation est
+linéaire et homogène dans le temps
+                        x(t) -------------------> y(t)
+             ax1(t) + bx2(t) -------------------> ay1(t) + by2(t)
+                      x(t-t0) -------------------> y(t-t0)
+On caractérise le filtre par sa réponse à certaines fonctions « types »
+                       δ(t) ---------------> R(t)
+      impulsion de Dirac ---------------> Réponse impulsionnelle
+                    e-2iπ f t ---------------> G(f) e-2iπ f t
+    fonctions propres ---------------> fonction de transfert du filtre
+G(f) : facteur d'amplification ou d'affaiblissement, gain du filtre ou
+fonction de transfert
+
+                                                                      10
+                           Bande passante
+ La bande passante d’un support de communication correspond à la
+ plage de fréquences où il présente les meilleurs caractéristiques de
+ transmission.
+     ➔ où le gain est non nul ! (gain = 1/affaiblissement)
+
+    ➔
+
+
+ La bande passante à n décibels (dB) est la plage de fréquences dans
+ laquelle le rapport S/B (appelé le rapport Signal sur Bruit) vérifie :
+    ➔ 10 log
+              10 (S / B) = n dB,
+
+
+
+
+   S/B        ¼       ½       1       2      4      10       100     1000
+10log10(S/B) -6       -3      0       3      6      10       20       30
+
+
+                                                                          11
+                           Bande Passante
+On définit également la bande passante comme la plage de fréquences
+telle que
+    |G(f)|2 reste supérieur à une valeur donnée.
+
+   |G(f)|2 = B/S
+
+
+La bande passante à m décibels est la plage de fréquences telles que :
+                              S               1
+                   m=10 log 10 = 10 log 10 ∣G  f ∣2
+                              B
+
+
+
+
+                                                                    12
+       Signaux à support borné (Série de Fourier)
+x(t) est un signal défini sur un intervalle de R de longueur T (période).
+x(t) : un signal périodique de période T et d'énergie finie :
+  ➢ Périodique : le signal se répète
+
+  ➢ Borné : les valeurs sont comprises dans un intervalle fini
+
+
+x(t) peut s'exprimer sur la base de somme des exponentielles complexes
+(développement en série de Fourier):
+                                         +∞
+                                                 2i ∏ K /T t
+                            x (t )= ∑ C k e
+                              '
+
+                                        k =−∞
+
+                                    T
+                        C k = 1 /T∫0 x t e−2 i ∏ K /T t dt
+             ck = Coefficients de Fourier de la fonction x(t)
+
+La fonction x'(t) coïncide avec x(t) sur l'intervalle considéré
+
+                                                                            13
+La puissance du signal P : (Théorème de Parseval)
+                                             +∞
+                1          T
+              P= ∫0 ∣x(t)∣ = ∑ ∣C k∣
+                          2         2
+                T           k =−∞
+
+                                                               2
+Spectre de puissance du signal : c'est la répartition des |c |
+                                                           k
+
+
+
+
+                                                                   14
+    Signaux définis sur R (Transformée de Fourier)
+Soit x(t) un signal défini sur R, d'énergie finie i.e.
+                              E=∫−∞
+                                 +∞
+                                    ∣x (t)∣2 dt
+x(t) s'exprime comme une combinaison linéaire de la fonction x'(f) appelée
+transformée de Fourier de x(t)
+                                    +∞
+                                             −2i∏ ft
+                         x(t )=∫−∞ x( f )e             df
+x'(f) se déduit de x(t) par la transformée inverse définie par :
+                                     +∞
+                        x ( f )=∫−∞ x(t)e−2i∏ ft dt
+                          '
+
+On a :                                        '
+                               x(t )⇔ x ( f )
+                   +∞                              +∞
+       E=∫−∞ ∣x(t)∣ dt=∫−∞ ∣x ( f )∣ df
+                                     2
+                                     15
+                                                            '    2
+                                     Débit
+Le débit théorique maximum d’un support est donné par :
+➢   La formule de Nyquist [1942] d'un support           sans bruit : Dmax = 2H
+    log2V bit/s,
+     ➔  H bande passante
+     ➔ V niveaux significatifs
+
+
+    Exemple : le débit permis sur une ligne exempte de bruit dont la bande
+    passante égale à 3000 Hz est, dans le cas d'un signal à deux niveaux
+    significatifs sur la ligne, limité à D = 6000 bit/s
+➢   La formule de Shannon [1948] d’un support soumis à du bruit : D =
+    W.log2(1+ S/B) bit/s
+     ➔ W, exprimé en Hertz (Hz), représente la bande passante du support,
+     ➔ S, la puissance du signal et B la puissance du bruit, est obtenu à l’aide du
+
+       rapport signal sur bruit exprimé en décibel.
+    Exemple : le débit maximum théorique d’une ligne téléphonique [300 à
+    3400 Hz] admettant un rapport signal sur bruit de 30 dB est de : (3400-
+    300).log2(1+1030/10) =+/- 30 Kbit/s
+                                                                               16
+    Éléments intervenant dans la transmission
+   Les principaux éléments
+        ➔    L’ETCD (Equipement Terminal de Communication de
+             Données)
+             équipement spécifique chargé d’adapter les données à
+                   ✔
+
+             transmettre au support de communication
+        ➔ L’ETTD (Equipement Terminal de Traitement de Données)
+
+
+           l’ordinateur !
+                   ✔
+
+
+   Le support de transmission
+                  d(t)              s(t)                          s'(t)              d'(t)
+   ETTD                   ETCD                                             ETCD                    ETTD
+  émetteur               émetteur                                         émetteur                émetteur
+                                              support de
+             jonction
+
+
+
+
+                                                                                       jonction
+machin e A               modem               transmission                 modem                   machine B
+
+                                       voie (ou circuit) de données
+
+                                                                                                       17
+                            Fonctions de l'ETCD
+Deux transformations fondamentales sont définies :
+      ➔   Le codage : bits -> symboles
+      ➔   la modulation : symboles -> signal
+            ✔   les symboles peuvent être une fonction continue ou une suite de valeurs
+            ✔   la transformation appliquée peut être très simple (pour le codage en
+                BdB)
+A l’émission
+ suite binaire envoyée                signal modulé                  signal émis
+          {dk} k N                 {aj} j N = a(t)                       s(t)
+                          codeur                          décodeur
+
+                                         ETCD émetteur
+A la réception
+ signal reçu                          signal démodulé                suite bianire reçue
+s'(t) = f(s(t)) + b(t)              a’(t) = {a'j}jN                     {d'k} k N
+                          codeur                          décodeur
+
+                                         ETCD récepteur                                    18
+                                 Modulation
+➢   Le modulateur transforme un signal initial quelconque a(t) en un signal
+    s(t) adapté au support de communication employé
+➢   Le signal s(t) est obtenu en faisant varier les paramètres d’une onde
+    généralement sinusoïdale
+     ➔   s(t) = A cos (2 p f t – F) :
+           ✔le signal sinusoïdal est centré autour d’une fréquence fo appelée
+            onde de référence ou porteuse
+➢   Trois types élémentaires de modulation par transposition en fréquence:
+     ➔   modulation d’amplitude (lorsque les variations portent sur A)
+     ➔   modulation de fréquence (lorsque les variations portent sur f)
+     ➔   modulation de phase (lorsque les variations portent sur F)
+➢   La transposition en fréquence autorise le multiplexage temporel
+
+
+                                                                          19
+                                  Modulation d'amplitude
+       Signal : s(t) = A(t) cos (2 p fo t - Fo)
+             avec A(t) = K + a(t) et a(t)  {-a,+a} ... ou a(t)  [-a,+a] !
+                            -a           +a              -a
+                 K+a
+
+                 K-a
+                                              1/f0              t
+                             Fo
+
+
+
+
+             Technique électroniquement simple mais sensible au bruit.
+       Modulation en double bande                             BLU : Bande latérale unique
+
+Spectre du signal initial    Spectre du signal modulé    Spectre du signal initial   Spectre du signal modulé
+
+
+
+                                                     t                                                    t
+                       B f0–B     f0     f0+B                                  B     f0–B f0      f0+B
+                                                                                                         20
+                     Modulation de fréquence
+Signal : s(t) = A0 cos (2 p f(t) t - Fo)
+     avec f(t) = f0 + a(t) et a(t)  {-w,+w}... ou a(t)  [-w,+w] !
+                +w                      -w      +w
+        s(t)
+
+                             1/f0 – w                1/f0 + w
+                                                                t
+
+
+
+
+       -A0
+
+
+➢   Difficulté à maintenir la phase
+➢   Utilisée par la technique de multiplexage fréquentiel
+
+
+
+
+                                                                      21
+                 Modulation de phase et complexe
+Modulation en phase
+Signal : s(t) = A0 cos (2 p fo t – F(t))
+     avec F(t) = F0 + a(t) et a(t)  {P k /n} pour n symboles ... ou a(t)  [-P,+P] !
+                    p/2                    0           p/2
+         s(t)
+
+                                    1/f0
+                                                                     t
+
+
+
+
+         -A0
+
+
+Modulation complexe
+Modulation en quadrature (MAQ)                               Codage M AQ A0             A1
+                                                                 0      00             01
+     ➔   modulation en phase et en amplitude                     1      10             11
+     ➔   Par exemple :
+                                                                                         22
+                                  Codage
+L e codeur transforme une suite {dk}k³ 0 initiale généralement binaire (de
+   bits) en une suite codée {ak}k³
+                                 0 (de symboles) généralement binaire ou
+   ternaire
+Le décodeur fait l’opération inverse.
+Le but du codage est d’adapter la suite de bits à transmettre aux
+  caractéristiques de la transmission
+S’il n’y a pas de modulation par transposition en fréquence, le codage est
+   dit en bande de base :
+    ➔   la plage de fréquences utilisée par le signal issu de la suite codée est
+        la même que celle de la suite initiale.
+    ➔   dans ce cas, le modulateur module à partir d’une fonction
+        rectangulaire.
+          ✔   {ak}k³
+                   0 => a(t)
+
+
+                                                                            23
+                                                       Exemples
+               {dk} = (1---1---0---1--- 0---0---0---1---1---0---1--- 1--- 1---0--- 0---1) suite binaire initiale
+
+a1(t)
+          +a                                                                                             Codage binaire de
+                                                                                                           valence N = 2
+           0                                                                                         t
+                                D1
+
+                                          Période significative
+
+                                                                                                  Signal en bande
+a2(t)
+                                                                                                      de base
+          3                D2
+
+          1
+Niveaux
+
+
+
+
+                                                                                                 t       Codage binaire de
+          0
+                                                                                                           valence N = 4
+          -1
+
+
+          -3
+
+                                                                                                                  24
+          Débit binaire et rapidité de modulation
+➢   L e débit binaire D d’une voie de données est le nombre maximum de
+    bits di transmis par seconde sur cette voie.
+                                D = 1/T bits/s
+➢   L a rapidité de modulation R (exprimée en bauds) mesure le nombre
+    maximum de symboles (éléments de modulation) transmis par seconde
+                               R = 1/D bauds
+➢   Remarque : Généralement, 1/D est un multiple de 1/T et le nombre de
+    niveaux V est choisi de telle sorte que a(t) et d(t) aient le même débit
+    d’information. On a alors :
+
+
+          1   log 2  V 
+        D= =                = R log 2  V  bits / s
+          T        
+
+
+
+
+                                                                         25
+             Principales qualités d'un code 1/2
+➢   largeur de sa plage de fréquences
+     ➔ la plus étroite possible
+
+
+➢   répartition fréquentielle de la puissance
+     ➔ peu de puissance aux faibles fréquences, aucune à la fréquence
+
+        nulle
+➢   codage de l’horloge
+     ➔ fréquence suffisante des transitions
+
+
+     ➔ synchronisation de l’horloge du récepteur sur le signal reçu
+
+
+➢   résistance au bruit
+     ➔ espacement des niveaux
+
+
+➢   complexité du codage
+     ➔ coût et vitesse de codage
+
+
+
+
+                                                                  26
+            Principales qualités d'un code 2/2
+➢   dépendance à la polarité
+     ➔ Facilité d’installation
+
+
+➢   équilibrage
+     ➔ mesure    approximative de l’influence du codage sur des
+       symboles successifs
+
+
+
+
+                                                            27
+                  Codes usuels en bande de base
+➢   Les codes à deux niveaux :
+     ➔   code NRZ (Non Return to Zero)
+     ➔   code NRZI (Non Return to Zero Invert)
+     ➔   code biphase
+     ➔   code biphase différentiel
+     ➔   code de Miller
+➢   Les codes à trois niveaux :
+     ➔   code RZ (Return to Zero)
+     ➔   code bipolaire (simple)
+     ➔   code bipolaire entrelacé d’ordre 2
+     ➔   codes bipolaires à haute densité d’ordre n (BHDn)
+
+
+
+
+                                                             28
+                  Code NRZ (Non Return to Zero)
+            Code NRZ
+                              {    (dk = 0)  (ak = [a])
+                                      (dk = 1)  (ak = [-a])
+Exemple :
+{dk} = (1---0---0---1--- 0---0---0---1---1---0---1--- 1--- 1---0--- 0---1) suite binaire initiale
+
+a(t)
+       +a
+                   T
+       0                                                                                 t
+
+
+       -a
+
+
+
+
+Code simple, utilisé couramment entre l’ordinateur et ses périphériques.
+Spectre : X (f) = T (a sin (Pft ) / Pft )2
+
+                                                                                                29
+                        Code RZ (Return to Zero)
+            Code RZ
+                              {       (dk = 0)  (ak = [-a, 0])
+                                     (dk = 1)  (ak = [+a, 0])
+Exemple :
+{dk} = (1---1---0---1--- 0---0---0---1---1---0---1--- 1--- 1---0--- 0---1) suite binaire initiale
+
+a(t)
+       +a
+                   T
+       0                                                                                 t
+
+
+       -a
+
+Code ternaire simple, limite les interférences entre symboles, codage de
+  l’horloge
+
+
+
+                                                                                               30
+            Code NRZI (Non Return to Zero Invert)
+
+
+{
+        (dk = 0)  (ak = [k, k]) / ((k  k)  (k = k-1))                0             ou
+        (dk = 1)  (ak = [k, k]) / ((k = k)  (k = k-1))               1              ou
+                                     ak {a, -a}, (0 = -a)
+Exemple :
+{dk} = (1---1---0---1--- 0---0---0---1---1---0---1--- 1--- 1---0--- 0---1) suite binaire initiale
+
+a(t)
+       +a
+                             T
+       0                                                                                 t
+
+
+       -a
+
+Code binaire, indépendant de la polarité, adapté à la transmission
+  photonique.
+
+
+                                                                                                  31
+                                   Code de Miller
+
+
+{
+        (dk = 0)  (ak = [k, k]) / ((k = k)  (k  k-1))                0             ou
+        (dk = 1)  (ak = [k, k]) / ((k  k)  (k = k-1))               1              ou
+                                     {ak {a, -a}, (a0 = -a), (0 = a)}
+Autres dénominations : “modified FM”, DM : “Delay modulation”
+Exemple :
+{dk} = (1---1---0---1--- 0---0---0---1---1---0---1--- 1--- 1---0--- 0---1) suite binaire initiale
+
+a(t)
+       +a
+                             T
+       0                                                                                 t
+
+
+       -a
+Code binaire dense, conservation de l’horloge et indépendance de la polarité
+
+
+On peut le construire à partir du code biphase en supprimant une transition sur
+  deux.                                                                     32
+                                     Code biphase
+        (dk = 0)  (ak = [a, -a])                       0
+{       (dk = 1)  (ak = [-a, a])                       1
+
+Autres dénominations : Manchester, biphase_L(evel), => codage 1B/2B.
+Exemple :
+{dk} = (1---1---0---1--- 0---0---0---1---1---0---1--- 1--- 1---0--- 0---1) suite binaire initiale
+
+
+a(t)
+       +a
+                             T
+       0                                                                                 t
+
+
+       -a
+Code binaire, équilibré, conservation de l’horloge, mais spectre très large (le
+  double). Codage utilisé par Ethernet.
+Spectre :X(f ) = T * ((2a ) / Pft))2 * sin( Pft / 2)4
+
+                                                                                                33
+                             Code biphase différentiel
+    (dk = 0)  (ak = [k, k]) / ((k  k)  (k  k-1)) 0                            ou
+
+{   (dk = 1)  (ak = [k, k]) / ((k  k)  (k = k-1)) 1 
+                                         {ak {a, -a}, (a0 = -a), (0 = a)}
+    Autres dénominations : Manchester différentiel, FSK : “frequency shift keying”, FM :
+                                                                                         ou
+
+
+
+       “frequency modulation”, biphase_M(ark) ou biphase_S(pace)
+    Exemple :
+    {dk} = (1---1---0---1--- 0---0---0---1---1---0---1--- 1--- 1---0--- 0---1) suite binaire initiale
+
+
+    a(t)
+           +a
+                                 T
+           0                                                                                  t
+
+
+           -a
+    Identique au code Manchester + indépendance de la polarité
+    Problème s’il y a corruption d’un des symboles : la suite est mal décodée
+    Codage utilisé par Token Ring.
+                                                                                                    34
+                             Code bipolaire simple
+Notation : d1j le jème bit de la sous-suite des bits à 1
+(dk = 0)  (ak = 0)                                                     0
+(dk = 1)  d1m            (ak = [a]) / m = 2n + 1, (n  N) 1 
+
+                       {
+                                                                               alternativement
+
+                           (ak = [a]) / m = 2n + 1, (n  N)
+ Autres dénominations : AMI “Alternate Mark Inversion”
+ Exemple :
+ {dk} = (1---1---0---1--- 0---0---0---1---1---0---1--- 1--- 1---0--- 0---1) suite binaire initiale
+
+a(t)
+       +a
+                              T
+       0                                                                                  t
+
+
+       -a
+ Code ternaire, équilibré, indépendant de la polarité, dérive de l’horloge (suite de 0)
+ spectre : X (f) = T ( a / (Pft))2 sin (Pft )4
+ Utilisé par le système de téléphonie numérique PCM sur le ligne de transmission T1.
+
+                                                                                                 35
+                  Code bipolaire entrelacé d'ordre 2
+ Construction de 2 sous-suites à partir de la sous-suite des bits à 1 :
+        ➔   la sous-suite des 1 pairs et celle des 1 impairs.
+ Chaque sous-suite est indépendamment codée en alternance.
+ Exemple :
+ {dk} = (1---1---0---1--- 0---0---0---1---1---0---1--- 1--- 1---0--- 0---1) suite binaire initiale
+
+a(t)
+       +a
+                              T
+       0                                                                                  t
+
+
+       -a
+Spectre très étroit, code complexe qui ne résout pas le problème lié aux longues suites de 0.
+Les longues suites de 1 présentent un battement sont la fréquence est réduite (de moitié) par
+rapport au codage bipolaire simple.
+Généralisation possible aux codes bipolaires entrelacés d’ordre n.
+
+
+                                                                                                36
+    Code bipolaire haute densité d'ordre n (BHDn)
+Même codage que le code bipolaire + une transformation des suites de plus
+  de n zéros.
+    ➔   basée sur la violation de l’alternance : bit de viol (noté V)
+Une suite consécutive de n+1 bits à 0 est codée par :
+   (a) suite de n zéros suivis d’un bit de viol : [000...00] ® [000...0V]
+    (b) suite formée d’un bit de bourrage (noté B), n-1 zéros, suivis d’un bit de
+       viol; les bits B et V ayant même polarité : [000...00] ® [B00...0V]
+Pour assurer l’équilibrage :
+    ➔   On choisit la forme (a) si le nombre de bits à 1 suivant le dernier bit de viol
+        est impair, la forme (b) sinon.
+Remarques :
+    ➔ le premier bit à un (suivant un bit de viol) est codé avec la valeur inverse du
+      bit de viol qui le précède
+    ➔ On considère que la suite est conventionnellement précédée d’un bit de
+
+      viol.
+    ➔ Dans une très longue suite de zéros tous les blocs successifs (sauf parfois le
+
+      premier) sont codés dans la forme (b).
+                                                                                   37
+                             Exemples code BHDn
+Exemple :
+{dk} = (1---1---0---1--- 0---0---0---0---1---0---1--- 0--- 0---0--- 0---0) suite binaire initiale
+ a(t)                                                                                        Codage BHD3
+        +a
+                                           V
+                             T                                                           t
+        0
+                                                               B              V
+
+        -a
+
+                                                                                             Codage BHD2?
+a(t)
+        +a
+                             T                                                               t
+        0
+
+
+        -a
+
+Remarques : La plupart de ces codes acceptent plusieurs variantes. Par exemple en
+        inversant la convention de codage de la parité (0/1) ou en modifiant les conditions
+        initiales.
+                                                                                                 38
+                                 Conclusion
+➢   Adaptation des techniques de transmission aux caractéristiques du support de
+    communication.
+➢   De très nombreux codes de transmission existent (NRZ, biphase, bipolaire,
+    etc.), chacun possédant certaines des caractéristiques voulues, mais pas toutes.
+➢   Les techniques de transmission ne suffisent pas à assurer que les
+    communications se déroulent sans aucune erreur. C’est pourquoi des techniques
+    de protection contre les erreurs sont développées.
+
+
+
+
+                                                                                39
+40
+

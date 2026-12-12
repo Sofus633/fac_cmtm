@@ -1,0 +1,48 @@
+                  TD4 Codage, compression, cryptographie
+
+ Exercice 1 : Équations linéaires modulo n
+    Résoudre les équations linéaires suivantes (en calculant un inverse modulo):
+     1. 4x ≡ 5 (mod 11).
+     2. 55x ≡ 34 (mod 89).
+
+
+
+ Exercice 2 : Addition de polynomes Z/2Z[X]
+
+    (a) Soient les deux polynômes suivants dont les coefficients sont des entiers modulo 2 :
+                         𝑃 (𝑋) = 𝑋 4 + 𝑋 3 + 𝑋 + 1 ;   𝑄(𝑋) = 𝑋 4 + 𝑋 2 + 𝑋 + 1
+        Calculer 𝑅 (𝑋) = 𝑃 (𝑋) + 𝑄(𝑋) modulo 2.
+
+    (b) Soient les deux polynômes suivants dont les coefficients sont des entiers modulo 2 :
+                      𝐴(𝑋) = 𝑋 5 + 𝑋 3 + 𝑋 2 + 1 ;   𝐵 (𝑋) = 𝑋 6 + 𝑋 4 + 𝑋 2 + 𝑋 + 1
+        Calculer 𝑆(𝑋) = 𝐴(𝑋) + 𝐵(𝑋) modulo 2.
+
+
+
+ Exercice 3 : Multiplication de polynomes Z/2Z[X]
+
+    (a) Soient les deux polynômes suivants dont les coefficients sont des entiers modulo 2 :
+                              𝑃 (𝑋) = 𝑋10 + 𝑋 7 + 𝑋 5 + 𝑋 3 + 1 𝑄(𝑋) = 𝑋 + 1
+    Calculer 𝑅 (𝑋) = 𝑃 (𝑋) × 𝑄 (𝑋) modulo 2.
+
+
+    (b) Soient les deux polynômes suivants dont les coefficients sont des entiers modulo 2 :
+                             𝐴 (𝑋 ) = 𝑋 9 + 𝑋 6 + 𝑋 4 + 𝑋 2 + 1   𝐵(𝑋) = 𝑋 2 + 𝑋
+    Calculer 𝑆(𝑋) = 𝐴(𝑋) × 𝐵 (𝑋) modulo 2.
+
+
+
+ Exercice 4 : Multiplication de polynomes « modulo 0x11D »
+
+Le nombre Ox11D représente l’encodage de polynome [100011101]
+Soit un polynôme M(X) = X^8 + X^4 + X^3 + X^2 + 1.
+On va apprendre l’arithmétique des polynômes modulo M(X) càd mo 0x11D.
+
+    (a) Soient les deux polynômes suivants dont les coefficients sont des entiers modulo 2 :
+                          𝑃 (𝑋) = 𝑥 5 + 𝑥 2 + 1  𝑄 (𝑋) = 𝑥 4 + 1
+
+        Calculer 𝑆(𝑋) = 𝑃 (𝑋) × 𝑄 (𝑋) mod 𝑀(𝑋)
+
+ Explication : les additions se font modulo 2 sur les coefficients comme aux exercices précédents. Les
+multiplications se font avec réduction par reste modulo M(X).
+

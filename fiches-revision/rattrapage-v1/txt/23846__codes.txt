@@ -1,0 +1,369 @@
+           Représenter et protéger
+                l’information
+         ASCII, bases usuelles, UTF-8 et codes correcteurs
+
+
+
+
+                               L2 informatique
+
+                             Séance d’introduction
+
+
+
+
+Représenter une information par des bits, délimiter des mots de longueur variable,
+puis ajouter de la redondance pour détecter ou corriger des erreurs.
+
+
+
+
+                         Version du 18 novembre 2026
+Codage correcteur et cryptographie – L2 informatique                                    Introduction
+
+
+1     De l’information aux bits
+
+Les machines stockent et transmettent des suites de bits. Une suite de bits ne porte cependant pas
+son interprétation avec elle : il faut connaître le code employé.
+Le mot 01000001 peut par exemple représenter l’entier 65 ou le caractère A. Le contexte indique
+s’il faut lire un nombre, un texte, une image, une instruction, etc. Les codes employés sont en
+général normalisés ou spécifiés dans des documents de référence, par exemple des RFC, des normes
+ISO ou des spécifications PKCS. Ces documents permettent à des logiciels différents de produire et
+d’interpréter les mêmes représentations.
+
+
+    Idée clé
+    Coder consiste à associer une information à un mot. Décoder consiste à retrouver l’information
+    à partir du mot, en connaissant la convention utilisée.
+
+
+
+2     Bases 2, 8 et 16
+
+2.1    Écriture positionnelle
+
+En base b, le mot ak . . . a1 a0 représente
+                                                                 k
+                                                                 X
+                                          (ak . . . a1 a0 )b =         ai bi .
+                                                                 i=0
+
+En base 2, les chiffres possibles sont 0 et 1. Par exemple,
+
+                             (101101)2 = 1 × 25 + 1 × 23 + 1 × 22 + 1 = 45.
+
+
+2.2    Regrouper les bits
+
+Les bases 8 et 16 sont pratiques parce que 8 = 23 et 16 = 24 :
+    — un chiffre octal correspond exactement à 3 bits ;
+    — un chiffre hexadécimal correspond exactement à 4 bits.
+Il suffit donc de regrouper les bits en partant de la droite, en ajoutant si nécessaire des zéros à
+gauche.
+                     10 110 1012 = (265)8 ,     1011 01012 = (B5)16 = 0xB5.
+En hexadécimal, A, B, . . . , F représentent 10, 11, . . ., 15.
+
+
+    Exemple
+
+                                  0x63 = 0110 0011 = 6 × 16 + 3 = 99.
+    La conversion entre binaire et hexadécimal ne demande aucun calcul : chaque chiffre est
+    remplacé par quatre bits.
+
+
+
+
+                                                        1
+Codage correcteur et cryptographie – L2 informatique                                   Introduction
+
+
+3     ASCII : coder des caractères
+
+ASCII associe un entier à un nombre restreint de caractères. Le code original utilise 7 bits, donc
+128 valeurs. Il contient notamment :
+   — les lettres latines non accentuées ;
+   — les chiffres ;
+   — des signes de ponctuation ;
+   — des caractères de contrôle, par exemple le saut de ligne.
+
+                         Caractère      A    a      0   espace   saut de ligne
+                          Décimal      65   97     48     32          10
+                        Hexadécimal    41   61     30     20          0A
+
+Le mot ABC est donc représenté par les trois octets
+
+                           41 42 43 = 01000001 01000010 01000011.
+
+
+
+    Attention
+    ASCII ne suffit pas pour coder les caractères accentués, les autres alphabets ou les emojis.
+    Étendre ASCII à 8 bits ne règle pas le problème : différentes pages de codes ont donné des
+    significations différentes aux valeurs 128 à 255.
+
+
+
+4     Unicode et UTF-8
+
+Unicode attribue un numéro, appelé point de code, à chaque caractère. UTF-8 indique comment
+écrire ce numéro sous la forme d’une suite d’octets.
+
+                  Octets   Forme                                         Bits utiles
+                    1      0xxxxxxx                                           7
+                    2      110xxxxx 10xxxxxx                                 11
+                    3      1110xxxx 10xxxxxx 10xxxxxx                        16
+                    4      11110xxx 10xxxxxx 10xxxxxx 10xxxxxx               21
+
+Les préfixes indiquent immédiatement le rôle des octets :
+   — 0 annonce un caractère ASCII sur un octet ;
+   — 110, 1110 et 11110 annoncent respectivement 2, 3 et 4 octets ;
+   — 10 indique un octet de continuation.
+
+
+4.1    Exemple : « é »
+
+Le point de code de « é » est U+00E9, soit 233 :
+
+                                      233 = 0xE9 = 11101001.
+
+On complète cette écriture à gauche pour remplir les onze positions utiles d’une séquence de deux
+octets :
+                     00011 101001 −→ 11000011 10101001 = C3 A9.
+
+UTF-8 est compatible avec ASCII : pour les 128 premiers caractères, l’unique octet UTF-8 est
+l’octet ASCII.
+
+                                                   2
+Codage correcteur et cryptographie – L2 informatique                                    Introduction
+
+
+4.2    Exemple sur quatre octets : l’emoji « tête qui explose »
+
+
+
+                                              🤯
+L’emoji « tête qui explose » a pour point de code U+1F92F. Ce nombre s’écrit
+
+                                  0x1F92F = 11111100100101111.
+
+On le complète à gauche pour remplir les 21 positions utiles, puis on le découpe en groupes de 3, 6,
+6 et 6 bits :
+                                000 011111 100100 101111.
+
+En ajoutant les préfixes UTF-8, on obtient
+
+                    11110000 10011111 10100100 10101111 = F0 9F A4 AF.
+
+Le premier octet commence par 11110 : il annonce donc une séquence de quatre octets. Les trois
+suivants commencent tous par 10.
+
+
+5     Codes préfixes et autodélimités
+
+Avec des mots de longueur fixe, le découpage d’un flux est connu. Avec des mots de longueur variable,
+il faut pouvoir reconnaître où s’arrête chaque mot.
+
+
+5.1    Code préfixe
+
+Un code est dit préfixe si aucun mot de code n’est préfixe d’un autre mot de code.
+Par exemple,
+                                          {0, 10, 110, 111}
+est un code préfixe. Le flux 0101110 se lit sans hésitation :
+
+                                           0 | 10 | 111 | 0.
+
+En revanche, {0, 01, 11} n’est pas préfixe puisque 0 est préfixe de 01.
+
+
+    Idée clé
+    Dans un code préfixe, le décodeur peut lire de gauche à droite. Dès qu’un mot de code est
+    reconnu, ce mot est nécessairement terminé.
+
+
+UTF-8 applique cette idée au niveau des octets : le premier octet annonce la longueur, et les octets
+suivants portent un préfixe distinct.
+
+
+
+
+                                                  3
+Codage correcteur et cryptographie – L2 informatique                                     Introduction
+
+
+5.2   Code autodélimité
+
+Un code autodélimité permet au décodeur de retrouver la fin d’un mot à partir de son début, sans
+séparateur extérieur. Un code préfixe fournit cette propriété lors du décodage d’une concaténation.
+Une méthode simple consiste à coder d’abord la longueur du mot, puis le mot lui-même. La longueur
+doit elle aussi être codée de manière non ambiguë. Dans les formats réels, on rencontre aussi des
+tailles fixes, une longueur donnée par le contexte ou un octet réservé qui marque la fin des données.
+Si cet octet peut apparaître dans les données, il faut l’échapper, par exemple en le faisant précéder
+d’un octet spécial ou en doublant certaines occurrences, afin que le décodeur le distingue de la
+marque de fin.
+
+
+6     Codes détecteurs et correcteurs
+
+Lors d’un stockage ou d’une transmission, certains bits peuvent être modifiés. On ajoute alors des
+bits de contrôle au message. Les mots produits par le codeur forment l’ensemble C des mots valides.
+
+         message −→ codeur −→ mots de code −→ canal avec erreurs −→ mot reçu .
+
+À la réception :
+   — un code détecteur permet de signaler certaines erreurs ;
+   — un code correcteur permet de retrouver le mot envoyé lorsque le nombre d’erreurs ne dépasse
+       pas sa capacité de correction.
+
+
+6.1   Exemple : répétition trois fois
+
+On peut coder un bit par
+                                     0 7−→ 000,          1 7−→ 111.
+Si un seul bit est modifié, le vote majoritaire retrouve le bit initial. Ainsi, 101 est décodé en 1 et
+010 en 0. Le prix est important : trois bits sont transmis pour un bit utile.
+
+
+7     Distance de Hamming
+
+Pour deux mots binaires x et y de même longueur, la distance de Hamming est le nombre de
+positions où ils diffèrent :
+                                dH (x, y) = card{i | xi ̸= yi }.
+On peut la calculer en effectuant x ⊕ y puis en comptant les 1.
+
+
+    Exemple
+
+                                  10110110
+                                ⊕ 10011100               =⇒             dH = 3.
+                                  00101010
+
+
+La distance minimale d’un code est la plus petite distance entre deux mots valides distincts :
+                                     dmin =       min          dH (c, c′ ).
+                                              c,c′ ∈C, c̸=c′
+
+Elle mesure combien de bits il faut modifier au minimum pour transformer un mot valide en un
+autre mot valide.
+
+                                                     4
+Codage correcteur et cryptographie – L2 informatique                                     Introduction
+
+
+8      Détection et correction en fonction de la distance
+
+8.1     Erreurs détectables
+
+
+    Théorème
+    Un code de distance minimale dmin détecte toutes les erreurs portant sur au plus dmin − 1 bits.
+    Réciproquement, il ne peut pas garantir la détection de dmin erreurs.
+
+
+En effet, moins de dmin modifications ne peuvent pas transformer un mot valide en un autre.
+Réciproquement, deux mots de code situés à distance dmin montrent que dmin modifications peuvent
+transformer un mot valide en un autre et donc passer inaperçues.
+Ainsi, pour détecter à coup sûr jusqu’à s erreurs, il faut et il suffit que
+
+                                              dmin ≥ s + 1.
+
+
+8.2     Erreurs corrigeables
+
+
+    Théorème
+    Un code de distance minimale dmin corrige toutes les erreurs portant sur au plus
+                                                   dmin − 1
+                                                             
+
+                                                      2
+    bits.
+    Pour corriger à coup sûr jusqu’à t erreurs, il faut et il suffit que
+
+                                              dmin ≥ 2t + 1.
+
+
+
+Le mot reçu doit rester strictement plus proche du mot envoyé que de tout autre mot valide. Deux
+zones de correction de rayon t ne doivent donc pas se rencontrer, d’où la condition 2t < dmin .
+
+
+9      Construction boîte noire
+
+On suppose seulement que l’on connaît :
+   — l’ensemble C des mots de code ;
+   — la correspondance entre chaque message et son mot de code ;
+   — la distance minimale du code.
+On ne suppose aucune structure particulière du code.
+
+
+9.1     Détecteur boîte noire
+
+À la réception d’un mot y :
+      1. si y ∈ C, le mot est accepté ;
+      2. sinon, une erreur est signalée.
+Si dmin ≥ s + 1, toutes les erreurs sur au plus s bits sont détectées.
+
+
+                                                      5
+Codage correcteur et cryptographie – L2 informatique                                   Introduction
+
+
+9.2     Correcteur boîte noire
+
+À la réception de y, on calcule sa distance à tous les mots de C :
+
+      1. Pour chaque mot c du code C, calculer dH (y, c).
+      2. Noter
+                                             d = min dH (y, c)
+                                                    c∈C
+
+         la plus petite distance obtenue.
+      3. Examiner les mots de code situés à distance d de y :
+        (a) s’il n’y en a qu’un, renvoyer le message associé ;
+        (b) s’il y en a plusieurs, signaler un échec car la correction est ambiguë.
+
+Si le code a une distance minimale au moins 2t + 1 et qu’au plus t bits ont changé, le mot le plus
+proche est unique et c’est nécessairement le mot envoyé.
+
+
+   Attention
+   Cette construction prouve qu’une correction est possible. Elle n’affirme pas que l’algorithme
+   est efficace : comparer le mot reçu avec tous les mots du code est irréaliste pour un grand
+   code. Les codes pratiques possèdent une structure qui permet de détecter et de corriger sans
+   parcourir toute la table.
+
+
+
+10      Exemple récapitulatif
+
+Considérons le code de répétition
+                                            C = {000, 111}.
+Sa distance minimale vaut 3. Il peut donc :
+    — détecter jusqu’à deux erreurs ;
+    — corriger une erreur.
+Le mot reçu 100 est à distance 1 de 000 et à distance 2 de 111 : il est corrigé en 000. En revanche,
+si deux bits de 000 ont été modifiés, on peut recevoir 110. Ce mot est à distance 1 de 111, si bien
+que le décodage par plus proche voisin renvoie le mauvais mot.
+
+
+À retenir
+
+     — une suite de bits doit être accompagnée d’une convention d’interprétation ;
+     — l’octal et l’hexadécimal regroupent les bits par paquets de 3 et 4 ;
+     — ASCII utilise 128 codes : 33 caractères de contrôle, 94 caractères imprimables et l’espace ;
+       UTF-8 code les points de code Unicode sur un à quatre octets ;
+     — un code préfixe permet de retrouver sans ambiguïté les limites des mots concaténés ;
+     — un code correcteur ajoute de la redondance ;
+     — la distance de Hamming compte les positions différentes ;
+     — dmin ≥ s + 1 garantit la détection de s erreurs ;
+     — dmin ≥ 2t + 1 garantit la correction de t erreurs ;
+     — le décodage boîte noire recherche un unique mot de code situé dans le rayon de correction
+       garanti, mais son coût peut être prohibitif.
+
+
+
+
+                                                    6
+

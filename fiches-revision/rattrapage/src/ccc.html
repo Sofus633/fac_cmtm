@@ -1,0 +1,108 @@
+<h1>Rattrapage – Codes correcteurs, Compression, Cryptographie (CCC)</h1>
+<div class="sub">L2 Informatique UPEC – S3 2026-2027 – 4 ECTS, note seuil 7 – TD : G. Hains · responsable : J. Cervelle · Mis à jour le 28/11/2026 · Sources : <code>eprel-cours/Code correcteur Compression Cryptographie/</code> (+ <code>fac_cmtm-push/Compression_correction_cryptographie/</code>)</div>
+
+<h2>Partie 1 – Ce que j'ai raté</h2>
+<table>
+<tr><th>Date (PDF)</th><th>Fichier</th><th>Contenu</th></tr>
+<tr><td>22/10</td><td><code>td4.pdf</code> + <code>td4-solutions.txt</code></td><td>Équations linéaires modulo p, addition et multiplication de polynômes dans ℤ/2ℤ[X]</td></tr>
+<tr><td>27/10 → 03/11</td><td><code>poly_crc_ghash_qr.pdf</code></td><td>Calcul dans F(2<sup>128</sup>), CRC, GHASH, mémoire ECC (Hamming étendu SECDED), QR codes (Reed-Solomon sur F<sub>256</sub>)</td></tr>
+<tr><td>05/11</td><td><code>td5.pdf</code></td><td>TD5 : calculs dans F(2<sup>128</sup>), CRC, GHASH (explications et calculs détaillés)</td></tr>
+<tr><td>09/11</td><td><code>poly2.pdf</code></td><td>Compression : Huffman, LZ77/LZW, Burrows-Wheeler, codage par intervalles, JPEG et audio, théorème de comptage</td></tr>
+<tr><td>17/11</td><td><code>signatures_numeriques.pdf</code>, <code>poly_ecdhe_aes_gcm.pdf</code></td><td>Signatures (RSA, EdDSA, ECDSA, hachage) ; ECDHE, AES, modes ECB et GCM</td></tr>
+<tr><td>18-19/11</td><td><code>codes.pdf</code>, <code>corps_fini.pdf</code></td><td>ASCII, bases, UTF-8, codes préfixes, code de répétition ; calculs dans F<sub>p</sub> et F<sub>256</sub></td></tr>
+<tr><td>20/11</td><td><code>td7.pdf</code></td><td>TD7 : codes correcteurs, Hamming simple et étendu (SECDED)</td></tr>
+<tr><td><b>Ven. 27/11</b></td><td><b><code>td8.pdf</code> (NOUVEAU)</b></td><td><b>TD8 Chiffrement RSA</b> : clés, confidentialité, signature, petits exemples, attaques par force brute</td></tr>
+</table>
+<p class="small">Il n'y a pas de <code>td6</code> dans les fichiers. Les scans manuscrits <code>CCC12.pdf</code> (11/09) et <code>CCC2.pdf</code> (29/09) ne contiennent aucun texte. Ce sont des pages très longues (environ 1300 × 15000 pt). En les rendant en image, on voit que <code>CCC2</code> contient des notes de cours sur le syndrome, les corps finis ℤ/pℤ, Euclide étendu et l'exponentiation rapide. <code>CCC12</code> n'a pas été transcrit : il date de septembre et sort de la période ratée.</p>
+<div class="box warn"><b class="t">Évaluations</b> Annonce de G. Hains du 26/11 : les <b>TD restent en ligne</b> et les <b>contrôles sont probablement reportés aux prochaines séances en présentiel</b>, avec un <b>format en cours de révision</b>. Aucune date fixée. Les contrôles porteront donc très probablement sur le contenu depuis fin octobre (TD4-TD8).</div>
+{{COMMON}}
+<div class="box todo"><b class="t">À faire maintenant</b>
+<ul class="cb">
+<li><b>TD8 RSA</b> : refaire à la main les exemples 1 et 2 (exponentiation rapide modulo 187), puis l'exercice de l'auto-test.</li>
+<li>TD7 : savoir calculer un code de Hamming (7,4), le syndrome, et lire le tableau SECDED.</li>
+<li>TD5 : refaire le CRC (10011) et la réduction modulo P dans F(2<sup>128</sup>) ; savoir écrire GHASH pour 3 blocs.</li>
+<li>TD4 : comparer tes réponses avec <code>td4-solutions.txt</code>.</li>
+<li>Lire les autoévaluations des polys : <code>signatures_numeriques.pdf</code> (17 V/F corrigés) et le diagnostic ECC de <code>poly_crc_ghash_qr.pdf</code>.</li>
+<li>Surveiller les mails de G. Hains et J. Cervelle pour la date et le format des contrôles.</li>
+</ul></div>
+
+<h2 class="part">Partie 2 – Fiche de révision</h2>
+
+<h3>1. TD8 – Chiffrement RSA (le plus récent)</h3>
+<div class="box def"><b class="t">Principe</b> RSA est une cryptographie <b>asymétrique</b> : chaque personne a une paire de clés. La clé publique sert à <b>chiffrer</b> ou à <b>vérifier</b> une signature ; la clé privée sert à <b>déchiffrer</b> ou à <b>signer</b>. Il faut environ 8·10<sup>9</sup> paires (une par personne) au lieu d'environ 31·10<sup>18</sup> clés secrètes partagées en symétrique (une par couple de correspondants). La sécurité repose sur la difficulté de <b>factoriser n = p·q</b>.</div>
+<div class="box form"><b class="t">Création des clés (version « Carmichael » du TD8)</b>
+<ol>
+<li>Choisir deux grands nombres premiers p et q, puis calculer <b>n = p·q</b> et <b>λ(n) = ppcm(p−1, q−1)</b>.</li>
+<li>Choisir l'exposant de chiffrement <b>e</b>, premier avec λ(n) (en pratique, e = 65537).</li>
+<li>Calculer <b>d = e<sup>−1</sup> mod λ(n)</b> avec l'algorithme d'Euclide étendu, de sorte que e·d ≡ 1 (mod λ(n)).</li>
+</ol>
+<b>Confidentialité (B → A)</b> : c = m<sup>e</sup> mod n ; A retrouve m = c<sup>d</sup> mod n (avec 0 ≤ m &lt; n).<br>
+<b>Signature (A → B)</b> : s = m<sup>d</sup> mod n ; B vérifie que s<sup>e</sup> mod n = m.</div>
+<div class="box warn"><b class="t">Attention à la notation</b> Le TD8 écrit les clés sous la forme « (d,p,q) » et « (e,p,q) ». Mais <b>p et q doivent rester secrets</b> : la clé publique réellement diffusée est <b>(n, e)</b>, comme l'indique <code>signatures_numeriques.pdf</code> §3.2. Avec p et q, n'importe qui pourrait recalculer d. Le TD indique aussi « n = 2048 » : il faut comprendre un module de <b>2048 bits</b>. En pratique, on signe un <b>haché</b> avec un encodage (RSA-PSS) : RSA « brut » n'est pas un schéma sûr. Un ordinateur quantique pourrait factoriser n (algorithme de Shor).</div>
+<div class="box ex"><b class="t">Exemple 1 du TD8 (vérifié)</b> p = 11, q = 17, n = 187, λ = ppcm(10,16) = 80, e = 7.<br>
+<b>Euclide étendu</b> : 80 = 11·7 + 3 et 7 = 2·3 + 1, donc 1 = 7 − 2·3 = 7 − 2(80 − 11·7) = 23·7 − 2·80, d'où <b>d = 23</b> (contrôle : 7·23 = 161 = 2·80 + 1).<br>
+<b>Chiffrement de m = 42 par carrés successifs</b> : 42² ≡ 81, 42³ ≡ 42·81 ≡ 36, 42⁴ ≡ 81² ≡ 16, donc 42⁷ = 42³·42⁴ ≡ 36·16 = 576 ≡ <b>15</b> (mod 187).<br>
+<b>Déchiffrement</b> : 23 = 16+4+2+1. On a 15² ≡ 38, 15⁴ ≡ 135, 15⁸ ≡ 86, 15¹⁶ ≡ 103, donc 15²³ ≡ 103·135·38·15 ≡ <b>42</b> ✔.<br>
+<b>Exemple 2</b> (signature) : e = 3 et d = 27 (3·27 = 81 ≡ 1 mod 80). La signature de m = 63 vaut s = 63²⁷ ≡ 57, et la vérification donne 57³ ≡ 63 ✔. Une fausse clé d' = 2 donne 63² ≡ 42, puis 42³ ≡ 36 ≠ 63 : la fraude est détectée.</div>
+<p><b>Exponentiation rapide</b> (« square and multiply ») : on écrit l'exposant en binaire, on calcule les carrés successifs x, x², x⁴, x⁸, … mod n, et on multiplie ceux qui correspondent aux bits à 1. Le coût est d'environ log₂(exposant) multiplications.</p>
+
+<h3>2. TD7 – Codes correcteurs, Hamming et SECDED</h3>
+<div class="box def"><b class="t">Distance de Hamming</b> d(u,v) = nombre de positions où u et v diffèrent, c'est-à-dire le plus court chemin dans l'hypercube {0,1}<sup>n</sup>. La <b>distance minimale</b> d<sub>min</sub> d'un code est la plus petite distance entre deux mots de code. Un tel code <b>détecte d<sub>min</sub> − 1 erreurs</b> et en <b>corrige ⌊(d<sub>min</sub> − 1)/2⌋</b>. Exemple du TD : {0000, 0111, 1010, 1101} a d<sub>min</sub> = 2, donc il détecte 1 erreur et n'en corrige aucune (0010 est à distance 1 de 0000 et de 1010).</div>
+<table>
+<tr><th></th><th>Hamming simple</th><th>Hamming étendu (+1 bit de parité globale)</th></tr>
+<tr><td>Paramètres (n,k)</td><td>(2<sup>r</sup>−1, 2<sup>r</sup>−r−1)</td><td>(2<sup>r</sup>, 2<sup>r</sup>−r−1)</td></tr>
+<tr><td>d<sub>min</sub></td><td>3</td><td>4</td></tr>
+<tr><td>Capacité</td><td>corrige 1 erreur <b>ou</b> en détecte 2</td><td>corrige 1 erreur <b>et</b> en détecte 2 (SECDED)</td></tr>
+<tr><td>Exemple</td><td>(7,4) ; (255,247) avec r = 8, rendement 97 %</td><td>(8,4) ; mémoire ECC (72,64)</td></tr>
+</table>
+<p class="small">⚠ Le TD7 écrit k = 2<sup>r</sup> − r pour le code étendu, ce qui n'est pas cohérent avec son propre exemple (8,4) (r = 3 donnerait 5). La formule cohérente est k = 2<sup>r</sup> − r − 1 : le bit ajouté est un bit de parité, pas un bit de données. Pour la mémoire, le poly donne (72,64) = 64 bits de données + 7 bits de Hamming + 1 bit de parité globale (2⁷ = 128 ≥ 64 + 7 + 1).</p>
+<div class="box ex"><b class="t">Hamming (7,4) : encodage et syndrome</b> Les bits de contrôle sont aux positions 1, 2, 4 ; les données (d1 d2 d3 d4) aux positions 3, 5, 6, 7. Le bit p<sub>j</sub> est le XOR des positions dont l'adresse binaire contient le bit j.<br>
+Données 1011 : p1 = d1⊕d2⊕d4 = 0, p2 = d1⊕d3⊕d4 = 1, p4 = d2⊕d3⊕d4 = 0. Mot envoyé : <b>0110011</b>.<br>
+Si le bit 6 est inversé à la réception, on reçoit 0110001. Le <b>syndrome</b> (XOR des positions des bits à 1) vaut 2⊕3⊕7 = 6 : c'est la <b>position de l'erreur</b>, qu'il suffit d'inverser.</div>
+<table>
+<tr><th>Syndrome s</th><th>Parité globale p</th><th>Diagnostic SECDED</th><th>Action</th></tr>
+<tr><td>0</td><td>0</td><td>aucune erreur</td><td>livrer les données</td></tr>
+<tr><td>≠ 0</td><td>1</td><td>erreur simple à la position s</td><td>inverser ce bit</td></tr>
+<tr><td>0</td><td>1</td><td>erreur sur le bit de parité globale</td><td>corriger ce bit</td></tr>
+<tr><td>≠ 0</td><td>0</td><td><b>erreur double</b></td><td>signaler, ne pas corriger</td></tr>
+</table>
+
+<h3>3. Corps finis F<sub>p</sub>, F<sub>256</sub>, F(2<sup>128</sup>) (TD4, TD5, <code>corps_fini.pdf</code>)</h3>
+<div class="box form"><b class="t">Règles de calcul</b>
+<ul><li>Dans F<sub>p</sub> (p premier), l'inverse s'obtient par Euclide étendu ou par <b>a<sup>−1</sup> = a<sup>p−2</sup> mod p</b> (Fermat). TD4 : 4<sup>−1</sup> ≡ 3 (mod 11), donc 4x ≡ 5 donne x ≡ 15 ≡ <b>4</b>. De même, 55<sup>−1</sup> ≡ 55³ ≡ 34 (mod 89), car 55⁴ ≡ 1.</li>
+<li>Un mot binaire représente un polynôme à coefficients dans {0,1} : 0x87 = 1000 0111 = X⁷+X²+X+1.</li>
+<li><b>Addition = XOR</b>, sans retenue et sans réduction. Le signe − se confond avec +.</li>
+<li><b>Multiplication</b> : produit de polynômes sans retenue (coefficients pris modulo 2), puis <b>réduction modulo un polynôme irréductible P</b>. P = X¹²⁸+X⁷+X²+X+1 pour GHASH ; P<sub>AES</sub> = X⁸+X⁴+X³+X+1 = 0x11B ; P<sub>QR</sub> = X⁸+X⁴+X³+X²+1 = 0x11D.</li></ul>
+Exemples du TD5 : 0xB·0x6 = (X³+X+1)(X²+X) = X⁵+X⁴+X³+X = <b>0x3A</b>. Pour (X¹²⁷+X⁶)·X = X¹²⁸+X⁷, on remplace X¹²⁸ par X⁷+X²+X+1 (puisque P ≡ 0), ce qui donne X²+X+1 = <b>0x…07</b>.</div>
+
+<h3>4. CRC et GHASH (TD5, poly CRC/GHASH/QR)</h3>
+<div class="box form"><b class="t">CRC</b> On fixe un générateur G de degré r. On calcule R = (X<sup>r</sup>·M) mod G (on ajoute r zéros à M, puis on divise par XOR successifs), et on envoie <b>C = X<sup>r</sup>·M + R</b>, c'est-à-dire M suivi de R. Le récepteur divise C par G : un reste non nul signale une erreur. Une erreur égale à un multiple de G passe inaperçue (environ 1/2<sup>r</sup> des erreurs « au hasard »).<br>
+<b>Exemple du TD5</b> : G = X⁴+X+1 = 10011, M = 1101011011. On divise 11010110110000 par G : le reste vaut R = <b>1110</b>, donc on envoie C = 11010110111110, dont la division par G donne un reste 0 ✔.<br>
+<b>GHASH</b> : on travaille dans F(2<sup>128</sup>) avec une clé de hachage H. Y<sub>0</sub> = 0 et Y<sub>i</sub> = (Y<sub>i−1</sub> ⊕ X<sub>i</sub>)·H. Pour 3 blocs : <b>Y<sub>3</sub> = X<sub>1</sub>H³ ⊕ X<sub>2</sub>H² ⊕ X<sub>3</sub>H</b>. Modifier X<sub>1</sub> de Δ change l'empreinte de Δ·H³. (Le TD écrit « X_i » dans la récurrence ; l'exemple montre qu'il s'agit du bloc suivant.)</div>
+<p><b>QR code</b> : codes de Reed-Solomon sur des <b>octets</b> (F<sub>256</sub>, P = 0x11D). On calcule le reste de M·X<sup>t</sup> modulo G = ∏(X − α<sup>i</sup>) avec α = 0x02 : c'est l'analogue « par octets » d'un CRC.</p>
+
+<h3>5. Compression (<code>poly2.pdf</code>, 09/11)</h3>
+<div class="box form"><b class="t">Huffman</b> (1) une feuille par symbole, avec sa fréquence comme poids ; (2) fusionner les deux nœuds de plus petit poids ; (3) recommencer jusqu'à n'avoir qu'une racine ; (4) étiqueter les branches 0 et 1. On obtient un <b>code préfixe</b> (aucun mot n'est le début d'un autre), donc décodable sans séparateur.<br>
+<b>ABRACADABRA</b> (A:5, B:2, R:2, C:1, D:1) : A = 0, C = 100, D = 101, B = 110, R = 111. Le message prend 5·1 + 2·3 + 2·3 + 1·3 + 1·3 = <b>23 bits</b>, contre 11 × ⌈log₂5⌉ = 33 bits avec un code fixe. Mais il faut aussi transmettre la table, qui coûte plus que les 10 bits gagnés sur un texte aussi court.</div>
+<ul>
+<li><b>Ratio</b> = taille compressée / taille initiale (0,25 correspond à −75 %). <b>Sans perte</b> : on retrouve exactement les bits d'origine. <b>Avec perte</b> : on obtient une approximation (JPEG, audio).</li>
+<li><b>LZ77</b> : on remplace une répétition par une référence au passé (distance, longueur). <b>LZ78/LZW</b> : un dictionnaire explicite. <b>Burrows-Wheeler</b> : une transformation qui regroupe les symboles identiques avant de compresser. Le <b>codage par intervalles</b> (arithmétique, range coding, ANS) n'est pas limité à un nombre entier de bits par symbole.</li>
+<li><b>JPEG</b> : on change de représentation (fréquences, transformée de type Fourier/DCT), on quantifie (c'est là qu'il y a perte), puis on code sans perte. Les bords nets demandent beaucoup de hautes fréquences, d'où des artefacts. Le PNG (sans perte) est meilleur pour les captures d'écran.</li>
+<li><b>Théorème de comptage</b> : aucun compresseur sans perte ne raccourcit toutes les entrées. Il y a 2<sup>n</sup> mots de n bits mais seulement 2<sup>n</sup> − 1 mots de longueur strictement inférieure à n.</li>
+</ul>
+
+<h3>6. Signatures, ECDHE, AES-GCM (17/11)</h3>
+<ul>
+<li><b>Signature</b> = intégrité + authenticité, <b>pas</b> confidentialité. On signe le <b>haché</b> du message. RSA : e = 65537, d = e<sup>−1</sup> mod λ(n), clé publique (n,e), une signature de 2048 bits fait 256 octets. EdDSA : le scalaire r est dérivé de façon déterministe de la clé et du message. ECDSA : <b>réutiliser le scalaire secret r pour deux messages révèle la clé privée</b>. Les clés se génèrent avec un CSPRNG (le module <code>secrets</code> en Python, pas <code>random</code>).</li>
+<li><b>ECDH(E)</b> : Alix publie A = aG, Billie publie B = bG ; chacun calcule S = aB = bA = (ab)G, puis K = KDF(S, contexte) (HKDF). La version « E » (éphémère) utilise de nouveaux a et b à chaque session : c'est la <b>confidentialité persistante</b>. L'ECDH statique a été retiré de TLS 1.3.</li>
+<li><b>AES</b> : blocs de 128 bits ; AES-128 = 10 tours (SubBytes, ShiftRows, MixColumns, AddRoundKey) ; AES-192 = 12 tours, AES-256 = 14 tours. <b>ECB</b> est une mauvaise idée : deux blocs clairs identiques donnent deux blocs chiffrés identiques, et l'image reste visible.</li>
+<li><b>GCM</b> : un nonce de 96 bits, <b>jamais réutilisé avec la même clé</b> ; des compteurs J<sub>i</sub> = nonce ‖ (i+1) ; une séquence brouillante S<sub>i</sub> = AES<sub>K</sub>(J<sub>i</sub>) combinée au message par XOR ; un <b>tag</b> calculé avec GHASH, qui garantit l'intégrité.</li>
+</ul>
+<div class="box warn"><b class="t">Pièges</b> Confondre le sens des clés (on chiffre avec la clé <b>publique</b> du destinataire, on signe avec sa propre clé <b>privée</b>) · calculer d modulo n au lieu de λ(n) · oublier de réduire modulo n à chaque étape · en F<sub>2</sub>[X], faire des additions « avec retenue » · oublier la réduction modulo P après une multiplication · lire « détecte 2 erreurs » comme « détecte toute erreur multiple » (3 erreurs peuvent être mal corrigées par SECDED).</div>
+
+<h3>Auto-test</h3>
+<div class="qa"><div class="q">1. RSA avec p = 5, q = 11, e = 3. Calcule n, λ(n), d, puis chiffre m = 2.</div><div class="a">n = 55, λ = ppcm(4,10) = 20, d = 7 (3·7 = 21 ≡ 1 mod 20). c = 2³ = 8, et 8⁷ mod 55 = 2 ✔.</div></div>
+<div class="qa"><div class="q">2. Que conclure, en SECDED, du couple (s, p) = (0x25, 1) ? Et de (0x12, 0) ?</div><div class="a">(0x25, 1) : erreur simple, on inverse le bit 37. (0x12, 0) : erreur double détectée, on ne corrige pas.</div></div>
+<div class="qa"><div class="q">3. Calcule le CRC de M = 1101 avec G = 1011 (X³+X+1).</div><div class="a">On divise 1101000 par 1011 : le reste vaut 001, donc on envoie 1101001.</div></div>
+<div class="qa"><div class="q">4. Pourquoi l'ECDH statique ne fournit-il pas de confidentialité persistante ?</div><div class="a">Si la clé privée a est volée plus tard, l'attaquant recalcule tous les anciens secrets aB à partir des échanges qu'il a enregistrés.</div></div>
+<div class="qa"><div class="q">5. Un code a d<sub>min</sub> = 5. Combien d'erreurs détecte-t-il ? Combien en corrige-t-il ?</div><div class="a">Il en détecte 4 et en corrige 2.</div></div>

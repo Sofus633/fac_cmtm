@@ -1,0 +1,30 @@
+                     TD3 Codage, compression, cryptographie
+
+ Exercice 1 : Nombres premiers
+ Déterminez si les entiers suivants sont des nombres premiers ou pas :
+  a)     89      b) 1263       c)    729
+
+
+ Exercice 2 : Décomposition en nombres premiers
+ Décomposer en nombres premiers les entiers suivants :
+              a) 891           b) 1111               c) 729
+
+
+ Exercice 3 : Multiplications modulo
+Réalisez les multiplications suivantes :
+    a) 75 x 17 (mod 11)                                               b) 87 x 23 (mod 89)
+    c) Il est 14h, quelle heure sera-t-il dans 33 x 8h ?              d) 334 (mod 89)
+
+
+ Exercice 4 : PGCD et PPCM
+       Trouvez les PGCD(a, b) et PPCM (a, b) des couples suivants :
+       1. a = 22 · 33 · 55 et b = 25 · 33 · 52.
+       2. a = 2 · 3 · 5 · 7 · 11 · 13 et b = 211 · 39 · 11 · 17.
+
+
+ Exercice 5 : Inverse modulo n
+    Calculer l’inverse de a modulo n pour les paires suivantes, ou si l’inverse n’existe pas expliquer
+ pourquoi :
+       1. a = 4, n = 9.
+       2. a = 17, n = 41.
+

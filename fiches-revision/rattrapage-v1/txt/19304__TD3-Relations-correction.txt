@@ -1,0 +1,318 @@
+                                          TD3-Relations-Corrigé
+
+  1- Soit R une relation définie de l’ensemble A = {0, 1, 2, 3, 4} vers l’ensemble B = {0, 1, 2, 3}.
+Donnez les couples (a, b) ∈ R tels que (a, b) ∈ R si et seulement si
+
+                                   a) a = b       b) a + b = 4 c) a > b
+
+   Ra = {(0, 0), (1, 1), (2, 2), (3, 3)}
+   Rb = {(1, 3), (3, 1), (2, 2), (4, 0)}
+   Rc = {(1, 0), (2, 0), (2, 1), (3, 0), (3, 1), (3, 2), (4, 0), (4, 1), (4, 2), (4, 3)}
+     2- Pour chacune de relation définie dans l’ensemble A = {1, 2, 3, 4}, décidez si elle est
+réflexive, symétrique, antisymétrique, transitive.
+     a) R1 = {(2, 2), (2, 3), (2, 4), (3, 2), (3, 3), (3, 4)}
+             R1 n’est pas réflexive car (1, 1) ̸∈ R1 et (4, 4) ̸∈ R1
+             R1 n’est pas symétrique car (4, 3) ̸∈ R1 et (4, 2) ̸∈ R1
+             R1 n’est pas anti-symétrique car (3, 2) ∈ R1 ∧ (2, 3) ∈ R1 ∧ 3 ̸= 2
+             R1 est transitive
+     b) R2 = {(1, 1), (1, 2), (2, 1), (2, 2), (3, 3), (4, 4)}
+             R2 est réflexive car (1, 1) ∈ R2 ∧ (2, 2) ∈ R2 ∧ (3, 3) ∈ R2 ∧ (4, 4) ∈ R2
+             R2 est symétrique
+             R2 n’est pas anti-symétrique car (1, 2) ∈ R2 ∧ (2, 1) ∈ R2 mais 2 n’est pas égal à 1.
+             R2 est transitive
+      c) R3 = {(2, 4), (4, 2)}
+             R3 n’est pas réflexive car (1, 1) ̸∈ R3 ∧ (2, 2) ̸∈ R3 ∧ (3, 3) ̸∈ R3 ∧ (4, 4) ̸∈ R3
+             R3 est symétrique
+             R3 n’est pas anti-symétrique car (2, 4) ∈ R3 ∧ (4, 2) ∈ R3 ∧ 2 ̸= 4
+             R3 n’est pas transitive car (2, 4) ∈ R3 ∧ (4, 2) ∈ R3 mais (2, 2) ̸∈ R3
+     d) R4 = {(1, 2), (2, 3), (3, 4)}
+             R4 n’est pas réflexive car (1, 1) ̸∈ R4 ∧ (2, 2) ̸∈ R4 ∧ (3, 3) ̸∈ R4 ∧ (4, 4) ̸∈ R4
+             R4 n’est par symétrique car (2, 1) ̸∈ R4 , (2, 3) ̸∈ R4 , (3, 4) ̸∈ R4
+             R4 est anti-symétrique
+             R4 n’est pas transitive car (1, 2) ∈ R4 ∧ (2, 3) ∈ R4 mais (1, 3) ̸∈ R4
+      e) R5 = {(1, 3), (1, 4), (2, 3), (2, 4), (3, 1), (3, 4))}
+             R5 n’est pas réflexive car (1, 1) ̸∈ R5 ∧ (2, 2) ̸∈ R5 ∧ (3, 3) ̸∈ R5 ∧ (4, 4) ̸∈ R5
+             R5 n’est par symétrique car (4, 1) ̸∈ R5 , (3, 2) ̸∈ R5 , (4, 2) ̸∈ R5 , (4, 3) ̸∈ R5
+             R5 n’est pas anti-symétrique car (1, 3) ∈ R5 ∧ (3, 1) ∈ R5 ∧ 1 ̸= 3
+             R5 n’est pas transitive car (1, 3) ∈ R5 ∧ (3, 1) ∈ R5 mais (3, 3) ̸∈ R5 ,
+             (1, 3) ∈ R5 ∧ (3, 1) ∈ R5 mais (1, 1) ̸∈ R5
+             (2, 3) ∈ R5 ∧ (3, 1) ∈ R5 mais (2, 1) ̸∈ R5
+
+   3- Pour chacune de relation définie dans l’ensemble des entiers, décidez si elle est réflexive,
+symétrique, antisymétrique, transitive. (x, y) ∈ R si et seulement si
+   a) Ra = {(x, y)|x ∈ Z × Z ∧ x = y}
+          En fait, Ra = {(x, x)|x ∈ Z}
+          Ra est réflexive, symétrique, anti-symétrique, transitive
+   b) Rb = {(x, y)|x ∈ Z × Z ∧ x ̸= y}
+          Rb n’est pas réflexive, car (a, a) ̸∈ Rb où a ∈ Z
+           Rb est symétrique, car opération ̸= est commutative :
+           a ̸= b → b ̸= a
+
+
+                                                         1
+           Rb n’est pas anti-symétrique :
+           (a, b) ∈ Rb ∧ (b, a) ∈ Rb ̸→ a = b
+           3 ̸= 5 ∧ 5 ̸= 3 mais 3 ̸= 5
+          Rb n’est pas transitive.
+          3 ̸= 2 ∧ 2 ̸= 3 mais 3 = 3
+    c) xy ≥ 1
+          Rc n’est pas réflexive, car (0, 0) ̸∈ Rc
+           Rc est symétrique (x, y) ∈ Rc → x.y ≥ 1 → y.x ≥ 1 → (y, x) ∈ Rc
+           Rc n’est pas anti-symétrique
+           (3, 5) ∈ Rc ∧ (5, 3) ∈ Rc mais 3 ̸= 5
+          Rc est transitive
+          Soient x.y ≥ 1 et y.z ≥ 1. Donc x ̸= 0, y ̸= 0, z ̸= 0 et x, y, z sont tous de même signe.
+          Le produit des entiers non nuls qui sont de même signe est supérieur ou égal à 1.
+      (x.z ≥ 1)
+          x.y ≥ 1 ∧ y.z ≥ 1 → x.z ≥ 1
+   d) x = y + 1 or x = y − 1
+          Rd n’est pas réflexive, car x ̸= x + 1 ∧ x ̸= x − 1 → (x, x) ̸∈ Rd
+           Rd est symétrique
+           Si (x, y) ∈ Rd , il y a 2 cas.
+           1- x = y + 1 → y = x − 1 → (y, x) ∈ Rd
+           2- x = y − 1 → y = x + 1 → (y, x) ∈ Rd
+           On conclut que (x, y) ∈ Rd → (y, x) ∈ Rd .
+           Rd n’est pas transitive
+           (1, 2) ∈ Rd ∧ (2, 1) ∈ Rd mais (1, 1) ̸∈ Rd
+          Rd n’est pas anti-symétrique
+          (1, 2) ∈ Rd ∧ (2, 1) ∈ Rd mais 1 ̸= 2
+    e) x ≡ y (mod 7)
+          voir la preuve du cours
+          Re est une relation d’équivalence : réflexive, symétrique, transitive
+    f) x est multiple de y
+          Rf est réflexive car x = 1.x → (x, x) ∈ Rf
+           Rf n’est pas symétrique
+           (x, y) ∈ Rf → ∃k ∈ Z|x = ky → y = x/k
+           si k ̸∈ {1, −1} alors 1/k ̸∈ Z. On conclut que (y, x) ̸∈ Rf
+           Rf n’est pas anti-symétrique
+           (2, −2) ∈ Rf ∧ (−2, 2) ∈ Rf mais −2 ̸= 2
+           Rf est transitive
+           (x, y) ∈ Rf → ∃k ∈ Z|x = ky
+           (y, z) ∈ Rf → ∃k ∈ Z|y = k ′ z
+           On peut écrire que x = ky = k.k ′ z. Comme k.k ′ ∈ Z, on conclut que (x, z) ∈ Rf
+
+    4- Soit R une relation définie dans l’ensemble {1, 2, 3, 4}, et spécifiée par une matrice. Donnez
+les couples {(a, b) | (a, b) ∈ R}. Déterminez si elle est réflexive, symétrique, antisymétrique,
+transitive.
+
+
+
+
+                                                      2
+                                                                                       
+                           1     1   0   1                            1      1      1   0
+                          1     0   1   0                          0      1      0   0 
+                  a)R1 = 
+                                                           b)R2 = 
+                                                                                         
+                           0     1   1   1                           0      0      1   1 
+                           1     0   1   1                            1      0      0   1
+   — R1 n’est pas réflexive, car (2, 2) ̸∈ R1
+         R1 est symétrique, on peut voir que les 1 sont symétriques par rapport à la diagonale
+         R1 n’est pas anti-symétrique :
+         (1, 2) ∈ R1 ∧ (2, 1) ∈ R1 mais 1 ̸= 2
+         R1 n’est pas transitive :
+         (1, 2) ∈ R1 ∧ (2, 3) ∈ R1 mais (1, 3) ̸∈ R1
+   — R2 est réflexive, car la diagonale est 1
+         R1 n’est pas symétrique, on peut voir que les 1 ne sont pas symétriques par rapport à
+     la diagonale
+         (3, 4) ∈ R2 mais (4, 3) ̸∈ R2
+         R2 est anti-symétrique :
+         (i, J) ∈ R2 ∧ (j, i) ∈ R2 → i = j
+         ∀(i, j)|i ̸= j, M [i, j] = 1 → M [j, i] = 0
+         R2 n’est pas transitive :
+         (4, 1) ∈ R2 ∧ (1, 3) ∈ R2 mais (4, 3) ̸∈ R2
+
+   5- Soient R1 et R2 deux relations définies dans l’ensemble des entiers positifs :
+   R1 = {(a, b) | a ≡ b (mod 3)} R2 = {(a, b) | a ≡ b (mod 4)}
+   Déterminez les relations suivantes :
+
+                                      a) R1 ∪ R2        b) R1 ∩ R2
+
+   Rappel : a ≡ b (mod m) ⇔ ∃k ∈ Z | (a − b) = k.m
+
+                              R1 = {(a, b) ∈ Z+ × Z+ | a ≡ b (mod 3)}
+                              R2 = {(a, b) ∈ Z+ × Z+ | a ≡ b (mod 4)}
+
+                          (1, 4) ∈ R1 ; (1, 4) ̸∈ R2 ; (2, 6) ̸∈ R1 ; (2, 6) ∈ R2
+    1.
+                   R1 ∪ R2 = {(a, b) ∈ Z+ × Z+ | a ≡ b (mod 3) ∨ a ≡ b (mod 4)}
+                                      (1, 4) ∈ R1 ∪ R2 ; (2, 6) ∈ R1 ∪ R2
+    2.
+                   R1 ∩ R2 = {(a, b) ∈ Z+ × Z+ | a ≡ b (mod 3) ∧ a ≡ b (mod 4)}
+
+
+                              R1 ∩ R2 = {(a, b) ∈ Z+ × Z+ | a ≡ b (mod 12)}
+                                     (1, 13) ∈ R1 ∩ R2 ; (2, 14) ∈ R1 ∩ R2
+
+6- Soit E ensemble des chaı̂nes de caractères de taille 4, formées de 0 et 1 (l’ensemble de caractère
+est {0, 1}.
+    Soit R2 une relation définie dans E tel que (s, t) ∈ R2 ssi les deux premiers caractères de s
+et t sont les mêmes.
+
+                                                    3
+1. Prouvez que R2 est une relation d’équivalence
+      s = (s1 s2 s3 s4 ) et t = (t1 t2 t3 t4 )
+      ((s1 s2 s3 s4 ), (s1 s2 s3 s4 )) ∈ R2 donc réflexive
+      ((s1 s2 s3 s4 ), (t1 t2 t3 t4 )) ∈ R2 → s1 = t1 ∧ s2 = t2
+      Donc ((t1 t2 t3 t4 ), (s1 s2 s3 s4 )) ∈ R2 . On conclut que R2 symétrique
+      (s, t) ∈ R2 → s1 = t1 ∧ s2 = t2
+      (t, z) ∈ R2 → t1 = z1 ∧ t2 = z2
+      Nous avons s1 = z1 ∧ s2 = z2
+      On conclut que R2 transitive car
+
+                                 (s, t) ∈ R2 ∧ (t, z) ∈ R2 → (s, Z) ∈ R2
+2. Donnez les classes d’équivalence [0000]R2 et [0100]R2
+
+                                  [0000]R2 = {0000, 0001, 0010, 0011}
+                                  [0100]R2 = {0100, 0101, 0110, 0111}
+3. Donnez une partition de E selon R2 .
+
+                               E1 = [0000]R2 = {0000, 0001, 0010, 0011}
+                               E2 = [1100]R2 = {1100, 1101, 1110, 1111}
+                               E3 = [0100]R2 = {0100, 0101, 0110, 0111}
+                               E4 = [1000]R2 = {1000, 1001, 1010, 1011}
+      car
+
+                                          E1 ∪ E2 ∪ E3 ∪ E4 = E
+        E1 ∩ E2 = ∅, E1 ∩ E3 = ∅, E1 ∩ E4 = ∅, E3 ∩ E2 = ∅, E4 ∩ E2 = ∅, E3 ∩ E4 = ∅
+
+
+7- On définit sur Z+ × Z+ la relation R par
+
+                            (x, y)R(x′ , y ′ ) si et seulement si x = x′
+
+1. Montrer que R est une relation d’équivalence
+   — Réflexive car (x, y)R(x, y)
+   — Symétrique :
+         (x, y)R(a, b) → x = a
+         Par conséquent
+         (a, b)R(x, y)
+   — Transitive :
+         (x, y)R(a, b) → x = a
+         (a, b)R(c, d) → a = c
+         Donc x = a = c qui implique que (x, y)R(c, d)
+
+
+
+                                                   4
+    2. Quelle est la classe d’équivalence de (4, 5) ? Combien d’éléments y a-t-il dans cette classe ?
+
+                                   [(4, 5)]R = {(4, 1), (4, 2), (4, 3), (4, 4), · · · }
+           Le nombre d’éléments est infini.
+
+8- On considère l’ensemble E = {1, 2, 3, 4}.
+    1. La relation G1 définie dans E :
+
+                  G1 = {(1, 1), (1, 2), (1, 3), (1, 4), (2, 2), (2, 3), (2, 4), (3, 3), (3, 4), (4, 4)}
+
+       Montrez que G1 est une relation d’ordre. E est totalement ordonnée ou non par G1 ?
+         G1 est réflexive, anti-symétrique, transitive, donc une relation d’ordre
+         G1 est une relation d’ordre total ∀(a, b), soit (a, b) ∈ G1 ou (b, a) ∈ G1
+    2. La relation G2 définie dans E :
+
+                     G2 = {(1, 1), (1, 2), (1, 3), (1, 4), (2, 2), (2, 4), (3, 3), (3, 4), (4, 4)}
+
+       Montrez que G2 est une relation d’ordre. E est totalement ordonnée ou non par G2 ?
+         G2 est réflexive, anti-symétrique, transitive, donc une relation d’ordre
+         G2 est une relation d’ordre partiel car (2, 3) ̸∈ G2 ∧ (3, 2) ̸∈ G2
+
+    9- Soit A = {(0, 0), (0, 1), (1, 0), (1, 1)} un ensemble, ⪯ une relation définie dans cet ensemble
+telle que
+
+             ∀(a, b) ∈ A∀(c, d) ∈ A ((a, b) ⪯ (c, d) → (a < c) ou ((a = c) et b ≤ d)))
+    1. Montrez que ⪯ est une relation d’ordre.
+       — ∀(a, b) ∈ A, (a, b) ⪯ (a, b), car a = a ∧ b = b
+             On conclut que c’est réflexive
+             Nous pouvons également écrire ((a, b), (a, b)) ∈ R⪯
+       —
+                   ∀(a, b), (c, d) ∈ A, (a, b) ⪯ (c, d) ∧ (c, d) ⪯ (a, b) → (a = c) ∧ b = d)
+               Si (a, b) ⪯ (c, d), il y a 2 cas :
+               1.1- a < c
+               1.2- a = c ∧ b ≤ d
+               Si (c, d) ⪯ (a, b), il y a 2 cas :
+               2.1- c < a
+               2.2- c = a ∧ d ≤ b
+               Si (a, b) ⪯ (c, d) ∧ (c, d) ⪯ (a, b), il y a 4 cas possibles
+               1- 1.1 = T rue ∧ 2.1 = T rue
+               2- 1.1 = T rue ∧ 2.2 = T rue
+               3- 1.2 = T rue ∧ 2.1 = T rue
+               4- 1.2 = T rue ∧ 2.2 = T rue
+               Les cas 1,2,3, ne peuvent pas se produire. Pour le 4ème cas, pour que 1.2 et 2.2
+           soient satisfaites à la fois, il faut l’égalité b = d
+               On conclut que c’est anti-symétrique
+
+
+                                                       5
+   — Pour la transitivité, il faut démontrer
+
+                           (a, b) ⪯ (c, d) ∧ (c, d) ⪯ (e, f ) → (a, b) ⪯ (e, f )
+          Si (a, b) ⪯ (c, d), il y a 2 cas
+          1.1- a < c
+          1.2- a = c ∧ b ≤ d
+          Si (a, b) ⪯ (c, d), il y a 2 cas :
+          2.1- c < e
+          2.2- c = e ∧ d ≤ f
+          Si (a, b) ⪯ (c, d) ∧ (c, d) ⪯ (e, f ), on a 4 cas
+          1- 1.1 = T rue ∧ 2.1 = T rue : a < c ∧ c < e. Nous avons a < e
+          2- 1.1 = T rue ∧ 2.2 = T rue : a < c ∧ c = e ∧ d ≤ f . Nous avons a < e
+          3- 1.2 = T rue ∧ 2.1 = T rue : a = c ∧ b ≤ d ∧ c < e. Nous avons a < e
+          4- 1.2 = T rue ∧ 2.2 = T rue : a = c ∧ b ≤ d ∧ c = e ∧ d ≤ f . Nous avons a = e ∧ d ≤ f
+          Pour tous les cas nous avons (a, b) ⪯ (e, f ). On conclut que c’est transitive.
+2. A est totalement ordonnée ou non par ⪯ ?
+      C’est totalement ordonné :
+
+                                  (0, 0) ⪯ (0, 1) ⪯ (1, 0) ⪯ (1, 1)
+3. Y a-t-il le plus petit élément (un minimum) et le plus grand élément (un maximum) de
+   A selon ⪯ ?
+      Le plus petit élément est (0,0) ; Le plus grand élément est (1,1)
+
+10- On considère la relation ⊆ dans l’ensemble des parties de l’ensemble E = {a, b, c}
+— Déterminez s’il s’agit d’une relation d’ordre ou non. ⊆ est réflexive : A ⊆ A
+      ⊆ est anti-symétrique : A ⊆ B ∧ B ⊆ A → A = B
+      ⊆ est transitive : A ⊆ B ∧ B ⊆ c → A ⊆ C
+      Donc il s’agit d’une relation d’ordre
+— Déterminez s’il s’agit d’une relation d’ordre total ou non.
+      C’est un ordre partiel, car {b} ̸⊆ {a, c} ∧ {a, c} ̸⊆ {b}
+— Dessiner le diagramme de Hasse pour cette relation. Quels sont le plus petit et le plus
+   grand éléments ?
+
+
+
+
+                                              6
+Figure 1 – Hasse diagramme question 10. 2ème graphe on supprime les boucles et les arcs pour
+la transivité
+
+
+   11- On considère la relation ⊆ dans l’ensemble
+   E = {{1}, {2}, {4}, {1, 2}, {1, 4}, {2, 4}, {3, 4}, {1, 3, 4}, {2, 3, 4}}.
+
+
+
+
+                             Figure 2 – Hasse diagramme question 11
+
+   — Déterminez les majorants et les minorants de E ′ = {{2, 4}, {4}} selon la relation d’ordre
+     ⊆.
+         Majorants de E ′ = {{2, 4}, {2, 3, 4}}
+         Minorants de E ′ = {{4}}
+   — Y a-t-il le plus grand élément de E ′ ? Si oui quel est cet élément ?
+
+
+                                                     7
+      Oui. C’est {2, 4}, car {2,4 } est un majorant de E ′ : {4} ⊆ {2, 4} ∧ {2, 4} ⊆ {2, 4}. Et
+  {2, 4} ∈ E ′ . Un majorant d’un ensemble est le plus grand élément de cet ensemble s’il est
+  un élément de cet ensemble.
+— Y a-t-il le plus petit élément de E ′ ? Si oui quel est cet élément ?
+      oui, c’est {4} car {4} ∈ E ′ .
+— Déterminez la (plus petite) borne supérieure de E ′ , si elle existe.
+      {2, 4}
+— Déterminez la (plus grande) borne inférieure de E ′ , si elle existe.
+      {4}
+
+
+
+
+                                             8
+

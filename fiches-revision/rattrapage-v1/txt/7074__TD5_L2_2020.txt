@@ -1,0 +1,84 @@
+L2 INFO
+2020-2021
+
+                            TD 5 : COMMUTATION ET MULTIPLEXAGE
+
+Exercice 1
+La commutation est une fonction réalisée par les nœuds du réseau. Elle consiste à aiguiller une
+communication provenant d'un canal en entrée vers un canal en sortie :
+                                                     nŒud D
+                                    de A                            vers A
+
+
+                                    de B                            vers B
+
+
+                                    de F                            vers F
+
+
+Plusieurs techniques de commutation sont possibles. Elles peuvent être classées en deux familles :
+   § la commutation de circuits : mode utilisé dans le réseau téléphonique ;
+   § la commutation d'unités de données : mode utilisé dans les réseaux informatiques. C'est une famille
+     où l'on trouve :
+          –   la commutation de messages ;
+          –   la commutation de paquets ;
+          –   la commutation de cellules.
+
+
+    • Quels sont les avantages et les inconvénients de la commutation de circuits ?
+    • Quels sont les avantages et les inconvénients de la commutation de paquets ?
+
+
+Exercice 2
+On désire multiplexer en fréquence 6 voies BV sur une liaison bidirectionnelle simultanée à 4800 bit/s. Les 6
+     porteuses sont calculées de la façon suivante :
+              fi = 600 + (i–1) 480 Hz, avec i = 1, …, 6 et w = 120 Hz
+    1. Un tel multiplexage est-il possible sur le réseau téléphonique ?
+
+
+Exercice 3
+Soit un multiplexeur temporel à 50 lignes BV asynchrones sur une ligne HV de débit 4800 bit/s.
+Chaque voie BV a un débit de 110 bit/s. Les caractères émis sur les voies BV sont constitués d'un
+bit Start, de 8 bits de données et de 2 bits Stop.
+    1. Quelle est l'efficacité de multiplexage ?
+                                                                                              Module Réseaux
+
+
+
+Exercice 4
+Soit un multiplexeur temporel par bit. Le débit de la voie HV est de 19200 bit/s, celui des voies BV est de
+      1200 bit/s.
+      a. Combien de voies BV peuvent-elles être multiplexées sur la voie HV ?
+      b. Quelle est l'efficacité du multiplexeur si la signalisation est hors bande ?
+      c. On souhaite offrir une voie BV à 2400 bit/s. Est-ce possible ? Pourquoi ?
+      d. Décrire la structure de la trame et donner sa cadence d'occurrence.
+
+
+
+
+Exercice 5
+On veut multiplexer 6 voies de basse vitesse (BV) de débits binaires différents sur une voie haute vitesse
+  (HV). On choisit le mode de multiplexage temporel par caractère. Les lignes BV fonctionnent en mode
+  asynchrone. Chaque caractère est composé de (1 start + 8 bits + 2 stop). On considère qu’on a 6 voies
+  BV de débits binaires respectifs (100, 100, 100, 200, 200, 300).
+1 Indiquer quelles sont les différentes structures d’affectation des IT pour une transmission de signalisation
+     hors bande. Comparer ces solutions vis-à-vis du débit binaire de la voie HV qu’elles imposent.
+2. Même question pour une transmission de signalisation dans la bande.
+3. Calculer l’efficacité du multiplexage dans le cas d’une signalisation hors bande.
+4. Même question pour une transmission de signalisation dans la bande.
+
+
+
+
+Exercice 6
+On considère un multiplexeur téléphonique MIC à 30 voies : la trame E1 comporte 32 canaux numérotés de
+     0 à 31 et de 8 bits chacun ; le canal 0 et canal 16 servent à la signalisation.
+      a.     Quel type de multiplexage est employé ?
+      b.     Quelle est la structure de la trame E1 ?
+      c.     Quelle est la fréquence d’échantillonnage minimale d’une trame E1 ?
+      d.     Quelle doit être alors la durée de transmission d’une trame ?
+      e.     Quel est le débit d’une trame E1 ?
+      f.     Quelle est la durée pour transmettre un canal ?
+      g.     Quelle est la longueur d’une trame ?
+      h.     Quel est l ‘efficacité du multiplexage ?
+

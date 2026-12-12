@@ -1,0 +1,894 @@
+Programmation JAVA : 3
+Séance 1 : Classes, méthodes et relations entre
+objets
+
+Youssouf Oualhadj
+youssouf.oualhadj@u-pec.fr
+Licence 2 – UPEC
+Modalités du cours
+
+  Organisation générale
+   ▶ Volume horaire :
+        ▶ Cours magistraux (CM) : 8 séances de 1h30
+        ▶ Travaux pratiques (TP) : 6 séances de 3h
+   ▶ Langage utilisé : Java (JDK 25+)
+   ▶ Utilisation recommandée : IDE VS Code, documentation officielle
+
+  Évaluation (Contrôle Continu)
+   ▶ 3 épreuves, les deux meilleures notes sont retenues
+
+  Intervenants
+   ▶ Khanh-Dang NGUYEN THU LAM : khanh-dang.nguyen-thu-lam@u-pec.fr
+   ▶ ???
+                                                                       2
+Aujourd’hui
+
+
+
+  1. Construire des objets                 3. Relier les objets
+   ▶ classe, objet, constructeur, this ;    ▶ association ;
+   ▶ encapsulation et invariants ;          ▶ agrégation ;
+   ▶ getters, setters, immutabilité.        ▶ composition.
+
+  2. Faire agir les objets                 Fil rouge
+   ▶ méthodes d’instance et static ;       Un même principe tout au long de la
+   ▶ paramètres et retours ;               séance : mettre la responsabilité au
+   ▶ surcharge.                            bon endroit.
+
+
+
+                                                                                  3
+Un petit détour : JDK, JRE, JVM
+
+
+                          JVM : exécute le bytecode .class
+
+
+                        JRE : JVM + bibliothèques d’exécution
+
+
+                  JDK : JRE + outils (javac, java, jshell, jar, ...)
+
+
+  Dans ce cours
+  On développe avec un JDK 25+. La JVM est ce qui exécute ensuite le bytecode
+  produit.
+
+                                                                                4
+Écriture historique et écriture moderne
+
+
+ Écriture historique                              Écriture utilisée dans ce cours
+   1   public class Hello {                         1   void main() {
+   2     public static void main(String[]           2     IO.println("Hello, Java!");
+           args) {                                  3   }
+   3       System.out.println("Hello, Java!");
+   4     }
+   5   }
+
+
+   Dans la suite
+   System.out.println(...) existe toujours. Dans ce cours, on privilégie
+   IO.println(...) et les fichiers source compacts.
+
+
+
+                                                                                        5
+Compiler et exécuter : le cycle minimal
+
+
+    1   // Hello.java                                 1   javac Hello.java
+    2   void main() {                                 2   java Hello
+    3     IO.println("Hello, Java!");
+    4   }
+                                                                 Hello.java
+                                                                       javac
+                                                                 Hello.class
+                                                                       java
+                                                                    JVM
+
+   Version moderne
+   Pour un petit programme autonome, void main() suffit. La classe englobante peut
+   être implicite.
+
+
+                                                                                     6
+JShell : tester une idée rapidement
+
+
+     1   $ jshell
+     2   jshell> int x = 3;
+     3   jshell> int doubleX(int a) { return 2 * a; }
+     4   jshell> doubleX(x)
+     5   $4 ==> 6
+
+
+   Commandes utiles
+   /vars       /methods        /list      /save         /exit
+
+   Usage pédagogique
+   Très pratique pour expérimenter une expression ou une petite méthode avant de
+   l’intégrer dans un programme.
+
+
+                                                                                   7
+Plusieurs fichiers et packages
+
+     1   src/
+     2     zoo/
+     3        Animal.java
+     4        Dog.java
+     5        Cat.java
+     6        Zoo.java
+
+
+     1   # Compiler vers out/
+     2   javac -d out $(find src -name "*.java")
+     3
+     4   # Exécuter avec le nom qualifié
+     5   java -cp out zoo.Zoo
+
+
+   Erreur fréquente
+   Could not find or load main class : vérifier le nom qualifié et le classpath.
+                                                                                   8
+Classe et objet : deux notions différentes
+
+
+                                                   Classe Chien
+  Classe                                           nom : String
+                                                   age : int
+  Un plan de construction :
+                                                   aboyer()
+   ▶ des attributs : l’état ;
+   ▶ des méthodes : le
+     comportement.                                 rex                mina
+                                                   "Rex", 5           "Mina", 2
+
+   À retenir
+   La classe décrit un type ; chaque objet possède son propre état.
+
+
+                                                                                  9
+Premier objet : version minimale
+
+
+   1   public class Chien {                         1   var rex = new Chien();
+   2     String nom;                                2   rex.nom = "Rex";
+   3     int age;                                   3   rex.age = 5;
+   4                                                4   rex.aboyer();
+   5       void aboyer() {
+   6         IO.println("Wouf !");
+   7       }                                      Limite
+   8   }
+                                                  Le code extérieur peut écrire
+                                                  n’importe quoi dans les champs.
+
+  Question
+  Quelle partie du programme garantit ici que age >= 0 ?
+
+
+
+                                                                                    10
+Constructeur : donner un état initial cohérent
+
+
+    ▶ Un constructeur est exécuté au moment du new.
+    ▶ Il porte le même nom que la classe et n’a pas de type de retour.
+    ▶ this désigne l’objet en cours de construction.
+
+   Attention au constructeur par défaut
+    ▶ Si aucun constructeur n’est écrit, Java fournit un constructeur sans argument.
+    ▶ Dès qu’on écrit un constructeur, ce constructeur implicite disparaît.
+
+   À retenir
+   Construire un objet, c’est normalement l’amener immédiatement dans un état valide.
+
+
+
+                                                                                        11
+Le mot-clé this
+
+
+    1   public class Chien {
+    2     private String nom;
+    3     private int age;
+    4
+    5       public Chien(String nom, int age) {
+    6         this.nom = nom;
+    7         this.age = age;
+    8       }
+    9   }
+
+
+
+  À gauche                                        À droite
+  this.nom désigne le champ de l’objet            nom désigne le paramètre reçu par le
+  courant.                                        constructeur.
+
+                                                                                         12
+Pourquoi rendre les champs private ?
+
+
+
+  Sans encapsulation                             Avec encapsulation
+  rex.age = -12; est parfaitement                La classe contrôle la manière dont son
+  possible.                                      état est lu ou modifié.
+
+  Invariant
+  Une propriété qui doit rester vraie pendant toute la vie d’un objet.
+
+              age >= 0          nom != null               !nom.isBlank()
+
+
+
+                                                                                          13
+Encapsulation : première version
+
+     1   public class Chien {
+     2     private String nom;
+     3     private int age;
+     4
+     5       public String getNom() {
+     6         return nom;
+     7       }
+     8
+     9       public void setNom(String nom) {
+    10         this.nom = nom;
+    11       }
+    12   }
+
+
+  Mais...
+  Un setter mécanique ne protège encore aucun invariant.
+
+                                                           14
+Le setter peut protéger l’objet
+
+     1   public void setNom(String nom) {
+     2     if (nom == null || nom.isBlank()) {
+     3       throw new IllegalArgumentException("nom requis");
+     4     }
+     5     this.nom = nom.trim();
+     6   }
+     7
+     8   public void setAge(int age) {
+     9     if (age < 0) {
+    10       throw new IllegalArgumentException("age >= 0");
+    11     }
+    12     this.age = age;
+    13   }
+
+
+   À retenir
+   Le setter n’est pas seulement une porte d’accès : il peut être le gardien de l’invariant.
+                                                                                               15
+Construire avec les mêmes règles
+
+
+    1   public Chien(String nom, int age) {
+    2     setNom(nom);
+    3     setAge(age);
+    4   }
+
+
+  Pourquoi réutiliser les setters ?
+  On évite de dupliquer les règles de validation entre le constructeur et les modifications
+  ultérieures.
+
+  Question
+  Que se passe-t-il si setAge refuse les valeurs négatives mais que le constructeur affecte
+  directement this.age = age ?
+
+
+                                                                                              16
+Une classe Chien mieux encapsulée
+
+   1   public class Chien {
+   2     private String nom;
+   3     private int age;
+   4
+   5       public Chien(String nom, int age) {
+   6         setNom(nom);
+   7         setAge(age);
+   8       }
+   9
+  10       public String getNom() { return nom; }
+  11       public int getAge() { return age; }
+  12
+  13       public void setNom(String nom) {
+  14         if (nom == null || nom.isBlank()) throw new IllegalArgumentException("nom requis");
+  15         this.nom = nom.trim();
+  16       }
+  17
+  18       public void setAge(int age) {
+  19         if (age < 0) throw new IllegalArgumentException("age >= 0");
+  20         this.age = age;
+  21       }
+  22
+  23       public void aboyer() { IO.println(nom + " : Wouf !"); }
+  24   }
+
+
+
+
+                                                                                                   17
+toString() : une représentation utile de l’objet
+
+
+     1   @Override
+     2   public String toString() {
+     3     return "Chien{nom=’%s’, age=%d}".formatted(nom, age);
+     4   }
+
+
+     1   var rex = new Chien("Rex", 5);
+     2   IO.println(rex);
+     3   // Chien{nom=’Rex’, age=5}
+
+
+   Usage
+   Débogage, logs, affichage rapide : on obtient une représentation lisible sans réécrire
+   l’affichage partout.
+
+
+                                                                                            18
+Faut-il toujours écrire des getters et setters ?
+
+
+
+
+  Mauvais réflexe                             Meilleure question
+  Ajouter automatiquement un getter et        Quelles opérations la classe doit-elle
+  un setter pour chaque champ.                réellement autoriser ?
+    ▶ un champ peut être lisible mais non modifiable ;
+    ▶ un champ peut ne pas être exposé du tout ;
+    ▶ une modification peut passer par une méthode métier plutôt qu’un setter.
+
+
+
+
+                                                                                       19
+Immutabilité : empêcher certaines modifications
+
+    1   public class Livre {
+    2     private final String titre;
+    3     private final String auteur;
+    4     private final int nbPages;
+    5
+    6       public Livre(String titre, String auteur, int nbPages) {
+    7         this.titre = titre;
+    8         this.auteur = auteur;
+    9         this.nbPages = nbPages;
+   10       }
+   11
+   12       public int getNbPages() { return nbPages; }
+   13       // pas de setNbPages(...)
+   14   }
+
+
+  À retenir
+  final empêche de réaffecter le champ après l’initialisation.
+                                                                       20
+Exercice : concevoir Livre
+
+
+  À faire
+  Une classe Livre possède titre, auteur, nbPages.
+    1. Quels champs doivent être private ?
+    2. Quels contrôles mettre dans le constructeur ?
+    3. Faut-il des setters ? Lesquels ?
+    4. Que choisir si le nombre de pages ne doit jamais changer ?
+
+  Objectif
+  Ne pas écrire du code par habitude : faire des choix de conception explicites.
+
+
+
+                                                                                   21
+Méthode d’instance ou méthode static ?
+
+
+
+  Méthode d’instance                            Méthode statique
+  Elle agit sur un objet précis et peut         Elle appartient à la classe et ne dépend
+  accéder à this.                               pas d’une instance.
+
+               rex.aboyer()                               MathUtil.carre(5)
+
+  À retenir
+  Si l’opération dépend de l’état d’un objet, elle est naturellement une méthode
+  d’instance.
+
+
+
+
+                                                                                           22
+Exemple : une méthode d’instance
+
+    1   public class Mathematique {
+    2     public int doubler(int x) {
+    3       return 2 * x;
+    4     }
+    5
+    6       public void afficher(int x) {
+    7         IO.println("Valeur : " + x);
+    8       }
+    9   }
+
+
+    1   var m = new Mathematique();
+    2   var resultat = m.doubler(7);
+    3   m.afficher(resultat);
+
+
+  Question
+  Cette classe a-t-elle réellement un état qui justifie la création d’un objet ?
+                                                                                   23
+Méthodes statiques : fonctions utilitaires
+
+
+    1   public class MathUtil {                     1   public class Convertisseur {
+    2     public static int carre(int x) {          2     public static double
+    3       return x * x;                                    celsiusVersFahrenheit(double c) {
+                                                    3       return c * 9.0 / 5.0 + 32.0;
+    4     }
+                                                    4     }
+    5   }                                           5
+                                                    6       public static double
+                                                               fahrenheitVersCelsius(double f) {
+    1   IO.println(MathUtil.carre(5));              7         return (f - 32.0) * 5.0 / 9.0;
+                                                    8       }
+                                                    9   }
+
+
+
+   Cas typiques
+   Conversions, petits calculs, formatage, fonctions utilitaires pures.
+
+
+                                                                                                   24
+static : ce que cela exprime
+
+
+
+
+    1   IO.println(Convertisseur.celsiusVersFahrenheit(0));
+    2   // 32.0
+
+
+  Attention
+  static n’est pas plus objet ni plus rapide : il exprime surtout l’absence de dépendance
+  à un objet particulier.
+
+
+
+
+                                                                                            25
+Passage de paramètres
+
+
+
+              Java est pass-by-value pour tous les paramètres.
+
+  Type primitif                               Objet
+  La valeur numérique, booléenne, etc. est    La valeur copiée est une référence vers
+  copiée.                                     l’objet.
+
+  À retenir
+  Une méthode peut modifier l’état de l’objet référencé, mais réassigner son paramètre
+  local ne change pas la variable de l’appelant.
+
+
+
+                                                                                         26
+Cas 1 : un type primitif
+
+     1   void inc(int x) {
+     2     x++;
+     3   }
+     4
+     5   void main() {
+     6     int a = 5;
+     7     inc(a);
+     8     IO.println(a);
+     9   }
+
+
+   Question
+   Quelle valeur est affichée ?
+
+
+
+
+                                  27
+Cas 1 : un type primitif
+
+     1   void inc(int x) {
+     2     x++;
+     3   }
+     4
+     5   void main() {
+     6     int a = 5;
+     7     inc(a);
+     8     IO.println(a);
+     9   }
+
+
+   Question
+   Quelle valeur est affichée ?
+
+   Réponse
+   5. La méthode a modifié sa copie locale de x.
+                                                   27
+Cas 2 : une référence vers un objet
+
+     1   class Box {
+     2     int v;
+     3     Box(int v) { this.v = v; }
+     4   }
+     5
+     6   void setZero(Box b) {
+     7     b.v = 0;
+     8   }
+
+
+     1   var bx = new Box(10);
+     2   setZero(bx);
+     3   IO.println(bx.v);
+
+
+   Question
+   Pourquoi peut-on observer la modification après l’appel ?
+                                                               28
+Modifier l’objet n’est pas réassigner la référence
+
+     1   void reassign(Box b) {
+     2     b = new Box(99);
+     3   }
+     4
+     5   var bx = new Box(10);
+     6   reassign(bx);
+     7   IO.println(bx.v);
+
+
+                                       référence copiée
+                                  bx                      Box(10)
+
+
+   À retenir
+   La variable bx de l’appelant n’est jamais réassignée.
+
+                                                                    29
+Exercice : et avec String ?
+
+     1   void change(String s) {
+     2     s = s.toUpperCase();
+     3   }
+     4
+     5   void main() {
+     6     var str = "java";
+     7     change(str);
+     8     IO.println(str);
+     9   }
+
+
+   Question
+   Pourquoi le résultat est-il "java" et non "JAVA" ?
+
+
+
+
+                                                        30
+Exercice : et avec String ?
+
+     1   void change(String s) {
+     2     s = s.toUpperCase();
+     3   }
+     4
+     5   void main() {
+     6     var str = "java";
+     7     change(str);
+     8     IO.println(str);
+     9   }
+
+
+   Question
+   Pourquoi le résultat est-il "java" et non "JAVA" ?
+
+   Indice décisif
+   String est immuable et toUpperCase() produit une autre chaîne ; seule la variable
+   locale s reçoit cette nouvelle référence.
+                                                                                       30
+Surcharge : un même nom, plusieurs signatures
+
+
+
+  Définition
+  La surcharge (overloading) consiste à définir plusieurs méthodes de même nom mais de
+  signatures différentes.
+
+  afficher(String)                afficher(int)               afficher(double)
+
+  But
+  Utiliser un même verbe lorsque l’intention est réellement la même.
+
+
+
+
+                                                                                         31
+Avant / après surcharge
+
+
+
+  Avant                                 Après
+   1   void afficherTexte(String s) {    1   void afficher(String s) {
+   2     IO.println(s);                  2     IO.println(s);
+   3   }                                 3   }
+   4                                     4
+   5   void afficherNombre(int n) {      5   void afficher(int n) {
+   6     IO.println(n);                  6     IO.println(n);
+   7   }                                 7   }
+
+
+
+
+                                                                         32
+Comment Java choisit-il la méthode ?
+
+    1   var a = new Afficheur();
+    2   a.afficher("Hello"); // afficher(String)
+    3   a.afficher(7);       // afficher(int)
+    4   a.afficher(3.14);    // afficher(double)
+
+
+  La signature dépend de
+    ▶ l’ordre des paramètres ;
+    ▶ leur nombre ;
+    ▶ leur type.
+
+  Le type de retour ne suffit pas
+  Deux méthodes ne peuvent pas être distinguées uniquement parce qu’elles retournent
+  des types différents.
+
+                                                                                       33
+Un piège classique
+
+
+    1   public int afficher(int x) {
+    2     return x;
+    3   }
+    4
+    5   public double afficher(int x) {
+    6     return x;
+    7   }
+
+
+  Erreur de compilation
+  Même nom + mêmes paramètres = même signature. Le type de retour n’entre pas
+  dans la distinction.
+
+
+
+                                                                                34
+Surcharge : conversions et ambiguïtés
+
+
+
+    ▶ Java cherche une surcharge applicable à partir des types des arguments.
+    ▶ Des conversions peuvent intervenir : élargissement numérique, boxing/unboxing,
+      varargs.
+    ▶ Certaines combinaisons peuvent devenir ambiguës.
+
+  Exemple classique
+  Si une classe possède m(String) et m(Integer), l’appel m(null) est ambigu : null
+  convient aux deux types sans qu’un soit plus spécifique que l’autre.
+
+
+
+
+                                                                                       35
+Pourquoi relier des classes ?
+
+
+
+   Un programme objet réaliste n’est pas une collection de classes isolées.
+
+
+                                suit                    enseigne
+                Étudiant                    Cours                   Professeur
+
+
+   Trois mots à distinguer aujourd’hui
+   Association, agrégation, composition.
+
+
+
+
+                                                                                 36
+Association : simple utilisation
+
+     1    class Etudiant {
+     2      String nom;
+     3
+     4        void suivreCours(Cours c) {
+     5          IO.println(nom + " suit " + c.nom);
+     6        }
+     7    }
+     8
+     9    class Cours {
+    10      String nom;
+    11    }
+
+
+   Idée
+   Les deux objets existent indépendamment. L’un utilise l’autre.
+
+                                                                    37
+Agrégation : a un, mais indépendance
+
+
+    1    class Departement {
+    2      String nom;
+    3      Professeur chef;
+    4    }
+    5
+    6    class Professeur {
+    7      String nom;
+    8    }
+
+
+  Idée
+  Le département référence un professeur existant, mais le professeur n’a pas besoin du
+  département pour exister.
+
+
+
+                                                                                          38
+Composition : fait partie de
+
+     1    class Maison {
+     2      private Porte porte;
+     3
+     4        public Maison() {
+     5          this.porte = new Porte();
+     6        }
+     7    }
+     8
+     9    class Porte {
+    10      public void ouvrir() {
+    11        IO.println("Ouverture");
+    12      }
+    13    }
+
+
+   Idée
+   La maison construit et contrôle son composant. On exprime un lien de cycle de vie plus
+   fort.
+                                                                                            39
+Association, agrégation, composition : vue d’ensemble
+
+         Relation          Possession      Vie indépendante       Création interne
+         Association     faible / aucune          oui              non nécessaire
+         Agrégation            faible             oui             généralement non
+         Composition           forte       généralement non          souvent oui
+
+
+  À retenir
+  En Java, ces relations ne sont pas des mots-clés : elles se lisent surtout dans la
+  conception et dans l’API proposée.
+
+
+  Plus important que le mot
+  Être capable d’expliquer le cycle de vie, le partage et la responsabilité de création.
+
+                                                                                           40
+Application : une bibliothèque et ses livres
+
+
+
+   Question de conception
+   Une Bibliotheque contient plusieurs Livre. Mais que veut-on dire exactement par
+   contient ?
+
+  Agrégation                                    Composition
+  Les livres sont créés ailleurs puis ajoutés   La bibliothèque crée elle-même les livres
+  à la bibliothèque.                            qu’elle contient.
+
+
+
+
+                                                                                            41
+Bibliothèque agrégée : l’API révèle le choix
+
+
+     1   public class BibliothequeAgregee {
+     2     private final List<Livre> livres = new ArrayList<>();
+     3
+     4       public boolean ajouterLivre(Livre livre) {
+     5         Objects.requireNonNull(livre);
+     6         return livres.add(livre);
+     7       }
+     8   }
+
+
+   Lecture métier
+   Donne-moi un livre qui existe déjà, je vais le référencer.
+
+
+
+                                                                   42
+Bibliothèque composée : création interne
+
+
+    1   public class BibliothequeComposee {
+    2     private final List<Livre> livres = new ArrayList<>();
+    3
+    4       public Livre ajouterLivre(String titre, String auteur, int nbPages) {
+    5         var livre = new Livre(titre, auteur, nbPages);
+    6         livres.add(livre);
+    7         return livre;
+    8       }
+    9   }
+
+
+  Lecture métier
+  Donne-moi les données nécessaires, je construis moi-même mon composant.
+
+
+
+                                                                                    43
+Encapsuler aussi les collections
+
+     1   private final List<Livre> livres = new ArrayList<>();
+     2
+     3   public List<Livre> getLivres() {
+     4     return Collections.unmodifiableList(livres);
+     5   }
+
+
+   Pourquoi ne pas retourner directement la liste ?
+   Sinon un code extérieur pourrait faire b.getLivres().clear() et contourner toutes
+   les règles de la classe.
+
+   Et pour éviter les doublons ?
+   On peut choisir un Set<Livre> si l’unicité fait partie du modèle, à condition de définir
+   correctement l’égalité des livres, par exemple via un identifiant métier.
+
+   À retenir
+   L’encapsulation concerne aussi les objets mutables référencés par une classe.              44
+Ce qu’il faut savoir refaire
+
+
+
+
+  Sur une classe                         Sur les méthodes
+   ▶ choisir ses champs ;                 ▶ instance ou static ;
+   ▶ les encapsuler ;                     ▶ paramètres passés par valeur ;
+   ▶ écrire un constructeur cohérent ;    ▶ surcharge par signature ;
+   ▶ décider quels accès exposer ;        ▶ responsabilités réparties entre objets.
+   ▶ maintenir les invariants.
+
+
+
+
+                                                                                      45
+Les quatre idées à retenir
+
+
+    1. Une classe doit protéger la cohérence de son propre état.
+    2. private + API publique est un moyen de contrôler cette cohérence.
+    3. Java passe toujours les paramètres par valeur, y compris les références d’objets.
+    4. Une relation entre classes exprime surtout qui utilise, possède, crée ou partage
+       quoi.
+
+
+
+   Prochaine étape
+   Ces bases permettront d’aborder plus proprement l’héritage, les classes abstraites, les
+   interfaces et le polymorphisme.
+
+
+
+                                                                                             46
+

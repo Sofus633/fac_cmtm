@@ -1,0 +1,102 @@
+                                               TD3-Relations
+
+    1- Soit R une relation définie de l’ensemble A = {0, 1, 2, 3, 4} vers l’ensemble B = {0, 1, 2, 3}. Donnez
+les couples (a, b) ∈ R tels que (a, b) ∈ R si et seulement si
+
+                                    a) a = b     b) a + b = 4 c) a > b
+
+   2- Pour chacune de relation définie dans l’ensemble A = {1, 2, 3, 4}, décidez si elle est réflexive,
+symétrique, antisymétrique, transitive.
+   a) R1 = {(2, 2), (2, 3), (2, 4), (3, 2), (3, 3), (3, 4)}
+   b) R2 = {(1, 1), (1, 2), (2, 1), (2, 2), (3, 3), (4, 4)}
+   c) R3 = {(2, 4), (4, 2)}
+   d) R4 = {(1, 2), (2, 3), (3, 4)}
+   e) R5 = {(1, 3), (1, 4), (2, 3), (2, 4)(3, 1), (3, 4))}
+
+   3- Pour chacune de relation définie dans l’ensemble des entiers, décidez si elle est réflexive, symétrique,
+antisymétrique, transitive. (x, y) ∈ R si et seulement si
+    a) Ra = {(x, y) ∈ Z × Z | x = y}
+    b) Rb = {(x, y) ∈ Z × Z | x ̸= y}
+    c) Rc = {(x, y) ∈ Z × Z | xy ≥ 1}
+     d Rd = {(x, y) ∈ Z × Z | x = y + 1 ou x = y − 1}
+    e) Re = {(x, y) ∈ Z × Z | x ≡ y (mod 7)}
+    f) Rf = {(x, y) ∈ Z × Z | x est multiple de y}
+
+   4- Soit R une relation définie dans l’ensemble {1, 2, 3, 4}, et spécifiée par une matrice. Donnez les
+couples {(a, b) | (a, b) ∈ R}. Déterminez si elle est réflexive, symétrique, antisymétrique, transitive.
+                                                                                       
+                                   1 1 0 1                                   1 1 1 0
+                                1 0 1 0                                  0 1 0 0 
+                        a)R1 = 
+                                0 1 1 1 
+                                                                 b)R2 =  0 0 1 1 
+                                                                                          
+
+                                   1 0 1 1                                   1 0 0 1
+
+   5- Soient R1 et R2 deux relations définies dans l’ensemble des entiers positifs :
+   R1 = {(a, b) | a ≡ b (mod 3)} R2 = {(a, b) | a ≡ b (mod 4)}
+   Déterminez les relations suivantes :
+
+                                          a) R1 ∪ R2        b) R1 ∩ R2
+
+
+    6- Soit E ensemble des chaı̂nes de caractères de taille 4, formées de 0 et 1 (l’ensemble de caractère
+est {0, 1}.
+    Soit R2 une relation définie dans E tel que (s, t) ∈ R2 ssi les deux premiers caractères de s et t sont
+les mêmes.
+    1. Prouvez que R2 est une relation d’équivalence
+    2. Donnez les classes d’équivalence [0000]R2 et [0100]R2
+    3. Donnez une partition de E selon R2 .
+
+   7- On définit sur Z+ × Z+ la relation R par
+
+                                   (x, y)R(x′ , y ′ ) si et seulement si x = x′
+
+    1. Montrer que R est une relation d’équivalence
+    2. Quelle est la classe d’équivalence de (4, 5) ? Combien d’éléments y a-t-il dans cette classe ?
+
+   8- On considère l’ensemble E = {1, 2, 3, 4}.
+
+
+                                                        4
+1. La relation G1 définie dans E :
+
+                   G1 = {(1, 1), (1, 2), (1, 3), (1, 4), (2, 2), (2, 3), (2, 4), (3, 3), (3, 4), (4, 4)}
+
+   Montrez que G1 est une relation d’ordre. E est totalement ordonnée ou non par G1 ?
+2. La relation G2 définie dans E :
+
+                      G2 = {(1, 1), (1, 2), (1, 3), (1, 4), (2, 2), (2, 4), (3, 3), (3, 4), (4, 4)}
+
+   Montrez que G2 est une relation d’ordre. E est totalement ordonnée ou non par G2 ?
+
+9- Soit A = {(0, 0), (0, 1), (1, 0), (1, 1)} un ensemble, ⪯ une relation définie dans cet ensemble telle que
+
+              ∀(a, b) ∈ A∀(c, d) ∈ A ((a, b) ⪯ (c, d) → (a < c) ou ((a = c) et b ≤ d)))
+1. Montrez que ⪯ est une relation d’ordre.
+2. A est totalement ordonnée ou non par ⪯ ?
+3. Y a-t-il le plus petit élément (un minimum) et le plus grand élément (un maximum) de A selon
+   ⪯?
+
+10- On considère la relation ⊆ dans l’ensemble des parties de l’ensemble E = {a, b, c}
+— Déterminez s’il s’agit d’une relation d’ordre ou non.
+— Déterminez s’il s’agit d’une relation d’ordre total ou non.
+— Dessiner le diagramme de Hasse pour cette relation. Quels sont le plus petit et le plus grand
+   éléments ?
+
+11- On considère la relation ⊆ dans l’ensemble
+E = {{1}, {2}, {4}, {1, 2}, {1, 4}, {2, 4}, {3, 4}, {1, 3, 4}, {2, 3, 4}}.
+— Déterminez les majorants et les minorants de E ′ = {{4}, {2, 4}} selon la relation d’ordre ⊆.
+— Y a-t-il le plus grand élément de E ′ ? Si oui quel est cet élément ?
+— Y a-t-il le plus petit élément de E ′ ? Si oui quel est cet élément ?
+— Déterminez la (plus petite) borne supérieure de E ′ , s’il existe.
+                                                             ′
+— D´eterminez la (plus grande) borne inférieure de E'' , s’il existe.
+     5
+
+
+
+
+                                                        5
+

@@ -1,0 +1,503 @@
+    CRC, GHASH, mémoire ECC
+          et codes QR
+                Des polynômes binaires aux systèmes réels
+
+
+
+
+                       Poly de cours guidé – L2 informatique
+
+                      Durée visée : 1 h 30, exercices compris
+
+
+
+
+Prérequis : opérations dans F256 , arithmétique modulaire, distance de Hamming, liens
+entre distance minimale, détection et correction.
+Convention : les polynômes sont représentés d’abord comme mots binaires ou hex-
+adécimaux. L’écriture polynomiale est rappelée aux endroits où elle éclaire le mécanisme.
+
+
+
+
+                               Version du 27 octobre 2026
+Codage correcteur et cryptographie – L2 informatique                              CRC, GHASH, ECC, QR
+
+
+Contents
+0 Calculer dans F2128                                                                                       2
+   0.1 Addition : un XOR . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .        2
+   0.2   Multiplication : posée, sans retenue, puis réduite . . . . . . . . . . . . . . . . . . . . .       3
+
+1 CRC : détecter par division polynomiale                                                                   3
+   1.1   Des bits aux polynômes . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .       3
+   1.2   Construction d’un CRC . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .        3
+   1.3   Exemple détaillé par XOR successifs . . . . . . . . . . . . . . . . . . . . . . . . . . . .        4
+   1.4   Ce que garantit le choix de G . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .      4
+
+2 GHASH : évaluer un polynôme dans F2128                                                                    5
+   2.1   Rôle et données manipulées . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .       5
+   2.2   Le corps utilisé . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .   5
+   2.3   Définition itérative . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .   6
+
+3 Mémoire ECC : Hamming étendu et SECDED                                                                    6
+   3.1   De 64 bits de données à 72 bits protégés . . . . . . . . . . . . . . . . . . . . . . . . . .       6
+   3.2   Décodage . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .     7
+
+4 QR code : Reed–Solomon sur des octets                                                                     7
+   4.1   Le principe . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .    7
+   4.2   Correction et implantation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .     8
+
+5 Synthèse : quatre usages de la redondance                                                                 9
+
+
+
+
+                                                      1
+Codage correcteur et cryptographie – L2 informatique                          CRC, GHASH, ECC, QR
+
+
+Fil directeur et déroulé
+
+
+Objectifs
+À l’issue de la séance, on saura :
+
+    • calculer et vérifier un petit CRC par divisions/XOR dans F2 [X] ;
+
+    • reconnaître GHASH comme une évaluation polynomiale dans F2128 et expliquer son rôle
+      d’authentification ;
+
+    • décoder le syndrome d’un code de Hamming étendu SECDED utilisé pour la mémoire ECC ;
+
+    • relier les octets de redondance d’un QR code à un code de Reed–Solomon sur F256 ;
+
+    • distinguer détection accidentelle, correction et authentification adversariale.
+
+
+    Temps    Activité                                                                     Cumul
+    3 min    Mise en perspective                                                          3
+    8 min    Partie 0 : calculs dans F2128                                                11
+    15 min   CRC : principe, exemple, propriétés                                          26
+    8 min    Exercice CRC + correction                                                    34
+    9 min    GHASH et comparaison avec CRC                                                43
+    7 min    Exercice GHASH + correction                                                  50
+    15 min   Mémoire ECC : Hamming étendu SECDED                                          65
+    7 min    Exercice syndrome + correction                                               72
+    11 min   QR : Reed–Solomon, blocs et entrelacement                                    83
+    7 min    Exercice de synthèse + bilan                                                 90
+
+
+Idée clé
+Les quatre mécanismes font de l’algèbre sur des mots binaires, mais ne promettent pas la même
+chose : CRC détecte, SECDED corrige un bit, Reed–Solomon corrige des symboles, et
+GHASH authentifie seulement lorsqu’il est intégré correctement à GCM avec une clé
+secrète et un tag vérifié.
+
+
+0     Calculer dans F2128
+Un bloc de 128 bits peut être représenté par un élément du corps
+
+                         F2128 ≃ F2 [X]/P,      P = X 128 + X 7 + X 2 + X + 1.
+
+Comme dans F256 , les bits sont les coefficients d’un polynôme. Par exemple,
+
+                   0x00000000000000000000000000000087 ←→ X 7 + X 2 + X + 1.
+
+Une valeur de 128 bits s’écrit donc avec exactement 32 chiffres hexadécimaux.
+
+
+0.1    Addition : un XOR
+
+Si A et B sont deux mots de 128 bits,
+
+                                             A + B = A ⊕ B.
+
+                                                    2
+Codage correcteur et cryptographie – L2 informatique                        CRC, GHASH, ECC, QR
+
+
+On peut dire que le résultat est pris modulo P , mais aucune réduction n’est nécessaire pour une
+addition : le XOR de deux polynômes de degré inférieur à 128 reste de degré inférieur à 128. Par
+exemple,
+
+         0x0123456789ABCDEFFEDCBA9876543210 ⊕ 0x11111111111111111111111111111111
+                                            =
+                           0x1032547698BADCFEEFCDAB8967452301.
+
+0.2    Multiplication : posée, sans retenue, puis réduite
+
+Comme on l’a vu dans F256 , on multiplie d’abord les deux polynômes exactement comme une
+multiplication binaire posée, mais sans retenue : chaque produit partiel est décalé, puis les lignes
+sont combinées par XOR. Le produit brut peut avoir jusqu’à 255 bits. On prend ensuite son reste
+modulo P pour revenir à 128 bits :
+
+                                     A · B = CLMUL(A, B) mod P.
+
+Petit modèle sur 4 bits :
+
+                     1011 · 0110 = (X 3 + X + 1)(X 2 + X) = X 5 + X 4 + X 3 + X,
+
+soit 111010 avant toute réduction.
+
+
+Idée clé
+Les processeurs modernes possèdent des instructions de carry-less multiplication pour accélérer ce
+produit polynomial : PCLMULQDQ/VPCLMULQDQ sur x86, et PMULL sur AArch64. Elles calculent le
+produit polynomial sans retenue ; l’implémentation effectue ensuite la réduction modulo P .
+
+
+1     CRC : détecter par division polynomiale
+
+1.1    Des bits aux polynômes
+
+Une suite binaire représente un polynôme de F2 [X]. Le bit de poids i est le coefficient de X i . Par
+exemple
+                                10112 = 0xB ←→ X 3 + X + 1.
+Dans F2 , addition et soustraction sont toutes deux le XOR : 1 + 1 = 0. La division polynomiale
+ressemble donc à une division binaire classique, mais chaque soustraction est remplacée par un XOR.
+
+
+1.2    Construction d’un CRC
+
+On choisit un générateur G de degré r. Pour un message M :
+
+    1. on ajoute r zéros (mathématiquement, on obtient X r M ) ;
+
+    2. on divise X r M par G dans F2 [X] ;
+
+    3. on note R le reste, de degré strictement inférieur à r ;
+
+    4. on transmet C = X r M + R, c’est à dire la concaténation de M et de R, étendu si nécessaire à r
+       bits en ajoutant des 0 à gauche.
+
+Par construction, G divise C. À la réception, un reste non nul signale une erreur.
+
+
+
+                                                    3
+Codage correcteur et cryptographie – L2 informatique                        CRC, GHASH, ECC, QR
+
+
+1.3   Exemple détaillé par XOR successifs
+
+Prenons
+               M = 1101011011,         G = 10011 = 0x13       ←→    G = X 4 + X + 1.
+Le générateur est de degré 4, donc on ajoute quatre zéros :
+
+                                     X 4 M = 11010110110000.
+
+À chaque ligne, on aligne G sous le 1 le plus à gauche, puis on effectue un XOR. Les zéros initiaux
+sont conservés ici pour rendre les alignements visibles.
+
+11010110110000
+10011000000000        XOR : le premier 1 disparaît
+--------------
+01001110110000
+01001100000000        XOR : le nouveau premier 1 disparaît
+--------------
+00000010110000
+00000010011000
+--------------
+00000000101000
+00000000100110
+--------------
+00000000001110
+
+Le reste est donc
+                              R = 1110 = 0xE     ←→      X 3 + X 2 + X.
+Le mot transmis est
+                                       C = 1101011011 1110.
+Une nouvelle division de C par G donne un reste nul.
+
+
+Attention
+Le CRC ne « corrige » pas le message et un reste nul ne prouve pas qu’il est intact. Une erreur E
+passe inaperçue exactement lorsque E est multiple de G.
+
+
+1.4   Ce que garantit le choix de G
+
+Pour un mot reçu Y = C + E, on a
+
+                              Y mod G = (C + E) mod G = E mod G.
+
+Ainsi, le pouvoir de détection dépend du générateur. En particulier :
+
+  • toute erreur sur un seul bit est détectée si G possède au moins deux termes ;
+
+  • toute rafale d’erreurs de longueur au plus r est détectée ;
+
+  • pour des erreurs plus longues et supposées aléatoires, la probabilité typique d’un reste nul est de
+    l’ordre de 2−r .
+
+
+
+
+                                                  4
+Codage correcteur et cryptographie – L2 informatique                       CRC, GHASH, ECC, QR
+
+
+
+
+Pause-exercice – CRC
+Avec G = 1011 = 0xB, soit G = X 3 + X + 1, calculer le CRC du message M = 1101 = 0xD par
+XOR successifs. Donner le mot transmis, puis construire une erreur non détectée.
+
+
+Correction
+On divise 1101000 par 1011 : le reste vaut 001. On transmet donc 1101001. Toute erreur égale
+à un multiple de G est invisible. Par exemple, un erreur E = 0001011 = G transforme le mot
+transmis en
+                                1101001 ⊕ 0001011 = 1100010,
+qui est encore divisible par G donc produit un syndrome nul.
+
+
+2     GHASH : évaluer un polynôme dans F2128
+
+2.1     Rôle et données manipulées
+
+GHASH est une fonction de hachage universelle travaillant sur des blocs de 128 bits. Elle reçoit :
+
+    • une valeur fixe H ∈ F2128 , appelée clé de hachage ;
+
+    • des blocs X1 , . . . , Xm ∈ F2128 ;
+
+    • elle produit un bloc Ym de 128 bits.
+
+GHASH ne chiffre rien. Elle combine algébriquement les blocs afin de produire une empreinte dépendant
+de H.
+
+
+Attention
+Dans le mode authentifié GCM, étudié ultérieurement, H est dérivé d’AES et GHASH contribue
+au calcul du tag d’authentification. Pour cette séance, ni AES ni GCM ne sont nécessaires : on
+étudie GHASH comme calcul polynomial autonome.
+
+
+2.2     Le corps utilisé
+
+Les 128 bits représentent un polynôme de degré inférieur à 128, réduit modulo
+
+                                       P = X 128 + X 7 + X 2 + X + 1.
+
+On travaille donc dans
+                                             F2128 = F2 [X]/P.
+Une valeur de 128 bits est écrite naturellement en hexadécimal, par exemple
+
+                              H = 0x66E94BD4EF8A2C3B884CFA59CA342B2E.
+
+L’addition est un XOR sur 128 bits. La multiplication est une multiplication polynomiale sans retenue,
+suivie d’une réduction modulo P .
+
+
+
+
+                                                     5
+Codage correcteur et cryptographie – L2 informatique                            CRC, GHASH, ECC, QR
+
+
+2.3   Définition itérative
+
+GHASH est définie par
+                             Y0 = 0,      Yi = (Yi−1 ⊕ Xi ) H    dans F2128 .
+Les trois premiers blocs :
+
+                                 Y1 = X1 H,
+                                 Y2 = (X1 H ⊕ X2 )H = X1 H 2 ⊕ X2 H,
+                                 Y3 = X1 H 3 ⊕ X2 H 2 ⊕ X3 H.
+
+
+
+Attention
+Le parallèle avec le CRC est précis mais limité : tous deux emploient des polynômes binaires et des
+XOR. Le CRC calcule un reste dans F2 [X]. GHASH évalue un polynôme Q dont les coefficients,
+définis par récurrence, sont des éléments de F2128 . Il calcule donc Q(H) où H est aussi un élément
+de F2128 . Autrement dit, on manipule des polynômes dont les coefficients sont représentés par des
+polynômes 🤯.
+
+Pour retrouver une vision informatique, on oublie complètement les polynômes et on écrit chaque
+coefficient par sa valeur hexadécimale sur 32 chiffres. Par exemple,
+
+X1 = 0x00112233445566778899AABBCCDDEEFF,               H = 0x66E94BD4EF8A2C3B884CFA59CA342B2E.
+
+De plus, dans la définition récursive, le polynôme Q n’intervient pas directement. On se contente
+d’appliquer l’opération de récurrence. L’addition de deux coefficients est simplement leur XOR sur 128
+bits et la multiplication le produit sans retenue présenté section 0. La réduction modulo P intervient
+après le produit sans retenue mais pas après le XOR pris isolément.
+
+
+Attention
+GHASH seul est linéaire et n’est pas un MAC autonome. La sécurité vient de l’ensemble GCM.
+Réutiliser un nonce avec la même clé casse les garanties de GCM et peut révéler des relations
+permettant de falsifier des tags.
+
+
+Pause-exercice – structure de GHASH
+Pour trois blocs A, B, C, écrire Y1 , Y2 , Y3 sans parenthèses imbriquées. Puis montrer que remplacer
+A par A ⊕ ∆ modifie la sortie de ∆H 3 .
+
+
+Correction
+Y1 = AH, Y2 = AH 2 ⊕ BH, puis Y3 = AH 3 ⊕ BH 2 ⊕ CH. La différence entre les deux sorties,
+c’est-à-dire le XOR des deux sorties, est donc ∆H 3 . Ce calcul illustre la linéarité de GHASH pour
+une valeur de H fixée.
+
+
+3     Mémoire ECC : Hamming étendu et SECDED
+
+3.1   De 64 bits de données à 72 bits protégés
+
+Un schéma courant protège 64 bits par 8 bits de contrôle. Sept bits de Hamming suffisent pour localiser
+une position parmi au moins 64 + 7 = 71 positions, car
+
+                                        27 = 128 ≥ 64 + 7 + 1.
+
+
+                                                   6
+Codage correcteur et cryptographie – L2 informatique                              CRC, GHASH, ECC, QR
+
+
+Un huitième bit impose une parité globale. On obtient un code étendu de distance minimale 4, donc
+SECDED : correction d’une erreur et détection garantie de deux erreurs.
+Dans la présentation pédagogique classique (qui aide à calculer la position de l’erreur), les bits de
+contrôle occupent les positions 1, 2, 4, 8, 16, 32, 64 ; les 64 bits de données occupent les autres positions
+de 3 à 71. La parité globale est placée à part, en position 0.
+Chaque contrôle sj XOR les positions dont le j-ième bit d’adresse vaut 1. Le syndrome
+
+                             s = s0 + 2s1 + 4s2 + 8s3 + 16s4 + 32s5 + 64s6
+
+est donc l’indice du bit fautif lorsqu’une unique erreur touche les 71 positions de Hamming.
+
+
+3.2    Décodage
+
+Notons p le résultat du contrôle de parité globale, égal à 1 si le mot complet a une parité incorrecte.
+
+      Syndrome s     Parité p                Diagnostic                  Action
+             0          0                  aucune erreur                 livrer les données
+          ̸ 0
+           =            1           erreur simple à la position s        inverser ce bit
+             0          1        erreur sur le bit de parité globale     corriger ce bit
+           ̸ 0
+            =           0                   erreur double                signaler, ne pas corriger
+
+
+
+Attention
+SECDED ne signifie pas « toute erreur multiple est détectée ». Trois erreurs peuvent être mal
+corrigées ; quatre peuvent parfois être invisibles. Dans les systèmes réels, l’entrelacement physique,
+le scrubbing et des codes plus forts réduisent les risques liés aux fautes groupées. L’ECC côté
+contrôleur et l’ECC interne à la puce ne couvrent pas nécessairement les mêmes portions du trajet
+des données.
+
+
+Pause-exercice – diagnostic ECC
+Pour chaque couple (s, p), donner le diagnostic et l’action :
+
+                                (0x25, 1),   (0, 1),   (0x12, 0),   (0, 0).
+
+Pourquoi un simple code de Hamming sans parité globale ne peut-il pas distinguer sûrement une
+erreur simple d’une erreur double ?
+
+
+Correction
+(0x25, 1) : inverser le bit 37. (0, 1) : corriger la parité globale. (0x12, 0) : erreur double détectée,
+non corrigeable. (0, 0) : aucune erreur détectée. Sans la parité globale, une erreur double peut
+produire un syndrome non nul qui ressemble à l’adresse d’une erreur simple.
+
+
+4     QR code : Reed–Solomon sur des octets
+
+4.1    Le principe
+
+Un QR code ne protège pas chaque module noir ou blanc séparément. Les données sont transformées
+en codewords de 8 bits, réparties en blocs. Chaque bloc reçoit des octets de redondance calculés avec
+un code de Reed–Solomon sur F256 .
+
+
+
+                                                       7
+Codage correcteur et cryptographie – L2 informatique                          CRC, GHASH, ECC, QR
+
+
+Le corps utilise la réduction par
+
+                          X 8 + X 4 + X 3 + X 2 + 1 = 1 0001 1101 = 0x11D.
+
+Un octet tel que 0x53 = 01010011 représente X 6 + X 4 + X + 1.
+Pour produire t octets de contrôle, on utilise un générateur de degré t de la forme
+                                                t−1
+                                                ∏︂
+                                           G=         (X − αi ),
+                                                i=0
+
+où α = 0x02 dans la représentation usuelle du QR (il se trouve que les puissances de α parcourent
+toutes les valeurs non nulles de F256 ). On rappelle que − et + coïncident. On ajoute t octets 0 à droite
+du message, soit 8t bits 0 puisque l’on travaille avec des octets. Mathématiquement, il est multiplié
+par X t . Pour calculer les octets de contrôle, on calcule le reste modulo G : c’est tout simplement
+l’analogue « par octets » du calcul d’un CRC qui, lui, travaille sur les bits. Comme pour le CRC, pour
+obtenir l’encodage correcteur du message, on juxtapose ce reste au message. Ensuite, cet encodage est
+lui-même encodé dans les pixels noirs et blancs caractéristiques des QR code.
+À la réception, on calcule des syndromes, qui sont mathématiquement des évaluations du mot reçu,
+vu comme un polynôme, aux racines du polynôme générateur, c’est-à-dire αs pour s entre 0 et t − 1.
+Pour localiser et corriger les octets erronés, le décodeur détermine un polynôme localisateur d’erreurs,
+puis en recherche les racines. Les algorithmes correspondants sont hors du programme de cette séance.
+
+
+4.2   Correction et implantation
+
+Un bloc Reed–Solomon avec t = n − k octets de contrôle a une distance minimale d = t + 1. Il peut
+donc corriger deux types de problème : les octet erronés mais dont la position n’est pas connue à
+cause d’une erreur de lecteur. On les appelle erreur. Et les octets erronés mais dont la position est
+connue car l’erreur est le résultat d’une tâche ou d’une dessin qui remplace les pixels (classiquement
+au milieu du QR code). On les appelle effacement. Il est possible de corriger :
+
+  • corriger jusqu’à ⌊t/2⌋ erreurs ;
+
+  • corriger jusqu’à t effacements ;
+
+  • corriger un mélange vérifiant 2e + s ≤ t, avec e erreurs et s effacements.
+
+En effet, une erreur consomme deux octets de contrôle (car l’incertitude concerne le contenu et la
+position) alors qu’un effacement n’en consomme qu’un.
+Les QR codes proposent quatre niveaux, traditionnellement décrits par des capacités approximatives L
+7%, M 15%, Q 25%, H 30%. Ces pourcentages ne sont pas une garantie qu’une zone arbitraire de cette
+surface peut être masquée : la version, le nombre de blocs, l’entrelacement et l’atteinte éventuelle aux
+motifs de repérage comptent.
+
+
+Idée clé
+L’entrelacement distribue les octets successifs de plusieurs blocs dans la matrice. Une tache locale
+tend alors à provoquer quelques erreurs dans plusieurs blocs, plutôt qu’un nombre fatal d’erreurs
+dans un seul bloc.
+
+
+
+
+                                                      8
+Codage correcteur et cryptographie – L2 informatique                           CRC, GHASH, ECC, QR
+5     Synthèse : quatre usages de la redondance
+            CRC                     GHASH/GCM               RAM ECC                  QR
+Objet       bits                    blocs 128 bits          mots, souvent 64         octets
+                                                            bits
+Algèbre     F2 [X]                  F2128                   code binaire linéaire    F256
+But         détecter accidents      authentifier            corriger 1, détecter 2   corriger des
+                                                                                     symboles
+Secret      non                     oui, via AES-GCM        non                      non
+Réaction    rejeter/réémettre       rejeter                 corriger ou signaler     reconstruire
+Pause-exercice – choix d’outil
+Associer un mécanisme principal à chaque besoin et justifier en une phrase.
+    1. Une trame sur un bus bruité peut être retransmise.
+    2. Un bit de DRAM bascule entre écriture et lecture.
+    3. Une étiquette imprimée doit survivre à des rayures.
+    4. Un message réseau doit résister à une modification volontaire.
+Correction et bilan
+CRC pour détecter puis retransmettre ; SECDED pour corriger immédiatement un basculement
+simple ; Reed–Solomon/QR pour corriger plusieurs octets affectés par les dommages ; un mécan-
+isme d’authentification tel qu’AES-GCM, dont GHASH est une composante, pour résister à un
+adversaire.
+Question réflexe : quelle unité est protégée, quelles fautes sont promises, et l’adversaire connaît-il
+le mécanisme ou une clé secrète ?
+                                                     9
+

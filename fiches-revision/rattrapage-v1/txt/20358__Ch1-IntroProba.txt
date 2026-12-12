@@ -1,0 +1,757 @@
+Chapitre 1
+
+Introduction aux Probabilités
+
+   Dans ce chapitre, nous commencerons par des rappels sur les ensembles, puis définirons la
+probabilité sur un univers et ses propriétés. Nous verrons comment calculer les probabilités
+d’événements grâce à l’équiprobabilité et au dénombrement. Nous finirons avec les probabilités
+conditionnelles et l’indépendance d’événements.
+
+
+1.1     Rappel sur les Ensembles
+   Considérons un ensemble E, c’est-à-dire une collection d’objets appelés éléments ou points
+de E. Les ensembles seront principalement notés à l’aide de lettres majuscules, tandis que leurs
+éléments seront notés par des lettres minuscules. L’appartenance d’un élément i à l’ensemble
+E est notée i ∈ E, et i ∈
+                        / E signifie que l’élément i n’appartient pas à E.
+    Une partie A de E est aussi un ensemble, appelé sous-ensemble de E : on écrit A ⊂ E (on
+dit aussi que A est inclus dans E) lorsque A est un sous-ensemble de E.
+   On note Card(A) le nombre d’éléments contenus dans l’ensemble A si A est fini, c’est-à-dire
+que A contient un nombre fini d’éléments.
+   On note ∅ l’ensemble vide, c’est-à-dire l’ensemble ne contenant aucun élément. On a alors
+Card(∅) = 0.
+   Rappelons les opérations élémentaires sur les parties d’un ensemble :
+    • Réunion : La réunion de deux ensembles A et B, notée A ∪ B, est l’ensemble des
+      éléments appartenant à au moins l’un de ces deux ensembles.
+
+
+
+
+                                           A             B
+                                   E
+
+    • Intersection : L’intersection de deux ensembles A et B, notée A ∩ B, est l’ensemble des
+      éléments appartenant à la fois à A et à B. Si A ∩ B = ∅, on dit que les ensembles A et
+      B sont disjoints.
+
+                                               1
+1.1. Rappel sur les Ensembles
+
+
+
+
+                                         A              B
+                                 E
+
+    • Complémentaire : Soit E un ensemble et A une partie de E. Le complémentaire de A
+      dans E, noté E \ A, Ac ou A lorsqu’il n’y a pas d’ambiguïté sur E, est l’ensemble des
+      éléments de E n’appartenant pas à A.
+
+
+
+
+                                         A
+                                 E
+
+    • Différence : Si A et B sont deux sous-ensembles de E, tels que A ⊂ B, on note B \ A
+      la différence entre A et B, c’est-à-dire l’ensemble des points qui sont dans B mais pas
+      dans A. On a donc B \ A = B ∩ Ac .
+
+
+
+
+                                             B          A
+                                 E
+
+    • Différence symétrique : La différence symétrique de deux ensembles A et B, notée
+      A∆B, est l’ensemble des éléments appartenant à l’un des deux ensembles A ou B, mais
+      pas au deux. On a alors A∆B = (A \ (A ∩ B)) ∪ (B \ (A ∩ B)) = (A ∪ B) \ (A ∩ B).
+
+
+
+
+                                         A              B
+                                 E
+
+Remarque 1.1. Les propriétés suivantes sont toujours vraies pour tous ensembles A et B :
+
+     A ⊂ A ∪ B; B ⊂ A ∪ B; A ∩ B ⊂ A; A ∩ B ⊂ B; A ∩ B ⊂ A ∪ B; ∅ ⊂ A; ∅ ⊂ B.
+
+Par ailleurs, si A ⊂ B, alors A ∩ B = A et A ∪ B = B.
+
+                                                 2
+                                                         Chapitre 1. Introduction aux Probabilités
+
+
+Propriété 1.1.       1. La réunion et l’intersection vérifient les propriétés suivantes
+      (a) Commutativité : A ∩ B = B ∩ A et A ∪ B = B ∪ A.
+      (b) Associativité : A ∩ (B ∩ C) = (A ∩ B) ∩ C := A ∩ B ∩ C et A ∪ (B ∪ C) =
+          (A ∪ B) ∪ C := A ∪ B ∪ C.
+      (c) Distributivité : A ∩ (B ∪ C) = (A ∩ B) ∪ (A ∩ C) et A ∪ (B ∩ C) = (A ∪ B) ∩ (A ∪ C).
+
+    2. Lois de De Morgan : A ∪ B = A ∩ B et A ∩ B = A ∪ B.
+
+
+
+
+                     A              B                        A              B
+             A∪B                                     A
+
+
+
+
+                     A              B                        A              B
+             A∩B                                     B
+
+
+1.2     Univers et Événements
+    L’ensemble des issues possibles d’une expérience aléatoire considérée forme ce que l’on
+nomme l’univers des possibles, ou tout simplement l’univers, et est noté Ω (la lettre majus-
+cule grecque Oméga).
+    On appelle événement élémentaire un résultat possible d’une expérience aléatoire donnée,
+soit un singleton {ω}, c’est-à-dire un ensemble ne contenant que l’élément ω (la lettre minuscule
+grecque oméga).
+    Un événement est une propriété dont on peut dire si elle est vraie ou non, une fois l’expérience
+réalisée. En termes mathématiques, un événement est une partie de Ω.
+   On peut exprimer en termes d’opérations ensemblistes les réunions, intersections ou passages
+au complémentaire d’événements A et B (élémentaires ou non). Ces opérations correspondent
+également aux opérations logiques OU, ET et NON :
+
+    • L’événement consistant à obtenir A OU B est représenté par l’ensemble A ∪ B, qui est
+      la réunion de A et de B.
+    • L’événement consistant à obtenir A ET B sera représenté par l’intersection A ∩ B.
+    • La négation de l’événement, c’est-à-dire le fait qu’il ne se produise pas, sera son complé-
+      mentaire Ac . Cette négation est donc l’événement de NE PAS obtenir A.
+
+                                                 3
+1.2. Univers et Événements
+
+
+   Deux événements A et B sont dits incompatibles ou disjoints si A ∩ B = ∅, c’est-à-dire qu’ils
+ne peuvent pas être réalisés simultanément. L’ensemble Ω est qualifié d’événement certain.
+L’ensemble vide ∅ correspond à l’événement impossible (aucun élément de Ω n’est réalisé, ou
+un élément hors Ω est réalisé).
+   On note A l’ensemble de tous les événements. Souvent (mais pas toujours), on a A =
+P(Ω), l’ensemble de toutes les parties de Ω. En tous cas, A doit être stable par les opérations
+ensemblistes vues précédemment : si A, B ∈ A, alors on doit avoir A, B ∈ A, A ∩ B ∈ A,
+A ∪ B ∈ A, et aussi ∅ ∈ A et Ω ∈ A.
+Exemple 1.1. Expérience aléatoire : jet d’un dé à six faces.
+L’univers est Ω = {1,2,3,4,5,6}.
+Les événements élémentaires sont :
+    « obtenir un 1 » noté {1}, « obtenir un 2 » noté {2}, . . . , « obtenir un 6 » noté {6}.
+   Tous les événements peuvent être obtenus par manipulations ensemblistes des événements
+élémentaires précédents. Par exemple, l’événement « obtenir un résultat pair » consiste à obtenir
+un 2, un 4 ou un 6, et sera noté au choix
+
+                                    {2,4,6} = {2} ∪ {4} ∪ {6}.
+
+L’écriture en termes d’événements élémentaires sera primordiale pour le calcul des probabilités
+et permet de représenter un très grand nombre d’événements. On notera par exemple que
+                   « obtenir un résultat ≤ 3 » = {1,2,3} = {1} ∪ {2} ∪ {3}.
+De même, l’événement « obtenir un résultat pair inférieur ou égal à 3 » sera noté
+
+                                     {2,4,6} ∩ {1,2,3} = {2}.
+
+Le contraire d’un événement A correspond à son événement complémentaire noté Ac . Pour
+l’exemple précédent, « ne pas obtenir un nombre pair », sera noté
+
+                               {2,4,6}c = Ω \ {2,4,6} = {1,3,5},
+
+c’est-à-dire l’événement « obtenir un nombre impair ».
+   Vérifions sur un exemple les lois de De Morgan. Soient les événements A : « avoir une face
+supérieure ou égale à 4 » et B : « avoir une face inférieure ou égale à 5 ». Alors A = {4,5,6},
+B = {1,2,3,4,5}, A ∩ B = {4,5}, A ∪ B = Ω, Ac = {1,2,3}, B c = {6}, et on trouve bien :
+(A ∩ B)c = {1,2,3,6} = Ac ∪ B c . De même, on trouve (A ∪ B)c = ∅ = Ac ∩ B c .
+
+
+Définition 1.1. Soient E un ensemble et (Bi )1≤i≤n une famille de parties non vides de E. On
+dit que (Bi )1≤i≤n est une partition de E si
+                             n
+                             [
+                                   Bi = E   et Bi ∩ Bj = ∅,     i ̸= j.
+                             i=1
+
+    Une partition est donc un ensemble de parties dont la réunion donne l’ensemble dont ils
+forment la partition et qui sont incompatibles. Ainsi, l’ensemble des événements élémentaires
+est une partition de l’univers Ω. De même, pour n’importe quel événement A, on a que A et
+Ac forment une partition de Ω (puisque A ∩ Ac = ∅ et A ∪ Ac = Ω).
+
+                                                4
+                                                      Chapitre 1. Introduction aux Probabilités
+
+
+Exemple 1.2. Expérience aléatoire : jet d’un dé à six faces.
+{{1},{2},{3},{4},{5},{6}} est une partition de Ω, de même que {{1,2},{3,4,5,6}}.
+Exercice 1.1. Montrer par récurrence que pour tout n ∈ N et tout x ∈ R on a
+                                  n            
+                             n
+                                 X    n k        n          n!
+                     (1 + x) =           x , où      =              .
+                                 k=0
+                                      k          k     (n −  k)! k!
+
+Utiliser la formule précédente pour montrer la formule du binôme de Newton : pour tous a, b ∈ R
+et n ∈ N on a
+                                               n  
+                                         n
+                                              X    n k n−k
+                                  (a + b) =            a b .
+                                              k=0
+                                                   k
+
+  Soit Ω tel que Card(Ω) = n. Considérons l’ensemble de toutes les parties de Ω, noté P(Ω).
+On peut montrer que Card (P(Ω)) = 2n . Démontrez-le en utilisant la formule du binôme de
+Newton !
+Exemple 1.3. Ω = {1,2,3}. P(Ω) = {{∅},{1},{2},{3},{1,2},{1,3},{2,3},Ω}.
+  Notons que Card(P(Ω)) = 2Card(Ω) = 8.
+
+
+1.3      Probabilités d’événements
+Définition 1.2. La probabilité associée à une expérience aléatoire est une fonction qui à un
+événement associe un nombre réel compris entre 0 et 1, définie par :
+                                     P : A −→ [0 ; 1]
+                                                      ,
+                                         A 7−→ P(A)
+où A est l’ensemble des événements de l’univers Ω.
+   Les axiomes de Kolmogorov (1903–1987) suivants définissent les règles de construction des
+probabilités des événements possibles.
+
+1.3.1     Axiomes des probabilités
+    Axiome I. Événement certain : P(Ω) = 1.
+    Axiome II. Additivité : si A et B sont deux événements incompatibles :
+                            P(A ∪ B) = P(A) + P(B) avec A ∩ B = ∅.
+
+Remarque 1.2. L’axiome II se généralise de la façon suivante : si (Bi )i∈I est une famille finie
+ou infinie dénombrable!d’événements mutuellement disjoints (c’est-à-dire Bi ∩ Bj = ∅ pour tous
+                 [        X
+i ̸= j), alors P   Bi =       P(Bi ).
+                i∈I        i∈I
+
+   De ces axiomes, on déduit que
+    • la probabilité du complémentaire d’un événement A est donnée par
+                                          P(Ac ) = 1 − P(A),
+        puisque A ∪ Ac = Ω et A ∩ Ac = ∅.
+
+
+                                               5
+1.3. Probabilités d’événements
+
+
+    • la probabilité d’un événement impossible est nulle : en effet, ∅ = Ωc et on obtient le
+      résultat en utilisant la propriété précédente.
+    • pour deux événements quelconques l’additivité devient :
+                                 P(A ∪ B) = P(A) + P(B) − P(A ∩ B).
+      Ainsi, on peut montrer la formule d’additivité pour deux événements quelconques en
+      écrivant les événements A, B et A ∪ B sous forme d’union disjointe (c’est-à-dire d’union
+      d’événements incompatibles) : A = (A ∩ B) ∪ (A ∩ B), B = (A ∩ B) ∪ (B ∩ A) et
+      A ∪ B = (A ∩ B) ∪ (A ∩ B) ∪ (B ∩ A).
+
+
+
+
+                                                            A∩B A∩B
+
+                       A              B
+               Ω                                       Ω
+
+
+
+
+                            A∩B B∩A                         A∩B A∩B B∩A
+
+
+               Ω                                       Ω
+
+      On en déduit que
+                   P(A) = P(A ∩ B) + P(A ∩ B),       P(B) = P(A ∩ B) + P(B ∩ A),
+                           P(A ∪ B) = P(A ∩ B) + P(A ∩ B) + P(B ∩ A).
+      Ainsi
+                   P(A ∩ B) = P(A) − P(A ∩ B),       P(B ∩ A) = P(B) − P(A ∩ B),
+      d’où
+                                 P(A ∪ B) = P(A) + P(B) − P(A ∩ B).
+    • Propriété de monotonie par inclusion :
+                                      A ⊂ B =⇒ P(A) ≤ P(B).
+      Dans ce cas A ∪ B = B et A ∩ B = A. Or B = A ∪ B = (A ∩ B) ∪ (B ∩ A) et par la
+      propriété d’additivité, on a
+              P(B) = P(A ∪ B) = P(A ∩ B) + P(B ∩ A) = P(A) + P(B ∩ A) ≥ P(A),
+      puisque 0 ≤ P(B ∩ A) ≤ 1.
+          Si A est inclus dans B (on dit parfois que A implique B), il est alors intuitif que la
+      probabilité de A soit inférieure à celle de B (B sera toujours réalisé lorsque A le sera, et
+      sa probabilité ne pourra être que plus petite). À l’inverse, on trouve A ⊃ B =⇒ P(A) ≥
+      P(B).
+
+                                               6
+                                                                 Chapitre 1. Introduction aux Probabilités
+
+
+1.3.2      Exemple : espace fini
+    Pour un univers Ω de cardinal n fini, c’est-à-dire composé par n éléments distincts. On peut
+écrire Ω = {ω1 , ω2 , . . . , ωn }. Rappelons que les événements élémentaires Ai = {ωi }, i = 1, . . . , n
+sont incompatibles et forment une partition de Ω. Les probabilités élémentaires (nombres réels
+compris entre 0 et 1) sont alors définies comme les probabilités associées à chacun des événe-
+ments élémentaires, c’est-à-dire une famille de probabilités (pi )1≤i≤n telle que
+
+             ∀i ∈ {1, . . . ,n},   pi := P({ωi }) ∈ [0 ; 1],     avec p1 + p2 + · · · + pn = 1.
+
+1.3.3      Formule des probabilités totales
+   Pour toute partition d’un ensemble E, en appliquant la règle d’additivité, on obtient la
+formule des probabilités totales : pour une partition (Bi )i∈I de E, on a
+                                     !
+                                 [        X
+                             P     Bi =      P(Bi ) = P(E).
+                                         i∈I            i∈I
+
+Exemple 1.4. Dans le cas d’un jet de dé, la partition élémentaire de l’univers en
+                                        6
+                                        [
+                                   Ω=       {i} = {1} ∪ {2} ∪ · · · ∪ {6},
+                                        i=1
+
+nous permet d’avoir dans tous les cas :
+
+                                     p1 + p2 + p3 + p4 + p5 + p6 = 1.
+
+   Un autre exemple de partition est donné par {A,B} avec les événements A : « obtenir un
+résultat pair » et B : « obtenir un résultat impair ». On a en effet A ∪ B = Ω et A ∩ B = ∅, ce
+qui permet de vérifier la formule des probabilités totales dans ce cas particulier :
+
+                                               P(A) + P(B) = 1.
+
+
+1.4        Équiprobabilité
+   Les événements élémentaires sont dits équiprobables si les probabilités élémentaires pi sont
+toutes identiques.
+   En cas d’équiprobabilité, et seulement dans ce cas, on pourra évaluer la probabilité d’un
+événement A par :
+                                 Card(A)   nombre de cas favorables
+                       P(A) =            =                          .
+                                 Card(Ω)   nombre de cas possibles
+C’est loin d’être le cas en général mais c’est souvent pris par hypothèse pour les exemples
+de base.
+   La somme des probabilités élémentaires étant égale à 1, dans le cas d’équiprobabilité, chaque
+événement élémentaire à donc la même probabilité. Si Card(Ω) = n, alors
+
+                                               p1 = p2 = · · · = pn ,
+
+et ainsi
+                                                                      1
+                                          ∀i = 1, . . . n,     pi =     .
+                                                                      n
+
+                                                         7
+1.5. Dénombrement
+
+
+Exemple 1.5. Dans le cas du jet d’un dé à six faces, l’hypothèse d’équiprobabilité peut-être
+émise lorsque le dé n’est pas truqué (on parle d’un dé équilibré dans ce cas). Les probabilités
+élémentaires, en notant Ai chaque événement élémentaire, sont alors :
+                                                                  1
+                               pi = P(Ai ) = P(« obtenir un i ») = ,
+                                                                  6
+                                                                 6
+                                                                 X
+puisque Card(Ω) = 6 et Card(Ai ) = 1. On trouve bien                    pi = 1.
+                                                                  i=1
+
+
+
+1.5     Dénombrement
+   Dans le cas d’un expérience aléatoire où l’univers Ω est fini et où l’on a équiprobabilité des
+                                                                Card(A)
+résultats possibles, on a pour tout événement A ∈ A, P(A) =               . Ainsi, le calcul d’une
+                                                                Card(Ω)
+probabilité se résume à des calculs de dénombrement pour déterminer le cardinal de l’univers
+Ω et celui de l’événement A.
+
+
+1.5.1     Permutations
+Définition 1.3. Le nombre de permutations d’un ensemble à n éléments est égal à n! =
+1 × 2 × 3 × · · · × (n − 1) × n.
+
+   Un espace des issues typique qui a n! comme cardinal est
+
+                     Ωperm = {(x1 , x2 , . . . , xn ) : xi ∈ {1, . . . , n} et xi ̸= xj }.
+
+Exemple 1.6. On permute au hasard les n tomes d’une encyclopédie. Quelle est la probabilité
+que les tomes 1 et 2 se retrouvent côte à côte dans cet ordre ?
+    Posons A :« les tomes 1 et 2 sont côte à côte dans cet ordre » et Ω :« toutes les permutations
+possibles des tomes ». Alors Card(Ω) = n! et nous sommes en équiprobabilité.
+    Soit Bi :« le tome 1 occupe la position i et le tome 2 occupe la position i + 1 », pour
+                                 n−1
+                                 [                                                        n−1
+                                                                                          X
+i ∈ {1, . . . ,n − 1}. Alors A =     Bi et les Bi sont deux à deux disjoints. D’où P(A) =     P(Bi )
+                                i=1                                                           i=1
+            Card(Bi )
+et P(Bi ) =           .
+            Card(Ω)
+    Or Card(Bi ) = (n − 2)!, soit toutes les façons de placer les n − 2 tomes différents de 1 et 2
+en dehors des emplacements i et i + 1. Donc
+                    n−1              n−1                n−1
+                    X                X   (n − 2)!       X      1                  1      1
+           P(A) =         P(Bi ) =                  =                = (n − 1)          = .
+                    i=1              i=1
+                                            n!          i=1
+                                                            n(n − 1)           n(n − 1)  n
+
+
+1.5.2     Arrangements
+Définition 1.4. Le nombre d’arrangements de p éléments parmi n (avec 0 ≤ p ≤ n) est le
+nombre de parties ordonnées de p éléments distincts dans un ensemble à n éléments. On le note
+                                  n!
+Apn et il est défini par Apn =          .
+                               (n − p)!
+
+                                                        8
+                                                                       Chapitre 1. Introduction aux Probabilités
+
+
+   Un espace des issues typique qui a Apn comme cardinal est
+                         Ωarrang = {(x1 , x2 , . . . , xp ) : xi ∈ {1, . . . , n} et xi ̸= xj }.
+    Lorsque l’on choisit p objets parmi n objets et que l’ordre dans lequel les objets sont sé-
+lectionnés revêt une importance, on peut les représenter par un p-uplet d’éléments distincts
+et on en constitue une liste ordonnée sans répétition possible, c’est-à-dire dans laquelle l’ordre
+des éléments est pris en compte (si l’on permute deux éléments de la liste, on a une liste dif-
+férente, et un élément ne peut être présent qu’une seule fois). Une telle liste ordonnée est un
+arrangement.
+Exemple 1.7. Quelle est la probabilité que, dans une assemblée de n personnes, tous les
+participants aient une date d’anniversaire différente ?
+    Soient A :« Toutes les dates d’anniversaire sont différentes » et Ω : « ensemble de toutes les
+dates d’anniversaire possibles ». En supposant que toutes les années ne font que 365 jours, on
+a Card(Ω) = 365n et par équiprobabilité, on a
+    — si n > 365, Card(A) = 0, donc P(A) = 0 ;
+                                                   An
+    — si n ≤ 365, Card(A) = An365 , donc P(A) = 365n .
+                                                   365
+    Donc, pour n ≤ 365 la probabilité qu’au moins deux personnes aient le même anniversaire
+est
+                                                     An
+                                      P (Ac ) = 1 − 365n .
+                                                     365
+Étonnamment, pour n = 30, nous obtenons déjà une probabilité supérieure à 0,7 !
+
+1.5.3      Combinaisons
+Définition 1.5. Le nombre de combinaisons de p éléments parmi n (avec 0 ≤ p ≤ n) est le
+nombre de parties de p éléments distincts dans un ensemble à n éléments sans que l’ordre des
+éléments ne compte. Autrement dit, les combinaisons de taille p d’un ensemble à n éléments
+sont les sous-ensembles qui ont pour taille p et dont les éléments sont différents. On le note Cnp
+                               n!
+et il est défini par Cnp =            .
+                           p!(n − p)!
+   Un espace des issues typique qui a Cnp comme cardinal est
+                         Ωcomb = {(x1 , x2 , . . . , xp ) : xi ∈ {1, . . . , n} et xi < xi+1 }.
+   Contrairement aux arrangements, les combinaisons s’intéressent uniquement aux éléments
+choisis parmi l’ensemble, et non à l’ordre dans lequel ils sont tirés.
+   On a par ailleurs toujours Cn0 = Cnn = 1 et Cnk = Cnn−k . On peut calculer tous les coefficients
+(en utilisant éventuellement un triangle de Pascal) par l’intermédiaire de la formule de Pascal
+                                                  Cnk = Cn−1
+                                                         k      k−1
+                                                             + Cn−1 .
+Exercice 1.2. Démontrer la formule de Pascal.
+    n
+    0                                                        C00 = 1
+    1                                             C10 = 1              C11 = 1
+    2                                   C20 = 1              C21 = 2              C22 = 1
+    3                         C30 = 1             C31 = 3              C32 = 3              C33 = 1
+    4               C40 = 1             C41 = 4              C42 = 6              C43 = 4             C44 = 1
+    5     C50 = 1             C51 = 5             C52 = 10             C53 = 10             C54 = 5             C55 = 1
+     ..
+      .
+                                                  Triangle de Pascal.
+
+                                                             9
+1.6. Probabilités Conditionnelles
+
+
+Exemple 1.8. Quelle est la probabilité de gagner au loto en jouant une grille ?
+   Soient A :« Gagner au loto en jouant une grille » et Ω : « Ensemble de toutes les grilles
+possibles ».
+   Au loto, il faut choisir 6 numéros distincts entre 1 et 49, l’ordre ne compte pas. On a alors
+                                                 1
+Card(Ω) = C496
+                et Card(A) = 1. D’où P(A) = 6 ≈ 7 × 10−8 .
+                                               C49
+
+1.6     Probabilités Conditionnelles
+    On cherche ici à « mesurer » l’influence d’un événement sur la probabilité de réalisation
+d’un autre. Par exemple, lorsque l’on tire une carte dans un jeu, la valeur de la seconde carte
+tirée n’aura pas la même probabilité selon que l’on remet la première carte ou non.
+   Ce constat a conduit à la notion de probabilité conditionnelle de B sachant A. Regardons
+tout d’abord un exemple.
+Exemple 1.9. Une urne contient 90 boules noires, 9 boules blanches et 1 boule rouge. On tire
+une boule au hasard : quelle est la probabilité qu’elle soit blanche ? La réponse est bien sûr
+          9
+P(B) = 100  , donc une probabilité faible. On tire une boule au hasard : quelle est la probabilité
+qu’elle soit blanche, sachant que la boule tirée n’est pas noire ? Si on note A l’évènement « La
+boule tirée n’est pas noire » et B l’événement « La boule tirée est blanche ». La probabilité
+cherché est alors
+                                       Card(B ∩ A)       9
+                                                      = .
+                                          Card(A)       10
+Regardons que cela on peut également l’écrire comme
+                                            P(B ∩ A)
+                                                     .
+                                              P(A)
+   Cela motive la définition de la probabilité conditionnelle comme suit.
+Définition 1.6. Soient deux événements A et B tels que P(A) ̸= 0. La probabilité condition-
+nelle de B sachant A est alors définie par
+                                                   P(A ∩ B)
+                                      P(B | A) =            .
+                                                     P(A)
+   Il convient alors de ne pas confondre P(B | A) et P(A ∩ B) : P(B | A) évalue les chances
+d’obtenir B lorsque A est déjà réalisé (de manière certaine) alors que la P(A ∩ B) évalue celles
+de voir A et B réalisés simultanément.
+   Ici, on évalue donc les chances de B sur un sous-ensemble de l’univers – celui pour lequel
+A est réalisé – et on pondère la probabilité de l’intersection selon la « taille » de A : plus A est
+important, c’est-à-dire plus P(A) est grand, plus A ∩ B a des chances de se réaliser.
+
+
+
+
+                     A
+                                     B                       A              B
+             Ω                                       Ω
+
+                                                10
+                                                        Chapitre 1. Introduction aux Probabilités
+
+
+    On obtient un nombre P(B | A) entre 0 et 1, toujours plus grand que P(A ∩ B) car on divise
+cette dernière par le nombre P(A) plus petit que 1.
+   Lorsque que A est fixé, cela détermine une nouvelle probabilité
+
+                                    PA : A −→    [0 ; 1]
+                                                         .
+                                         B 7−→ P(B | A)
+
+On note parfois la probabilité conditionnelle PA (B).
+
+
+Remarque 1.3. Il s’agit bien d’une probabilité car elle vérifie les axiomes constitutifs (I-II) et
+les propriétés qui en découlent. En particulier, P(B | A) = 1 − P(B | A).
+
+                            Mais par contre, P(B | A) ̸= 1 − P(B | A).
+
+
+   Les probabilités conditionnelles permettent également d’obtenir deux expressions de la pro-
+babilité de l’intersection :
+
+                         P(A ∩ B) = P(A | B) · P(B) = P(B | A) · P(A).
+
+   On en déduit aisément la formule de Bayes I :
+
+                                                P(A | B) · P(B)
+                                   P(B | A) =                   .                              (1.1)
+                                                     P(A)
+
+    Les probabilités conditionnelles permettent aussi d’écrire, en utilisant la formule des proba-
+bilités totales :
+
+              P(A) = P(A ∩ B) + P(A ∩ B c ) = P(A | B)P(B) + P(A | B c )P(B c ),
+
+car A ∩ B et A ∩ B c forment une partition de A.
+
+  De là, on obtient une nouvelle version de (1.1), souvent plus utile, appelée formule de
+Bayes II :
+                                          P(A | B) · P(B)
+                      P(B | A) =                                     .               (1.2)
+                                 P(A | B) P(B) + P(A | B c ) P(B c )
+
+    Cette formule est importante et souvent utile en probabilités pour corriger de mauvaises
+intuitions dues à une vision trop équiprobable des événements. La formule (1.2) permet en effet
+d’évaluer le rapport entre le « nombre de cas favorables » et le « nombre de cas possibles ».
+
+Exemple 1.10. Dans la région Provence-Alpes-Côte d’Azur (PACA), 5% des PME font faillite
+dans une année. Ce pourcentage est de 1% pour les grandes entreprises, qui ne représentent
+que 30% des entreprises de la région. Une entreprise de Marseille fait faillite. Quelle est la
+probabilité que ce soit une PME ?
+   Soient les événements P : « L’entreprise est une PME » et F : « L’entreprise fait faillite ».
+D’après l’énoncé, on a P(F | P ) = 0,05, P(F | P ) = 0,01 et P(P ) = 0,3. Alors, en utilisant (1.2),
+
+                               P(F | P )P(P )                0,05 × 0,7
+        P(P | F ) =                           c   c
+                                                     =                         ≈ 0,9211.
+                      P(F |P )P(P ) + P(F | P )P(P )   0,05 × 0,7 + 0,01 × 0,3
+
+                                                 11
+1.7. Indépendance
+
+
+Exemple 1.11. Deux machines M1 et M2 produisent respectivement 100 et 200 objets. M1
+produit 5% de pièces défectueuses et M2 en produit 6%. Quelle est la probabilité pour qu’un
+objet défectueux ait été fabriqué par la machine M1 ?
+   L’évènement constaté, que l’on note A, est la présence d’une pièce défectueuse et les causes
+sont les machines M1 et M2 . Compte tenu des productions de ces machines, on a P(M1 ) = 13 et
+P(M2 ) = 23 . De plus, les probabilités conditionnelles de l’évènement A selon les machines sont
+                5                      6
+P(A | M1 ) = 100   et P(A | M2 ) = 100   . En reportant ces valeurs dans la formule générale, on
+obtient
+                                                1
+                                                  × 5
+                                                3 100           5
+                         P(M1 | A) = 1        5       2    6
+                                                              =    ≈ 0,29
+                                         3
+                                           × 100
+                                                  +   3
+                                                        × 100
+                                                                 17
+
+
+   On peut généraliser les formules précédentes de la façon suivante
+
+
+Proposition 1.1. Soit (Bi )1≤i≤n une partition de Ω.
+   1. Formules des probabilités totales : ∀A ∈ A, on a
+                                                 n
+                                                 X
+                                        P(A) =         P(A ∩ Bi ).
+                                                 i=1
+
+
+      Si, de plus, P(Bi ) ̸= 0 pour tout i, alors : ∀A ∈ A,
+
+                                              n
+                                              X
+                                     P(A) =         P(A | Bi )P(Bi ).
+                                              i=1
+
+
+   2. Formule de Bayes II : ∀A ∈ A tel que P(A) ̸= 0, ∀i = 1, . . . ,n, on a
+
+                                               P(A | Bi )P(Bi )
+                                 P(Bi | A) = Pn                    .
+                                              j=1 P(A | Bj )P(Bj )
+
+
+
+
+1.7     Indépendance
+   L’idée plus naturelle serait de penser que deux événements sont indépendants lorsque la
+probabilité de l’un est la même que l’autre soit réalisé ou non, c’est-à-dire si P(A) > 0 et
+P(B) > 0 on aurait
+
+                      P(A ∩ B)                              P(A ∩ B)
+         P(A | B) =            = P(A) et de même P(B | A) =          = P(B).
+                        P(B)                                  P(A)
+
+C’est deux identités sont équivalentes à
+
+                                    P(A ∩ B) = P(A)P(B).
+
+L’avantage de cette dernière condition, c’est qu’elle est bien définie, même si P(A) = 0 ou
+P(B) = 0 !
+
+                                               12
+                                                       Chapitre 1. Introduction aux Probabilités
+
+
+1.7.1    Indépendance de deux événements
+Définition 1.7. Deux événements sont dits indépendants si et seulement si
+
+                                    P(A ∩ B) = P(A) · P(B).
+
+On le note A ⊥
+             ⊥ B.
+
+Remarque 1.4. A ⊥ ⊥ B ⇐⇒ A ⊥
+                           ⊥ B ⇐⇒ A ⊥
+                                    ⊥ B ⇐⇒ A ⊥
+                                             ⊥ B. En effet, pour la première
+équivalence, on a
+
+                       P(A ∩ B) = P A ∩ (A ∩ B)c = P(A) − P(A ∩ B)
+                                                 
+
+                                = P(A) − P(A) · P(B)
+                                                
+                                = P(A) 1 − P(B)
+                                 = P(A) · P(B).
+
+On vient de montrer que si deux événements sont indépendants, alors le sont aussi l’un et le
+complémentaire de l’autre. Cela démontre les autres équivalences.
+
+Exemple 1.12. Soient deux événements A et B avec P(A) = 0,7, P(B) = 0,8 et P(A∪B) = 0,9.
+Les événements A et B son-ils indépendants ?
+On sait que
+
+                 P(A ∪ B) = P(A) + P(B) − P(A ∩ B)
+              ⇐⇒ P(A ∩ B) = P(A) + P(B) − P(A ∪ B) = 0,7 + 0,8 − 0,9 = 0,6.
+
+On voit alors que P(A ∩ B) ̸= P(A) · P(B) = 0,7 × 0,8 = 0,56. Donc A et B ne sont pas
+indépendants. On remarque par ailleurs qu’ils ne sont pas incompatible puisque P(A ∩ B) ̸= 0.
+
+
+     Une autre situation usuelle, où l’hypothèse d’indépendance est étudiée, est celle des tirages
+au sort successifs avec ou sans remise. Lorsque le tirage est effectué avec remise du premier
+élément tiré au sort, on se retrouve dans une situation identique lors du second tirage au
+sort, de sorte que le résultat du premier n’influence en rien le résultat du second : deux tirages
+successifs avec remise sont indépendants. Lorsque le tirage est au contraire effectué sans remise,
+l’élément tiré au sort au premier tirage ne peut plus être tiré au second, modifiant donc les
+probabilités des événements du second tirage par rapport au premier, de sorte que les résultats
+des deux tirages sont liés : deux tirages successifs sans remise ne sont pas indépendants.
+
+Exemple 1.13. Soient deux jets consécutifs d’un même dé équilibré à 6 faces. Une hypothèse
+naturelle consiste à considérer ces événements comme étant indépendants. Pour les événements
+A : « obtenir un six au 1er jet » et B : « obtenir un six au 2nd jet », on a :
+
+                                                         1 1 1
+                            P(A ∩ B) = P(A) · P(B) =      · = ,
+                                                         6 6 36
+
+de sorte que la probabilité d’obtenir un double six est évaluée à environ 2,78%.
+
+                                               13
+1.7. Indépendance
+
+
+1.7.2    Indépendance mutuelle et indépendance deux à deux
+   On aimerait à présent définir le concept d’indépendance de plusieurs événements. Commen-
+çons par le cas de trois événements A, B et C. Intuitivement, C devrait être indépendant de
+tout événement que l’on peut fabriquer à partir de A et de B. Donc C devrait être indépendant
+de A ∩ B, A ∩ B c , Ac ∩ B et de Ac ∩ B c , ce qui impose
+
+                               P(A ∩ B ∩ C) = P(A ∩ B) P(C),
+
+et l’indépendance entre C et A, ainsi qu’entre C et B. En appliquant le même raisonnement
+en échangeant les rôles de B et C, on trouve que A doit être indépendant de B et que B doit
+être indépendant de C. Toutes les contraintes se traduisent par les égalités suivantes :
+
+                               P(A ∩ B ∩ C) = P(A) P(B) P(C),
+                                   P(A ∩ B) = P(A) P(B),
+                                   P(A ∩ C) = P(A) P(C),
+                                   P(B ∩ C) = P(B) P(C).
+
+   Ceci nous amène à la définition suivante.
+
+Définition 1.8. Soit (Ai )1≤i≤n une famille d’événements.
+   1. Les événements (Ai )1≤i≤n sont dits mutuellement indépendants (ou indépendants dans
+      leur ensemble) si                                !
+                                                  \        Y
+                            ∀I ⊂ {1, . . . ,n}, P   Ai =      P(Ai ).
+                                                         i∈I        i∈I
+
+   2. Les événements (Ai )1≤i≤n sont dits deux à deux indépendants si
+
+                       ∀i,j ∈ {1, . . . ,n}, i ̸= j,   P(Ai ∩ Aj ) = P(Ai ) · P(Aj ).
+
+Remarque 1.5. L’indépendance mutuelle est plus forte que l’indépendance deux à deux.
+
+Exemple 1.14. On lance simultanément deux dés discernables et on considère les événements
+suivants :
+
+                         A1 : le premier dé donne un nombre pair,
+                         A2 : le second dé donne un nombre pair et
+                         A3 : la somme des dés est paire.
+
+Ces événements sont deux à deux indépendants, mais pas mutuellement indépendants. En effet,
+
+                      P(A1 ) = P(A2 ) = P(A3 ) = 1/2,
+                      P(A1 ∩ A2 ) = P(A1 ∩ A3 ) = P(A2 ∩ A3 ) = 1/4 et
+                      P(A1 ∩ A2 ∩ A3 ) = 1/4 ̸= P(A1 ) · P(A2 ) · P(A3 ).
+
+
+
+
+                                                  14
+

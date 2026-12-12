@@ -1,0 +1,489 @@
+ Réseau, couche intermédiaire
+
+
+   Benoît Barbot (benoit.barbot@u-pec.fr)
+
+Département informatique, Université Paris-Est Créteil, L3
+
+
+Jeudi 22 Octobre 2026, Cours 1 : Introduction
+
+
+
+
+                                                             1 / 13
+Outline
+
+
+
+
+1   Introduction
+
+
+
+2   Principe des réseaux à commutation de paquets
+
+
+
+3   Internet Pile IP
+
+
+
+
+                                                    2 / 13
+Intro
+
+Informations pratiques
+• Cours : 6 séances de 1h30. Jeudi après midi 15H00-16H30.
+• TP/TD : 10 séances de 1h30. Lundi matin. souvent 2 part 2.
+• Support de cours sur
+  https://eprel.u-pec.fr/course/view.php?id=16332.
+
+
+
+
+                                                               3 / 13
+Intro
+
+Informations pratiques
+• Cours : 6 séances de 1h30. Jeudi après midi 15H00-16H30.
+• TP/TD : 10 séances de 1h30. Lundi matin. souvent 2 part 2.
+• Support de cours sur
+  https://eprel.u-pec.fr/course/view.php?id=16332.
+
+Référence
+• James Kurose, Keith Ross : Computer Networking A Top-Down
+  Approach (7th Edition)
+• Videos https://www.youtube.com/playlist?list=
+  PLvFG2xYBrYASIUH_y2hYaMCro8KUe_yL8
+• RFC (Ex https://datatracker.ietf.org/doc/html/rfc791)
+• Wikipedia
+
+                                                               3 / 13
+C’est quoi internet ?
+
+
+
+
+                        4 / 13
+C’est quoi internet ?
+
+
+
+
+• Un réseau (ou réseau de réseaux) : des équipements et des liens.
+• Des protocoles qui permettent la communication de tous les
+  équipements entre eux.
+
+
+
+
+                                                                     4 / 13
+Principe de base d’internet
+Réseaux à commutation de paquets
+• Les données à transmettre sont découpées en paquets
+• chaque paquet est géré indépendamment
+
+Comparaison aux réseaux à commutation de circuit
+Dans les réseaux à commutation de circuits, une connexion directe à
+capacité fixe est établie du départ à l’arrivée (différence tuyau / bouteille)
+
+
+
+
+                                                                             5 / 13
+Principe de base d’internet
+Réseaux à commutation de paquets
+• Les données à transmettre sont découpées en paquets
+• chaque paquet est géré indépendamment
+
+Comparaison aux réseaux à commutation de circuit
+Dans les réseaux à commutation de circuits, une connexion directe à
+capacité fixe est établie du départ à l’arrivée (différence tuyau / bouteille)
+
+
+
+
+                                                                             5 / 13
+Principe de base d’internet
+Réseaux à commutation de paquets
+• Les données à transmettre sont découpées en paquets
+• chaque paquet est géré indépendamment
+
+Comparaison aux réseaux à commutation de circuit
+Dans les réseaux à commutation de circuits, une connexion directe à
+capacité fixe est établie du départ à l’arrivée (différence tuyau / bouteille)
+
+Architecture à couches
+• Chaque couche fournit des services et des garanties aux couches
+  supérieures
+• chaque couche est indépendante des couches inférieures si elle fournit le
+  même service
+• Architecture en sablier
+
+                                                                             5 / 13
+Couches et encapsulation
+Principe d’encapsulation
+• Chaque couche ajoute un en tête (header) aux contenu du paquet.
+   H contenue
+
+• La première en tête concerne la couche la plus basse.
+• Un matériel appartenant à une couche lit l’entête correspondant, mais
+  fait transiter sont contenu sans le modifier.
+
+
+
+
+                                                                          6 / 13
+Couches et encapsulation
+Principe d’encapsulation
+• Chaque couche ajoute un en tête (header) aux contenu du paquet.
+   H contenue
+
+• La première en tête concerne la couche la plus basse.
+• Un matériel appartenant à une couche lit l’entête correspondant, mais
+  fait transiter sont contenu sans le modifier.
+
+Les paquets qui transitent sur la couche physique (la couche la plus basse)
+                  contiennent un empilement d’en tête :
+
+                         H1 H2 H3 contenue
+
+
+
+
+                                                                          6 / 13
+Couches et encapsulation
+Principe d’encapsulation
+• Chaque couche ajoute un en tête (header) aux contenu du paquet.
+   H contenue
+
+• La première en tête concerne la couche la plus basse.
+• Un matériel appartenant à une couche lit l’entête correspondant, mais
+  fait transiter sont contenu sans le modifier.
+
+Les paquets qui transitent sur la couche physique (la couche la plus basse)
+                  contiennent un empilement d’en tête :
+
+                         H1 H2 H3 contenue
+
+
+
+Si on regarde la couche physique avec un appareil de mesure, on observe
+une succession de tel paquet avec un moyen de les séparer.
+                                                                          6 / 13
+Démonstration
+
+
+
+
+Connexion à http://www.lacl.fr/~barbot/file/hello.html
+Observé avec le logiciel Wireshark
+
+
+
+
+                                                         7 / 13
+Paquets au travers du réseaux
+
+     Ordinateur 1                                  Ordinateur 2
+ 5   Msg                                           Msg
+
+
+
+ 4   H3 Msg                                        H3 Msg
+
+
+
+ 3   H2 H3 Msg             H2 H3 Msg               H2 H3 Msg
+
+
+
+ 2   H1 H2 H3 Msg   H1 H2 H3 Msg   H1′ H2 H3 Msg   H1′ H2 H3 Msg
+
+
+
+ 1                        Mediums
+
+
+
+
+                                                                   8 / 13
+Paquets au travers du réseaux
+
+     Ordinateur 1                                  Ordinateur 2
+ 5   Msg                                           Msg
+
+
+
+ 4   H3 Msg                                        H3 Msg
+
+
+
+ 3   H2 H3 Msg             H2 H3 Msg               H2 H3 Msg
+
+
+
+ 2   H1 H2 H3 Msg   H1 H2 H3 Msg   H1′ H2 H3 Msg   H1′ H2 H3 Msg
+
+
+
+ 1                        Mediums
+
+
+
+
+                                                                   8 / 13
+Paquets au travers du réseaux
+     Ordinateur 1                                             Ordinateur 2
+ 5   Msg                                                      Msg
+
+
+
+ 4   H3 Msg                                                   H3 Msg
+                          Équipement intermédiaire
+ 3   H2 H3 Msg                    H2 H3 Msg                   H2 H3 Msg
+
+
+
+ 2   H1 H2 H3 Msg          H1 H2 H3 Msg   H1′ H2 H3 Msg       H1′ H2 H3 Msg
+
+
+
+ 1                               Mediums
+
+
+Example
+Équipement intermédiaire : switch[2], routeur[3], vpn[5], proxy[5], cache[5]
+
+                                                                              8 / 13
+Paquets au travers du réseaux
+     Ordinateur 1                                             Ordinateur 2
+ 5   Msg                                                      Msg
+
+
+
+ 4   H3 Msg                                                   H3 Msg
+                          Équipement intermédiaire
+ 3   H2 H3 Msg                    H2 H3 Msg                   H2 H3 Msg
+
+
+
+ 2   H1 H2 H3 Msg          H1 H2 H3 Msg   H1′ H2 H3 Msg       H1′ H2 H3 Msg
+
+
+
+ 1                               Mediums
+
+
+Example
+Équipement intermédiaire : switch[2], routeur[3], vpn[5], proxy[5], cache[5]
+
+                                                                              8 / 13
+Architecture en sablier du modèle IP
+
+
+
+  HTTP, DNS, FTP, NTP, . . .     5 – Couche Application
+
+       TCP, UDP, (· · · )        4 – Couche Transport
+
+           IP v4/v6              3 – Couche Réseaux
+        Ethernet,ppp,
+                                 2 – Couche Liens
+      GSM, ADSL,· · ·
+   Cables, Radios, Fibres, ...   1 – Couche Physique
+
+
+
+
+                                                          9 / 13
+Composant d’internets
+
+
+Au bord (the edge), Équipement
+• Ordinateur portable / de bureau
+• Téléphone
+• Internet of Things
+• Serveur (Mail, Web, ...)
+• ...
+
+
+
+
+                                    10 / 13
+Composant d’internets
+
+                                    Au bord (the edge), liens
+Au bord (the edge), Équipement
+                                    • LAN, Wifi
+• Ordinateur portable / de bureau
+                                    • GSM
+• Téléphone
+                                    • ADSL
+• Internet of Things
+                                    • Fibre
+• Serveur (Mail, Web, ...)
+                                    • Hub[1], Switch[2],
+• ...                                 Routeur[3]
+
+
+
+
+                                                                10 / 13
+Composant d’internets
+
+                                    Au bord (the edge), liens
+Au bord (the edge), Équipement
+                                    • LAN, Wifi
+• Ordinateur portable / de bureau
+                                    • GSM
+• Téléphone
+                                    • ADSL
+• Internet of Things
+                                    • Fibre
+• Serveur (Mail, Web, ...)
+                                    • Hub[1], Switch[2],
+• ...                                 Routeur[3]
+
+Le coeur du reseau
+• Routeur[3]
+• Fibre haute capacité
+
+
+
+                                                                10 / 13
+Paquets au travers du réseaux Internet
+               Ordinateur 1                                     Ordinateur 2
+ Application   Msg                                              Msg
+
+
+
+  Transport    Ht Msg                                           Ht Msg
+                                        Routeur[3]
+         IP    Hip Ht Msg                Hip Ht Msg             Hip Ht Msg
+
+
+
+       Liens   Hl Hip Ht Msg   Hl Hip Ht Msg   Hl′ Hip Ht Msg   Hl′ Hip Ht Msg
+
+
+
+   Physique
+                                               Mediums
+
+
+
+
+                                                                                 11 / 13
+Paquets au travers du réseaux Internet
+                Ordinateur 1                                     Ordinateur 2
+ Application    Msg                                              Msg
+
+
+
+  Transport     Ht Msg                                           Ht Msg
+                                         Routeur[3]
+          IP    Hip Ht Msg                Hip Ht Msg             Hip Ht Msg
+
+
+
+       Liens    Hl Hip Ht Msg   Hl Hip Ht Msg   Hl′ Hip Ht Msg   Hl′ Hip Ht Msg
+
+
+
+   Physique
+                                                Mediums
+
+
+Exemple
+Retour sur wireshark
+
+                                                                                  11 / 13
+Étendue du cours : couche intermédiaire
+
+Prérequis
+• Couche physique
+• Comment transmettre des données sur un medium (cable, radio, fibre)
+• Encodage / Correction d’erreur
+
+
+
+
+                                                                    12 / 13
+Étendue du cours : couche intermédiaire
+
+Prérequis
+• Couche physique
+• Comment transmettre des données sur un medium (cable, radio, fibre)
+• Encodage / Correction d’erreur
+
+Dans ce cours
+• Couche de liens (Link)
+• Couche de Réseau (Network)
+• Couche de Transport
+• Quelques protocoles de la couche application
+
+
+
+
+                                                                    12 / 13
+Étendue du cours : couche intermédiaire
+
+Prérequis
+• Couche physique
+• Comment transmettre des données sur un medium (cable, radio, fibre)
+• Encodage / Correction d’erreur
+
+Dans ce cours
+• Couche de liens (Link)
+• Couche de Réseau (Network)
+• Couche de Transport
+• Quelques protocoles de la couche application
+
+Point de vue utilisateur (Développeur Web)
+
+
+                                                                    12 / 13
+Internet la théorie et la pratique : 3 modèles de réseaux
+Modèle OSI (1970)
+
+
+
+
+                                                            13 / 13
+Internet la théorie et la pratique : 3 modèles de réseaux
+Modèle OSI (1970)           Modèle TCP/IP (1975)
+                             HTTP, DNS, FTP, NTP, . . .     5 – Couche Application
+
+                                  TCP, UDP, (· · · )        4 – Couche Transport
+
+                                      IP v4/v6              3 – Couche Réseaux
+                                   Ethernet,ppp,
+                                                            2 – Couche Liens
+                                 GSM, ADSL,· · ·
+                              Cables, Radios, Fibres, ...   1 – Couche Physique
+
+
+
+
+                                                                               13 / 13
+Internet la théorie et la pratique : 3 modèles de réseaux
+Modèle OSI (1970)                 Modèle TCP/IP (1975)
+                                    HTTP, DNS, FTP, NTP, . . .     5 – Couche Application
+
+                                         TCP, UDP, (· · · )        4 – Couche Transport
+
+                                             IP v4/v6              3 – Couche Réseaux
+                                          Ethernet,ppp,
+                                                                   2 – Couche Liens
+                                        GSM, ADSL,· · ·
+                                     Cables, Radios, Fibres, ...   1 – Couche Physique
+
+
+
+
+La pratique
+Violation des couches, Ossification, pénurie d’IP, IPv4/IPv6, DPI, ...
+                                                                                      13 / 13
+

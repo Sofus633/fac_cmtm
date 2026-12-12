@@ -1,0 +1,434 @@
+                                    Programmation JAVA : 3 – L2                       JAVA3 – 2026-2027
+
+
+                      TP 4 – Exceptions : une médiathèque robuste
+                       Année universitaire 2026–2027 – Java 25+ – Durée : 3 heures
+
+Objectif. Programmer une petite médiathèque qui signale les refus d’emprunt et charge un catalogue
+depuis un fichier. Vous allez lancer, propager et traiter des exceptions, tout en préservant la cohérence
+des objets et en fermant les ressources utilisées.
+Organisation. Travaillez dans un dossier ouvert avec VS Code, sans déclaration de package. Placez
+chaque classe ou record dans un fichier portant son nom. Utilisez un fichier source compact Main.java
+contenant void main() pour vos essais. Ajoutez les imports nécessaires au début des fichiers, par
+exemple import java.util.List;. Les exemples des exercices sont des extraits à placer dans main,
+sauf indication contraire.
+Consignes. Testez chaque étape avant de poursuivre. Les classes Document, Adherent et Catalogue ne
+doivent rien afficher : les messages destinés à l’utilisateur sont produits dans Main.java. Interceptez des
+types précis ; n’utilisez pas de catch (Exception e). Ni streams ni bibliothèque externe ne sont
+nécessaires. Une exception interceptée n’annule pas les modifications déjà effectuées.
+
+
+1    Des documents qui refusent une opération
+1.1. Écrivez une classe Document possédant une référence, un titre et un booléen indiquant s’il est
+     emprunté. Un nouveau document est disponible. La référence et le titre ne doivent être ni null, ni
+     vides ou composés uniquement d’espaces ; sinon, le constructeur lance une
+     IllegalArgumentException avec un message explicite.
+     Le constructeur reçoit Document(String reference, String titre). Ajoutez les accesseurs
+     reference(), titre() et estEmprunte(). La référence et le titre ne changent pas après la
+     construction.
+1.2. Créez une classe DocumentIndisponibleException héritant de RuntimeException. Son
+     constructeur reçoit le titre du document et transmet à la superclasse un message indiquant quel
+     document est indisponible.
+1.3. Ajoutez les méthodes void emprunter() et void rendre() :
+       — emprunter un document disponible le rend emprunté ; sinon, une
+          DocumentIndisponibleException est lancée ;
+       — rendre un document emprunté le rend disponible ; sinon, une IllegalStateException est
+          lancée.
+     En cas de refus, l’état du document doit rester inchangé.
+1.4. Exécutez cet extrait sans ajouter de traitement d’exception pour cette première expérience.
+                                                                                                              
+      1   var document = new Document("L001", "Dune");
+      2   IO.println("A");
+      3   document.emprunter();
+      4   IO.println("B");
+      5   document.emprunter();
+      6   IO.println("C");
+
+
+
+À retenir. Dans l’essai précédent, le programme affiche A puis B. Le second appel à emprunter()
+lance une exception : C n’est pas affiché et le document reste emprunté. La console affiche également un
+diagnostic d’exception non interceptée. L’exception interrompt le flot normal d’exécution ; elle ne remet
+pas l’objet dans son état initial.
+
+
+
+
+                                                         1
+                                    Programmation JAVA : 3 – L2                           JAVA3 – 2026-2027
+
+
+2    Traiter un refus et poursuivre les essais
+2.1. Reprenez le dernier exemple. Ajoutez un traitement de DocumentIndisponibleException autour
+     de chaque tentative pour obtenir l’affichage suivant. Le message de réussite doit être affiché
+     uniquement après un emprunt réussi.
+                                                                                                                  
+          Emprunt effectué : Dune
+          Document déjà emprunté : Dune
+          Le programme continue.
+
+     Le traitement peut utiliser document.titre() pour construire le message. L’exception doit
+     néanmoins conserver son propre message pour le diagnostic.
+2.2. Ajoutez une méthode void tenterEmprunt(Document document) dans votre fichier Main.java.
+     Elle effectue la tentative et affiche soit la réussite, soit le refus, comme ci-dessus. Réutilisez-la pour
+     tester un emprunt, un second emprunt refusé, un retour puis un nouvel emprunt réussi.
+2.3. On dispose d’une liste documents contenant trois documents distincts. Le premier est déjà
+     emprunté ; les deux autres sont disponibles. Programmez et exécutez les deux organisations
+     suivantes avec des objets nouvellement créés pour chaque version. Ajoutez après chaque boucle un
+     affichage de l’état des trois documents.
+                                                                                                                  
+      1   // Version A
+      2   try {
+      3       for (var document : documents) {
+      4           document.emprunter();
+      5       }
+      6   } catch (DocumentIndisponibleException e) {
+      7       IO.println("Une tentative a échoué");
+      8   }
+      9
+     10   // Version B
+     11   for (var document : documents) {
+     12       try {
+     13           document.emprunter();
+     14       } catch (DocumentIndisponibleException e) {
+     15           IO.println("Une tentative a échoué");
+     16       }
+     17   }
+
+
+
+À retenir. Dans la version A, le premier refus fait quitter la boucle : aucun des deux documents
+disponibles n’est emprunté. Dans la version B, le refus est traité à l’intérieur de la boucle : les deux
+documents suivants sont empruntés. Le premier document reste emprunté dans les deux versions. Placer
+le traitement dans la boucle permet donc de poursuivre les tentatives.
+
+
+
+3    Préserver la cohérence d’un emprunt
+3.1. Créez une classe Adherent. Elle possède un nom non nul et non blanc, ainsi qu’une liste de
+     documents empruntés, initialement vide. Un adhérent peut emprunter au plus trois documents.
+     Ajoutez nom() et nombreEmprunts(). Utilisez une ArrayList<Document> pour conserver les
+     emprunts.
+3.2. Créez une LimiteEmpruntsException héritant de RuntimeException. Son message indique que
+     l’adhérent a atteint sa limite de trois emprunts.
+3.3. Remarque expliquée : une version incorrecte. Dans Adherent, la méthode suivante ne doit
+     pas être retenue :
+
+
+
+
+                                                        2
+                                     Programmation JAVA : 3 – L2                      JAVA3 – 2026-2027
+
+
+                                                                                                            
+       1   void emprunter(Document document) {
+       2       emprunts.add(document);
+       3       document.emprunter();
+       4   }
+
+
+       À retenir. L’ajout à la liste est effectué avant le refus du document. La liste contient donc un
+       document que cet adhérent n’a pas pu emprunter. Intercepter l’exception ne retire pas cet ajout :
+       il faut ordonner les opérations pour éviter cette modification avant un refus.
+3.4. Écrivez la version correcte de void emprunter(Document document) en respectant l’ordre
+     suivant :
+       a) refuser une référence null par une IllegalArgumentException ;
+       b) vérifier la limite et lancer LimiteEmpruntsException si elle est atteinte ;
+       c) demander au document d’être emprunté ;
+       d) ajouter le document à la liste, uniquement si cette demande réussit.
+     N’interceptez pas les exceptions dans cette méthode : laissez l’appelant décider du message. On
+     considère ici les refus prévus par le contrat ; les erreurs graves de la JVM ne sont pas à traiter.
+3.5. Dans main, vérifiez les situations suivantes avec des objets adaptés à chaque essai :
+       — trois documents disponibles peuvent être empruntés ;
+       — un quatrième emprunt est refusé, et le quatrième document reste disponible ;
+       — un document indisponible est refusé à un adhérent ayant encore de la place : son nombre
+          d’emprunts ne change pas ;
+       — un argument null est refusé sans modifier la liste.
+     Pour un adhérent ayant trois emprunts, le message de refus du quatrième est "Limite
+     d'emprunts atteinte". Écrivez les traitements dans main, sans ajouter de throws pour ces
+     exceptions non contrôlées.
+
+
+4     Lire un catalogue : format et ressources
+Un catalogue est un fichier texte encodé en UTF-8. Chaque ligne contient une référence, un
+point-virgule et un titre :
+                                                                                                            
+    L001;Dune
+    L002;Le Hobbit
+    L003;Fondation
+    L004;Les Fourmis
+
+
+Un fichier vide représente un catalogue vide. En revanche, une ligne vide est une ligne incorrecte. Les
+références sont supposées uniques : la recherche de doublons n’est pas demandée.
+
+
+Premiers repères : lire un fichier texte en Java
+La lecture de fichiers n’a pas encore été étudiée en cours. Cette section vous donne les opérations
+nécessaires pour programmer les parties suivantes. Les courts extraits illustrent chaque opération
+séparément : ce ne sont pas des méthodes de chargement complètes. Vous devrez organiser la lecture,
+compter les lignes et utiliser votre méthode d’analyse.
+1. Installer les fichiers fournis. Téléchargez les fichiers catalogue-valide.txt,
+catalogue-erreurs.txt et catalogue-vide.txt fournis avec le TP. Placez les trois fichiers
+directement dans le dossier qui contient Main.java. Dans VS Code, ouvrez ce dossier avec Fichier >
+Ouvrir un dossier. Les fichiers texte doivent apparaître dans l’explorateur, à côté des sources Java ; ne
+les placez pas dans un sous-dossier data pour ces essais.
+Cliquer sur un fichier dans VS Code permet de consulter son contenu. Cela n’ouvre pas le fichier pour le
+programme Java : votre code doit lui aussi demander son ouverture. Vous n’avez pas à recopier les
+données ni à créer le fichier vide. Conservez les noms exacts, sans ajouter une deuxième extension .txt.
+
+
+
+                                                    3
+                                    Programmation JAVA : 3 – L2                         JAVA3 – 2026-2027
+
+
+2. Désigner le fichier avec un chemin. Un objet Path représente un chemin ; il ne contient pas les
+données et ne lit pas le fichier. Par exemple, pour désigner un fichier imaginaire nommé notes.txt :
+                                                                                                                
+1   var chemin = Path.of("notes.txt");
+
+
+Il faut importer java.nio.file.Path. La construction du chemin ne vérifie pas que le fichier existe :
+l’échec éventuel apparaît lors de son ouverture.
+Un chemin relatif est interprété depuis le répertoire de travail du programme, et non depuis
+l’emplacement de la classe Java. Pour voir où le programme cherche un fichier, vous pouvez afficher
+temporairement :
+                                                                                                                
+1   IO.println(chemin.toAbsolutePath());
+
+
+Si le chemin affiché ne désigne pas votre fichier, vérifiez le dossier de lancement. Pour maîtriser ce
+dossier, ouvrez le terminal intégré de VS Code dans le dossier du TP, puis lancez javac *.java et java
+Main avec votre JDK 25. Si vous utilisez le bouton d’exécution de VS Code, contrôlez le chemin affiché
+en cas de fichier introuvable.
+3. Ouvrir un lecteur et garantir sa fermeture. Files.newBufferedReader(chemin) demande
+l’ouverture du fichier en lecture, avec l’encodage UTF-8, et renvoie un BufferedReader. Ce lecteur
+permettra de récupérer les lignes une à une. Les imports correspondants sont java.nio.file.Files et
+java.io.BufferedReader.
+Le lecteur est une ressource à fermer après utilisation. La forme try-with-resources associe la durée de
+vie du lecteur à un bloc :
+                                                                                                                
+1   try (var lecteur = Files.newBufferedReader(chemin)) {
+2       // Les operations de lecture se placent dans ce bloc.
+3   }
+
+
+La variable lecteur est utilisable dans le bloc. Java tente de fermer le lecteur à sa sortie, que la lecture
+se termine normalement, par un return ou par une exception. N’ajoutez pas d’appel manuel à close()
+dans ce TP. Si l’ouverture échoue, le bloc n’est pas exécuté et aucun lecteur n’a été acquis par cette
+déclaration.
+4. Récupérer les lignes et reconnaître la fin. À l’intérieur du bloc, une lecture s’écrit par exemple :
+                                                                                                                
+1   String texte = lecteur.readLine();
+
+
+Chaque appel avance dans le fichier et renvoie la ligne suivante, sans le caractère de fin de ligne. Pour
+un fichier contenant deux lignes, Bonjour puis Au revoir, les appels successifs renvoient "Bonjour",
+puis "Au revoir", puis null. Un fichier vide renvoie null dès le premier appel. Une ligne vide renvoie
+"" : elle ne signifie pas la fin du fichier. Le saut de ligne qui termine normalement la dernière ligne
+n’ajoute pas à lui seul une ligne vide.
+Pour parcourir le fichier, lisez une première ligne, puis répétez tant que la valeur obtenue est différente
+de null : traitez cette ligne, puis lisez la suivante. La lecture suivante doit avoir lieu même si une erreur
+de format a été traitée ; sinon, vous risquez de retraiter indéfiniment la même ligne. Ne remplacez pas le
+test de fin par un test de chaîne vide.
+5. Distinguer une erreur de lecture d’une erreur de contenu. L’ouverture, la lecture et la
+fermeture peuvent lancer une IOException, à importer depuis java.io.IOException. Il s’agit d’une
+exception contrôlée. Une méthode qui laisse cette erreur remonter à l’appelant ajoute throws
+IOException à sa signature. L’appelant peut alors l’intercepter avec catch (IOException e). Le
+try-with-resources organise la fermeture ; il ne remplace pas le traitement ou la déclaration des
+exceptions.
+Une ligne comme L003; peut être lue sans difficulté : c’est ensuite votre analyse du contenu qui la
+refuse avec FormatCatalogueException. En revanche, un fichier absent provoque une erreur
+d’entrée-sortie avant toute analyse. Dans la partie 5, les deux types d’erreurs interrompent le
+chargement. Dans la partie 6, seules les erreurs de format sont récupérées pour poursuivre la lecture.
+
+
+
+                                                      4
+                                    Programmation JAVA : 3 – L2                       JAVA3 – 2026-2027
+
+
+Pour découper une ligne, utilisez String[] champs = ligne.split(";", -1);. Le second argument
+conserve les champs vides en fin de ligne : "L001;" fournit ainsi deux champs, dont un titre vide.
+champs.length donne leur nombre ; champs[0] et champs[1] donnent les deux premiers champs
+lorsqu’ils existent. strip() retire les espaces aux extrémités d’une chaîne.
+
+4.1. Créez une classe FormatCatalogueException héritant de Exception. Son constructeur reçoit int
+     numeroLigne et String detail. Son message prend la forme "Ligne 3 : titre absent", avec
+     le numéro et le détail fournis. Cette exception est donc contrôlée.
+4.2. Dans une classe Catalogue, écrivez la méthode suivante :
+                                                                                                              
+      1   static Document analyserLigne(String ligne, int numeroLigne)
+      2           throws FormatCatalogueException
+
+     Elle découpe la ligne et vérifie qu’elle contient exactement deux champs. Elle retire leurs espaces
+     de bord, puis vérifie que la référence et le titre ne sont pas vides. Si la ligne est incorrecte, elle
+     lance FormatCatalogueException ; sinon, elle crée et renvoie le document. Pour les essais
+     suivants, utilisez exactement ces détails :
+       — nombre de champs différent de deux : "deux champs attendus" ;
+       — référence vide après strip() : "référence absente" ;
+       — titre vide après strip() : "titre absent".
+     Vérifiez les conditions dans cet ordre pour obtenir un diagnostic déterminé si plusieurs champs
+     sont incorrects. L’argument ligne est supposé non nul, comme après le test de fin de fichier.
+4.3. Testez cette méthode sur "L001;Dune", " L002 ; Le Hobbit ", "L003;", ";Fondation", "ligne
+     incorrecte" et "L004;Les;Fourmis". Vérifiez les documents créés ou les messages obtenus.
+     À retenir. FormatCatalogueException hérite de Exception sans hériter de
+     RuntimeException : elle est contrôlée. L’appelant doit donc l’intercepter ou la déclarer avec
+     throws. DocumentIndisponibleException est non contrôlée : cette obligation de compilation ne
+     s’applique pas, même si un traitement est utile pour poursuivre le programme.
+4.4. Corrigez le traitement de cet extrait pour intercepter FormatCatalogueException, sans modifier
+     le type de l’exception personnalisée, puis exécutez-le :
+                                                                                                              
+      1   try {
+      2       Catalogue.analyserLigne("L003;", 3);
+      3   } catch (RuntimeException e) {
+      4       IO.println(e.getMessage());
+      5   }
+
+
+
+À retenir. Le catch (RuntimeException e) est autorisé, mais il ne prend pas en charge
+FormatCatalogueException. Dans cet extrait, cette exception contrôlée n’est ni interceptée ni déclarée :
+c’est la raison de l’erreur de compilation. Le traitement corrigé affiche Ligne 3 : titre absent.
+
+
+
+5    Charger le catalogue et utiliser les documents
+5.1. Ajoutez dans Catalogue la méthode :
+                                                                                                              
+      1   static List<Document> charger(Path chemin)
+      2           throws IOException, FormatCatalogueException
+
+     Elle ouvre le fichier avec un try-with-resources, lit les lignes et appelle analyserLigne pour créer
+     chaque document. Numérotez les lignes à partir de 1. Renvoyez la liste à la fin de la lecture.
+     Imports supplémentaires : java.util.List et java.util.ArrayList.
+     Contrat : au premier défaut de format, le chargement échoue ; aucune liste partielle n’est
+     retournée. Une erreur d’ouverture ou de lecture est également propagée. Aucun catch n’est
+     nécessaire dans cette méthode.
+     À retenir. Si analyserLigne lance une exception, la sortie du bloc try-with-resources déclenche
+     la fermeture du lecteur. L’exception est ensuite propagée à l’appelant. La liste construite
+
+
+                                                      5
+                                    Programmation JAVA : 3 – L2                       JAVA3 – 2026-2027
+
+
+     localement n’est pas retournée. Si l’ouverture elle-même échoue, aucun lecteur n’a été acquis par
+     ce bloc.
+5.2. Utilisez les fichiers fournis catalogue-valide.txt et catalogue-erreurs.txt, installés à côté de
+     Main.java selon les indications de la partie 4. Ne recopiez pas leur contenu. Utilisez par exemple
+     Path.of("catalogue-valide.txt") pour construire un chemin.
+     Dans main, chargez le catalogue valide et affichez les documents avec une boucle. Affichage
+     attendu :
+                                                                                                             
+          4 documents chargés
+          L001 - Dune
+          L002 - Le Hobbit
+          L003 - Fondation
+          L004 - Les Fourmis
+
+     Traitez séparément une IOException par "Lecture impossible" et une
+     FormatCatalogueException en affichant son message. Avec catalogue-erreurs.txt, le premier
+     refus attendu est "Ligne 2 : deux champs attendus". Essayez aussi un chemin inexistant.
+5.3. Après un chargement réussi, créez un adhérent et tentez de lui faire emprunter les documents du
+     catalogue, dans leur ordre. Traitez le refus de limite à l’intérieur de la boucle pour pouvoir
+     terminer le parcours. Affichez le titre pour chaque emprunt réussi, puis le nombre final d’emprunts.
+     Vérifiez que les trois premiers documents sont empruntés, que le quatrième reste disponible et que
+     l’adhérent a exactement trois emprunts. Si le chargement échoue, aucun emprunt ne doit être
+     tenté.
+     À retenir. Placez les emprunts après l’appel à charger, dans le même bloc try. Si le chargement
+     lance une exception, l’exécution passe au catch correspondant et saute les emprunts.
+
+
+
+6    Poursuivre après une ligne incorrecte
+On souhaite maintenant conserver les lignes valides et fournir un bilan des lignes rejetées. Cette seconde
+politique ne remplace pas charger : vous ajoutez une nouvelle méthode.
+
+6.1. Créez le fichier BilanChargement.java avec cette déclaration :
+                                                                                                             
+      1   import java.util.List;
+      2
+      3   record BilanChargement(List<Document> documents,
+      4                          List<String> erreurs) {
+      5   }
+
+     Ce record regroupe deux résultats : les documents acceptés et les messages des erreurs de format.
+     Ses accesseurs documents() et erreurs() sont générés automatiquement. Il vous suffit ici de
+     l’utiliser.
+6.2. Ajoutez dans Catalogue :
+                                                                                                             
+      1   static BilanChargement chargerAvecBilan(Path chemin)
+      2           throws IOException
+
+     Pour chaque ligne, appelez analyserLigne. En cas de réussite, ajoutez le document à la liste des
+     documents ; en cas de FormatCatalogueException, ajoutez e.getMessage() à la liste des erreurs
+     puis poursuivez à la ligne suivante. Le compteur de lignes avance aussi pour les lignes rejetées.
+     Placez le traitement de l’erreur de format au bon endroit dans la boucle. Gardez le
+     try-with-resources autour de toute la lecture. Une IOException doit toujours interrompre le
+     chargement et se propager : aucun bilan partiel n’est alors retourné. Les classes métier ne doivent
+     toujours rien afficher.
+6.3. Dans main, affichez le bilan du fichier catalogue-erreurs.txt. Affichage attendu :
+
+
+
+
+                                                      6
+                                   Programmation JAVA : 3 – L2                        JAVA3 – 2026-2027
+
+
+                                                                                                             
+        3 documents chargés
+        L001 - Dune
+        L002 - Le Hobbit
+        L004 - Les Fourmis
+        3 lignes rejetées
+        Ligne 2 : deux champs attendus
+        Ligne 4 : titre absent
+        Ligne 5 : référence absente
+
+     Utilisez catalogue-vide.txt pour vérifier qu’un fichier vide donne deux listes vides. Essayez
+     aussi un nom de fichier qui n’existe pas pour obtenir le message "Lecture impossible".
+
+À retenir. chargerAvecBilan intercepte les FormatCatalogueException à chaque ligne : elles ne se
+propagent plus et ne figurent donc plus dans sa déclaration throws. Les IOException restent propagées.
+Un fichier vide produit normalement un bilan contenant deux listes vides ; un chargement impossible
+lance une exception. L’appelant distingue ainsi l’absence de données d’un échec de lecture. Un catch
+(Exception e) qui renverrait une liste vide pour tous les échecs masquerait cette distinction.
+
+
+
+Fichiers de données fournis
+Les fichiers ci-dessous sont fournis séparément et dans l’archive de données. Leurs contenus sont
+rappelés ici pour vous permettre de vérifier les essais, sans avoir à les recopier. catalogue-valide.txt :
+                                                                                                             
+  L001;Dune
+  L002;Le Hobbit
+  L003;Fondation
+  L004;Les Fourmis
+
+
+catalogue-erreurs.txt :
+                                                                                                             
+  L001;Dune
+  ligne incorrecte
+  L002;Le Hobbit
+  L003;
+  ;Fondation
+  L004;Les Fourmis
+
+
+catalogue-vide.txt : fichier de zéro octet, sans ligne ni espace. Il sert à tester un catalogue vide. Pour
+l’essai de fichier introuvable, utilisez un autre nom, par exemple catalogue-absent.txt, sans créer ce
+fichier.
+Avant de terminer. Vérifiez que les refus prévus préservent l’état des objets, que les traitements
+correspondent à des types précis et que toutes les ouvertures de lecteurs utilisent un try-with-resources.
+Conservez vos essais dans Main.java.
+
+
+
+
+                                                    7
+

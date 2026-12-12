@@ -1,0 +1,616 @@
+             Programmation JAVA : 3 – L2              JAVA3 – 2026-2027
+
+
+
+
+        Programmation JAVA : 3
+                      Licence 2
+
+
+            Conception logicielle :
+          répartir les responsabilités
+
+Polymorphisme, MVC, hiérarchies scellées et Visiteur
+
+                 Youssouf OUALHADJ
+
+           Année universitaire 2026–2027 – Java 25+
+
+
+
+
+                              1
+Table des matières
+1 Partir d’un jeu qui fonctionne . . . . . . . . . . . . . . . . . . . . . . . . . . . .        3
+  1.1 Règles du jeu de grille . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .   3
+  1.2 Une première version centralisée . . . . . . . . . . . . . . . . . . . . . . . . . . .    3
+  1.3 Ce que révèle le changement . . . . . . . . . . . . . . . . . . . . . . . . . . . . .     3
+2 Distribuer les effets par polymorphisme . . . . . . . . . . . . . . . . . . . . . .           4
+  2.1 Un contrat commun pour les terrains . . . . . . . . . . . . . . . . . . . . . . . .       4
+  2.2 Le rôle du moteur . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .   4
+3 Séparer le modèle, la vue et le contrôleur . . . . . . . . . . . . . . . . . . . . .          5
+  3.1 Pourquoi déplacer le symbole dans la vue ? . . . . . . . . . . . . . . . . . . . . .      5
+  3.2 Les trois rôles du MVC . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .    5
+4 Rendre une hiérarchie scellée avec un switch . . . . . . . . . . . . . . . . . . .            5
+  4.1 Déclarer les types autorisés . . . . . . . . . . . . . . . . . . . . . . . . . . . . .    5
+  4.2 Une expression exhaustive dans la vue . . . . . . . . . . . . . . . . . . . . . . .       6
+  4.3 Branches en bloc et rôle de yield . . . . . . . . . . . . . . . . . . . . . . . . . .     7
+5 Regrouper une opération dans un Visiteur . . . . . . . . . . . . . . . . . . . .              7
+  5.1 Le contrat générique . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .    7
+  5.2 Implémenter accept et suivre les appels . . . . . . . . . . . . . . . . . . . . . . .     8
+  5.3 Variante métier avec ActionVisitor . . . . . . . . . . . . . . . . . . . . . . . . .      9
+6 Comparer le coût des évolutions . . . . . . . . . . . . . . . . . . . . . . . . . . .         9
+7 Exemple exécutable avec Java 25 . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+8 Exercice d’application et correction . . . . . . . . . . . . . . . . . . . . . . . . . 11
+  8.1 Énoncé . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+  8.2 Correction . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+
+
+
+
+                                                2
+                              Programmation JAVA : 3 – L2                    JAVA3 – 2026-2027
+
+
+1   Partir d’un jeu qui fonctionne
+
+1.1 Règles du jeu de grille
+
+Le joueur se déplace d’une case vers le nord, l’est, le sud ou l’ouest. Lorsque le déplacement
+est accepté, le joueur change de position et subit l’effet du terrain de destination. L’effet est
+appliqué une fois à chaque entrée. Dans cet exemple, la nourriture reste sur la case et peut donc
+redonner de l’énergie lors d’un passage ultérieur. Les cases de la grille sont toutes occupées par
+des objets Cell non nuls. Un déplacement refusé conserve la position et l’énergie.
+
+
+                 Terrain            Symbole ASCII        Variation d’énergie
+                 Plain                       .                                0
+                 Forest                      F                               −2
+                 Mountain                    ^                               −3
+                 PlainWithFood               +                               +3
+
+Deux évolutions guideront la séance. On veut d’abord ajouter un Swamp qui retire un point
+d’énergie et s’affiche ~. On veut aussi proposer un deuxième rendu qui donne le nom de chaque
+terrain. Pour chaque organisation du code, on examinera les classes que ces deux demandes
+obligent à modifier.
+
+
+1.2 Une première version centralisée
+
+Dans la première version, Cell est une interface vide. Les objets Forest ou Mountain identifient
+le terrain. Le moteur Game consulte ce type pour calculer l’effet et possède une seconde méthode
+symbol(Cell) qui choisit le symbole ASCII.
+                                                                                                     
+1 void applyEffect(Cell cell, Player player) {
+2     if (cell instanceof Forest) {
+3         player.removeEnergy(2);
+4     } else if (cell instanceof Mountain) {
+5         player.removeEnergy(3);
+6     } else if (cell instanceof PlainWithFood) {
+7         player.addEnergy(3);
+8     }
+9 }
+
+
+
+
+Explication détaillée.
+Une plaine traverse la chaîne de conditions sans modifier l’énergie. Un marais oublié dans la
+chaîne ferait exactement la même chose. La compilation réussit, car une méthode void peut
+se terminer après ces conditions. Pour introduire correctement Swamp, il faut modifier à la fois
+applyEffect et symbol. Si les mêmes tests de type se retrouvent dans d’autres opérations, il
+faudra aussi les retrouver et décider comment elles traitent ce terrain.
+
+
+1.3 Ce que révèle le changement
+
+Cohésion. Les données et les méthodes d’une classe contribuent à un même rôle. Vérifier une
+    destination et mettre à jour la position contribuent à la gestion du déplacement.
+
+
+                                                 3
+                               Programmation JAVA : 3 – L2                      JAVA3 – 2026-2027
+
+
+Couplage. Une classe dépend des contrats et des choix d’autres classes. En citant chaque
+     type concret, le moteur dépend de la liste des terrains. Le changement de cette liste se
+     répercute dans son code.
+Responsabilité unique. Changer la règle d’énergie et changer un symbole sont deux raisons
+     indépendantes de modifier le moteur.
+Principe ouvert/fermé. On cherche à rendre une évolution probable possible par extension
+     d’une partie du programme. Ici, la question est de savoir si un nouveau terrain peut
+     apporter son effet sans réécrire le traitement du déplacement.
+
+À vous de jouer. Un joueur à 10 points entre dans une forêt puis dans le marais. Quelle
+énergie obtient-on si le marais manque dans applyEffect ? Quelle énergie attend-on d’après
+les règles ?
+
+
+2   Distribuer les effets par polymorphisme
+
+2.1 Un contrat commun pour les terrains
+
+Toutes les cellules doivent pouvoir appliquer un effet à un joueur. L’interface déclare la méthode
+commune. Chaque implémentation porte la règle correspondant à son terrain.
+                                                                                                        
+1 interface Cell {
+2     void action(Player player);
+3 }
+4
+5  final class Forest implements Cell {
+6      @Override
+ 7     public void action(Player player) {
+ 8         player.removeEnergy(2);
+ 9     }
+10 }
+
+
+
+
+La méthode de Mountain retire trois points, celle de PlainWithFood en ajoute trois et celle de
+Plain a un corps vide. L’effet modifie l’objet Player reçu en paramètre. Ce joueur est le même
+objet que celui manipulé par le moteur.
+
+
+2.2 Le rôle du moteur
+
+Le moteur calcule la destination à partir de la position et de la direction. Si elle se situe dans la
+grille et que le déplacement est autorisé, il déplace le joueur et applique l’effet de destination.
+Voici le fragment exécuté après cette validation.
+                                                                                                        
+1 player.setPosition(target);
+2 Cell cell = grid.cellAt(target);
+3 cell.action(player);
+
+
+
+
+Explication détaillée.
+Le type statique de cell est Cell. Il suffit pour vérifier que action(Player) est disponible.
+À l’exécution, si la référence désigne une forêt, Java appelle Forest.action. Si elle désigne un
+terrain avec nourriture, Java appelle PlainWithFood.action. Le code appelant reste identique
+quand on introduit une nouvelle implémentation de Cell.
+
+                                                 4
+                               Programmation JAVA : 3 – L2                  JAVA3 – 2026-2027
+
+
+À retenir. Le moteur sait quand appliquer un effet. La cellule sait quel effet elle produit.
+Pour une même grille et une même suite de déplacements, la refonte doit préserver les résultats
+observés.
+
+
+3    Séparer le modèle, la vue et le contrôleur
+
+3.1 Pourquoi déplacer le symbole dans la vue ?
+
+On pourrait ajouter char render() à Cell. La forêt connaîtrait alors à la fois son effet sur
+le joueur et le caractère 'F'. Cette solution fournit rapidement une vue ASCII. Pour afficher
+ensuite des noms ou des images, la vue doit pouvoir choisir sa propre représentation pour la
+même forêt. Si chaque cellule expose un rendu spécifique à l’ASCII, ce choix s’inscrit jusque
+dans le contrat du modèle.
+
+
+3.2 Les trois rôles du MVC
+
+    — Le modèle (Game, Grid, Player, Cell) porte l’état et les règles. Il détermine si le dépla-
+      cement est accepté et applique l’effet.
+    — La vue (AsciiRenderer dans notre exemple) lit l’état et choisit sa représentation. Elle
+      peut superposer le symbole du joueur à celui du terrain.
+    — Le contrôleur traduit une entrée en commande, demande au modèle de déplacer le joueur
+      et déclenche le rafraîchissement de la vue.
+
+
+                                           Contrôleur
+
+                              commande                    rafraîchit
+
+                                             lit l’état
+                            Modèle                               Vue
+
+
+Les flèches indiquent qui sollicite qui dans cette organisation. Une touche demande par exemple
+un déplacement vers l’est. Le contrôleur transmet la commande. Le modèle la traite, puis la
+vue lit la nouvelle position et l’énergie. Pour Sokoban+, la téléportation relève du modèle. Le
+choix des symboles A et B relève de la vue.
+À vous de jouer. Dans quelle partie placer le choix d’afficher un pion @ par-dessus une case
+forêt ? Et la règle qui interdit de sortir de la grille ?
+
+
+4    Rendre une hiérarchie scellée avec un switch
+
+4.1 Déclarer les types autorisés
+
+Pour ce jeu, on peut choisir de gérer explicitement un ensemble de terrains connu à la compi-
+lation. On garde la méthode métier et on scelle l’interface.
+
+
+
+
+                                                 5
+                             Programmation JAVA : 3 – L2                   JAVA3 – 2026-2027
+
+                                                                                                  
+1 sealed interface Cell
+2     permits Plain, Forest, Mountain, PlainWithFood {
+3     void action(Player player);
+4 }
+
+
+
+
+permits indique les implémentations directes autorisées. Dans cet exemple elles sont toutes
+final. Leurs définitions restent distinctes, y compris Plain et PlainWithFood, ce qui corres-
+pond aux quatre types de terrain du cours.
+
+
+4.2 Une expression exhaustive dans la vue
+                                                                                                  
+1  final class AsciiRenderer {
+ 2     char symbol(Cell cell) {
+ 3         return switch (cell) {
+ 4             case Plain p         -> '.';
+ 5             case Forest f        -> 'F';
+ 6             case Mountain m      -> '^';
+ 7             case PlainWithFood b -> '+';
+ 8         };
+ 9     }
+10 }
+
+
+
+
+Explication détaillée.
+case Forest f est un motif de type. Si la cellule est une forêt, la branche est choisie et f
+est disponible dans cette branche avec le type Forest. Ici, la branche renvoie un caractère
+constant et n’utilise pas la variable. L’expression switch doit fournir un résultat pour chaque
+type possible. Avec cette hiérarchie et ce switch sans default, le compilateur signale toute
+omission lorsqu’un terrain est ajouté à permits. Les références null restent hors du contrat de
+notre grille.
+Une vue textuelle peut définir sa propre méthode, qui renverra "Forêt" pour une forêt. On
+peut ainsi faire évoluer les représentations sans ajouter de méthode d’affichage à Cell.
+
+
+
+
+                                              6
+                              Programmation JAVA : 3 – L2                    JAVA3 – 2026-2027
+
+
+4.3 Branches en bloc et rôle de yield
+
+La flèche peut introduire une expression ou un bloc. Dans une expression switch, yield fournit
+la valeur de la branche lorsqu’elle utilise un bloc. Il termine le calcul du switch qui l’entoure.
+L’exemple suivant est une autre méthode de rendu qui choisit des chaînes.
+                                                                                                     
+1  String label(Cell cell) {
+ 2     return switch (cell) {
+ 3         case Plain p    -> ".";
+ 4         case Forest f   -> "F";
+ 5         case Mountain m -> "^";
+ 6         case PlainWithFood b -> {
+ 7             var symbol = "+";
+ 8             yield "[" + symbol + "]";
+ 9         }
+10     };
+11 }
+
+
+
+
+Avec un switch utilisé comme instruction, les branches peuvent se borner à exécuter une
+action. Voici une autre manière d’organiser l’effet métier du jeu, compatible avec la même règle
+de calcul.
+                                                                                                     
+1 void applyEffect(Cell cell, Player player) {
+2     switch (cell) {
+3         case Plain p         -> { }
+4         case Forest f        -> player.removeEnergy(2);
+5         case Mountain m      -> player.removeEnergy(3);
+6         case PlainWithFood b -> player.addEnergy(3);
+7     }
+8 }
+
+
+
+
+Dans cette variante, la branche vide exprime l’effet nul de la plaine. L’appel action localise la
+règle dans le terrain. L’ajout d’une cellule demande alors une nouvelle implémentation de cette
+méthode. Une règle qui mérite d’être lue d’un bloc peut aussi avoir sa place dans un switch
+centralisé.
+
+
+5   Regrouper une opération dans un Visiteur
+
+5.1 Le contrat générique
+
+Considérons plusieurs opérations qui dépendent du type de terrain. Deux vues produisent des
+représentations différentes et une troisième opération pourrait calculer le coût d’un itinéraire.
+Le Visiteur confie chaque opération à une classe. L’interface ci-dessous décrit les surcharges
+requises pour traiter chaque terrain. Le paramètre R est le type du résultat de l’opération.
+
+
+
+
+                                                7
+                              Programmation JAVA : 3 – L2                 JAVA3 – 2026-2027
+
+                                                                                                
+ 1 interface CellVisitor<R> {
+ 2     R visit(Plain cell);
+ 3     R visit(Forest cell);
+ 4     R visit(Mountain cell);
+ 5     R visit(PlainWithFood cell);
+ 6 }
+ 7
+ 8   sealed interface Cell
+ 9       permits Plain, Forest, Mountain, PlainWithFood {
+10       void action(Player player);
+11       <R> R accept(CellVisitor<R> visitor);
+12   }
+
+
+accept est une méthode générique. Pour un même objet Cell, un appel peut produire un
+Character, un autre une String. Le contrat CellVisitor appartient au modèle. Le visiteur
+concret qui fabrique des symboles appartient à la vue.
+
+
+5.2 Implémenter accept et suivre les appels
+                                                                                                
+ 1 final class Forest implements Cell {
+ 2     @Override
+ 3     public void action(Player player) {
+ 4         player.removeEnergy(2);
+ 5     }
+ 6
+ 7       @Override
+ 8       public <R> R accept(CellVisitor<R> visitor) {
+ 9           return visitor.visit(this);
+10       }
+11   }
+
+
+Chaque autre terrain possède son propre corps de accept, de la même forme. Dans
+Forest.accept, this a le type statique Forest. Le compilateur sélectionne donc la surcharge
+visit(Forest). Cette étape est différente de la sélection à l’exécution d’une implémentation
+par redéfinition.
+                                                                                                
+ 1 final class RenderVisitor implements CellVisitor<Character> {
+ 2     public Character visit(Plain cell)         { return '.'; }
+ 3     public Character visit(Forest cell)        { return 'F'; }
+ 4     public Character visit(Mountain cell)      { return '^'; }
+ 5     public Character visit(PlainWithFood cell) { return '+'; }
+ 6 }
+
+
+
+
+Dans la vue, on peut réutiliser un même visiteur pour toutes les cases.
+                                                                                                
+ 1 var visitor = new RenderVisitor();
+ 2 Cell cell = grid.cellAt(position);
+ 3 char symbol = cell.accept(visitor);
+
+
+
+
+Explication détaillée.
+Le type réel de la cellule déclenche l’appel à Forest.accept. Dans cette méthode, le com-
+pilateur choisit la surcharge visit(Forest). Le type réel du visiteur sélectionne ensuite son
+implémentation dans RenderVisitor. Le résultat a le type Character. Java le convertit en
+char dans cet exemple. Un visiteur de noms exécuterait sa propre implémentation de la même
+
+                                               8
+                               Programmation JAVA : 3 – L2                       JAVA3 – 2026-2027
+
+
+surcharge. On appelle double dispatch cette sélection en deux temps qui dépend des types réels
+de la cellule et du visiteur.
+
+À vous de jouer. Supposons que la cellule réelle soit une montagne et que le visiteur concret
+soit NameVisitor. Indiquez la méthode accept exécutée, la surcharge choisie et l’implémenta-
+tion appelée.
+
+
+5.3 Variante métier avec ActionVisitor
+
+Dans une organisation où l’effet est porté par un visiteur, le modèle peut définir la classe
+suivante.
+                                                                                                        
+1 final class ActionVisitor implements CellVisitor<Integer> {
+2     public Integer visit(Plain cell)         { return 0; }
+3     public Integer visit(Forest cell)        { return -2; }
+4     public Integer visit(Mountain cell)      { return -3; }
+5     public Integer visit(PlainWithFood cell) { return 3; }
+6 }
+
+
+
+
+Le moteur obtient le delta avec cell.accept(actionVisitor). Si le delta est positif, il ajoute
+cette quantité. Si le delta est négatif, il retire sa valeur absolue. Cette variante se substitue aux
+méthodes action. Elle rend la table des deltas facile à lire en un seul endroit. Pour le jeu de la
+séance, l’effet fait directement partie du comportement d’un terrain et la méthode polymorphe
+suffit à l’exprimer.
+
+
+6   Comparer le coût des évolutions
+
+ Organisation             Ajouter un terrain                      Ajouter une opération par
+                                                                  terrain
+
+ Méthode polymorphe       Implémenter le contrat dans la          Étendre le contrat et implémenter
+                          nouvelle classe. Mettre à jour          la méthode dans les classes de
+                          permits lorsque l’interface est         cellules.
+                          scellée.
+
+ switch exhaustif         Mettre à jour permits et chaque         Écrire un nouveau switch dans la
+                          switch qui doit traiter ce terrain.     classe responsable de l’opération.
+
+ Visiteur                 Ajouter une surcharge au contrat        Écrire un visiteur supplémentaire
+                          et compléter les visiteurs existants.   pour la hiérarchie existante.
+                          Écrire accept dans la nouvelle
+                          classe. Adapter permits si
+                          nécessaire.
+
+
+On peut combiner les techniques dans un même programme. Dans la version étudiée, action
+exprime le comportement métier et le switch couvre les quatre cas de rendu ASCII dans la vue.
+Le Visiteur offre un contrat commun pour des opérations externes, y compris si l’on choisit une
+hiérarchie non scellée. Pour une hiérarchie scellée, le switch et le Visiteur signalent tous deux
+des cas manquants lorsqu’on met à jour leur contrat de couverture, respectivement permits et
+CellVisitor.
+
+
+                                                  9
+                               Programmation JAVA : 3 – L2                    JAVA3 – 2026-2027
+
+
+7        Exemple exécutable avec Java 25
+
+Le fichier suivant réunit le modèle minimal et le rendu dans une seule démo. Recopiez les blocs
+dans l’ordre. Elle illustre la version action et switch. Pour un projet MVC, ces types peuvent
+être répartis dans des fichiers distincts. Enregistrez ce fichier sous le nom Demo.java.
+                                                                                                      
+ 1 void main() {
+ 2     var player = new Player(10);
+ 3     var renderer = new AsciiRenderer();
+ 4     Cell cell = new Forest();
+ 5
+ 6        cell.action(player);
+ 7        IO.println(renderer.symbol(cell));
+ 8        IO.println(player.energy());
+ 9   }
+
+
+Le joueur encapsule son énergie et fournit les opérations utilisées par les terrains.
+                                                                                                      
+11   static final class Player {
+12       private int energy;
+13
+14        Player(int energy) {
+15            this.energy = energy;
+16        }
+17
+18        int energy() {
+19            return energy;
+20        }
+21
+
+22        void addEnergy(int amount) {
+23            energy += amount;
+24        }
+25
+26        void removeEnergy(int amount) {
+27            energy -= amount;
+28        }
+29   }
+
+
+Ajoutez les déclarations suivantes à la suite dans le même fichier. Dans ce fichier source compact,
+les types membres appartiennent à la classe déclarée implicitement.
+                                                                                                      
+30   sealed interface Cell
+31       permits Plain, Forest, Mountain, PlainWithFood {
+32       void action(Player player);
+33   }
+34
+35   static final class Plain implements Cell {
+36       @Override
+37       public void action(Player player) { }
+38   }
+39
+40   static final class Forest implements Cell {
+41       @Override
+42       public void action(Player player) {
+43           player.removeEnergy(2);
+44       }
+45   }
+46
+47   static final class Mountain implements Cell {
+
+
+                                                  10
+                                Programmation JAVA : 3 – L2                JAVA3 – 2026-2027
+
+
+48         @Override
+49         public void action(Player player) {
+50             player.removeEnergy(3);
+51         }
+52   }
+53
+
+54   static final class PlainWithFood implements Cell {
+55       @Override
+56       public void action(Player player) {
+57           player.addEnergy(3);
+58       }
+59   }
+                                                                                                  
+61   static final class AsciiRenderer {
+62       char symbol(Cell cell) {
+63           return switch (cell) {
+64               case Plain p         -> '.';
+65               case Forest f        -> 'F';
+66               case Mountain m      -> '^';
+67               case PlainWithFood b -> '+';
+68           };
+69       }
+70   }
+
+
+Exécutez java Demo.java. La première ligne affiche F, la seconde 8. Les appels à IO.println
+restent dans le point d’entrée. La démo appelle l’effet directement pour isoler le mécanisme
+étudié. Le déplacement complet continuerait à être géré par le moteur.
+
+
+8        Exercice d’application et correction
+
+8.1 Énoncé
+
+     1. Ajouter un marais qui retire un point d’énergie et indiquer où déclarer ce type dans la
+        version scellée.
+     2. Compléter le rendu ASCII pour afficher le caractère ~. Préciser à quel moment le compi-
+        lateur signale l’oubli d’une nouvelle branche.
+     3. Proposer une légende textuelle. Comparer le travail dans la version avec switch et dans
+        la version avec Visiteur.
+     4. Un joueur à 10 points visite successivement une forêt, un marais et une plaine avec
+        nourriture. Donner son énergie après chaque entrée.
+
+
+8.2 Correction
+
+     1. Ajouter Swamp à permits. Dans une organisation en classes de premier niveau, le nouveau
+        terrain s’écrit ainsi.
+                                                                                                  
+          1 final class Swamp implements Cell {
+          2     @Override
+          3     public void action(Player player) {
+          4         player.removeEnergy(1);
+          5     }
+          6 }
+
+
+
+
+                                                 11
+                           Programmation JAVA : 3 – L2                   JAVA3 – 2026-2027
+
+
+   Dans Demo.java, déclarer la classe membre static final comme les autres terrains. Le
+   moteur conserve son appel à cell.action(player).
+2. Ajouter la branche case Swamp s -> '~';. Dès que Swamp est un nouveau type autorisé
+   et défini, le switch précédent, dépourvu de branche de repli, ne couvre plus Cell et la
+   compilation échoue.
+3. Avec le switch, une nouvelle classe de vue peut définir une méthode qui transforme une
+   cellule en nom, dont "Marais". La version Visiteur demande une surcharge visit(Swamp)
+   dans le contrat, son implémentation dans les visiteurs existants et Swamp.accept. La
+   légende elle-même est un visiteur supplémentaire qui implémente une méthode par terrain.
+4. La forêt fait passer l’énergie de 10 à 8, le marais de 8 à 7, puis la nourriture de 7 à 10.
+
+
+
+
+                                            12
+

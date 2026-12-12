@@ -1,0 +1,945 @@
+         Signatures numériques : principe, RSA, EdDSA et ECDSA
+
+                                        Niveau L2 informatique
+
+
+       Objectif. À l’issue de cette lecture, on saura distinguer signature, chiffrement et authenti-
+       fication, expliquer la construction générale d’une signature, effectuer de petits calculs RSA,
+       EdDSA et ECDSA, puis comparer ces trois mécanismes de signature. Temps conseillé : 2
+       heures de cours, 1 heure d’exercices.
+
+
+1     Avant-propos : chiffrement et confidentialité persistante
+
+Il existe des algorithmes, comme RSA-OAEP, qui permettent de chiffrer une petite donnée avec une
+clé publique. Le détenteur de la clé privée peut ensuite la déchiffrer.
+Nous n’utiliserons pas ce type de chiffrement pour concevoir un nouveau protocole. Il ne fournit pas
+de confidentialité persistante (forward secrecy) : un attaquant peut enregistrer les données chiffrées,
+puis les déchiffrer ultérieurement s’il parvient à obtenir la clé privée du destinataire.
+Pour obtenir la confidentialité persistante, on procède en deux étapes :
+    1. les deux participants utilisent des secrets éphémères pour établir une clé de session, au moyen
+       d’un échange Diffie–Hellman authentifié par un algorithme de signature ;
+    2. cette clé de session est utilisée avec un chiffrement symétrique authentifié, par exemple AES-
+       GCM.
+Les secrets éphémères et la clé de session sont effacés après leur utilisation. Le vol ultérieur des clés
+privées d’identité ne permet alors pas de recalculer les anciennes clés de session à partir du trafic
+enregistré.
+Dans ce cours, les algorithmes asymétriques serviront donc à signer, sujet de cette séance, ou à établir
+une clé de session, sujet de la séance suivante, mais pas à chiffrer directement les messages.
+
+
+2     Que garantit une signature numérique ?
+
+Alice veut publier un message m. Elle possède une clé privée sk ; Bob connaît la clé publique corres-
+pondante pk. Un schéma de signature comprend trois algorithmes :
+    — Gen(λ) génère une paire de clés (pk, sk) pour le niveau de sécurité λ demandé ;
+    — Signsk (m) produit une signature σ du message m ;
+    — Verif pk (m, σ) accepte ou rejette la signature.
+On écrit :
+                                            (pk, sk) ← Gen(λ),
+                                                  σ ← Signsk (m),
+                                      Verif pk (m, σ) ∈ {vrai, faux}.
+
+Le paramètre λ indique le niveau de sécurité visé. Il détermine notamment les tailles minimales des clés
+et des paramètres. Par exemple, un niveau de sécurité classique d’environ 112 bits conduit à utiliser
+un module RSA d’au moins 2048 bits ; pour environ 128 bits de sécurité, on utilise un module RSA
+de 3072 bits ou un groupe elliptique d’ordre proche de 256 bits.
+
+                                                     1
+2.1   La source d’aléa
+
+Presque tous les algorithmes cryptographiques utilisent une source d’aléa à un moment ou à un autre.
+La génération des clés en a besoin pour choisir des secrets imprévisibles. RSA-PSS utilise un sel
+aléatoire ; ECDSA classique utilisent un scalaire secret temporaire. En revanche, certains schémas,
+comme EdDSA, ou certaines variantes déterministes d’autres schémas, dérivent ce nonce de manière
+déterministe à partir de la clé et du message.
+En pratique, une bibliothèque cryptographique utilise un générateur pseudo-aléatoire cryptographi-
+quement sûr, souvent noté CSPRNG. Ce générateur possède un état interne initialisé et régulièrement
+alimenté par de l’entropie recueillie par le système d’exploitation. Un programme demande donc de
+l’aléa à l’interface sécurisée du système, généralement par l’intermédiaire de sa bibliothèque crypto-
+graphique. Il ne doit pas utiliser un générateur destiné aux simulations, comme rand() en C ou le
+module random de Python.
+La correction demande que toute signature produite honnêtement soit acceptée. La sécurité vise
+l’infalsifiabilité : même après avoir obtenu des signatures de messages choisis, un attaquant ne doit
+pas pouvoir produire une signature valide d’un nouveau message.
+Une signature donne principalement :
+  — l’intégrité : une modification du message invalide la signature ;
+  — l’authenticité cryptographique : le producteur connaissait la clé privée ;
+  — parfois une preuve exploitable de l’origine, par exemple dans un procès ou une enquête, si
+    l’identité a été correctement liée à la clé publique, par exemple à l’aide d’un certificat X.509.
+Elle ne donne pas la confidentialité : le message reste lisible. Elle ne prouve pas, à elle seule, qu’une
+personne déterminée contrôlait la clé, ni que la clé n’a pas été volée. Certificats, annuaires de clés,
+dates et révocation répondent à ces questions d’exploitation.
+
+
+2.2   Schéma générique
+
+  1. Alice obtient (pk, sk) et protège sk.
+  2. Elle calcule une empreinte (voir la partie 2.3) ou utilise un schéma qui l’intègre.
+  3. Elle produit σ = Signsk (m) et transmet (m, σ).
+  4. Bob obtient une copie authentique de pk et calcule Verif pk (m, σ).
+
+La vérification ne « récupère » généralement pas l’empreinte émise : elle vérifie une relation mathé-
+matique entre le message, la signature et la clé publique.
+
+      Attention. « Signer, c’est chiffrer avec la clé privée » est faux en général. ECDSA et
+      EdDSA n’ont pas cette forme. Même pour RSA, les schémas sûrs encodent l’empreinte
+      avec une construction dédiée, par exemple RSASSA-PSS ; ils ne consistent pas à appliquer
+      naïvement l’exponentiation privée au message.
+
+
+2.3   Fonctions de hachage cryptographiques
+
+Une fonction de hachage cryptographique transforme un message binaire de longueur quelconque en
+une empreinte de longueur fixe :
+                                     H : {0, 1}∗ −→ {0, 1}h .
+Par exemple, SHA-256 produit une empreinte de h = 256 bits, quelle que soit la taille du message. La
+fonction est déterministe : un message donné possède toujours la même empreinte.
+Le hachage cryptographique ne doit pas être confondu avec le hachage utilisé dans une table de hachage
+algorithmique. Dans une table de hachage, on cherche surtout à répartir rapidement des clés entre des
+cases ; en cryptographie, la fonction doit en plus résister à un adversaire qui choisit volontairement ses
+messages.
+
+                                                    2
+      Attention. Il est impossible que l’empreinte identifie mathématiquement un message
+      de manière unique. L’ensemble des messages possibles est infini, tandis que l’ensemble
+      des empreintes ne contient que 2h éléments. D’après le principe des tiroirs, il existe donc
+      nécessairement des messages distincts m et m′ tels que
+                                             H(m) = H(m′ ).
+      Une telle paire est appelée une collision. La propriété recherchée n’est pas l’absence de
+      collisions, qui est impossible, mais l’impossibilité pratique d’en trouver une.
+On attend notamment les propriétés suivantes :
+  — résistance à la préimage : étant donnée une empreinte y, il doit être impraticable de trouver
+      m tel que H(m) = y ;
+  — résistance aux collisions : il doit être impraticable de trouver une paire quelconque m ̸= m′
+      telle que H(m) = H(m′ ).
+La résistance aux collisions implique en particulier la résistance à la seconde préimage : si l’on savait,
+à partir d’un message imposé m, trouver un autre message m′ ̸= m de même empreinte, on aurait
+trouvé une collision.
+On ne peut pas démontrer qu’une fonction concrète comme SHA-256 possède parfaitement ces pro-
+priétés. Sa sécurité est évaluée par l’absence d’attaque connue malgré l’analyse publique, ainsi que par
+des critères de conception et des tests statistiques. On recherche en particulier :
+   — un fort effet d’avalanche : modifier un seul bit du message modifie en moyenne environ la
+      moitié des bits de l’empreinte ;
+   — même un message très court doit produire une empreinte utilisant toute la longueur disponible,
+      sans motif simple ni partie prévisible ;
+   — deux messages ressemblants doivent produire des empreintes qui ne se ressemblent pas davantage
+      que celles de deux messages quelconques.
+Informellement, les empreintes doivent avoir l’apparence de suites de bits tirées au hasard, bien que
+la fonction soit entièrement déterministe : le même message produit toujours exactement la même
+empreinte.
+Dans un schéma de signature, on signe une représentation liée à H(m) plutôt que le message entier. Le
+coût cryptographique devient ainsi indépendant de la longueur de m. Le contenu signé doit néanmoins
+être encodé sans ambiguïté : type de document, version, ordre et longueur des champs, contexte et
+domaine d’utilisation.
+
+
+Exercice 1 : signature et hachage
+
+Pour chaque affirmation, indiquer si elle est vraie ou fausse et justifier.
+  1. Une signature garantit la confidentialité du document.
+  2. Une fonction de hachage cryptographique ne possède aucune collision.
+  3. Si Bob possède la bonne clé publique et accepte la signature, le message reçu est celui qui a été
+     signé, sous les hypothèses de sécurité du schéma.
+  4. Une signature valide prouve toujours l’identité civile de la personne qui a signé.
+  5. Tous les algorithmes de signature « chiffrent avec la clé privée ».
+  6. Pour une fonction idéale à 256 bits, une recherche générique de collision coûte environ 2128 essais.
+
+
+3     RSA et les signatures RSA
+
+3.1   Ordres de grandeur
+
+On note
+                                             L = bitlen(n)
+
+                                                    3
+la taille du module RSA (modulus en anglais, car les opérations finales sont effectuées modulo ce
+nombre). Les tailles usuelles sont
+
+                               L = 2048 bits       ou         L = 3072 bits.
+
+D’après les estimations fondées sur les meilleurs algorithmes de factorisation connus, RSA-2048 corres-
+pond à environ 112 bits de sécurité classique, et RSA-3072 à environ 128 bits. Un module de 1024 bits
+est désormais trop petit pour une nouvelle clé. Les deux facteurs premiers p et q ont chacun environ
+L/2 bits : environ 1024 bits pour RSA-2048 et 1536 bits pour RSA-3072.
+Une signature RSA a la taille du module, indépendamment de la taille du message :
+
+                         2048 bits = 256 octets,        3072 bits = 384 octets.
+
+Cette signature est nettement plus longue qu’une signature ECDSA ou Ed25519 offrant un niveau de
+sécurité comparable.
+
+
+3.2   Génération d’une clé RSA
+
+La génération peut être décrite par les étapes suivantes.
+
+  1. On choisit un exposant public. En pratique, on prend presque toujours
+
+                                            e = 65537 = 216 + 1.
+
+     Cet entier est premier, suffisamment grand pour éviter les anciens problèmes des très petits
+     exposants et possède seulement deux bits non nuls, ce qui rend la vérification rapide.
+  2. On génère deux candidats impairs p et q d’environ L/2 bits. Le bit de poids fort est imposé à 1
+     pour obtenir la taille voulue ; le bit de poids faible est imposé à 1 pour obtenir un entier impair.
+     Les candidats proviennent d’un générateur aléatoire cryptographiquement sûr.
+  3. On élimine rapidement les candidats divisibles par de petits nombres premiers, puis on applique
+     un test probabiliste de primalité, typiquement Miller–Rabin avec suffisamment de bases. On
+     recommence jusqu’à obtenir deux nombres premiers distincts p et q.
+      Pour un entier proche de 2k , le théorème des nombres premiers indique qu’environ un entier sur
+      k ln 2 est premier. Comme on ne teste que des entiers impairs, il faut en moyenne environ
+                                                     k ln 2
+                                                        2
+     candidats impairs avant de rencontrer un premier. Pour k = 1024, cela représente environ 355
+     candidats impairs, avant de tenir compte des petits filtres qui accélèrent fortement la recherche.
+  4. On vérifie ensuite
+                            pgcd(e, p − 1) = 1     et      pgcd(e, q − 1) = 1.
+
+      Avec le choix habituel
+                                                   e = 65537,
+      qui est premier, le premier test échoue exactement lorsque
+
+                                            p≡1      (mod 65537),
+
+      et le second lorsque
+                                            q≡1      (mod 65537).
+      Pour chacun des deux facteurs, la probabilité d’échec est donc approximativement
+                                                      1
+                                                          .
+                                                    65536
+
+                                                    4
+      La probabilité qu’au moins l’un des deux facteurs échoue est ainsi approximativement
+                                                           2
+                                                    1                 1
+                                            
+                                         1− 1−                  ≃         ,
+                                                  65536             32768
+
+      soit environ 0,003 %.
+     Si le test échoue pour p, on rejette seulement p et on génère un nouveau nombre premier. De
+     même, si le test échoue pour q, on remplace seulement q. Il est inutile de recommencer toute la
+     génération de la clé.
+  5. On calcule alors
+                                                 n = pq
+      et
+                                         λ(n) = ppcm(p − 1, q − 1).
+
+  6. On calcule enfin l’exposant privé
+                                             d = e−1 mod λ(n).
+      Les tests précédents garantissent que cet inverse existe, puisque pgcd(e, λ(n)) = 1.
+      Autrement dit,
+                                            ed ≡ 1       (mod λ(n)).
+      L’inverse est obtenu efficacement par l’algorithme d’Euclide étendu.
+
+La clé publique est
+                                                 (n, e).
+
+Les formats usuels de clés privées RSA stockent d, les facteurs secrets p et q, ainsi que les valeurs
+précalculées
+                   dP = d mod (p − 1),     dQ = d mod (q − 1),       q −1 mod p.
+Ces dernières permettent d’utiliser le théorème des restes chinois pour accélérer les opérations privées.
+Elles pourraient être recalculées rapidement à partir de d, p et q.
+
+      Attention. La génération réelle d’une clé RSA impose d’autres contrôles : qualité de
+      l’aléa, contrôles de conformité sur p, q et d, effacement des candidats et protection contre
+      les fuites. Il faut utiliser une bibliothèque cryptographique éprouvée et non programmer
+      soi-même la génération des clés.
+
+
+3.3   Pourquoi trouve-t-on rapidement de grands nombres premiers ?
+
+La probabilité qu’un entier choisi près de 2k soit premier est approximativement
+                                               1        1
+                                                 k
+                                                   =        .
+                                            ln(2 )   k ln 2
+
+Cette probabilité diminue seulement comme 1/k, et non exponentiellement. La recherche d’un premier
+de 1024 ou 1536 bits reste donc raisonnable.
+Le test de Miller–Rabin est probabiliste : certains nombres composés peuvent réussir une ronde, mais
+la probabilité d’erreur diminue exponentiellement avec le nombre de rondes et les bases sont choisies
+conformément aux recommandations de la bibliothèque. Une fois les petits diviseurs éliminés, quelques
+tests modulaires suffisent en pratique pour chaque candidat sérieux.
+
+
+
+
+                                                     5
+3.4   Le résultat mathématique utilisé par RSA
+
+Soient p et q deux nombres premiers distincts et
+
+                                                   n = pq.
+
+On pose
+                                       λ(n) = ppcm(p − 1, q − 1).
+
+On admet le résultat suivant.
+
+Théorème 1 Pour tout entier X et tout entier k ≥ 0,
+
+                                       X 1+kλ(n) ≡ X         (mod n).
+
+Ce résultat se démontre en raisonnant séparément modulo p et modulo q, à l’aide du petit théorème
+de Fermat, puis en réunissant les deux résultats avec le théorème des restes chinois.
+Le théorème permet de construire deux exponentiations dont l’une est l’inverse de l’autre : en effectuant
+l’une puis l’autre sur une valeur, on retombe dessus. Puisque
+
+                                          ed ≡ 1    (mod λ(n)),
+
+il existe un entier k ≥ 0 tel que
+                                            ed = 1 + kλ(n).
+En appliquant le théorème, pour tout entier X,
+
+                                (X d )e = X ed = X 1+kλ(n) ≡ X      (mod n).
+
+De même,
+                                         (X e )d ≡ X     (mod n).
+
+      Attention. Cette propriété explique le fonctionnement de la primitive RSA. Elle ne suffit
+      pas à définir un schéma de signature sûr : il faut encore hacher et encoder le message avec
+      un schéma normalisé comme RSA-PSS.
+
+
+3.5   Primitive mathématique RSA
+
+Pour un entier X convenablement représenté dans {0, . . . , n − 1}, la primitive privée calcule
+
+                                            Y = X d mod n,
+
+et la primitive publique calcule
+                                               Y e mod n.
+Le résultat admis ci-dessus donne
+
+                                      Y e = (X d )e ≡ X       (mod n).
+
+Cette identité explique la primitive RSA, mais ne constitue pas encore un schéma de signature sûr.
+
+
+
+
+                                                     6
+3.6     Complexité des opérations RSA
+
+Avec l’exponentiation rapide, une exponentiation modulaire avec un exposant de t bits utilise O(t)
+multiplications modulaires par exponentiation binaire. Si M (L) désigne le coût d’une multiplication
+de deux entiers de L bits, le coût est donc approximativement
+                                                          
+                                              O tM (L) .
+Avec l’algorithme de multiplication enseigné à l’école primaire, adapté à des mots machine plutôt
+qu’aux chiffres décimaux, on a M (L) = O(L2 ) : ce coût est quadratique.
+Pour l’opération de création de la signature, d possède généralement environ L bits. Une signature
+RSA directe coûte donc                                
+                                            O LM (L) ,
+soit O(L3 ) avec l’algorithme quadratique. En pratique, le théorème des restes chinois remplace un
+calcul modulo n par deux calculs modulo p et q et apporte une accélération importante.
+Pour la vérification, l’exposant public e = 65537 possède 17 bits et son écriture binaire ne contient
+que deux bits à 1. Le calcul de Y e mod n demande essentiellement 16 carrés modulaires et une multi-
+plication supplémentaire. La vérification RSA est donc beaucoup plus rapide que la signature RSA.
+La meilleure attaque connue ne consiste pas à essayer toutes les clés privées. Elle cherche à factoriser
+                                                n = pq.
+Les meilleurs algorithmes classiques de factorisation sont sous-exponentiels, mais pas polynomiaux.
+C’est pourquoi 2048 bits sont nécessaires pour obtenir seulement environ 112 bits de sécurité, alors
+qu’un groupe elliptique (voir section 4) d’ordre proche de 256 bits atteint environ 128 bits de sécurité
+contre les attaques classiques connues.
+
+
+3.7     Pourquoi RSA brut ne convient pas
+
+La règle naïve
+                                          σ = H(m)d mod n
+ne définit pas un schéma sûr. La primitive RSA conserve une structure multiplicative : si
+                                          X = X1 X2 mod n,
+alors
+                                         X d = X1d X2d mod n.
+Sans encodage précis, cette structure permet des manipulations algébriques et des contrefaçons. Un
+schéma complet doit fixer la fonction de hachage, l’encodage, l’aléa éventuel, les longueurs et tous les
+contrôles effectués lors de la vérification.
+
+
+3.8     RSASSA-PSS
+
+RSASSA-PSS transforme l’empreinte H(m) en un bloc encodé de taille adaptée au module. Cet enco-
+dage utilise notamment un sel aléatoire et une fonction de génération de masque. La signature applique
+ensuite la primitive privée RSA à ce bloc :
+                                                                       
+                              σ = RSASP1(n,d) PSSencode(H(m), sel) .
+La vérification applique la primitive publique, décode strictement le bloc et recalcule l’empreinte.
+Comme le sel change, deux signatures du même message peuvent être différentes.
+Le sel de PSS n’est pas un secret et sa réutilisation n’a pas les conséquences catastrophiques de la
+réutilisation du r d’ECDSA (voir section 4.4). Il sert à rendre l’encodage probabiliste et à obtenir une
+preuve de sécurité solide pour le schéma complet.
+
+                                                   7
+3.9      Petit exemple arithmétique, volontairement non sûr car avec de petits nombres
+
+Prenons
+                                            p = 11,       q = 17.
+Alors
+                                 n = 187,      λ(n) = ppcm(10, 16) = 80.
+Avec e = 7, on obtient d = 23, car
+
+                                       7 × 23 = 161 = 1 + 2 × 80.
+
+Ainsi,
+                                             ed = 1 + 2λ(n).
+Pour une représentation entière X = 42 :
+
+                            Y = 4223 mod 187 = 168,            1687 mod 187 = 42.
+
+Le théorème admis explique ce retour à X :
+
+                                     X ed = X 1+2λ(n) ≡ X       (mod n).
+
+Ce calcul montre uniquement l’inversion RSA. Les facteurs minuscules, l’absence d’encodage RSA-PSS
+et l’absence de contrôles le rendent impropre à tout usage réel.
+
+
+Exercice 2 : RSA miniature
+
+Avec p = 5, q = 11 et e = 3 :
+     1. calculer n, λ(n) et l’exposant privé d ;
+     2. écrire ed sous la forme 1 + kλ(n) ;
+     3. appliquer la primitive privée à X = 12 ;
+     4. vérifier le résultat avec l’exposant public ;
+     5. expliquer pourquoi ce calcul ne constitue pas une signature utilisable en pratique.
+
+
+4      Signatures sur courbes elliptiques
+
+4.1      Scalaires et points de la courbe
+
+On considère une courbe et les points situés sur cette courbe. On définit une addition des points. Cette
+addition est associative : pour tous points A, B et C,
+
+                                      (A + B) + C = A + (B + C).
+
+On choisit un point public particulier G, appelé point de base. Pour un entier t, appelé scalaire, on
+note
+                                         tG = |G + ·{z
+                                                     · · + G} .
+                                                      t fois
+Le résultat tG est un point de la courbe. On parle de multiplication d’un point par un scalaire.
+L’associativité de l’addition donne les propriétés suivantes. Pour tous scalaires t et u et pour tout
+point A,
+                                         (t + u)A = tA + uA
+et
+                                    (uv)A = u(vA) = v(uA) = (vu)A.
+
+                                                      8
+Les points utilisés dans la suite sont obtenus à partir de G, et les scalaires sont calculés modulo un
+grand nombre premier q. Pour ces points, nous admettrons la propriété de simplification suivante : si
+t n’est pas nul modulo q, alors
+                                       tA = tB =⇒ A = B.
+En effet, t possède alors un inverse t−1 modulo q. En multipliant les deux membres par t−1 , on obtient
+A = B.
+Le calcul de tG est rapide. Comme pour l’exponentiation binaire, on utilise l’écriture binaire de t et
+des doublements successifs. Par exemple,
+                                          13G = 8G + 4G + G.
+En revanche, connaissant G et le point T = tG, aucun algorithme classique efficace n’est connu pour
+retrouver t lorsque les paramètres sont correctement choisis. C’est le problème du logarithme discret
+sur la courbe.
+Pour illustrer l’addition, on utilise dans le plan réel la courbe
+                                             y 2 = x3 − x + 1.
+La droite passant par deux points P et Q de la courbe la recoupe en un troisième point R′ . Le
+symétrique de ce troisième point par rapport à l’axe des abscisses définit le point R = P + Q.
+
+
+
+
+Figure 1 – Illustration de l’addition de deux points sur la courbe y 2 = x3 − x + 1 dans le plan réel.
+
+En cryptographie, les coordonnées des points appartiennent à un corps fini Fp , où p est premier. La
+courbe n’est alors plus une ligne continue, mais un ensemble fini de points. Les propriétés algébriques
+utilisées dans la suite restent les mêmes.
+Dans toute la suite, les lettres minuscules désignent des scalaires et les lettres majuscules des points :
+                                   scalaires modulo q x, r, h, h1 , h2 , s
+                                          points        G, P, R, W
+
+La clé privée est un scalaire
+                                            x ∈ {1, . . . , q − 1},
+et la clé publique correspondante est le point
+                                                  P = xG.
+Calculer P à partir de x est rapide. Retrouver x à partir de G et P est supposé impraticable.
+
+                                                      9
+4.2   EdDSA
+
+Pour signer un message, le signataire calcule un scalaire secret
+
+                                            r ∈ {1, . . . , q − 1}.
+
+Dans EdDSA, ce scalaire est calculé de manière déterministe à partir de la clé privée et du message.
+Il n’est pas transmis.
+Le signataire calcule le point
+                                                  R = rG.
+Le point R est public et fait partie de la signature. Connaître R ne permet pas de retrouver facilement
+r.
+Le signataire et le vérificateur peuvent calculer, à partir des éléments publics et du message, un scalaire
+public h. Le message intervient dans le calcul de h.
+Le signataire calcule alors
+                                          s = r + hx       (mod q).
+La signature est la paire
+                                                   (R, s).
+
+La connaissance de s, de R et des données publiques ne fournit pas de méthode efficace connue pour
+retrouver la clé privée x. Le scalaire secret r ne peut pas être déduit efficacement du point R = rG.
+Si r était connu, on pourrait en revanche calculer
+
+                                        x = (s − r)h−1       (mod q).
+
+Pour vérifier la signature, le destinataire recalcule h puis vérifie l’égalité de points
+
+                                              sG = R + hP.
+
+Cette égalité est correcte car
+
+                                            sG = (r + hx)G
+                                                = rG + h(xG)
+                                                = R + hP.
+
+      Attention. Le scalaire r est secret. Le point R = rG est public et transmis dans la
+      signature. Les deux objets ne doivent pas être confondus.
+
+
+4.3   ECDSA
+
+Pour signer un message, le signataire choisit un scalaire secret
+
+                                            r ∈ {1, . . . , q − 1}
+
+et calcule le point public
+                                                  R = rG.
+
+Le signataire et le vérificateur peuvent calculer deux scalaires publics h1 et h2 . Le message intervient
+dans le calcul de h1 .
+Le signataire calcule
+                                      s = r−1 (h1 + h2 x)     (mod q).
+La signature est la paire
+                                                   (R, s).
+
+                                                      10
+Le scalaire s ne permet pas de retrouver directement la clé privée x, car il dépend aussi du scalaire
+secret r. Si r était connu, on pourrait calculer
+
+                                      x = (sr − h1 )h−1
+                                                     2      (mod q).
+
+Pour vérifier la signature, le destinataire calcule le point
+
+                                         W = s−1 h1 G + s−1 h2 P
+
+et accepte lorsque
+                                                 W = R.
+
+
+Justification    Comme R = rG et
+
+                                      s = r−1 (h1 + h2 x)      (mod q),
+
+on obtient
+
+                                           sR = srG
+                                              = (h1 + h2 x)G
+                                              = h1 G + h2 (xG)
+                                              = h1 G + h2 P.
+
+D’autre part,
+
+                                       sW = s s−1 h1 G + s−1 h2 P
+                                                                     
+
+                                           = h1 G + h2 P.
+
+Ainsi,
+                                                sR = sW.
+Une signature valide assure s ̸= 0. La propriété de simplification admise section 4.1 donne donc
+
+                                                 R = W.
+
+
+4.4      Le danger de réutiliser le scalaire secret r
+
+Dans EdDSA comme dans ECDSA, chaque signature fait intervenir un scalaire secret temporaire r.
+La sécurité exige que deux messages différents ne soient pas signés avec la même valeur de r.
+En effet, une signature fournit une équation reliant notamment :
+
+  — la clé privée x ;
+  — le scalaire secret r ;
+  — les scalaires publics calculés à partir du message et des autres éléments de la signature.
+
+Si deux messages différents sont signés avec le même r, on obtient deux équations dont les deux
+inconnues sont r et x. En général, ces deux équations peuvent être résolues modulo q, ce qui permet
+de retrouver x.
+Il faut donc absolument éviter d’utiliser la même valeur de r pour deux messages différents.
+Dans EdDSA, le scalaire r est calculé de manière déterministe à partir d’une partie secrète de la clé
+et du message. Deux messages différents produisent ainsi des valeurs de r différentes, sauf événement
+cryptographiquement négligeable.
+
+
+                                                    11
+Dans EdDSA, le scalaire r est dérivé de manière déterministe d’une partie secrète de la clé et du
+message. La signature ne dépend donc pas d’un nouveau tirage aléatoire, ce qui évite les répétitions
+accidentelles causées par un générateur d’aléa défaillant.
+Deux messages différents peuvent théoriquement conduire à la même valeur de r, puisque le nombre
+de messages possibles est illimité tandis que le nombre de scalaires est fini.
+Pour Ed25519, il existe environ 2252 valeurs possibles de r. Même en supposant que tous les processeurs
+de la Terre produisent ensemble 1021 signatures par seconde sans jamais s’arrêter, il faudrait plusieurs
+millions d’années pour que la probabilité d’observer au moins une répétition de r atteigne seulement
+une chance sur un million.
+Signer deux fois le même message produit la même valeur de r et la même signature, mais ne fournit
+pas deux équations différentes à l’attaquant.
+Dans ECDSA classique, r doit être produit par un générateur cryptographiquement sûr pour chaque
+signature. La génération doit être contrôlée avec une attention particulière : une répétition, un biais
+ou une fuite partielle de r peut révéler la clé privée. Une autre solution consiste à utiliser la génération
+déterministe normalisée par la RFC 6979, qui calcule r à partir de la clé privée et du message.
+
+
+5     Exercices sur les signatures sur courbes
+
+Exercice 3 : EdDSA avec de petites valeurs
+
+On travaille avec des scalaires modulo
+                                                  q = 11.
+On ne calcule pas les coordonnées des points : on utilise seulement les règles de calcul de la section 4.1.
+La clé privée est
+                                                  x = 3,
+donc la clé publique est
+                                                 P = 3G.
+Pour un message donné, le signataire obtient
+
+                                         r=4        et      h = 2.
+
+    1. Calculer le point public R.
+    2. Calculer le scalaire s = r + hx mod q.
+    3. Écrire la signature.
+    4. Vérifier l’égalité
+                                                 sG = R + hP.
+
+    5. Expliquer pourquoi la publication de R ne révèle pas directement le scalaire secret r.
+
+
+Exercice 4 : ECDSA avec de petites valeurs
+
+On travaille encore modulo
+                                                  q = 11.
+La clé privée est x = 3, donc P = 3G. Pour un message donné, le signataire utilise
+
+                                     r = 4,      h1 = 4,      h2 = 2.
+
+    1. Calculer le point R.
+    2. Calculer l’inverse de r modulo 11.
+
+
+                                                    12
+    3. Calculer
+                                             s = r−1 (h1 + h2 x) mod 11.
+
+    4. Calculer l’inverse de s modulo 11.
+    5. Calculer le point
+                                              W = s−1 h1 G + s−1 h2 P
+       et vérifier que W = R.
+    6. Pourquoi faudrait-il recommencer si le calcul donnait s = 0 ?
+
+
+Exercice 5 : réutilisation du scalaire secret
+
+La même clé privée x et le même scalaire secret r ont été utilisés pour signer deux messages différents.
+On travaille modulo q = 11 et l’on connaît les données publiques suivantes :
+
+                                      h1,1 = 4,     h1,2 = 7,          h2 = 2,
+
+                                              s1 = 8,        s2 = 6.
+Les deux signatures vérifient
+                                       si = r−1 (h1,i + h2 x)   (mod 11).
+
+    1. En soustrayant les deux équations, montrer que
+
+                                      r = (h1,1 − h1,2 )(s1 − s2 )−1     (mod 11).
+
+    2. Retrouver r.
+    3. Retrouver la clé privée avec
+
+                                          x = (s1 r − h1,1 )h−1
+                                                             2     (mod 11).
+
+    4. Indiquer les deux moyens présentés dans le cours pour empêcher cette réutilisation.
+
+
+6     Erreurs fréquentes à reconnaître
+
+    — Confondre signature et chiffrement : une signature ne cache rien.
+    — Utiliser « RSA brut » au lieu d’un encodage normalisé comme PSS.
+    — Réutiliser le nonce d’ECDSA, ou le produire avec un générateur biaisé.
+    — Oublier de vérifier les bornes des scalaires reçus, la validité et l’encodage des points ou les retours
+      d’erreur.
+    — Signer un format ambigu.
+    — Croire qu’une clé publique identifie spontanément son propriétaire.
+    — Confondre le scalaire secret r et le point public R = rG.
+    — Réimplémenter l’arithmétique cryptographique au lieu d’employer une bibliothèque auditée.
+    — Oublier que la confiance porte aussi sur la chaîne de mise à jour : une organisation capable
+      de modifier à distance l’implémentation présente sur un ordinateur ou un téléphone peut aussi
+      l’affaiblir, volontairement ou non.
+    — Chiffrer directement les données avec une clé publique statique, au lieu d’établir une clé de
+      session à partir de secrets éphémères puis d’utiliser un chiffrement symétrique authentifié.
+
+
+
+
+                                                        13
+7     Auto-évaluation : vrai ou faux ?
+
+Pour chaque proposition, répondre vrai ou faux et justifier en une phrase.
+
+  1. Une signature numérique cache le contenu du message.
+  2. Une signature valide n’a de sens que si la clé publique a été reliée fiablement à son propriétaire
+     supposé.
+  3. Signer consiste, pour tous les schémas, à chiffrer avec la clé privée.
+  4. Une fonction de hachage cryptographique peut être injective sur tous les messages binaires de
+     longueur quelconque.
+  5. Une collision de hachage est possible en théorie, même pour une fonction de hachage considérée
+     comme sûre.
+  6. Avec une fonction idéale à 256 bits, une recherche générique de collision demande environ 2128
+     essais.
+  7. Le module random de Python convient à la génération d’une clé privée.
+  8. Deux signatures RSA-PSS du même message peuvent être différentes.
+  9. La réutilisation du sel de RSA-PSS a les mêmes conséquences que la réutilisation du scalaire
+     secret d’ECDSA.
+ 10. RSA brut, sans encodage PSS, constitue un schéma de signature sûr.
+ 11. Dans une signature sur courbe, r et R = rG sont le même type d’objet.
+ 12. La publication de R = rG permet de calculer facilement r.
+ 13. Dans EdDSA, le scalaire r est déterminé à partir de la clé privée et du message.
+ 14. Avec la même clé, la même variante d’EdDSA et exactement le même message, signer deux fois
+     produit normalement la même signature.
+ 15. Dans ECDSA, réutiliser le même scalaire secret pour deux messages peut révéler la clé privée.
+ 16. Vérifier une signature prouve que la clé privée n’a jamais été volée.
+ 17. Une mise à jour logicielle peut modifier l’implémentation cryptographique effectivement exécutée
+     sur une machine.
+
+
+8     Corrigé succinct
+
+Exercice 1. 1) Faux : une signature ne cache pas le message. 2) Faux : les collisions existent né-
+cessairement ; elles doivent être impraticables à trouver. 3) Vrai, à condition que la clé publique soit
+authentique et que le schéma et la fonction de hachage soient sûrs. 4) Faux : il faut aussi relier l’iden-
+tité à la clé et considérer le vol ou le partage de la clé. 5) Faux : cette description ne convient ni à
+ECDSA, ni à EdDSA, et elle est trompeuse même pour RSA-PSS. 6) Vrai : l’attaque générique des
+anniversaires coûte environ 2256/2 = 2128 essais.
+Exercice 2.
+
+    1. On calcule d’abord
+                                            n = pq = 5 × 11 = 55
+      et
+                               λ(n) = ppcm(p − 1, q − 1) = ppcm(4, 10) = 20.
+
+      L’exposant privé d est l’inverse de e = 3 modulo 20. On cherche donc des entiers d et u tels que
+
+                                                3d + 20u = 1.
+
+      Appliquons l’algorithme d’Euclide :
+                                                20 = 3 × 6 + 2,
+
+
+                                                   14
+  puis
+                                               3 = 2 × 1 + 1.
+
+  On remonte les égalités :
+                                           1=3−2
+                                             = 3 − (20 − 3 × 6)
+                                             = 3 × 7 − 20.
+
+  On a donc
+                                          1 = 3 × 7 + 20 × (−1).
+
+  Ainsi,
+                                                  d = 7.
+
+  On vérifie :
+                                   3d = 3 × 7 = 21 ≡ 1       (mod 20).
+2. On a
+                                ed = 3 × 7 = 21 = 1 + 20 = 1 + λ(n).
+
+  Le théorème admis donne donc, pour tout entier X,
+                                   X ed = X 1+λ(n) ≡ X       (mod n).
+3. Prenons X = 12. La primitive privée calcule
+                                       Y = X d mod n = 127 mod 55.
+
+  On utilise l’exponentiation rapide. Comme
+                                               7 = 4 + 2 + 1,
+  on calcule successivement :
+                                        122 = 144 ≡ 34     (mod 55),
+  puis
+                                  124 ≡ 342 = 1156 ≡ 1          (mod 55).
+
+  Ainsi,
+                                           127 = 124+2+1
+                                               = 124 × 122 × 12
+                                               ≡ 1 × 34 × 12
+                                               = 408
+                                               ≡ 23    (mod 55).
+
+  La primitive privée produit donc
+                                                  Y = 23.
+4. On vérifie avec l’exposant public e = 3 :
+                                         Y e mod n = 233 mod 55.
+
+  On calcule :
+                                        232 = 529 ≡ 34     (mod 55),
+  puis
+                          233 = 232 × 23 ≡ 34 × 23 = 782 ≡ 12          (mod 55).
+
+  On retrouve bien le bloc initial :
+                                           Ye ≡X       (mod n).
+
+                                                 15
+  5. Ce calcul illustre uniquement les deux primitives RSA inverses. Il ne constitue pas une signature
+     utilisable en pratique :
+
+        — le module n = 55 est beaucoup trop petit ;
+        — le message n’est pas haché ;
+        — aucune structure de données n’est encodée ;
+        — l’encodage sécurisé RSA-PSS n’est pas utilisé ;
+        — les contrôles imposés par un schéma normalisé sont absents.
+
+Exercice 3.
+
+  1.
+                                              R = rG = 4G.
+
+  2.
+                                  s = r + hx = 4 + 2 × 3 = 10       (mod 11).
+
+  3. La signature est
+                                            (R, s) = (4G, 10).
+
+  4. Le membre de gauche vaut
+                                                  sG = 10G.
+       Le membre de droite vaut
+
+                                  R + hP = 4G + 2(3G) = 4G + 6G = 10G.
+
+     L’égalité est vérifiée.
+  5. Retrouver r à partir de G et de R = rG est précisément le problème du logarithme discret sur
+     la courbe, supposé impraticable pour les paramètres réels du schéma.
+
+Exercice 4.
+
+  1.
+                                              R = rG = 4G.
+
+  2. Comme
+                                        4 × 3 = 12 ≡ 1     (mod 11),
+       on a
+                                           r−1 = 3      (mod 11).
+
+  3.
+
+                                         s = 3(4 + 2 × 3) mod 11
+                                           = 3 × 10 mod 11
+                                           = 30 mod 11
+                                           = 8.
+
+  4. Comme
+                                        8 × 7 = 56 ≡ 1     (mod 11),
+       on a
+                                           s−1 = 7      (mod 11).
+
+
+
+
+                                                   16
+  5.
+
+                                              W = 7 × 4G + 7 × 2P
+                                                  = 28G + 14(3G)
+                                                  = 28G + 42G
+                                                  = 70G
+                                                  = 4G,
+
+       car 70 ≡ 4 (mod 11). Ainsi,
+                                                    W = 4G = R.
+
+  6. Le vérificateur doit calculer s−1 modulo q. Si s = 0, cet inverse n’existe pas ; la signature ne peut
+     donc pas être vérifiée.
+
+Exercice 5.
+
+  1. Les deux équations sont
+                                               s1 = r−1 (h1,1 + h2 x)
+       et
+                                               s2 = r−1 (h1,2 + h2 x).
+       En les soustrayant, le terme h2 x disparaît :
+
+                                            s1 − s2 = r−1 (h1,1 − h1,2 ).
+
+       On obtient donc
+                                     r = (h1,1 − h1,2 )(s1 − s2 )−1   (mod 11).
+
+  2.
+                                   h1,1 − h1,2 = 4 − 7 = −3 ≡ 8          (mod 11)
+       et
+                                               s1 − s2 = 8 − 6 = 2.
+       Comme 2−1 = 6 (mod 11),
+                                         r = 8 × 6 = 48 ≡ 4     (mod 11).
+
+  3. Comme h−1
+            2 =2
+                −1 = 6 (mod 11),
+
+
+                                           x = (s1 r − h1,1 )h−1
+                                                              2 mod 11
+                                             = (8 × 4 − 4) × 6 mod 11
+                                             = 28 × 6 mod 11
+                                             = 168 mod 11
+                                             = 3.
+
+       La clé privée est bien
+                                                       x = 3.
+
+  4. On peut produire à chaque signature un scalaire secret avec un CSPRNG correctement alimenté,
+     ou le dériver de manière déterministe de la clé privée et du message selon un schéma normalisé,
+     comme EdDSA ou la RFC 6979 pour ECDSA.
+
+
+
+
+                                                       17
+9   Corrigé de l’auto-évaluation
+
+ 1. Faux. La signature assure l’intégrité et l’authenticité cryptographique, pas la confidentialité.
+ 2. Vrai. Sans liaison fiable entre identité et clé publique, on sait seulement que la signature cor-
+    respond à une clé donnée.
+ 3. Faux. Cette description ne convient ni à EdDSA ni à ECDSA, et elle est trompeuse même pour
+    RSA-PSS.
+ 4. Faux. L’ensemble des messages est infini et l’ensemble des empreintes de h bits n’a que 2h
+    éléments.
+ 5. Vrai. Les collisions existent nécessairement ; la sécurité exige qu’elles soient impraticables à
+    trouver.
+ 6. Vrai. L’attaque générique des anniversaires demande environ 2256/2 = 2128 essais.
+ 7. Faux. Il faut utiliser un CSPRNG fourni par le système ou une bibliothèque cryptographique,
+    par exemple le module secrets en Python.
+ 8. Vrai. Le sel de PSS peut varier d’une signature à l’autre.
+ 9. Faux. La répétition d’un scalaire secret ECDSA peut révéler la clé privée ; le sel de PSS n’est
+    pas secret et n’a pas ce rôle.
+10. Faux. La structure multiplicative de RSA brut permet des manipulations ; RSA-PSS fournit
+    l’encodage nécessaire.
+11. Faux. r est un scalaire tandis que R est un point.
+12. Faux. Cela demanderait de résoudre le logarithme discret sur la courbe.
+13. Vrai. EdDSA dérive ce scalaire de données secrètes et du message.
+14. Vrai. La dérivation est déterministe pour une clé et un message donnés.
+15. Vrai. Deux équations utilisant le même scalaire secret permettent en général de retrouver ce
+    scalaire puis la clé privée.
+16. Faux. Une signature valide prouve seulement la validité du calcul relativement à la clé publique ;
+    elle ne prouve pas l’historique de protection de la clé privée.
+17. Vrai. L’intégrité de la chaîne de mise à jour fait donc partie de la confiance accordée à l’implé-
+    mentation.
+
+
+
+
+                                                18
+

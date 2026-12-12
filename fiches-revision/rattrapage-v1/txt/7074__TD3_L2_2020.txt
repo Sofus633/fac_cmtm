@@ -1,0 +1,112 @@
+L2 Info
+2020-2021
+
+                                             TD 3 : CODAGE
+
+Exercice 1
+Soit la suite de bits : « 1101000011 » à coder en bande de base.
+Représentez les signaux transmis suivant les différents codes en bande de base présentés ci-dessous.
+    1. Code NRZ (Non Return to Zero) – Valence physique 2 (–V, +V)
+    2. Code Manchester (ou biphase) – Valence physique 2 (–V, +V)
+    3. Code Manchester différentiel (ou biphase différentiel) – Valence physique 2 (–V, +V). Convention :
+        un bit d0 d’initialisation est nécessaire, on prendra par exemple d0 = 1.
+
+
+
+
+Exercice 2
+Rappels
+
+      Un code BHDn (Bipolaire à Haute Densité d’ordre n) avec valence physique 3 (–V, 0, +V) est une
+           variante du code bipolaire qui évite toute suite de symboles « 0 » de longueur supérieure à n.
+           Une suite de « 0 » est remplacée par des séquences de remplissage que le décodeur repère et
+           remplace par la suite de « 0 » initiale. La signification de la suite de remplissage ne peut être
+           trouvée qu’a posteriori. Par définition, il y a au plus n intervalles de temps sans impulsion.
+      Construction de la séquence de remplissage :
+          § La séquence de remplissage a pour longueur n+1, elle est fondée sur le viol d'alternance des
+            +V et –V utilisée pour transmettre les « 1 » ;
+          § D’une séquence de remplissage à l’autre, on utilise alternativement des « bits de viols » positifs
+            et négatifs (pour avoir un signal à valeur moyenne nulle) ;
+          § La valeur du (n+1)ème élément (bit de viol) est soit +V, ou –V, de telle sorte que la parité du
+            viol actuel soit différente du viol de la séquence de remplissage précédente ;
+          § Les n premiers éléments sont à « 0 ». Cependant, si la parité du bit de viol est différente de la
+            parité du 1 précédant la suite de « 0 », le premier élément est considéré comme « bit de
+            bourrage » et aura la même parité que le bit de viol.
+      Convention : initialisation de la parité du viol de la première séquence de remplissage, on prendra
+      par exemple une parité positive.
+
+
+Questions
+Soit la séquence binaire « 1101000011 ».
+    1. Donner le codage bipolaire et le codage bipolaire d'ordre 2
+    2. Donnez le codage BHD1 et BHD2
+Le code bipolaire haute densité le plus employé est le code BHD3.
+    3. Donnez le codage BHD3 de la séquence binaire « 10000100001100000 ».
+                                                                                                  Module Réseaux
+
+
+
+
+Exercice 3
+Rappels
+      La modulation est l’opération qui consiste à transformer des données numériques (ou un signal
+      numérique) en un signal analogique. Il existe 3 grands types de modulation :
+          § La modulation d’amplitude : associe à chaque symbole (ou élément de signal) à coder une
+            amplitude différente ;
+          § La modulation de fréquence : associe à chaque symbole à coder une fréquence différente ;
+          § La modulation de phase : associe à chaque symbole à coder une phase différente.
+      Ces différents types de modulation sont combinables.
+
+
+Questions
+Soit à transmettre la suite binaire suivante : 00111001.
+      1. Dessiner la suite des signaux transmis par le modem en modulation de phase quadrivalente et
+        modulation de fréquence bivalente.
+
+
+Exercice 4
+    1. Quelle est la fréquence d’échantillonnage minimale pour numériser un signal analogique dont la
+      largeur du spectre est la même que la bande passante du support (cas particulier la ligne téléphonique).
+    2. Que devient cette fréquence si on arrondit la fréquence max à 4000 Hz. Donnez le temps séparant
+      deux signaux consécutifs.
+    3. On considère la modulation MIC avec une fréquence max de 4000 Hz et 256 niveaux de
+       quantification. Donnez la valeur du débit binaire d’un liaison transmettant un signal numérisé d’une
+       voie téléphonique.
+
+
+
+
+Exercice 5
+Rappels
+      Débit binaire D (bits/seconde) : nombre de bits transmis par seconde
+                         1
+                   D=       bit/s
+                         tb
+      Rapidité de modulation (bauds) : nombre d’éléments de signal transmis par seconde
+                        1
+                   R=     bauds
+                        D
+      La formule de Nyquist fournit la rapidité de modulation maximum Rmax sur un support (modélisé par
+      un filtre passe-bas) de bande passante H
+                   Rmax = 2H
+      Si V est la valence logique du codage et r est le nombre de bits codés par intervalle D :
+                   r = log2 V
+                                                                                                  Module Réseaux
+
+
+
+
+Questions
+   1. Quel est le débit binaire D d'une voie de transmission émettant un bit toutes les 10 ms ?
+   2. On considère un codage NRZ quadrivalent (de valence V=4) dont la longueur D d'un élément de signal
+       est de 1 ms.
+            a. Quelle est la rapidité de modulation ?
+            b. Quelle doit être la bande passante du support pour accepter une telle rapidité de
+               modulation ?
+            c. Quel est le débit binaire engendré ?
+   3. Quelle formule générale relie le débit binaire et la rapidité de modulation, lorsque l’on utilise un
+       codage de valence V ?
+   5. Combien de temps nécessite la transmission d’une image de dimension 21*30 cm par télécopie au
+       travers d’un canal B du RNIS de débit 64 kbits/s ? Considérez que le télécopieur a une définition de
+       300 points/cm en ligne et de 8 lignes/cm et que 4 bits sont nécessaires pour coder chaque point.
+

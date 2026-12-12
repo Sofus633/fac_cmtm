@@ -1,0 +1,120 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Rattrapage_Programmation_fonctionnelle</title><style>@page { size: A4; margin: 14mm 13mm 14mm 13mm; }
+body { font-family: 'DejaVu Sans', Arial, sans-serif; font-size: 9.6pt; line-height: 1.38; color: #1b1b1b; }
+h1 { font-size: 17pt; margin: 0 0 2px 0; color: #fff; background: #1a4c8b; padding: 8px 12px; border-radius: 4px; }
+.sub { color: #444; font-size: 9pt; margin: 4px 0 10px 2px; }
+h2 { font-size: 13pt; color: #1a4c8b; border-bottom: 2px solid #1a4c8b; margin: 16px 0 6px 0; padding-bottom: 2px; }
+h3 { font-size: 11pt; color: #0f3563; margin: 12px 0 4px 0; }
+h4 { font-size: 10pt; margin: 8px 0 3px 0; color: #333; }
+p { margin: 3px 0 5px 0; }
+ul, ol { margin: 2px 0 6px 0; padding-left: 20px; }
+li { margin: 1px 0; }
+table { border-collapse: collapse; width: 100%; margin: 4px 0 8px 0; font-size: 9pt; }
+th, td { border: 1px solid #9aa7b8; padding: 3px 6px; vertical-align: top; text-align: left; }
+th { background: #e6edf6; }
+.box { border-left: 4px solid #1a4c8b; background: #eef3fa; padding: 5px 9px; margin: 6px 0; border-radius: 3px; page-break-inside: avoid; }
+.def { border-left-color: #1a4c8b; background: #eef3fa; }
+.form { border-left-color: #2e7d32; background: #edf7ee; }
+.warn { border-left-color: #e08a00; background: #fff5e5; }
+.ex { border-left-color: #6a3fa0; background: #f4effa; }
+.todo { border-left-color: #c62828; background: #fdeeee; }
+.info { border-left-color: #555; background: #f3f3f3; font-size: 9pt; }
+.box b.t { display: block; margin-bottom: 2px; }
+pre { font-family: 'DejaVu Sans Mono', monospace; font-size: 8.4pt; background: #f6f8fa; border: 1px solid #d0d7de; border-radius: 3px; padding: 5px 7px; margin: 4px 0 7px 0; white-space: pre-wrap; page-break-inside: avoid; line-height: 1.3; }
+code { font-family: 'DejaVu Sans Mono', monospace; font-size: 8.7pt; background: #f1f3f5; padding: 0 2px; border-radius: 2px; }
+pre code { background: none; padding: 0; }
+.cb li { list-style: none; margin-left: -14px; }
+.cb li::before { content: "☐ "; color: #c62828; font-weight: bold; }
+.qa { margin: 3px 0 6px 0; }
+.qa .q { font-weight: bold; }
+.qa .a { color: #234; margin-left: 10px; }
+.part { page-break-before: always; }
+.small { font-size: 8.5pt; color: #555; }
+.two { display: flex; gap: 10px; } .two > div { flex: 1; }
+.tag { display:inline-block; font-size:8pt; padding:0 5px; border-radius:3px; background:#1a4c8b; color:#fff; }
+.tagr { background:#c62828; } .tago { background:#e08a00; } .tagg { background:#2e7d32; }
+</style></head><body><h1>Rattrapage – Programmation fonctionnelle (OCaml)</h1>
+<div class="sub">L2 Informatique UPEC – S3 2026-2027 – groupe INFO 1 – B. Barbot · Mis à jour le 28/11/2026 · Sources : <code>fac_cmtm-push/Programmation_fonctionnelle/</code> (ce cours n'a pas de dossier dans <code>eprel-cours</code>)</div>
+
+<h2>Partie 1 – Ce que j'ai raté</h2>
+<div class="box warn"><b class="t">Point important : aucun support récent sur la box</b>
+Les seuls supports disponibles sont <code>CM/cours1.pdf</code> (11/09, introduction), <code>cours2.pdf</code> (18/09, premiers pas en OCaml), <code>cours3.pdf</code> (25/09, récursivité), les fichiers <code>cours1_26.ml</code>, <code>cours2_26.ml</code>, <code>cours3_26.ml</code> et <code>Infos/</code> (installation d'OCaml). Le dépôt <code>fac_cmtm-push</code> n'a pas été mis à jour pour ce cours depuis le commit du 05/10. Or le cours compte <b>11 CM</b> (vendredi 11h30-13h00) et <b>12 TP</b> (mercredi 15h-17h pour Info). <b>Les CM 4 et suivants, ainsi que les sujets de TP d'octobre et de novembre, ne sont donc pas sur la box.</b> Je ne peux pas lister leur contenu sans l'inventer : il faut les récupérer sur Eprel ou Caseine.</div>
+<table>
+<tr><th>Date</th><th>Élément</th><th>Statut</th></tr>
+<tr><td>11/09 – 25/09</td><td>CM1-3 : fonctions pures, curryfication, filtrage, <code>let … in</code>, types génériques, récursivité</td><td>Sur la box, révisé ci-dessous</td></tr>
+<tr><td>Octobre – novembre</td><td>CM4 → CM11 et TP (sur Caseine, <code>moodle.caseine.org</code>)</td><td><b>Manquants</b> : à récupérer</td></tr>
+<tr><td>Lun. 02/11 et mer. 04/11</td><td><b>CC</b> (créneaux de TP). Le 04/11, tu étais bloqué à l'entrée par le blocus (« Bloquer pour le cc »)</td><td>Note probablement absente : à régulariser</td></tr>
+</table>
+<div class="box warn"><b class="t">Évaluation (cours1.pdf)</b> 3 contrôles : <b>2 TP notés</b> (sur les ordinateurs de l'université) et <b>1 contrôle sur table</b>. Les <b>2 meilleures notes</b> sont gardées. Si le CC du 04/11 est compté comme absence, il ne te reste plus de marge : les deux épreuves restantes compteront. Avec les mesures CFVU du 23/11, un CC empêché par le blocus devrait pouvoir être neutralisé ou repassé : <b>demande-le par écrit</b>.</div>
+<div class="box info"><b class="t">Contexte général L2 (rappel)</b>
+L2 Info UPEC = <b>contrôle continu intégral</b> : pas d'examen terminal ni de rattrapage, évaluations en CM/TD/TP, mécanisme de <b>seconde chance</b>, modalités propres à chaque cours (<code>presentation_L2.pdf</code>, J. Grange, 09/09/2026). Validation : ECUE ≥ 10, UE ≥ 10 avec notes seuils. <b>Blocus</b> (mi-novembre 2026) : communiqué de l'université du 24/11, mesures exceptionnelles votées par la CFVU le 23/11 : « règle du SUP » (la note de CC ne compte que si elle est meilleure que la note de l'épreuve finale) et <b>seuls les contenus réellement enseignés peuvent être évalués</b>.</div>
+
+<div class="box todo"><b class="t">À faire maintenant</b>
+<ul class="cb">
+<li>Écrire à B. Barbot (<code>benoit.barbot@u-pec.fr</code>) : bloqué par le blocus le 04/11, CC non passé. Demander une session de remplacement, la neutralisation de cette note, et le calendrier des TP notés et du contrôle restants.</li>
+<li>Se connecter à Caseine (<code>moodle.caseine.org</code>) : refaire les TP depuis octobre, noter les thèmes des CM 4 et suivants et récupérer leurs slides (Eprel ou camarades).</li>
+<li>Installer OCaml chez toi (<code>Infos/OCaml sur votre ordinateur/index.html</code>) et t'entraîner dans le toplevel (<code>utop</code> ou <code>ocaml</code>).</li>
+<li>Réviser les CM1-3 avec la fiche ci-dessous : ils servent de base à tout le reste.</li>
+<li>Me renvoyer les nouveaux supports dès que tu les as : je complète cette fiche.</li>
+</ul></div>
+
+<h2 class="part">Partie 2 – Fiche de révision (CM1 à CM3)</h2>
+<h3>1. Principes</h3>
+<div class="box def"><b class="t">Programmation fonctionnelle</b> Les fonctions sont <b>pures</b> (aucun effet à part la valeur renvoyée) et sont des <b>valeurs</b> comme les autres : on peut les nommer, les passer en argument ou les renvoyer. Les données sont <b>immuables</b> : un nom est lié une fois pour toutes, il n'y a pas d'affectation. En OCaml, toute expression <b>renvoie une valeur</b>.</div>
+<h3>2. Types de base et opérateurs</h3>
+<table>
+<tr><th>Type</th><th>Exemples</th><th>Opérateurs</th></tr>
+<tr><td><code>int</code></td><td><code>3</code>, <code>-2</code></td><td><code>+ - * / mod</code></td></tr>
+<tr><td><code>float</code></td><td><code>1.1</code>, <code>3.0</code></td><td><code>+. -. *. /.</code>, <code>sqrt</code> (avec un point !)</td></tr>
+<tr><td><code>bool</code></td><td><code>true</code>, <code>false</code></td><td><code>&amp;&amp; || not</code>, comparaisons <code>= &lt;&gt; &lt; &lt;=</code></td></tr>
+<tr><td><code>string</code></td><td><code>"upec"</code></td><td>concaténation <code>^</code></td></tr>
+</table>
+<p>Conversions explicites : <code>float_of_int 2</code>, <code>int_of_float 3.1</code>, <code>string_of_int</code>, <code>string_of_float</code>. Aucune conversion n'est implicite : <code>1 + 2.0</code> est une <b>erreur de type</b>. Pour comparer, utiliser <code>=</code> (égalité structurelle). <code>==</code> compare l'identité physique, donc <code>"upec" == "upec"</code> vaut <code>false</code>.</p>
+<h3>3. Fonctions, curryfication, application</h3>
+<div class="box form"><b class="t">Trois écritures équivalentes</b> (type <code>int -&gt; int -&gt; int</code>)
+<pre><code>let f = function x -&gt; function y -&gt; x + y;;
+let f x = function y -&gt; x + y;;
+let f x y = x + y;;
+let h = f 2;;          (* application partielle : h : int -&gt; int, h 5 = 7 *)
+let g = (+) 2;;        (* infixe → préfixe : (+) 3 4 = 3 + 4 *)</code></pre>
+<b>Curryfication</b> : une fonction de <code>A1 × A2 → S</code> devient une fonction de <code>A1 → (A2 → S)</code>. La flèche est associative <b>à droite</b> : <code>int -&gt; string -&gt; bool</code> se lit <code>int -&gt; (string -&gt; bool)</code>. L'application est associative <b>à gauche</b> : <code>f a b c</code> se lit <code>((f a) b) c</code>.</div>
+<div class="box ex"><b class="t">Méthode de parenthésage (CM3)</b> Écrire l'appel avec des parenthèses autour de chaque argument, <code>f ("foo") (x) (string_of_int y)</code>, puis enlever celles des arguments simples : <code>f "foo" x (string_of_int y)</code>. Si besoin, nommer les valeurs intermédiaires : <code>let z = string_of_int y in f "foo" x z</code>.</div>
+<h3>4. Nommage local et filtrage</h3>
+<pre><code>let f = function x -&gt; function y -&gt;
+  let d = x - y in          (* nommage LOCAL : let … in, utilisable dans une expression *)
+  d * d + d;;               (* let v = … ;;  est une définition globale, interdite dans une expression *)
+
+let signe = function        (* filtrage : les motifs sont testés DANS L'ORDRE *)
+  | 0 -&gt; "zero"
+  | x when x mod 2 = 0 -&gt; "pair"
+  | x when x &gt; 0 -&gt; string_of_int x
+  | _ -&gt; "négatif";;        (* _ = cas par défaut ; le mot-clé function est nécessaire pour filtrer *)</code></pre>
+<h3>5. Types génériques</h3>
+<p>Le typeur infère le type <b>le plus général</b>. <code>function x -&gt; x + 1 : int -&gt; int</code>, mais <code>function x -&gt; x : 'a -&gt; 'a</code> (<code>'a</code> désigne n'importe quel type). <code>let app f x = f x : ('a -&gt; 'b) -&gt; 'a -&gt; 'b</code>. Composition : <code>let app2 f g x = g (f x) : ('a -&gt; 'b) -&gt; ('b -&gt; 'c) -&gt; 'a -&gt; 'c</code>.</p>
+<h3>6. Récursivité (CM3)</h3>
+<div class="box form"><b class="t">Méthode : comme une preuve par récurrence</b> (1) le cas de base ; (2) on <b>suppose</b> que l'on sait calculer f(n−1) et on en déduit f(n). On écrit <code>let rec</code>.
+<pre><code>let rec factorielle = function
+  | 0 -&gt; 1                                   (* initialisation *)
+  | n -&gt; let fnm1 = factorielle (n - 1) in n * fnm1;;  (* fnm1 est local à chaque appel *)
+
+(* Boucle for (i = 0..9) { x = f(i, x) }  →  récursion avec accumulateur *)
+let rec boucle = function
+  | 10 -&gt; (function x -&gt; x)
+  | i  -&gt; (function x -&gt; boucle (i + 1) (f i x));;
+
+(* Exercices du CM3 *)
+let rec sommecarre = function 0 -&gt; 0 | n -&gt; n * n + sommecarre (n - 1);;   (* sommecarre 3 = 14 *)
+let est_carre = function n -&gt;
+  let rec aux = function
+    | i when i &gt;= n -&gt; false
+    | i when i * i = n -&gt; true
+    | i -&gt; aux (i + 1)
+  in aux 0;;                                  (* est_carre 9 = true ; est_carre 8 = false *)</code></pre></div>
+<div class="box warn"><b class="t">Pièges fréquents</b> oublier <code>rec</code> (« Unbound value ») · écrire <code>f n-1</code> au lieu de <code>f (n-1)</code> : cela se lit <code>(f n) - 1</code> · mélanger <code>+</code> et <code>+.</code> · oublier le cas de base, ce qui donne une récursion infinie (<code>Stack_overflow</code>) · mettre un motif général (<code>x</code>, <code>_</code>) <b>avant</b> les cas particuliers, qui ne sont alors jamais atteints · confondre <code>let … ;;</code> et <code>let … in</code>.</div>
+
+<h3>Auto-test (exercices du CM3)</h3>
+<div class="qa"><div class="q">1. Quelles expressions sont équivalentes à <code>f 5 "upec" true</code> ? (a) <code>(f 5 ("upec" true))</code> (b) <code>((f 5 "upec") true)</code> (c) <code>((f 5) "upec") true</code> (d) <code>f (5 "upec" true)</code> (e) <code>(((f 5) "upec") true)</code></div><div class="a">(b), (c) et (e).</div></div>
+<div class="qa"><div class="q">2. Laquelle est équivalente à <code>f 5 (g 1.2) "foo"</code> ?</div><div class="a">Seulement <code>((f 5) (g 1.2)) "foo"</code> (réponse e).</div></div>
+<div class="qa"><div class="q">3. Quels types sont égaux à <code>int -&gt; string -&gt; bool -&gt; int</code> ?</div><div class="a"><code>int -&gt; (string -&gt; bool -&gt; int)</code> et <code>int -&gt; (string -&gt; (bool -&gt; int))</code>. Les versions qui parenthèsent à gauche sont des types différents.</div></div>
+<div class="qa"><div class="q">4. Donne une fonction de type <code>'a -&gt; ('a -&gt; 'b) -&gt; 'b</code>, puis une de type <code>('a -&gt; 'b -&gt; 'c) -&gt; 'b -&gt; 'a -&gt; 'c</code>.</div><div class="a"><code>fun x g -&gt; g x</code> ; <code>fun f y x -&gt; f x y</code> (on échange les arguments).</div></div>
+<div class="qa"><div class="q">5. Quel est le type de <code>let k = function x -&gt; function 1 -&gt; "un" | y -&gt; "grand"</code>, et que vaut <code>k 3 2</code> ?</div><div class="a"><code>'a -&gt; int -&gt; string</code> ; <code>"grand"</code>.</div></div>
+</body></html>

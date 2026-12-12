@@ -1,0 +1,989 @@
+             Théorie des Graphes
+11. Graphes orientés
+Un graphe orienté G est défini par:
+     X un ensemble non vide de sommets
+     A un ensemble non vide d'arcs (arêtes orientées)
+
+
+
+
+Graphes                                         1
+             Théorie des Graphes
+11. Graphes orientés
+Un graphe orienté G est défini par:
+     X un ensemble non vide de sommets
+     A un ensemble non vide d'arcs (arêtes orientées)
+
+Exemple.           1
+                                                 5
+                                                         j
+                               e             i
+            b a        c             f               h       7
+                           d    3        4   g
+                  2                                  6
+
+
+Graphes                                              2
+              Théorie des Graphes
+11. Graphes orientés
+Un graphe orienté G est défini par:
+     X un ensemble non vide de sommets
+     A un ensemble non vide d'arcs (arêtes orientées)
+
+Exemple.            1
+                                                      5
+                                                              j
+                                 e                i
+            b a         c               f                 h       7
+                            d      3        4     g
+                   2                                      6
+   1 et 2 sont les extrémités de l'arc a,
+   dont 1 est l'origine et 2 est la destination
+Graphes                                                   3
+              Théorie des Graphes
+11.1 Notations
+
+G est noté par (X,A).
+X et A sont aussi notés par X(G) et A(G)
+n(G)=n et m(G)=m dénotent les nombres de sommets et d'arcs.
+                  1
+                                            5
+                                                j
+                              e           i
+            b a     c              f          h    7
+                       d       3       4 g
+                 2                            6
+
+
+Graphes                                       4
+             Théorie des Graphes
+11.2 Terminologies
+L'arc a est associé au couple (1,2). On dit aussi que
+      l'arc a va de 1 à 2
+      l'arc a est incident à 1 et à 2
+      l'arc a sort de 1 et entre dans 2
+      2 est un successeur de 1, et 1 est un prédécesseur de 2.
+
+                   1
+                                                  5
+                                                          j
+                                e             i
+            b a        c              f               h       7
+                           d     3        4   g
+                   2                                  6
+Graphes                                               5
+             Théorie des Graphes
+11.2 Terminologies
+L'arc e est une boucle.
+Les arcs a et b forment un arc multiple associé au couple (1,2)
+Deux arcs a et c sont opposés
+
+
+
+                    1
+                                                   5
+                                                           j
+                                 e             i
+            b a         c              f               h       7
+                            d     3        4   g
+                   2                                   6
+Graphes                                                6
+              Théorie des Graphes
+11.2 Terminologies
+L'arc e est une boucle.
+Les arcs a et b forment un arc multiple associé au couple (1,2)
+Deux arcs a et c sont opposés
+Graphe strict = pas de boucles, ni d'arcs multiples
+Un graphe strict est dit symétrique si pour tout arc (x,y), il existe
+l'arc opposé (y,x)
+                    1
+                                                 5
+                                                      j
+                                 e             i
+             b a      c                 f           h   7
+                          d       3        4 g
+                   2                               6
+ Graphes                                            7
+             Théorie des Graphes
+11.3 Représentation
+Un graphe orienté est représenté comme un graphe non orienté
+mais avec des flèches indiquant les orientations.
+Les graphes orientés sont aussi considérés non étiquetés, c.à.d., à
+un isomorphe près.
+
+
+                   1
+                                                  5
+                                                          j
+                                e             i
+            b a        c              f               h       7
+                           d     3        4   g
+                  2                                   6
+Graphes                                               8
+                  Théorie des Graphes
+ 11.3 Représentation
+ Un graphe orienté est représenté comme un graphe non orienté
+ mais avec des flèches indiquant les orientations.
+ Les graphes orientés sont aussi considérés non étiquetés, c.à.d., à
+ un isomorphe près.
+ Exemple.
+     1
+                                  5                     1               5
+                                          j                                     j
+                  e           i               e                     i
+b a       c                                       b a
+                      f               h                 f c                 h       7
+                          4               7                     4
+              d   3           g               3 d                   g
+      2                               6                                     6
+                                                        2
+ Graphes                                                    9
+               Théorie des Graphes
+11.4 Graphe non orienté associé
+Soit un graphe orienté G.
+Le graphe non orienté associé à G est défini en oubliant
+l'orientation des arcs de G.
+Exemple.
+
+       1                                           1
+                               5                                            5
+                           i           j                                i           j
+               e                                           e
+b a        c       f               h       b   a       c        f               h
+                       4               7                            4               7
+           d   3           g                           d   3            g
+      2                            6               2                            6
+Graphes                                                        10
+             Théorie des Graphes
+11.4 Graphe non orienté associé
+Soit un graphe orienté G.
+Le graphe non orienté associé à G est défini en oubliant
+l'orientation des arcs de G.
+Remarque. Soit un graphe non orienté H. Il y a au plus   graphes
+orientés dont le graphe non orienté associé est H.
+        1                                  1
+                        5                                5
+                      i      j                         i      j
+             e                                  e
+b a       c       f       h        b a       c     f        h
+                    4        7                       4        7
+          d 3          g                     d 3        g
+       2                  6               2                6
+Graphes                                           11
+             Théorie des Graphes
+11.4 Graphe non orienté associé
+Soit un graphe orienté G. En considérant le graphe non orienté
+associé à G, on a les notions non orientées:
+degré, chaînes, cycles, connexité et composantes connexes,...
+Ces notions sont indépendantes de l'orientation des arcs.
+
+
+
+
+Graphes                                           12
+             Théorie des Graphes
+11.5 Notions orientées
+En prenant en compte l'orientation des arcs, on a
+arc, chaîne orientée (ou chemin), cycle orienté (ou circuit), simple,
+élémentaire, sous graphe, sous graphe engendré, graphe partiel,...
+
+
+
+
+Graphes                                             13
+               Théorie des Graphes
+ 11.5 Notions orientées
+En prenant en compte l'orientation des arcs, on a
+arc, chaîne orientée (ou chemin), cycle orienté (ou circuit), simple,
+élémentaire, sous graphe, sous graphe engendré, graphe partiel,...
+Exemple.
+                     1
+                                                    5
+                                                             j
+                                  e             i
+             b a         c              f               h        7
+                             d     3        4   g
+                    2                                   6
+
+
+ Graphes                                                14
+                Théorie des Graphes
+11.6 Degrés intérieurs et extérieurs
+degré intérieur de x = nombre d'arcs entrant dans x,
+     noté par        ou
+degré extérieur de x = nombre d'arcs sortant de x,
+     noté par        ou
+
+
+
+
+Graphes                                              15
+                Théorie des Graphes
+11.6 Degrés intérieurs et extérieurs
+degré intérieur de x = nombre d'arcs entrant dans x,
+     noté par          ou
+degré extérieur de x = nombre d'arcs sortant de x,
+     noté par          ou
+
+Exemple.           1
+                                                  5
+                                                          j
+                                e             i
+            b a        c              f               h       7
+                            d    3        4   g
+                  2                                   6
+Graphes                                                16
+                Théorie des Graphes
+11.6 Degrés intérieurs et extérieurs
+degré intérieur de x = nombre d'arcs entrant dans x,
+     noté par          ou
+degré extérieur de x = nombre d'arcs sortant de x,
+     noté par          ou
+
+Exemple.           1
+                                                  5
+                                                          j
+                                e             i
+            b a        c              f               h       7
+                            d    3        4   g
+                  2                                   6
+Graphes                                                17
+                Théorie des Graphes
+11.6 Degrés intérieurs et extérieurs
+degré intérieur de x = nombre d'arcs entrant dans x,
+     noté par        ou
+degré extérieur de x = nombre d'arcs sortant de x,
+     noté par        ou
+
+Propriété. On a toujours
+
+
+
+
+Graphes                                              18
+                Théorie des Graphes
+11.6 Degrés intérieurs et extérieurs
+degré intérieur de x = nombre d'arcs entrant dans x,
+     noté par        ou
+degré extérieur de x = nombre d'arcs sortant de x,
+     noté par        ou
+
+Propriété. On a toujours
+
+
+De plus,
+
+
+Graphes                                              19
+             Théorie des Graphes
+11.6 Degrés intérieurs et extérieurs
+Propriété. On a toujours
+
+
+De plus,
+
+
+                   1
+                                               5
+                                                       j
+                               e           i
+            b a        c           f               h       7
+                           d   3       4   g
+                  2                                6
+Graphes                                             20
+            Théorie des Graphes
+11.7 Composantes fortement connexes
+Définition. Fortement connexe = Quelque soient deux sommets
+distincts x et y, il existe un chemin allant de x à y.
+
+
+
+
+Graphes                                       21
+            Théorie des Graphes
+11.7 Composantes fortement connexes
+Définition. Fortement connexe = Quelque soient deux sommets
+distincts x et y, il existe un chemin allant de x à y.
+Exemple.         1
+                                               5
+                             e             i
+           b a       c                             h j      7
+                              3    f   4   g
+                         d
+                 2                                 6
+
+
+
+
+Graphes                                                22
+             Théorie des Graphes
+11.7 Composantes fortement connexes
+Définition. Fortement connexe = Quelque soient deux sommets
+distincts x et y, il existe un chemin allant de x à y et y à x .
+Exemple.           1
+                                                  5
+                                e             i
+           b a         c                              h j   7
+                                 3    f   4   g
+                           d
+                 2                             6
+Remarque. Cette notion est symétrique: quelque soient deux
+sommets distincts x et y, il existe:
+       un chemin allant de x à y
+                                          x et y sont équivalents
+    et un chemin allant de y à x
+Graphes                                          23
+            Théorie des Graphes
+11.7 Composantes fortement connexes
+Définition. Composante fortement connexe = sous graphe
+engendré fortement connexe et maximal.
+
+
+
+
+Graphes                                       24
+            Théorie des Graphes
+11.7 Composantes fortement connexes
+Définition. Composante fortement connexe = sous graphe
+engendré fortement connexe et maximal.
+Exemple.           1
+                                              5
+                                                  j
+                               e            i
+             b a     c               f          h    7
+                         d      3       4 g
+                  2                             6
+
+
+
+
+Graphes                                       25
+            Théorie des Graphes
+11.7 Composantes fortement connexes
+Définition. Composante fortement connexe = sous graphe
+engendré fortement connexe et maximal.
+Exemple.           1
+                                              5
+                                                  j
+                               e            i
+             b a     c               f          h    7
+                         d      3       4 g
+                  2                             6
+
+
+
+
+Graphes                                       26
+            Théorie des Graphes
+11.7 Composantes fortement connexes
+Définition. Composante fortement connexe = sous graphe
+engendré fortement connexe et maximal.
+Exemple.           1
+                                              5
+                                                  j
+                               e            i
+             b a     c               f          h    7
+                         d      3       4 g
+                  2                             6
+ Remarque 1. Composante fortement connexe = Sous graphe
+ engendré par une classe de sommets équivalents
+
+
+
+Graphes                                     27
+            Théorie des Graphes
+11.7 Composantes fortement connexes
+Définition. Composante fortement connexe = sous graphe
+engendré fortement connexe et maximal.
+Exemple.           1
+                                              5
+                                                  j
+                               e            i
+             b a     c               f          h    7
+                         d      3       4 g
+                  2                             6
+ Remarque 1. Composante fortement connexe = Sous graphe
+ engendré par une classe de sommets équivalents
+Remarque 2. Deux sommets d'un même circuit sont équivalents.
+D'où, ils sont dans une même composante fortement connexe
+Graphes                                       28
+              Théorie des Graphes
+11.8 Représentation en machine
+Soit un graphe orienté simple G.                             5
+                                       1                             j
+                                                         i
+Il est possible de représenter G                                         7
+                                                 f               h
+par la matrice d'adjacence M.      a       c
+                                             3       4   g
+                                           d                     6
+                                       2
+
+
+
+
+Graphes                                          29
+               Théorie des Graphes
+11.8 Représentation en machine
+Soit un graphe orienté simple G.                                  5
+                                            1                             j
+                                                              i
+Il est possible de représenter G                                              7
+                                                      f               h
+par la matrice d'adjacence M.          a        c
+                                                  3       4   g
+      1    2    3   4    5    6    7            d                     6
+ 1    0    1    0   0    0    0    0       2
+ 2    1    0   0    0    0    0    0       Par exemple,
+                                           arc (3,4) ↔ mettre 1 à la
+ 3    0    1   0    1    0    0    0
+                                           case (ligne 3, colonne 4)
+ 4    0    0   0    0    1    0    0
+ 5    0    0   0    0    0    0    0
+ 6   0     0   0    1    1    0    0
+Graphes                                               30
+ 7   0  0      0    0    1    0    0
+                Théorie des Graphes
+11.8 Représentation en machine
+Similairement aux graphes non orientés valués, pour un graphe
+orienté simple valué G, on met la valeur de l'arc à la place de 1 et la
+valeur    à la place de 0.
+
+      1    2    3    4    5    6    7
+ 1        0,5
+                                                             5
+ 2    9                                       1                      2
+ 3         12       11
+                                                           2
+                                                      11         6,5     7
+ 4                        2             0,5       9
+ 5
+                                                     3 4    8
+                                                  12             6
+ 6                   8   6,5                  2
+ 7                        2
+
+Graphes                                             31
+             Théorie des Graphes
+12. Graphes orientés sans circuits
+Définition. Sommet source = sommet sans arc entrant (le degré
+intérieur est nul)
+
+
+
+                  1
+                                                5
+                                                        j
+                              e             i
+           b a        c             f               h       7
+                          d    3        4   g
+                 2                                  6
+
+Graphes                                             32
+             Théorie des Graphes
+12. Graphes orientés sans circuits
+Définition. Sommet source = sommet sans arc entrant (le degré
+intérieur est nul)
+Définition. Sommet puits = sommet sans arc sortant (le degré
+extérieur est nul)
+                  1
+                                                 5
+                                                         j
+                               e             i
+           b a        c              f               h       7
+                          d     3        4   g
+                  2                                  6
+
+Graphes                                              33
+             Théorie des Graphes
+12. Graphes orientés sans circuits
+Définition. Sommet source = sommet sans arc entrant (le degré
+intérieur est nul)
+Définition. Sommet puits = sommet sans arc sortant (le degré
+extérieur est nul)
+Propriété. Dans un graphe orienté sans circuit, il existe un sommet
+source et un sommet puits.
+
+
+
+
+Graphes                                           34
+              Théorie des Graphes
+12. Graphes orientés sans circuits
+Définition. Sommet source = sommet sans arc entrant (le degré
+intérieur est nul)
+Définition. Sommet puits = sommet sans arc sortant (le degré
+extérieur est nul)
+Propriété. Dans un graphe orienté sans circuit, il existe au moins un
+sommet source et au moins un sommet puits.
+
+
+
+
+Graphes                                            35
+               Théorie des Graphes
+12.1 Tri topologique
+Définition. Les sommets d'un graphe orienté G sont triés
+topologiquement s'il existe une bijection
+
+
+telle que s'il existe un arc allant de x à y alors
+
+
+
+
+Graphes                                              36
+               Théorie des Graphes
+12.1 Tri topologique
+Définition. Les sommets d'un graphe orienté G sont triés
+topologiquement s'il existe une bijection
+
+
+telle que s'il existe un arc allant de x à y alors
+
+                     1
+                                                         5
+                                                                 j
+                                   e                 i
+             b a         c                f                  h       7
+                             d      3         4      g
+                    2                                        6
+Graphes                                                       37
+               Théorie des Graphes
+12.1 Tri topologique
+Définition. Les sommets d'un graphe orienté G sont triés
+topologiquement s'il existe une bijection
+
+
+telle que s'il existe un arc allant de x à y alors
+
+                     1
+                                                         5
+                                                                 j
+                                   e                 i
+             b a         c                f                  h       7
+                             d      3         4      g
+                    2                                        6
+Graphes                                                       38
+               Théorie des Graphes
+12.1 Tri topologique
+Définition. Les sommets d'un graphe orienté G sont triés
+topologiquement s'il existe une bijection
+
+
+telle que s'il existe un arc allant de x à y alors
+
+                     1 1
+                                                         5 7
+                                                               j
+                                   e                 i
+             b a       c                  f                h       7 6
+                            d       32        4 g
+                    23                         5  6 4
+Graphes                                            39
+               Théorie des Graphes
+12.1 Tri topologique
+Définition. Les sommets d'un graphe orienté G sont triés
+topologiquement s'il existe une bijection
+
+
+telle que s'il existe un arc allant de x à y alors
+
+                     1 2
+                                                         5 7
+                                                               j
+                                   e                 i
+             b a       c                  f                h       7 4
+                            d       31        4 g
+                    23                         6  6 5
+Graphes                                            40
+              Théorie des Graphes
+12.2 Caractérisation
+Proposition. sans circuit ↔ tri topologique
+
+
+
+
+Graphes                                       41
+              Théorie des Graphes
+12.2 Caractérisation
+Proposition. sans circuit ↔ tri topologique
+Intuition. Imaginons un arc comme un tuyau d'eau:
+Arc allant de x à y ssi x peut être représenté comme un point plus
+haut que y et l'eau peut couler de x vers y (de niveau plus bas)
+
+
+
+
+Graphes                                           42
+              Théorie des Graphes
+12.2 Caractérisation
+Proposition. sans circuit ↔ tri topologique
+Intuition. Imaginons un arc comme un tuyau d'eau:
+Arc allant de x à y ssi x peut être représenté comme un point plus
+haut que y et l'eau peut couler de x vers y (de niveau plus bas)
+Tri topologique = une représentation par tuyaux d'eau est possible
+pas de tuyau de bas vers haut → sans circuit
+
+
+
+
+Graphes                                           43
+              Théorie des Graphes
+12.2 Caractérisation
+Proposition.sans circuit   ↔ tri topologique
+Intuition. Imaginons un arc comme un tuyau d'eau:
+Arc allant de x à y ssi x peut être représenté comme un point plus
+haut que y et l'eau peut couler de x vers y (de niveau plus bas)
+Trie topologique = une représentation par tuyaux d'eau est possible
+pas de tuyau de bas vers haut → sans circuit
+Preuve. CN (récurrence) et CS(par l'absurde).
+
+
+
+Graphes                                           44
+              Théorie des Graphes
+Arbre
+Un arbre est un graphe non orienté, simple,
+  connexe et sans cycle
+                                  Il possible de désigner
+                  a               un sommet quelconque
+                                  comme racine
+          b               d   g
+                      e
+              c
+Thm : Un graphe non orienté, simple est un arbre
+ssi il existe une chaîne unique entre chaque
+couple de sommets
+Graphes                                    45
+              Théorie des Graphes
+13. Arborescences
+Dans un graphe orienté G,
+racine = sommet r t.q. il existe un chemin de r à x pour tout
+sommet x de G
+
+
+
+
+Graphes                                            46
+             Théorie des Graphes
+13. Arborescences
+Dans un graphe orienté G,
+racine = sommet r t.q. il existe un chemin de r à x pour tout sommet
+x de G
+Exemple (graphe sans racine)
+                   1
+                                                  5
+                                                          j
+                                e             i
+            b a        c              f               h       7
+                           d     3        4   g
+                  2                                   6
+
+Graphes                                               47
+             Théorie des Graphes
+13. Arborescences
+Dans un graphe orienté G,
+racine = sommet r t.q. il existe un chemin de r à x pour tout sommet
+x de G
+Exemple
+                   1
+                                                  5
+                                                          j
+                                e             i
+            b a        c              f               h       7
+                           d     3        4   g
+                  2                                   6
+
+Graphes                                               48
+             Théorie des Graphes
+13. Arborescences
+Dans un graphe orienté G,
+racine = sommet r t.q. il existe un chemin de r à x pour tout sommet
+x de G
+arborescence = graphe orienté admettant une racine dont le graphe
+non orienté associé est un arbre
+
+
+
+
+Graphes                                           49
+             Théorie des Graphes
+13. Arborescences
+Dans un graphe orienté G,
+racine = sommet r t.q. il existe un chemin de r à x pour tout sommet
+x de G
+arborescence = graphe orienté admettant une racine dont le graphe
+non orienté associé est un arbre
+Exemple. Ce n'est pas une arborescence         ??Arêtes multiples,
+                   1                           Cycles ??
+                                             5
+                                                  j
+                                e          i
+            b a      c              f           h    7
+                         d       3      4 g
+                  2                            6
+Graphes                                         50
+             Théorie des Graphes
+13. Arborescences
+Dans un graphe orienté G,
+racine = sommet r t.q. il existe un chemin de r à x pour tout sommet
+x de G
+arborescence = graphe orienté admettant une racine dont le graphe
+non orienté associé est un arbre
+Exemple. Une arborescence
+                 1
+                                                  5
+                                                          j
+                                e             i
+            b a       c               f               h       7
+                          d      3        4   g
+                  2                                   6
+Graphes                                                51
+             Théorie des Graphes
+13. Arborescences
+Dans un graphe orienté G,
+racine = sommet r t.q. il existe un chemin de r à x pour tout sommet
+x de G
+arborescence = graphe orienté admettant une racine dont le graphe
+non orienté associé est un arbre
+Remarque. Une arborescence admet une seule racine.
+
+                                                  5
+                  1                                       j
+                                e             i
+            b a       c               f               h       7
+                          d      3        4   g
+                  2                                   6
+Graphes                                                52
+             Théorie des Graphes
+13. Arborescences
+Dans un graphe orienté G,
+racine = sommet r t.q. il existe un chemin de r à x pour tout sommet
+x de G
+arborescence = graphe orienté admettant une racine dont le graphe
+non orienté associé est un arbre
+Remarque. Une arborescence admet une seule racine. (Mais en
+général, un graphe orienté peut avoir plusieurs racines)
+
+
+
+
+Graphes                                           53
+               Théorie des Graphes
+ 13. Arborescences
+Dans un graphe orienté G,
+racine = sommet r t.q. il existe un chemin de r à x pour tout sommet x
+de G
+arborescence = graphe orienté admettant une racine dont le graphe
+non orienté associé est un arbre
+Remarque. Une arborescence admet une seule racine. (Mais en
+général, un graphe orienté peut avoir plusieurs racines)
+
+
+
+
+ Graphes                                            54
+              Théorie des Graphes
+13.1 Représentation des arborescences
+                                     5
+              1                  i
+          a              f                   7
+                     3       4
+              2                          6
+
+
+
+
+Graphes                                      55
+              Théorie des Graphes
+13.1 Représentation des arborescences
+                                                      5
+              1                                   i
+          a                           f                           7
+                          3                   4
+              2                                           6
+                                  1
+                      a
+                                                              7
+                  2   3                       6
+                              f
+                          4
+                                          i
+                                              5
+Graphes                                                           56
+            Théorie des Graphes
+13.2 Terminologie dans une arborescence
+nœud, feuille, profondeur, niveau de profondeur,
+fils (enfant), père (parent), frère, descendant
+
+
+
+                                     1
+                         a
+                                                 7
+                   2     3                   6
+                                 f
+                             4
+                                         i
+                                             5
+Graphes                                              57
+               Théorie des Graphes
+  13.2 Terminologie dans une arborescence
+  nœud, feuille, profondeur, niveau de profondeur,
+  fils (enfant), père (parent), frère, descendant
+
+nœuds : tous les sommets 1, 2,... 7
+
+                                       1
+                           a
+                                                   7
+                     2     3                   6
+                                   f
+                               4
+                                           i
+                                               5
+  Graphes                                              58
+              Théorie des Graphes
+13.2 Terminologie dans une arborescence
+nœud, feuille, profondeur, niveau de profondeur,
+fils (enfant), père (parent), frère, descendant
+
+feuilles : les sommets puits ( 2, 5, 6, 7 )
+
+                                       1
+                           a
+                                                   7
+                     2     3                   6
+                                   f
+                               4
+                                           i
+                                               5
+Graphes                                                59
+             Théorie des Graphes
+13.2 Terminologie dans une arborescence
+nœud, feuille, profondeur, niveau de profondeur,
+fils (enfant), père (parent), frère, descendant
+
+profondeur, niveau : la distance entre un sommet et la racine.
+Par exemple, les sommets 2, 3, 6, 7 sont de profondeur 1
+(niveau 1)                      1
+                         a
+                                                7
+                   2     3               6
+                                 f
+                             4
+                                     i
+                                         5
+Graphes                                             60
+               Théorie des Graphes
+13.2 Terminologie dans une arborescence
+nœud, feuille, profondeur, niveau de profondeur,
+fils (enfant), père (parent), frère, descendant
+
+fils, père : si l'on a un arc (x, y) alors y est un fils de x et x est le
+père de x. Par exemple, 4 est un fils de 3 et 3 est le père de 4.
+                                     1
+                             a
+                                                       7
+                      2      3               6
+                                     f
+                                 4
+                                         i
+                                             5
+Graphes                                                    61
+               Théorie des Graphes
+13.2 Terminologie dans une arborescence
+nœud, feuille, profondeur, niveau de profondeur,
+fils (enfant), père (parent), frère, descendant
+
+fils, père : si l'on a un arc (x, y) alors y est un fils de x et x est le
+père de y. Par exemple, 4 est un fils de 3 et 3 est le père de 4.
+Dans cet exemple, 2, 3, 6 et 7 ont même père (1).
+                                   1
+                              a
+                                                       7
+                      2      3               6
+                                     f
+                                 4
+                                         i
+                                             5
+Graphes                                                    62
+              Théorie des Graphes
+13.2 Terminologie dans une arborescence
+nœud, feuille, profondeur, niveau de profondeur,
+fils (enfant), père (parent), frère, descendant
+
+frères : x et y sont dits frères s'ils ont même père.
+Par exemple, 2, 3, 6 et 7 sont des frères.
+                                    1
+                           a
+                                                    7
+                    2      3               6
+                                   f
+                               4
+                                       i
+                                           5
+Graphes                                                 63
+             Théorie des Graphes
+13.2 Terminologie dans une arborescence
+nœud, feuille, profondeur, niveau de profondeur,
+fils (enfant), père (parent), frère, descendant
+
+descendant : y est un descendant de x s'il existe un chemin
+allant de x à y.
+Par exemple, 4 et 5 sont les descendants
+                               1          de 3.
+                         a
+                                                7
+                   2     3               6
+                                 f
+                             4
+                                     i
+                                         5
+Graphes                                             64
+              Théorie des Graphes
+13.3 Caractérisations des arborescences
+Les conditions suivantes pour un graphe orienté G sont équivalentes
+ 1. G est une arborescence
+ 2. G a une racine & le graphe non orienté associé est acyclique
+ 3. G a une racine & m=n-1
+ 4. Il existe un sommet r t.q. pour tout autre sommet x il existe un
+chemin unique de r à x & pas de boucle à r
+ 5. G est connexe, et la condition des degrés intérieur : il existe un
+sommet r t.q.               et             pour les autres sommets x
+ 6. Le graphe non orienté associé est acyclique & la condition des
+degrés intérieurs
+ 7. G est sans circuit & la condition des degrés intérieur
+ Graphes                                            65
+             Théorie des Graphes
+13.4 Sous-arborescences
+Soient une arborescence T et un sommet s
+La sous-arborescence de racine s = sous-graphe engendré de T par
+s et tous ses descendants
+Exemple.                       1
+                   a
+                                           7
+             2     3                   6
+                           f
+                       4
+                  8                i
+                                       5
+
+ Graphes                                       66
+             Théorie des Graphes
+13.4 Sous-arborescences
+Soient une arborescence T et un sommet s
+La sous-arborescence de racine s = sous-graphe engendré de T par
+s et tous ses descendants
+Exemple.                       1
+                   a
+                                           7
+             2     3                   6
+                           f
+                       4
+                  8                i
+                                       5
+
+ Graphes                                       67
+

@@ -1,0 +1,1053 @@
+Chapitre 2
+
+Variables Aléatoires Discrètes
+
+2.1     Quelques notions sur les sommes et les séries
+   Soit (un )n∈N une suite réelle. On utilise la notation
+                                  n
+                                  X
+                                         uk = u0 + u1 + · · · + un ,
+                                  k=0
+
+pour la somme des premiers n termes de la suite (un )n∈N .
+
+2.1.1    Certaines sommes classiques
+   Il y a certains sommes classiques qui seront utiles dans ce cours. Par exemple, pour tout
+n ≥ 1 on a
+                                    n
+                                    X           n(n + 1)
+                                          k=             ,                                 (2.1)
+                                   k=1
+                                                   2
+                                   n
+                                   X            n(n + 1)(2n + 1)
+                                         k2 =                    .                         (2.2)
+                                   k=1
+                                                       6
+
+Exercice 2.1. Démontrer les identités (2.1) et (2.2).
+    De façon similaire dans le Chapitre 1 on a énoncé le résultat suivante : pour tout x, y ∈ R
+et tout n ≥ 1 on a
+                                   n  
+                                 X     n k n−k
+                                          x y    = (x + y)k .                              (2.3)
+                                  k=0
+                                       k
+Cette identité est appelé binôme de Newton.
+Exercice 2.2. Démontrer l’identité (2.3).
+
+2.1.2    Séries
+   C’est naturel de vouloir calculer également la somme d’un nombre infini de termes et donner
+un sens à la somme infini                    ∞
+                                             X
+                                                 uk
+                                                 k=0
+
+
+                                                   1
+2.1. Quelques notions sur les sommes et les séries
+
+
+Pour un entier N , la somme partielle de rang N de la série est le nombre
+                                                   N
+                                                   X
+                                            SN =         un .
+                                                   n=0
+                     P∞
+On dira que la série k=0 uk converge si la suite des sommes partielles (SN )N ≥0 converge. Si
+la suite (SN )N ≥0 ne converge pas, on dit que la série diverge. En symboles mathématiques on
+écrit pour une série convergente
+                                      ∞
+                                      X              XN
+                                          uk = lim       un .
+                                                N →∞
+                                      k=0                 n=0
+                                        P∞
+On appelle reste d’ordre N d’une série k=0 uk , ce qui reste de la série quand on lui a retiré la
+somme partielle de rang N , c’est-à-dire, les reste d’ordre N est
+                                               ∞
+                                               X
+                                                       un .
+                                             k=N +1
+
+Une série converge si et seulement si son reste est une suite de limite nulle.
+   En particulier, si une série converge, alors sont terme générale converge vers 0. Cela implique
+que toute série dont le terme générale ne converge pas vers 0, est forcément divergente.
+
+2.1.3     Quelques exemples de séries
+                           constante et égale à α ∈ R. Alors, si α ̸= 0 ∞
+                                                                           P
+   Prenons la suite (un )n P                                                 n=0 α diverge et si
+                             ∞
+            Pconvergen et n=0 0 = 0.
+α = 0 la série
+   La série ∞  n=1 (−1) diverge car la suite des sommes partielles (SN )N n’est pas convergente.
+
+
+2.1.3.a   Série géométrique
+    Prenons un = xn pour tout n ∈ N.
+    Si |x| ≥ 1 la série diverge, car sont terme générale ne converge pas vers zéro. Si |x| < 1, la
+série est convergente est
+                                           ∞
+                                          X          1
+                                              xn =       .
+                                          n=0
+                                                   1−x
+
+2.1.3.b   Les séries de Riemann
+   On veut étudier la série           ∞
+                                      X 1
+                                               , avec α ∈ R.
+                                      n=1
+                                          nα
+    • Si α ≤ 1, la série ∞     1
+                         P
+                           P∞nα est
+                           n=1       divergente.
+    • Si Si α > 1, la série n=1 n1α est convergente.
+
+2.1.3.c  La série exponentielle
+   Pour tout x ∈ R, la série ∞    xn
+                            P
+                              n=0 n! est convergente et on a
+                                            ∞
+                                            X xn
+                                                       = ex .
+                                            n=0
+                                                n!
+
+                                                   2
+                                                                   Chapitre 2. Variables Aléatoires Discrètes
+
+
+2.1.3.d    Séries télescopiques
+                                                                     P
+   Soit (an )n≥0 une série réelle, et considérons la série              n≥1 un où un = an+1 − an . Notons que
+
+                                   N
+                                   X             N
+                                                 X
+                                         un =          (an+1 − an ) = aN +1 − a1 .
+                                   n=1           n=1
+
+                 P
+Donc, la série    n≥1 un sera convergente si et seulement si la suite (an )n≥0 converge et dans ce
+cas on a
+                                     ∞
+                                     X
+                                               un = α − 1, où α = lim aN .
+                                                                       N
+                                         n=1
+
+Exercice 2.3. Déterminer si la série
+                                                               
+                                                   X          1
+                                                       ln 1 +
+                                                   n≥2
+                                                              n
+
+est convergente ou divergente.
+
+
+2.1.4     Séries à termes positifs
+    Si la suite (un )n est à termes réels positifs, alors la suite des sommes partielles est croissante
+donc elle admet une limite.
+    Si la suite des sommes partielles est majorée, on peut en déduire qu’elle converge, et que la
+série des un converge.
+    Dans le cas contraire, cette série diverge et la suite des sommes partielles tend vers +∞.
+    Dans la suite on va étudier des critères nous permettant comparer des séries afin de déter-
+miner la convergence ou divergence d’une série à termes positifs.
+
+Proposition 2.1 (Critère de domination). On considère deux suite réelles (un )n et (vn )n à
+termes positifs. Supposons qu’ai moins une des affirmations suivante est vraie :
+    ◦ il existe un indice entier m vérifiant
+
+                                                  ∀n ≥ m, 0 ≤ un ≤ vn ,
+
+    ◦ limn un /vn = ℓ < 1.
+Alors,
+                  P                              P
+    • Si la série Pn vn converge, alors la sérieP n un converge aussi,
+    • Si la série n un diverge, alors la série n vn diverge aussi.
+
+Exercice 2.4. Étudier si les séries suivantes :
+                       ∞                   ∞           ∞         ∞
+                       X
+                               n−1
+                                           X   n       X ln(n) X ln(n)
+                              nx     ,               ,        ,        ,
+                        n=1            n=1
+                                           n2 + n + 1 n=1 n     n=1
+                                                                    n2
+
+convergent ou divergent.
+
+                                                             3
+2.2. Variables aléatoires
+
+
+2.2     Variables aléatoires
+    On dit qu’un ensemble est fini s’il contient un nombre fini d’éléments. On note par Card(E)
+le nombre d’éléments de l’ensemble fini E.
+    Le cas où E a un nombre infini d’éléments est plus délicat et il faut faire deux distinctions. On
+dit qu’un ensemble E est infini dénombrable s’il existe une application bijective ϕ : N → E,
+c’est-à-dire si pour chaque élément e ∈ E il existe un unique n ∈ N, tel que e = ϕ(n). Dans le cas
+contraire, si cette application n’existe pas, on dit que l’ensemble E est infini non dénombrable.
+    Le résultat plus important à retenir lors de ce cours c’est que les ensembles des nombres
+naturels N, entiers Z et rationnels Q sont dénombrables. Par contre, les ensembles des nombres
+irrationnels R \ Q, ainsi que les réels R ne sont pas dénombrables ! On peut également montrer
+que tout intervalle [a,b] ⊂ R avec a < b, n’est pas dénombrable.
+
+Exercice 2.5. Montrer que Z est dénombrable.
+
+
+2.3     Notion de variable aléatoire
+Définition 2.1. On appelle variable aléatoire, généralement désignée par une lettre majuscule
+X,Y,Z, etc., est une application depuis l’univers Ω dans l’ensemble des valeurs qu’elle peut
+prendre, noté X(Ω) :
+                               X :     Ω      −→      X(Ω)
+                                                             .
+                                     ω ∈ Ω 7−→ X(ω) ∈ R
+Elle est dite discrète lorsque l’ensemble X(Ω) est fini ou infini dénombrable et elle est dite
+continue lorsque l’ensemble des valeurs prises couvre une partie non dénombrable de R.
+
+    Pour une v.a. discrète, l’ensemble des valeurs prises X(Ω) est fini ou dénombrable. Dans
+la plupart des applications et des exemples, X(Ω) sera une partie de N (ensemble des entiers
+naturels), voire N tout entier (dans le cas d’une variable aléatoire prenant un ensemble infini
+dénombrable de valeurs).
+
+Exemple 2.1.     1. Résultat d’un jet de dé à 6 faces.
+    Si l’on note X le résultat du lancer, il s’agit alors d’une variable aléatoire discrète à
+    valeurs dans X(Ω) = {1,2,3,4,5,6}. Dans ce cas particulier, X(Ω) est confondu avec
+    l’univers Ω, et l’application définissant la v.a. est l’identité. C’est un cas particulier,
+    puisque l’expérience aléatoire sous-jacente fourni déjà un nombre.
+    2. Lancer de 2 pièces de monnaie.
+       Pour le jet de 2 pièces identiques, dont les issues sont notées P (pour Pile) et F (pour
+       Face), on considère l’univers
+
+                                         Ω = {P P,P F,F P,F F },
+
+       où la première (resp. deuxième) lettre représente l’issue du premier (resp. deuxième) jet,
+       obtenant ainsi tous les événements élémentaires de l’expérience. Cet univers n’est pas
+       composé de nombres mais par exemple le nombre de fois où Pile (P ) est apparu constitue
+       une variable aléatoire :
+                                   X : Ω −→ X(Ω) = {0,1,2} ⊂ N.
+
+                                                 4
+                                                         Chapitre 2. Variables Aléatoires Discrètes
+
+
+       Il s’agit d’une variable discrète ne prenant qu’un nombre fini de valeurs (0,1 ou 2 : pour
+       ω = F F , on a X(ω) = X(F F ) = 0, et pour les autres réalisations, on a X(P F ) =
+       X(F P ) = 1, X(P P ) = 2).
+    3. Tirage du loto.
+       Le résultat d’un tirage classique du loto est une variable aléatoire discrète X à valeurs
+       dans {1, . . . ,49} pour le premier numéro. À chaque réalisation ω de l’expérience, on
+       obtient un entier naturel X(ω) compris entre 1 et 49.
+
+On note génériquement xi les valeurs prises par X. Ainsi l’ensemble des valeurs possibles pour
+X s’écrit X(Ω) = {x1 , . . . ,xn } ou X(Ω) = {xi , i = 1, . . . ,n} pour une variable aléatoire prenant
+n différentes valeurs, ou encore X(Ω) = {xi , i ≥ 1} pour une infinité dénombrable de valeurs
+possibles.
+    Pour tout xi ∈ X(Ω), les événements {ω ∈ Ω : X(ω) = xi } engendrés par ces différentes
+valeurs prises, constituent les événements élémentaires de la variable aléatoire X. On les notera
+généralement {X = xi }, ce qui est un petit abus de notation, mais qui va beaucoup alléger
+les notations. Par exemple, dans le cas ci-dessus du lancer de deux pièces, les événements
+élémentaires seront ainsi notés {X = 0} (« Aucun Pile n’a été tiré »), {X = 1} (« Un Pile – et
+un seul – a été tiré au cours des deux lancers ») et {X = 2} (« Deux Piles ont été tirés »).
+Remarque 2.1. Les événements élémentaires d’une variable aléatoire ne sont pas nécessaire-
+ment équiprobables, même si les événements élémentaires de Ω sont équiprobables.
+
+
+2.4      Loi d’une variable aléatoire discrète
+    Pour caractériser le comportement aléatoire d’une v.a. discrète X, on introduira sa loi es-
+sentiellement de deux manières : soit directement en fournissant les probabilités des événements
+élémentaires, soit indirectement en s’intéressant à des données cumulées par l’intermédiaire de
+sa fonction de répartition.
+
+2.4.1     Probabilités élémentaires d’une v.a. discrète
+Définition 2.2. La loi d’une variable discrète X est une probabilité PX définie sur l’espace
+X(Ω) et telle que pour tout x ∈ X(Ω) on a
+                                      PX (x) = P(X = x).
+   Notons que cette définition va complètement définir la probabilité PX pour tout événement
+A ⊂ X(Ω). En effet, pour tout A ⊂ X(Ω) on a
+                                             X
+                                    PX (A) =    PX (x).
+                                                   x∈A
+
+Selon le contexte, on note la probabilité que X prenne la valeur x de différentes manières :
+P ({X = x}), P (X = x), p(x) ou px . Pour une valeur possible xi de X, on note aussi souvent
+pi = P(X = xi ).
+
+   On vérifie aisément que cette application est bien une probabilité (qui vérifie donc les
+axiomes fondamentaux) définie sur l’univers X(Ω) constitué par l’ensemble des valeurs prises
+par X.
+
+                                                  5
+2.4. Loi d’une variable aléatoire discrète
+
+
+Exemple 2.2. Soit le jet d’un dé (équilibré) à 6 faces, et X le résultat d’un jet. On a X(Ω) =
+{1,2,3,4,5,6}. On vérifie directement l’axiome de l’événement certain et l’additivité pour des
+événements disjoints :
+                   PX (X(Ω)) = PX ({1,2,3,4,5,6}) = P (X ∈ {1,2,3,4,5,6})
+                             = P ({X = 1} ∪ · · · ∪ {X = 6})
+                             = P(X = 1) + · · · + P(X = 6)
+                               1          1
+                             =    + ··· +
+                               6          6
+                             = 1.
+
+   Donner la loi d’une variable aléatoire correspond à fournir les probabilités des ses événements
+élémentaires. Ces données peuvent être présentées sous la forme d’un tableau à 2 lignes avec
+autant de colonne que de valeurs possibles pour la v.a. : une première ligne contient les valeurs
+possibles x1 , . . . ,xn prises par X et une seconde ligne contient leurs probabilités respectives. Ce
+tableau peut aussi être représenter graphiquement sous forme d’un diagramme en bâtons.
+
+Exemple 2.3.     1. Soit X une variable aléatoire à valeurs dans {1,2,3,4,5} avec p1 = 0,1,
+    p2 = 0,2, p3 = 0,5, p4 = 0,15 et p5 = 0,05. Alors le tableau s’écrit
+                                               x      1   2   3   4    5
+                                            P(X = x) 0,1 0,2 0,5 0,15 0,05
+       et son diagramme en bâtons est
+
+                                                                0.5
+                                 Probabilités
+
+
+
+
+                                                      0.2
+                                                                        0.15
+                                                0.1
+                                                                               0.05
+
+
+                                                1     2          3       4      5
+                                                              Valeurs
+
+    2. Pour l’exemple d’un dé à six faces équilibrées, ces probabilités sont identiques, notées
+                                                                                    1
+       p1 = p2 = p3 = p4 = p5 = p6 = p de sorte que l’on doit avoir 6p = 1 soit p = ≈ 0,167.
+                                                                                    6
+       Il s’agit en fait d’une loi uniforme.
+                                   x      1   2   3   4   5   6
+                                P(X = x) 1/6 1/6 1/6 1/6 1/6 1/6
+
+
+
+                                                          6
+                                                                      Chapitre 2. Variables Aléatoires Discrètes
+
+                                             0.167 0.167 0.167 0.167 0.167 0.167
+
+
+
+
+                              Probabilités
+
+
+
+
+                                                1     2           3     4     5      6
+                                                                  Valeurs
+
+    3. Pour les exemples des deux lancers d’une même pièce équilibrée, avec X comptant le
+                                       1       1     1
+       nombre de Piles, on obtient p0 = , p1 = , p2 = .
+                                       4       2     4
+                                                       x      0   1   2
+                                                    P(X = x) 1/4 1/2 1/4
+
+
+                                                                    0.5
+                                 Probabilités
+
+
+
+
+                                                      0.25                   0.25
+
+
+
+
+                                                          0          1        2
+                                                                  Valeurs
+
+
+2.4.2    Fonction de répartition
+   La loi d’une variable aléatoire X peut aussi être caractérisée à partir de sa fonction de
+répartition notée FX .
+Définition 2.3. La fonction de répartition FX d’une v.a. X est une fonction qui à chaque réel
+x associe la probabilité que la variable aléatoire X soit inférieure ou égale à x, c’est-à-dire :
+                             FX : R −→ [0 ; 1]
+                                  x 7−→ FX (x) = P(X ≤ x).
+
+                                                              7
+2.4. Loi d’une variable aléatoire discrète
+
+
+À chaque valeur x, FX (x) correspond au cumul des probabilités des événements élémentaires
+qui sont inférieurs ou égaux à x.
+
+Remarque 2.2. Dans le cas discret, FX ne change de valeurs qu’aux valeurs ponctuelles
+x1 , . . . , xn prises par X. Si on ordonne ces valeurs x1 < · · · < xn , il suffit alors d’addition-
+ner les probabilités élémentaires :
+
+      ∀1 ≤ i ≤ n,    FX (xi ) = P(X ≤ xi ) = P(X = x1 ) + · · · + P(X = xi ) = p1 + · · · + pi ,
+
+qui est inférieure à 1 si i < n et égale à 1 si i = n.
+
+
+Exemple 2.4. Soit X une variable aléatoire à valeurs dans {1,2,3,4,5} avec p1 = 0,1, p2 = 0,2,
+p3 = 0,5, p4 = 0,15 et p5 = 0,05. Alors sa fonction de répartition est définie par
+                                              
+                                              
+                                                  0 si x ∈] − ∞; 1[
+                                                  0,1 si x ∈ [1; 2[
+                                              
+                                              
+                                              
+                                              
+                                                  0,3 si x ∈ [2; 3[
+                                              
+                        FX (x) = P(X ≤ x) =
+                                              
+                                                 0,8 si x ∈ [3; 4[
+                                                  0,95 si x ∈ [4; 5[
+                                              
+                                              
+                                              
+                                              
+                                                    1 si x ∈ [5; +∞[
+                                              
+
+
+           FX (x)
+
+                 1                                                  p5
+              0,95
+                                                         p4
+               0,8
+
+
+
+
+                                               p3
+
+
+
+
+               0,3
+
+                                    p2
+
+               0,1
+                         p1
+                0             1          2          3         4          5                    x
+
+                                  Fonction de répartition de X.
+
+
+Propriété 2.1. Si X est une v.a. discrète de fonction de répartition FX , alors
+
+                                                    8
+                                                        Chapitre 2. Variables Aléatoires Discrètes
+
+
+   1. FX est croissante en escalier (càdlàg, continue à droite limite à gauche), avec
+
+                                lim FX (x) = 0     et     lim FX (x) = 1.
+                               x→−∞                      x→+∞
+
+
+   2. Pour tous a,b ∈ R, a < b, P(a < X ≤ b) = FX (b) − FX (a).
+         Preuve :
+         Notons que l’événement (a < X ≤ b) = (X ≤ b) \ (X ≤ a) et (X ≤ a) ⊂ (X ≤ b),
+      donc
+                   P(a < X ≤ b) = P(X ≤ b) − P(X ≤ a) = FX (b) − FX (a). ■
+
+
+2.5     Espérance mathématique et Variance
+2.5.1    Espérance mathématique
+Définition 2.4. L’espérance mathématique d’une variable aléatoire X est sa moyenne théo-
+rique : les valeurs prises par la v.a. sont pondérées par leurs probabilités élémentaires. On la
+note E[X] et elle est définie par
+                                            X
+                                   E[X] =        x · P(X = x).
+                                          x∈X(Ω)
+
+
+
+Exemple 2.5. Lors du lancer de 2 pièces identiques, le nombre moyen de Piles espéré corres-
+pond à l’espérance mathématique de la variable aléatoire X comptant le nombre de Piles, et
+vaut
+                                       1       1       1
+                             E[X] = 0 · + 1 · + 2 · = 1.
+                                       4       2       4
+
+Exemple 2.6. Un autre exemple est celui du calcul de la moyenne d’un étudiant sur un
+semestre : on multiplie la note obtenue dans chaque matière par le nombre de crédits associé,
+on les additionne et on divise le tout par le nombre total de crédits du semestre. On fait donc
+la moyenne pondérée de notes de chaque matière (la pondération des notes étant égale à la
+proportion de crédits que chaque matière représente sur le semestre).
+
+
+Propriété 2.2.     1. Variable aléatoire p.s. constante : si Z est une variable prenant la
+     valeur c avec probabilité 1, alors E[Z] = c.
+
+   2. Linéarité de l’espérance : si X est une variable aléatoire définie sur un univers Ω et
+      a,b deux réels, alors
+                                    E[aX + b] = aE[X] + b.
+
+   3. L’espérance est croissante : si X et Y sont deux variables aléatoires définies sur le
+      même univers Ω et que X ≤ Y avec probabilité 1, alors E[X] ≤ E[Y ].
+         En particulier, si X est une v.a. positive, au sens que P(X ≥ 0) = 1, on a que
+      E[X] ≥ 0. Dans ce cas, E[X] = 0 ssi X est une v.a. constante.
+
+
+                                               9
+2.5. Espérance mathématique et Variance
+
+
+   4. Inégalité de Markov : Soit X une v.a. positive d’espérance finie. Alors
+                                                                 E[X]
+                                        ∀a > 0, P(X ≥ a) ≤            .
+                                                                  a
+
+   5. Formule de transfert discrète (ou « de changement de variable ») : Si X est une
+      variable aléatoire discrète et g une fonction à valeurs réelles définie sur X(Ω), alors
+      Y = g(X) est aussi une variable aléatoire définie sur le même univers Ω et on peut
+      déterminer la loi de Y si on connaît celle de X. L’espérance de Y peut être calculée à
+      partir de sa loi, mais également directement à partir de celle de X grâce à la formule de
+      transfert :                                 X
+                              E[Y ] = E[g(X)] =        g(x) · P(X = x).
+                                                    x∈X(Ω)
+
+Exemple 2.7. Soient X une v.a. et Y = X 2 = g(X), où g(x) = x2 . Alors
+                           X                    X
+                   E[Y ] =       y · P(Y = y) =      x2 · P(X = x).
+                              y∈Y (Ω)                   x∈X(Ω)
+
+Pour déterminer la loi de Y , on le fait à partir de celle de X comme suit : pour y < 0, on a
+P(Y = y) = 0, tandis que pour y ≥ 0, on a
+                                                  √
+                         P(Y = y) = P(|X| = y)
+                                                  √              √
+                                     = P({X = y} ∪ {X = − y})
+                                                 √               √
+                                     = P(X = y) + P(X = − y).
+
+Exemple 2.8. Soient X une v.a. et Y = X k , k ∈ N∗ . Alors, la formule de transfert nous
+indique que l’espérance de X k est
+                                              X
+                            E[Y ] = E[X k ] =   xk · P(X = x),
+                                               x∈X(Ω)
+
+que l’on appelle le moment (simple) d’ordre k de la v.a. X, noté communément mk .
+
+2.5.2    Variance
+    L’espérance E[X] n’est qu’un indicateur moyen et n’est pas suffisant pour caractériser la loi
+d’une variable aléatoire. Pour décrire plus précisément le comportement de X, sans caractériser
+complètement la loi de X, on peut s’intéresser à la répartition attendue des écarts à cette
+moyenne. Cependant, si on considère simplement la différence X −E[X], on obtient une variable
+aléatoire d’espérance nulle, c’est-à-dire un écart moyen à l’espérance nul : par linéarité, E[X −
+E[X]] = 0 (on dit que l’on centre la variable). On pourrait considérer l’espérance de |X − E[X]|
+(écart absolu moyen), mais on considère plus souvent l’espérance de la variable aléatoire (X −
+E[X])2 . Il s’agit du moment centré d’ordre 2 de X, ou variance de X.
+Définition 2.5. La variance mesure la déviation moyenne de X autour de la moyenne espérée
+E[X] et est définie par
+                                               X
+                 Var(X) = E (X − E[X])2 =          (x − E[X])2 · P(X = x).
+                                        
+                                                                                    (2.4)
+                                                x∈X(Ω)
+
+
+                                               10
+                                                       Chapitre 2. Variables Aléatoires Discrètes
+
+
+Remarque 2.3. Var(X) est toujours positive puisqu’il s’agit de l’espérance du carré d’une
+variable aléatoire (qui prend toujours des valeurs positives, donc d’une moyenne espérée au
+minimum supérieure ou égale à 0).
+
+Proposition 2.2. La variance peut également se calculer à l’aide de la formule de Koenig :
+                                                                                      2
+                                       X                            X
+         Var(X) = E[X 2 ] − E[X]2 =            x2 · P(X = x) −             x · P(X = x) .
+                                      x∈X(Ω)                       x∈X(Ω)
+
+
+Démonstration. En effet, en développant l’équation (2.4), on a
+
+               Var(X) = E (X − E[X])2 = E X 2 − 2XE[X] + E[X]2
+                                                                     
+
+                        = E[X 2 ] − 2E[X]E[X] + E[E[X]2 ] = E[X 2 ] − E[X]2
+
+car E[X] ∈ R.
+
+Exemple 2.9. Lorsque X correspond au nombre de Piles obtenu lors du lancer de deux pièces
+équilibrées, dont l’espérance a été déterminée égale à 1, la variance est
+                              1             1            1            1
+                   Var(X) =     · (0 − 1)2 + · (1 − 1)2 + · (2 − 1)2 = .
+                              4             2            4            2
+
+
+Propriété 2.3.     1. Positivité : Pour toute variable aléatoire X, Var(X) ≥ 0, et Var(X) =
+     0 si et seulement si X est constante avec probabilité 1.
+
+   2. Non-linéarité de la variance : Pour toute variable aléatoire X et pour tous a,b ∈ R,
+
+                                      Var(aX + b) = a2 Var(X).
+
+
+   3. Inégalité de Bienaymé-Tchebyshev : Soit X une v.a. de variance finie, alors pour
+      tout a > 0,
+                                                  Var(X)
+                             P (|X − E[X]| ≥ a) ≤        .
+                                                    a2
+Définition 2.6. Pour mesurer la dispersion d’une variable aléatoire X, on considère souvent
+en statistique l’écart-type, lié à la variance par :
+                                                     p
+                                      σX = σ(X) = Var(X).
+
+
+2.6     Lois usuelles discrètes
+    On considère dans toute cette section une variable aléatoire discrète X sur un univers
+quelconque Ω. Nous décrivons ici les lois discrètes les plus importantes – la loi uniforme, la
+loi de Bernoulli, la loi binomiale, le loi géométrique et la loi de Poisson – à travers
+certains exemples de modélisations que l’on traitera également en TD. Certaines généralisations
+sont également présentées à la fin du chapitre.
+
+                                                 11
+2.6. Lois usuelles discrètes
+
+
+2.6.1     Loi uniforme sur {1, . . . ,n}
+   Elle modélise des situations d’équiprobabilité.
+Définition 2.7. On dit qu’une variable aléatoire X suit une loi uniforme sur {1, . . . ,n}, noté
+X ∼ Unif({1, . . . ,n}), lorsqu’elle prend ses valeurs dans {1, . . . ,n} avec d’identiques probabilités
+élémentaires. Puisque leur somme doit valoir 1, on en déduit qu’elles doivent toutes être égales
+à 1/n :
+                                                                    1
+                                   ∀ k = 1, . . . ,n, P(X = k) = .
+                                                                   n
+Elles ont la particularité d’être indépendantes de k.
+
+                                   n+1                  n2 − 1
+Espérance et variance. E[X] =             et Var(X) =          .
+                                     2                    12
+Démonstration. En utilisant la formule (2.1), on obtient
+                                    n                 n
+                                    X          1   1X       1 n(n + 1)   n+1
+                        E[X] =            k·     =       k=            =     .
+                                    k=1
+                                               n   n k=1    n    2        2
+De même, en utilisant la formule (2.2), on obtient
+                      n          n
+                 2
+                      X    12 1X 2      1 n(n + 1)(2n + 1)   (n + 1)(2n + 1)
+            E[X ] =     k · =       k =                    =                 ,
+                    k=1
+                           n  n k=1     n        6                  6
+d’où
+                                                  (n + 1)(2n + 1) (n + 1)2
+                     Var(X) = E[X 2 ] − E[X]2 =                  −
+                                                         6            4
+                                  2(2n2 + 3n + 1) 3(n2 + 2n + 1)   n2 − 1
+                                =                −               =        .
+                                        12               12          12
+
+Exemple 2.10. Soit X la v.a. représentant le résultat d’un jet de dé équilibré à six faces.
+Les n = 6 modalités possibles, x1 = 1, x2 = 2, x3 = 3, x4 = 4, x5 = 5, x6 = 6, ont toutes pour
+probabilité élémentaire 1/6 :
+                                                         1
+                                ∀ k = 1, . . . ,6,
+                                      PX (k) = P(X = k) = ,
+                                                         6
+                          7         35
+et on peut calculer E[X] = et V(X) = .
+                          2         12
+
+2.6.2     Loi de Bernoulli
+   Cette loi est celle de toute variable aléatoire X modélisant une expérience dont l’issue ne
+possède qu’une alternative de type « succès ou échec », « vrai ou faux », « marche ou arrêt »,
+« pile ou face », etc. Un succès est représenté par l’événement {X = 1} tandis que {X = 0}
+correspond à un échec. Puisque l’on a P(X = 0) = 1 − P(X = 1), la loi de X ne dépend que
+d’un paramètre (la probabilité de succès notée p).
+Définition 2.8. Une v.a. X suit la loi de Bernoulli de paramètre p, noté X ∼ Ber(p), si
+X(Ω) = {0,1} et
+                          P(X = 1) = p, P(X = 0) = 1 − p.
+
+                                                      12
+                                                            Chapitre 2. Variables Aléatoires Discrètes
+
+
+Espérance et variance. E[X] = p et Var(X) = p(1 − p).
+Démonstration.
+
+    E[X] = 0 · P(X = 0) + 1 · P(X = 1) = p,           E[X 2 ] = 02 · P(X = 0) + 12 · P(X = 1) = p,
+
+                                          et V(X) = p(1 − p).
+
+
+
+2.6.3     Loi binomiale Bin(n,p)
+   La loi binomiale est la loi de probabilité de toute variable aléatoire représentant une suite
+d’épreuves de Bernoulli possédant les propriétés suivantes :
+    • chaque épreuve donne lieu à deux éventualités exclusives de probabilités respectives p et
+       q = 1 − p (identiques pour toutes les épreuves) ;
+    • les épreuves répétées sont indépendantes les unes des autres ;
+    • la variable aléatoire correspondante prend pour valeur le nombre de succès dans une
+       suite de n épreuves.
+    Deux paramètres (le nombre n d’épreuves (identiques et indépendantes) répétées et la pro-
+babilité p de succès dans l’épreuve de Bernoulli) caractérisent la loi. On dit alors que X suit une
+loi binomiale de paramètres n et p (noté X ∼ Bin(n,p)), à valeurs dans X(Ω) = {0,1,2, . . . ,n}.
+Exemple 2.11. Le nombre de Piles obtenus au cours de n lancers indépendants d’une pièce
+équilibrée est une variable aléatoire discrète, suivant une loi binomiale Bin(n,p) avec p = 21 ,
+puisque la probabilité de succès est celle d’obtenir un pile pour une pièce équilibrée. On a par
+ailleurs
+                                X = X1 + · · · + Xk + · · · + Xn ,
+où les Xk sont des variables aléatoires de Bernoulli indépendantes 1 de paramètre p = 12 , cor-
+respondant à une seule épreuve de pile ou face.
+Exemple 2.12. Le nombre de boules rouges extraites au cours de n tirages successifs avec
+remise (pour assurer l’indépendance des tirages) d’une boule dans une urne contenant des
+boules rouges et blanches dans des proportions p et q = 1 − p est une variable aléatoire de loi
+Bin(n,p).
+    Le nombre de possibilités de k succès en n essais est Cnk . Il suffit alors de les multiplier par
+les probabilités de succès et d’échecs pour obtenir les probabilités élémentaires de la loi
+binomiale :
+                       ∀k ∈ {0, . . . ,n}, P(X = k) = Cnk · pk · (1 − p)n−k .                   (2.5)
+
+Espérance et variance. E[X] = n · p et Var(X) = n · p · (1 − p).
+Exercice 2.6. À l’aide de la fonction réelle
+                                                 n  
+                                                X   n k
+                                          f :x→
+                                              7       x ,
+                                                k=0
+                                                    k
+
+  1. La notion d’indépendance sera définie dans le prochain chapitre.
+
+
+                                                    13
+2.6. Lois usuelles discrètes
+
+
+et ces dérivées, déterminer les valeurs de
+                                n           n  
+                              X     n     k
+                                             X   n
+                                       kx et        k(k − 1)xk .
+                               k=0
+                                    k        k=0
+                                                 k
+
+Puis, utiliser ces résultats pour montrer que si X ∼ Bin(n, p), alors son espérance et sa variance
+viennent données par
+                              E[X] = n · p et Var(X) = n · p · (1 − p).
+Exemple 2.13.      1. Un atelier comporte 100 machines identiques. Chaque machine a une
+    probabilité p = 0,01 de tomber en panne dans une journée. Lorsque l’on suppose que les
+    machines tombent en panne de manière indépendante, la variable aléatoire X désignant
+    le nombre de machines tombant en panne dans une journée suit une loi Bin(100; 0,01) et
+    les probabilités que ce nombre soit égal à k est donc évalué grâce à (2.5). En particulier,
+    on a directement un nombre moyen de pannes égal à E[X] = 100 × 0,01 = 1, la variance
+    étant V(X) = 100 × 0,01 × 0,99 = 0,99.
+    2. Une machine qui a une probabilité p = 0,01 de tomber en panne dans une journée est
+       amenée à fonctionner pendant 20 jours consécutifs. Sous quelles conditions la variable
+       aléatoire X représentant le nombre de jours avec panne pendant ces 20 journées suit-elle
+       une loi binomiale ? Dans ce cas, laquelle ?
+       Réponse : En supposant l’indépendance des pannes, i.e. en considérant une restauration
+       à l’identique de chaque machine après une panne, X suit une loi Bin(20; 0,01).
+    3. Au cours de 1 000 lancers d’une pièce équilibrée, le nombre de Piles obtenu suit une loi
+       binomiale Bin(1 000; 0,5) et le nombre moyen de Piles obtenu sera donc égal à 1 000 ×
+       0,5 = 500.
+   Si l’on répète de façon indépendante la même expérience n fois, puis m fois, on obtient deux
+variables aléatoires X ∼ Bin(n,p) et Y ∼ Bin(m,p). La somme X + Y représente le nombre
+total de succès dans les n + m expériences, donc X + Y ∼ Bin(n + m,p).
+   Plus formellement :
+Théorème 2.1. Soient X ∼ Bin(n,p) et Y ∼ Bin(m,p) deux variables aléatoires indépendantes.
+Alors,
+                               X + Y ∼ Bin(n + m,p).
+
+2.6.4    Loi géométrique
+   Si, au lieu de s’intéresser au nombre de succès rencontrés au cours d’un certain nombre
+de tirages, on se focalise sur le nombre d’essais nécessaires pour voir apparaître un succès, on
+obtient une loi géométrique au lieu d’une loi binomiale.
+Définition 2.9. La loi géométrique modélise la loi d’une variable aléatoire X pouvant prendre
+toutes les valeurs entières non nulles, soit X(Ω) = N∗ , et qui comptabilise le nombre d’essais
+nécessaires pour l’obtention d’un succès au cours d’une suite d’épreuves de Bernoulli indépen-
+dantes et de même paramètre p. On note alors X ∼ Geom(p). Grâce à l’indépendance, les
+probabilités sont alors simplement données par l’expression
+
+                               ∀k ∈ N∗ ,   P(X = k) = p · (1 − p)k−1 .
+
+                                                 14
+                                                                 Chapitre 2. Variables Aléatoires Discrètes
+
+
+Le facteur (1 − p)k−1 correspond à la probabilité d’avoir k − 1 échecs au k − 1 premiers lancers
+et p correspond à la probabilité du succès au k ème lancer.
+Exemple 2.14.        1. Le nombre aléatoire X de Piles obtenus avant l’apparition du premier
+      Face au cours de lancers indépendants d’une pièce équilibrée suit une loi géométrique de
+      paramètre 12 .
+   2. Le nombre de boules blanches extraites avant l’apparition de la 1ère boule rouge au cours
+      d’une suite de tirages avec remise dans une urne contenant des boules rouges et blanches
+      dans des proportions p et 1 − p suit une loi géométrique de paramètre p.
+
+                                             1             1−p
+Espérance et variance. E[X] =                  et Var(X) =     .
+                                             p              p2
+Démonstration. Rappelons que, pour tout x ∈ [0,1[,
+                                                       n
+                                   X
+                                         k
+                                                       X               1 − xn    1
+                     S(x) =              x = lim             xk = lim         =     ,
+                                               n→+∞               n→+∞ 1 − x    1−x
+                                   k≥0                 k=0
+                                                ′ 
+                      ′
+                                   X         1
+                                             k−1          1
+                   S (x) =     kx    =             =           ,
+                           k≥1
+                                          1−x         (1 − x)2
+                                                          ′
+                    ′′
+                           X
+                                         k−2         1              2
+                   S (x) =     k(k − 1)x      =          2
+                                                              =          3
+                                                                           .
+                           k≥2
+                                                  (1 − x)        (1 − x)
+
+Ainsi, pour p > 0,
+                          X                                                    p          1
+              E[X] =            k · p · (1 − p)k−1 = p · S ′ (1 − p) =                  =   .
+                          k≥1
+                                                                         (1 − (1 − p))2   p
+
+De même,
+            X                                          X                              X
+E[X 2 ] =         k 2 · p · (1 − p)k−1 = p(1 − p)            k(k − 1)(1 − p)k−2 + p         k(1 − p)k−1
+            k≥1                                        k≥1                            k≥1
+                                                                2p(1 − p)     1  2(1 − p) 1  2−p
+        = p(1 − p) · S ′′ (1 − p) + p · S ′ (1 − p) =                      3
+                                                                             + =      2
+                                                                                         + =     .
+                                                              (1 − (1 − p))   p     p     p   p2
+D’où
+                                                               2−p   1    1−p
+                          Var(X) = E[X 2 ] − E[X]2 =               −    =     .
+                                                                p2   p2    p2
+
+
+
+2.6.5    Loi de Poisson
+   Cette loi a initialement été introduite pour évaluer le nombre aléatoire d’événements de
+même probabilité réalisés pendant une durée donnée. Elle peut modéliser par exemple le nombre
+d’appels reçus par un standard téléphonique dans une journée, le nombre de clients se présentant
+à un guichet en une heure, etc.
+
+   La loi s’exprime à l’aide de la fonction exponentielle et dépend d’un paramètre λ > 0 qui
+correspond au nombre moyen d’occurrence du phénomène observé pendant la durée donnée.
+Plus formellement :
+
+                                                        15
+2.6. Lois usuelles discrètes
+
+
+Définition 2.10. Une variable aléatoire X suit une loi de Poisson de paramètre λ > 0, notée
+Poi(λ), lorsque X(Ω) = N et
+
+                                                                         λk
+                                 ∀k ∈ N,      P(X = k) = e−λ ·              .              (2.6)
+                                                                         k!
+
+Espérance et variance. E[X] = λ et Var(X) = λ.
+
+Démonstration. En utilisant le développement en série de l’exponentielle, c’est-à-dire
+                                                          X xk
+                                        ∀x ∈ R,    ex =              ,
+                                                          k≥0
+                                                                k!
+
+on a
+                 X                      X λk             X λk−1              X λk
+        E[X] =         k · P(X = k) =       k e−λ = λe−λ              = λe−λ        = λ.
+                 k≥0                    k≥1
+                                             k!          k≥1
+                                                             (k − 1)!        k≥0
+                                                                                 k!
+
+De même,
+                            X                      λk −λ
+                                                   X              X       λk−1
+               E[X 2 ] =        k 2 · P(X = k) =      e = λe−λ
+                                                        k2            k
+                           k≥0                 k≥1
+                                                   k!             k≥1
+                                                                        (k − 1)!
+                                                                             !
+                                             k         X λk−1         X λk
+                                X          λ
+                         = λe−λ     (k + 1) = λe−λ λ                +
+                                k≥0
+                                           k!          k≥1
+                                                           (k − 1)! k≥0 k!
+                                               !
+                                    X λk
+                         = λe−λ λ          + eλ = λ2 + λ.
+                                    k≥0
+                                        k!
+
+D’où Var(X) = E[X 2 ] − E[X]2 = λ.
+
+Exemple 2.15. Si on sait qu’en général un standard téléphonique reçoit en moyenne 20 appels
+dans la journée et que l’on peut modéliser le nombre aléatoire d’appels par une loi de Poisson,
+on pourra calculer la probabilité d’avoir 5 appels en remplaçant k par 5 et λ par 20 dans la
+formule (2.6) (soit une loi de Poisson Poi(20)).
+
+   Dans la pratique, des tables donnant les probabilités élémentaires pour différentes valeurs
+du paramètre sont disponibles et utilisées. Ces valeurs peuvent être calculés également à l’aide
+d’un logiciel. Par exemple, la probabilité d’avoir 5 appels dans l’Exemple 2.15, c’est-à-dire la
+probabilité P(X = 5) où X est une v.a. Poi(20) peut être calculé avec le code de Python :
+from scipy . stats import poisson
+
+lam = 20
+k = 5
+p = poisson . pmf (k , lam )
+
+print ( " Probabilité = " , p )
+
+
+
+                                                   16
+                                                        Chapitre 2. Variables Aléatoires Discrètes
+
+
+2.6.5.a   La loi Binomiale et la loi de Poisson
+   La loi binomiale Xn ∼ Bin(n,pn ) décrit le nombre de succès dans n essais de Bernoulli de
+probabilité pn . Si n est très grand et que pn est très petit (mais de telle sorte que le nombre
+moyen d’événements npn reste de l’ordre d’une constante λ), on se trouve dans la situation où
+chaque événement est rare mais où le nombre total d’essais est énorme.
+   Dans ce régime, le modèle binomial est bien approché par une loi de Poisson, qui est la loi
+naturelle des événements rares.
+
+Théorème 2.2 (Convergence binomiale–Poisson). Soit Xn ∼ Bin(n,pn ). Si npn → λ quand
+n → ∞ (en particulier pn → 0), alors pour tout k ∈ N,
+
+                                                             λk
+                                     lim P(Xn = k) = e−λ        .
+                                    n→∞                      k!
+   On retrouve ainsi le schéma de Poisson : par exemple, le nombre d’appels reçus dans une mi-
+nute, le nombre d’accidents sur une route donnée en un mois, ou encore le nombre de mutations
+génétiques sur un fragment d’ADN, sont typiquement modélisés par une loi de Poisson.
+
+Démonstration. Soit k ∈ N fixé. On a
+                                             
+                                             n k
+                                P(Xn = k) =    pn (1 − pn ) n−k .
+                                             k
+
+On réécrit
+                               n(n − 1) · · · (n − k + 1) k
+                 P(Xn = k) =                             pn (1 − pn )n (1 − pn )−k .
+                                           k!
+   Considérons les différents facteurs :
+                                                     k−1
+                         n(n − 1) · · · (n − k + 1) Y       j
+                                                               
+                                                   =     1 − n
+                                                                 −−−→ 1,
+                                     nk              j=0
+                                                                  n→∞
+
+
+                                           (npn )k −−−→ λk ,
+                                                      n→∞
+
+                                        (1 − pn )n −−−→ e−λ ,
+                                                      n→∞
+
+                                       (1 − pn )−k −−−→ 1.
+                                                      n→∞
+
+
+   En regroupant, on obtient
+
+                    nk pkn n(n − 1) · · · (n − k + 1)              n             −k      λk −λ
+      P(Xn = k) =         ·                           · (1 − p n )   · (1 − p n )   −−−→    e .
+                     k!                nk                                           n→∞  k!
+
+
+
+Corollaire 2.1 (Cas particulier pn = λ/n). Si Xn ∼ Bin(n,λ/n), alors pour tout k ∈ N,
+
+                                                             λk
+                                     lim P(Xn = k) = e−λ        .
+                                    n→∞                      k!
+
+                                                 17
+2.6. Lois usuelles discrètes
+
+
+Exemple 2.16. Reprenons l’Exemple 2.13 (1) : Un atelier comporte n = 100 machines iden-
+tiques. Chaque machine a une probabilité p = 0,01 de tomber en panne dans une journée. La
+variable aléatoire X désignant le nombre de machines tombant en panne dans une journée suit
+une loi Bin(100; 0,01) et les probabilités que ce nombre soit égal à k est donc évalué grâce
+à (2.5). On pourrait également estimer cette probabilité à l’aide de l’approximation par une loi
+de Poisson de paramètre λ = n p = 1. Le graphique suivant montre les vrais probabilités et
+leurs approximation par la loi Poisson, pour k ∈ {0,1, . . . , 10}.
+                              0.4
+                                                             Bin(n = 100, p = 0,01)
+                                                             Poisson(λ = 1)
+                              0.3
+               Probabilités
+
+
+
+
+                              0.2
+
+
+                              0.1
+
+
+                               0
+                                    0   1   2   3   4    5   6   7    8    9   10
+                                                         k
+Un graphique similaire peut être généré avec le code Python :
+import matplotlib . pyplot as plt
+from scipy . stats import binom , poisson
+
+# Paramètres
+n = 100
+p = 0.01
+lam = n * p
+
+# Support des valeurs possibles (0 à environ 10 suffit )
+x = list ( range (0 , 20))
+# Probabilités
+binom_pmf = [ binom . pmf (k , n , p ) for k in x ]
+poisson_pmf = [ poisson . pmf (k , lam ) for k in x ]
+
+# Tracé
+plt . figure ( figsize =(8 ,5))
+plt . plot (x , binom_pmf , ’o - ’ , label = f ’ Binomiale ({ n } ,{ p }) ’)
+plt . plot (x , poisson_pmf , ’s - - ’ , label = f ’ Poisson ({ lam :.0 f }) ’)
+
+plt . title ( " Comparaison Binomiale vs Poisson " )
+plt . xlabel ( " k " )
+plt . ylabel ( " Probabilités " )
+plt . legend ()
+plt . grid ( True , linestyle = ’ -- ’ , alpha =0.6)
+plt . show ()
+
+
+                                                    18
+

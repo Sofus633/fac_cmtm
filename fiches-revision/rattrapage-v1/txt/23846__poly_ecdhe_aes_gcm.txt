@@ -1,0 +1,708 @@
+                      Échange de clé et chiffrement authentifié
+                           ECDHE, AES et AES-GCM
+
+                                            L2 informatique
+
+
+
+1      Objectif général
+
+Nous savons déjà signer avec ECDSA et calculer dans un corps fini. Il reste à construire une com-
+munication confidentielle :
+      1. les deux correspondants établissent une clé commune avec ECDHE ;
+      2. cette clé sert ensuite à chiffrer efficacement les données avec AES-GCM ;
+      3. GCM protège à la fois la confidentialité et l’intégrité des données.
+La signature et l’échange de clé ont des rôles différents. Une signature ECDSA prouve l’origine d’un
+message. ECDHE produit un secret commun. Dans un protocole réel, par exemple TLS 1.3, l’échange
+ECDHE est authentifié, notamment à l’aide d’une signature cryptographique, afin d’empêcher une
+attaque de l’homme du milieu. Cela nécessite un mécanisme pour associer une clé publique à une
+personne ou à un site web. Ce sujet ne sera pas abordé ici, mais vous pouvez consulter la solution
+utilisée par TLS : les certificats X.509.
+
+
+2      ECDH et ECDHE
+
+2.1     Le calcul commun
+
+On fixe une courbe elliptique, un point public G et un grand entier premier q tel que qG = O. Tous
+les scalaires sont pris modulo q.
+On note
+                                            L(q) = bitlen(q)
+la longueur en bits de l’ordre q. Pour les courbes elliptiques usuelles, L(q) vaut typiquement environ
+256, 384 ou 521 bits. Les scalaires secrets a et b sont choisis uniformément dans {1, . . . , q − 1} ; leur
+représentation utilise donc au plus L(q) bits.
+La longueur L(q) ne doit pas être confondue avec le niveau de sécurité : un groupe elliptique d’ordre
+proche de 2256 offre environ 128 bits de sécurité contre les attaques classiques connues.
+Alix choisit un entier secret a et publie A = aG. Billie choisit un entier secret b et publie B = bG.
+Ils calculent alors
+
+                     SA = aB = a(bG) = (ab)G,           SB = bA = b(aG) = (ab)G.
+
+Ils obtiennent donc le même point S = (ab)G. Un observateur connaît G, A et B, mais ne sait pas
+retrouver efficacement a ou b sur une courbe convenablement choisie.
+Le point S n’est pas utilisé directement comme clé AES. On donne sa représentation à une fonction
+de dérivation de clé, notée KDF :
+
+                                        K = KDF(S, contexte).
+
+                                                    1
+La KDF transforme le secret commun en une clé de la longueur voulue, sans diminuer inutilement le
+niveau de sécurité fourni par l’échange ECDH. Elle ne peut cependant pas l’augmenter : un échange
+offrant environ 112 bits de sécurité ne produit pas une sécurité de 256 bits par le simple fait que
+l’on en dérive une clé AES de 256 bits.
+Le contexte précise l’usage de cette clé, par exemple « chiffrement d’Alix vers Billie », afin que des
+usages différents du même secret produisent des clés différentes. La fonction généralement utilisée
+est HKDF, qui repose sur une fonction de hachage.
+
+
+2.2   ECDH statique : une idée historiquement compréhensible, mais désormais
+      indésirable
+
+Dans l’usage dit statique, Alix ou Billie conserve longtemps le même couple (a, A = aG). Cette
+solution a existé parce qu’elle évitait de générer et d’authentifier une nouvelle clé publique à chaque
+connexion. Une clé ECDH durable pouvait être placée dans un certificat ; elle servait alors à la
+fois d’identité cryptographique et au calcul du secret. Cela réduisait aussi les calculs et facilitait
+certaines précompositions, à une époque où les machines et les cartes à puce étaient moins rapides.
+Ce protocole ne fournit pas de confidentialité persistente et ne doit pas être utilisé : si un attaquant
+enregistre les échanges puis récupère plus tard la clé privée statique a, il peut recalculer les anciens
+secrets aB à partir des anciens points publics B. Toutes les anciennes communications enregistrées
+deviennent déchiffrables. Ce protocole a d’ailleurs été supprimé de la version finale de TLS 1.3.
+
+
+2.3   ECDHE : des secrets éphémères
+
+Le E final signifie ephemeral. Pour chaque session, Alix choisit un nouveau a et Billie un nouveau
+b. Après dérivation des clés de session, ces secrets sont effacés.
+Si la clé d’authentification durable d’un serveur est compromise plus tard, elle ne permet pas de
+recalculer les anciens (ab)G, puisque les anciens a et b n’existent plus. Cette propriété est appelée
+confidentialité persistente (forward secrecy).
+
+Attention. ECDHE seul n’authentifie personne. Un attaquant placé au milieu peut établir une
+clé avec Alix et une autre avec Billie. Il faut authentifier l’échange, typiquement en signant la
+transcription de la négociation avec une clé de confiance.
+
+Remarque. La confidentialité persistente ne répare pas une machine déjà compromise pendant la
+session : un logiciel espion peut lire les clés présentes en mémoire. Elle protège les sessions passées
+contre une compromission ultérieure d’une clé durable.
+
+
+3     AES : un chiffrement par blocs
+
+AES transforme un bloc de 128 bits, soit 16 octets, en un autre bloc de 128 bits. La clé contient
+128, 192 ou 256 bits. Nous détaillons AES-128 : sa clé contient 16 octets et le chiffrement comporte
+10 tours.
+AES n’est pas une formule appliquée directement à un fichier entier. C’est une permutation à clé
+sur un bloc :
+                                        C = AESK (P ).
+P et C sont deux mots de 128 bits, soit 16 octets. Avec une clé fixée, deux blocs clairs égaux donnent
+toujours deux blocs chiffrés égaux. Cette propriété explique pourquoi AES doit être intégré à un
+mode d’utilisation (voir section 4).
+
+
+                                                   2
+3.1   L’état
+
+Les 16 octets sont rangés par colonnes dans une matrice 4 × 4. Par exemple,
+
+                     00 11 22 33 44 55 66 77 88 99 aa bb cc dd ee ff
+
+devient                                                           
+                                          00     44     88     cc
+                                        11      55     99     dd
+                                                                 .
+                                                                
+                                        
+                                        22      66     aa     ee
+                                          33     77     bb     ff
+Cette convention est importante : lire les octets ligne par ligne produirait un autre calcul.
+
+
+3.2   Principe des clés de tour
+
+AES n’utilise pas directement la même clé de 16 octets à chaque tour. À partir de la clé initiale K,
+un algorithme public appelé expansion de clé calcule 11 clés de tour
+
+                                        K (0) , K (1) , . . . , K (10) ,
+
+chacune contenant 16 octets.
+Avant de voir comment ces clés sont calculées, nous verrons le chiffrement lui-même.
+
+
+3.3   AddRoundKey
+
+On combine l’état avec la clé du tour, elle aussi rangée en matrice 4 × 4, en effectuant un XOR octet
+par octet :
+                                         état ← état ⊕ K (r) .
+Exemple sur un octet :
+                                             53 ⊕ CA = 99,
+car 01010011 ⊕ 11001010 = 10011001.
+Le chiffrement commence par un AddRoundKey utilisant K (0) . C’est la seule étape qui dépend
+directement de la clé ; les autres étapes sont publiques.
+
+
+3.4   SubBytes
+
+Chaque octet est remplacé indépendamment à l’aide de la table fixe appelée S-box, présentée figure 1.
+Cette substitution, fixée par le protocole AES, est inversible et non linéaire.
+Pour lire la table, le premier chiffre hexadécimal de l’octet donne la ligne et le second donne la
+colonne. Par exemple, la case située à la ligne 5 et à la colonne 3 contient ed, donc
+
+                                                53 7−→ ed.
+
+De même, la première case contient 63, donc 00 7−→ 63.
+La non-linéarité de cette table empêche de ramener AES à un simple système d’équations linéaires.
+
+
+
+
+                                                       3
+                               0 1 2 3 4 5 6 7 8 9 a b c d e f
+                           0   63 7c 77 7b f2 6b 6f c5 30 01 67 2b fe d7 ab 76
+                           1   ca 82 c9 7d fa 59 47 f0 ad d4 a2 af 9c a4 72 c0
+                           2   b7 fd 93 26 36 3f f7 cc 34 a5 e5 f1 71 d8 31 15
+                           3   04 c7 23 c3 18 96 05 9a 07 12 80 e2 eb 27 b2 75
+                           4   09 83 2c 1a 1b 6e 5a a0 52 3b d6 b3 29 e3 2f 84
+                           5   53 d1 00 ed 20 fc b1 5b 6a cb be 39 4a 4c 58 cf
+                           6   d0 ef aa fb 43 4d 33 85 45 f9 02 7f 50 3c 9f a8
+                           7   51 a3 40 8f 92 9d 38 f5 bc b6 da 21 10 ff f3 d2
+                           8   cd 0c 13 ec 5f 97 44 17 c4 a7 7e 3d 64 5d 19 73
+                           9   60 81 4f dc 22 2a 90 88 46 ee b8 14 de 5e 0b db
+                           a   e0 32 3a 0a 49 06 24 5c c2 d3 ac 62 91 95 e4 79
+                           b   e7 c8 37 6d 8d d5 4e a9 6c 56 f4 ea 65 7a ae 08
+                           c   ba 78 25 2e 1c a6 b4 c6 e8 dd 74 1f 4b bd 8b 8a
+                           d   70 3e b5 66 48 03 f6 0e 61 35 57 b9 86 c1 1d 9e
+                           e   e1 f8 98 11 69 d9 8e 94 9b 1e 87 e9 ce 55 28 df
+                           f   8c a1 89 0d bf e6 42 68 41 99 2d 0f b0 54 bb 16
+
+      Figure 1 – S-box de SubBytes. Les indices de ligne et de colonne sont hexadécimaux.
+
+3.5   ShiftRows
+
+La ligne 0 ne bouge pas ; les lignes 1, 2 et 3 sont décalées cycliquement vers la gauche de 1, 2 et 3
+positions. Ainsi,                                                  
+                               a0 a1 a2 a3             a0 a1 a2 a3
+                            b
+                             0 b1 b2 b3 
+                                                     b
+                                                      1 b2 b3 b0 
+                                                                     
+                                                7−→                 .
+                             c0 c1 c2 c3            c2 c3 c0 c1 
+                            
+
+                               d0 d1 d2 d3             d3 d0 d1 d2
+Les octets d’une même colonne sont ainsi répartis entre plusieurs colonnes avant le mélange suivant.
+
+
+3.6   MixColumns
+
+Chaque colonne est remplacée par une combinaison linéaire de ses quatre octets dans F256 . La
+matrice suivante n’est ni choisie par l’utilisateur ni calculée à partir de la clé : c’est une constante
+fixée par le protocole AES.
+Pour une colonne                                      
+                                                       s0
+                                                     s 
+                                                      1
+                                                      ,
+                                                     s2 
+                                                       s3
+la nouvelle colonne est calculée par
+                                   ′                                
+                                   s0    02           03        01   01   s0
+                                  s′  01           02        03   01 s1 
+                                                                        
+                                   1 
+                                   ′=                                .
+                                                                             
+                                  s2  01           01        02   03 s2 
+                                   s′3   03           01        01   02   s3
+                                            |              {z           }
+                                                matrice fixée par AES
+
+
+Les additions et les multiplications de ce produit matriciel sont celles de F256 . Dans ce corps,
+l’addition est le XOR.
+En développant les quatre lignes de la matrice, on obtient :
+                                   s′0 = (02 · s0 ) ⊕ (03 · s1 ) ⊕ s2 ⊕ s3 ,
+                                   s′1 = s0 ⊕ (02 · s1 ) ⊕ (03 · s2 ) ⊕ s3 ,
+                                   s′2 = s0 ⊕ s1 ⊕ (02 · s2 ) ⊕ (03 · s3 ),
+                                   s′3 = (03 · s0 ) ⊕ s1 ⊕ s2 ⊕ (02 · s3 ).
+
+                                                        4
+Le symbole · désigne ici la multiplication dans F256 , et non la multiplication ordinaire des entiers.
+Considérons par exemple la colonne                           
+                                             s0    d4
+                                            s  bf
+                                             1  
+                                              =  .
+                                            s2  5d
+                                             s3    30
+
+Les produits utiles dans F256 sont
+
+                                         x    d4 bf 5d 30
+                                       02 · x b3 65 ba 60 .
+                                       03 · x 67 da e7 50
+
+Les quatre équations donnent alors
+
+                                     s′0 = b3 ⊕ da ⊕ 5d ⊕ 30 = 04,
+                                     s′1 = d4 ⊕ 65 ⊕ e7 ⊕ 30 = 66,
+                                     s′2 = d4 ⊕ bf ⊕ ba ⊕ 50 = 81,
+                                     s′3 = 67 ⊕ bf ⊕ 5d ⊕ 60 = e5.
+
+Ainsi,                                                         
+                                            d4      04
+                                           bf    66
+                                             7−→   .
+                                                  
+                                           5d    81
+                                            30      e5
+
+Chaque octet de sortie dépend donc des quatre octets de la colonne. Avec ShiftRows, cette opération
+diffuse progressivement chaque modification dans tout l’état.
+
+
+3.7      Organisation des tours
+
+Pour AES-128, l’expansion de la clé calcule donc 11 clés de tour de 16 octets : une pour l’étape
+initiale et une pour chacun des 10 tours.
+
+
+      Étape            Opérations                                            Clé de tour utilisée
+      Initialisation   AddRoundKey                                           K (0)
+      Tours 1 à 9      SubBytes, ShiftRows, MixColumns, AddRoundKey          K (1) à K (9)
+      Tour 10          SubBytes, ShiftRows, AddRoundKey                      K (10)
+
+
+Le dernier tour ne contient pas MixColumns. Le déchiffrement applique les opérations inverses dans
+l’ordre inverse avec les clés de tour correspondantes.
+
+
+3.8      Les clés de tour
+
+AES n’utilise pas directement la même clé à chaque tour. À partir de la clé initiale, un algorithme
+public appelé expansion de la clé calcule une clé de 16 octets pour chaque tour.
+Pour AES-128, on obtient onze clés de tour :
+
+                                         K (0) , K (1) , . . . , K (10) .
+
+
+                                                        5
+La première est simplement la clé initiale :
+                                                 K (0) = K.
+
+La clé K (0) est utilisée par le premier AddRoundKey, avant le premier tour. Les clés K (1) , . . . , K (10)
+sont ensuite utilisées par les dix tours d’AES.
+
+
+Calcul de la clé de tour suivante
+
+Une clé de tour est constituée de quatre mots de quatre octets :
+                                       K (r−1) = (w0 , w1 , w2 , w3 ) .
+
+Chaque mot est un vecteur colonne de quatre octets. Par exemple,
+                                                               
+                                                      a0
+                                                     a 
+                                                w3 =  1  .
+                                                      
+                                                     a2 
+                                                      a3
+
+À partir des quatre mots de K (r−1) , on calcule les quatre mots de la clé suivante :
+                                         K (r) = w0′ , w1′ , w2′ , w3′ .
+                                                                            
+
+
+On commence par transformer le dernier mot (les fonctions utilisées sont décrites plus loin) :
+                                                                        
+                                t = SubWord RotWord(w3 ) ⊕ Rconr .
+
+Les quatre mots de la nouvelle clé sont ensuite calculés successivement :
+
+                                               w0′ = w0 ⊕ t,
+                                               w1′ = w1 ⊕ w0′ ,
+                                               w2′ = w2 ⊕ w1′ ,
+                                               w3′ = w3 ⊕ w2′ .
+
+On peut donc résumer le calcul par
+                         NextRoundKeyr (w0 , w1 , w2 , w3 ) = w0′ , w1′ , w2′ , w3′ .
+                                                                                    
+
+
+Les opérations utilisées sont les suivantes.
+
+
+Rotation des octets.       La fonction RotWord effectue un décalage cyclique d’un octet vers le haut :
+                                                                         
+                                                 a0    a1
+                                                a  a 
+                                                 1  2
+                                        RotWord   =   .
+                                                a2  a3 
+                                                 a3    a0
+
+
+Application de la S-box.         La fonction SubWord applique la S-box de SubBytes à chacun des
+quatre octets :                                                              
+                                               a0    S(a0 )
+                                              a  S(a )
+                                               1     1 
+                                      SubWord   =       .
+                                              a2  S(a2 )
+                                               a3    S(a3 )
+
+                                                        6
+Constante de tour. Pour chaque tour r, Rconr est un vecteur colonne de quatre octets fixé par
+le standard AES. Seul le premier octet est non nul.
+Pour les cinq premiers tours :
+
+                             r      
+                                      1     
+                                               2       
+                                                          3    
+                                                                  4    
+                                                                          5
+                                     01       02         04      08      10
+                                    00     00       00    00    00 .
+                           Rconr
+                                                                 
+                                                                 
+                                    00     00       00    00    00
+                                     00       00         00      00      00
+
+Pour les cinq tours suivants :
+
+                             r      
+                                      6     
+                                               7       
+                                                          8    
+                                                                  9    
+                                                                         10
+                                     20       40         80      1b      36
+                                    00     00       00    00    00 .
+                           Rconr
+                                                                 
+                                                                 
+                                    00     00       00    00    00
+                                     00       00         00      00      00
+
+Remarque. Les clés de tour ne sont pas des clés secrètes indépendantes : elles sont toutes entiè-
+rement déterminées par la clé initiale. L’expansion de la clé permet d’utiliser une valeur différente
+lors de chaque AddRoundKey.
+
+AES-192 et AES-256 conservent un état de 4 × 4 octets et des clés de tour de 16 octets. Les octets
+supplémentaires de la clé initiale interviennent dans une expansion de clé analogue, mais légèrement
+plus complexe, qui produit davantage de clés de tour : AES-192 effectue 12 tours et AES-256 en
+effectue 14.
+
+
+4     Pourquoi un mode d’utilisation ?
+
+Un fichier, une vidéo ou un flux réseau est beaucoup plus long que 16 octets. Il faut donc préciser
+comment les appels à AES s’enchaînent, comment traiter un dernier bloc incomplet et, idéalement,
+comment détecter une modification des données. C’est le rôle d’un mode d’utilisation.
+
+
+4.1   ECB : la mauvaise idée
+
+ECB applique simplement
+                                            Ci = AESK (Pi ).
+Cette idée paraît naturelle, mais elle révèle les répétitions :
+
+                                        Pi = Pj   =⇒        Ci = Cj .
+
+Le contenu exact des blocs n’est pas lisible, mais leur structure reste visible. Ce mode, supprimé de
+TLS 1.3, ne protège pas non plus l’intégrité des données et ne doit pas être utilisé pour chiffrer des
+messages ou des fichiers.
+Pour illustrer le problème d’ECB, on a généré une image en niveaux de gris qui mesure 592 ×
+592 pixels. Les octets sont lus ligne par ligne puis chiffrés par blocs de 16 octets avec la clé
+00112233445566778899aabbccddeeff. Le résultat est visible à droite de la figure : les octets chiffrés
+sont simplement représentés par des niveaux de gris.
+
+
+
+
+                                                    7
+               Image d’origine                          Octets de l’image chiffrés par AES-ECB
+
+Figure 2 – Les octets ne sont plus noirs ou blancs, mais les zones répétées produisent les mêmes
+motifs chiffrés. La structure du QR code reste reconnaissable.
+
+
+5     Le mode GCM
+
+GCM est un mode de chiffrement authentifié. Il produit :
+  — un texte chiffré C, qui assure la confidentialité ;
+  — un tag T , qui permet de vérifier l’intégrité et l’authenticité du message.
+GCM combine deux mécanismes :
+  — AES est utilisé pour produire une séquence brouillante qui permet de chiffrer le message ;
+  — GHASH est utilisé pour calculer une valeur d’authentification du texte chiffré.
+
+
+5.1   Nonce et compteurs
+
+Pour chaque message, on choisit un nonce N . La longueur recommandée pour ce nonce est de 96
+bits, soit 12 octets.
+Le nonce ne doit jamais être réutilisé avec la même clé. Il n’est pas secret et peut être transmis
+avec le texte chiffré.
+À partir du nonce, GCM construit des blocs de 128 bits. Chaque bloc est formé :
+   — des 96 bits du nonce ;
+   — puis d’un entier codé sur 32 bits.
+Le premier bloc, noté J0 , est obtenu en juxtaposant au nonce l’entier 1 codé sur 32 bits. En hexa-
+décimal, cet entier s’écrit 00000001 :
+
+                                        J0 = N ∥ 00000001.
+
+Le symbole ∥ désigne la concaténation : les quatre octets 00 00 00 01 sont placés à la suite des
+douze octets du nonce.
+Le bloc J0 est réservé au calcul du tag. Pour produire la séquence brouillante, on utilise les blocs
+suivants :
+                                        J1 = N ∥ 00000002,
+                                        J2 = N ∥ 00000003,
+                                        J3 = N ∥ 00000004.
+
+
+                                                 8
+Plus généralement, Ji est obtenu en juxtaposant au nonce l’entier i + 1 codé sur 32 bits :
+
+                                    Ji = N ∥ entier32(i + 1),          i ≥ 1.
+
+Par exemple, pour le nonce
+                                    N = 00112233445566778899aabb,
+on obtient
+                            J0 = 00112233445566778899aabb00000001,
+                            J1 = 00112233445566778899aabb00000002,
+                            J2 = 00112233445566778899aabb00000003,
+                            J3 = 00112233445566778899aabb00000004.
+
+Remarque. La notation précédente suppose que le compteur ne dépasse pas la valeur maximale
+représentable sur 32 bits. En pratique, GCM impose donc une limite à la quantité de données
+pouvant être chiffrée avec un même nonce.
+
+
+5.2   Production de la séquence brouillante
+
+GCM ne chiffre pas directement les blocs du message avec AES.
+AES chiffre les blocs J1 , J2 , J3 , . . . afin de produire une séquence brouillante (keystream) :
+
+                                             S1 = AESK (J1 ),
+                                             S2 = AESK (J2 ),
+                                             S3 = AESK (J3 ).
+
+Plus généralement,
+                                              Si = AESK (Ji ).
+
+Les blocs S1 , S2 , S3 , . . . dépendent de la clé K et du nonce N , mais pas du message. Ils forment une
+suite d’octets imprévisible pour une personne ne connaissant pas la clé.
+Le message clair est découpé en blocs de 16 octets :
+
+                                              P1 , P2 , . . . , Pm .
+
+Chaque bloc clair est brouillé par un XOR avec le bloc correspondant de la séquence :
+
+                                               Ci = Pi ⊕ Si .
+
+On obtient ainsi le texte chiffré
+                                          C = C1 ∥ C2 ∥ · · · ∥ Cm .
+
+Si le dernier bloc du message contient moins de 16 octets, on conserve seulement le nombre nécessaire
+d’octets de Sm . Il n’est donc pas nécessaire de compléter le message pour obtenir un multiple de 16
+octets.
+
+
+
+
+                                                        9
+5.3   Déchiffrement
+
+Pour déchiffrer, Billie reconstruit la même séquence brouillante à partir de la clé K et du nonce N :
+
+                                           Si = AESK (Ji ).
+
+Billie effectue ensuite exactement le même XOR :
+
+                                             Pi = Ci ⊕ Si .
+
+En effet, le XOR est involutif : appliquer deux fois le XOR avec la même valeur restitue la valeur
+initiale. On a
+                                     Ci ⊕ Si = (Pi ⊕ Si ) ⊕ Si
+                                               = Pi ⊕ (Si ⊕ Si )
+                                               = Pi ⊕ 0
+                                               = Pi .
+
+Ainsi, AES, dans le mode GCM, n’est utilisé que dans le sens du chiffrement, aussi bien pour chiffrer
+que pour déchiffrer le message.
+
+Attention. Si le même nonce est réutilisé avec la même clé, la même séquence brouillante est
+produite.
+Pour deux messages chiffrés avec la même séquence, on obtient
+
+                                   Ci ⊕ Ci′ = (Pi ⊕ Si ) ⊕ (Pi′ ⊕ Si )
+                                            = Pi ⊕ Pi′ .
+
+La séquence brouillante disparaît donc du calcul, ce qui révèle une relation directe entre les deux
+messages clairs. La sécurité du tag est également gravement compromise.
+
+
+5.4   Calcul du tag sans données additionnelles
+
+Le chiffrement précédent assure la confidentialité, mais il ne permet pas encore de détecter une
+modification du texte chiffré. GCM calcule donc également un tag d’authentification.
+On commence par calculer une constante H à partir de la clé AES :
+
+                                          H = AESK (0128 ).
+
+La valeur 0128 désigne un bloc constitué de 128 bits nuls.
+On rappelle que GHASH effectue des calculs dans le corps F2128 . GHASH parcourt successivement
+les blocs à authentifier en répétant deux opérations :
+    — une addition, qui correspond au XOR ;
+    — une multiplication par la constante H dans F2128 .
+Lorsque qu’il n’y a pas de données additionnelles sont vides, GHASH prend en compte les blocs du
+texte chiffré ainsi qu’un dernier bloc indiquant leurs longueurs en bits. On note le résultat
+
+                                         U = GHASHH (C).
+
+Le bloc J0 , qui n’a pas été utilisé pour brouiller le message, est chiffré avec AES :
+
+                                           M = AESK (J0 ).
+
+                                                   10
+Le tag complet est alors obtenu par un XOR :
+
+                              T = M ⊕ U = AESK (J0 ) ⊕ GHASHH (C).
+
+Le terme AESK (J0 ) masque la valeur produite par GHASH. Un attaquant qui ne connaît pas la clé
+K ne peut donc pas simplement recalculer le tag après avoir modifié le texte chiffré.
+
+
+5.5    Vérification du tag
+
+Alix transmet à Billie :
+                                           N,       C,     T.
+
+Le nonce N n’est pas secret et peut être transmis avec le texte chiffré C. Le tag T permet de détecter
+une modification.
+À la réception, Billie reconstruit J0 , puis recalcule
+
+                                   T ′ = AESK (J0 ) ⊕ GHASHH (C).
+
+Billie compare le tag reçu T au tag recalculé T ′ :
+    — si T = T ′ , Billie peut accepter le message et fournir le texte déchiffré à l’application ;
+    — si T ̸= T ′ , Billie doit rejeter le message.
+Le texte clair ne doit pas être fourni à l’application avant la réussite de cette vérification.
+En pratique, le tag T est souvent placé à la fin du texte chiffré C, car il est calculé pendant le
+chiffrement et n’est disponible qu’à la fin du traitement..
+
+
+5.6    Petit exemple de calcul du tag
+
+Supposons que les calculs AES et GHASH aient donné
+
+                    AESK (J0 ) = 7f1a 2b3c 4d5e 6f70 8192 a3b4 c5d6 e7f8
+
+et
+                  GHASHH (C) = 1020 3040 5060 7080 90a0 b0c0 d0e0 f000.
+
+Le tag est leur XOR :
+
+                        T = 7f1a 2b3c 4d5e 6f70 8192 a3b4 c5d6 e7f8
+                             ⊕ 1020 3040 5060 7080 90a0 b0c0 d0e0 f000
+                            = 6f3a 1b7c 1d3e 1ff0 1132 1374 1536 17f8.
+
+Dans cet exemple, les deux valeurs intermédiaires sont fournies. L’objectif est de bien distinguer :
+  — le brouillage du message :
+                                         Ci = Pi ⊕ AESK (Ji );
+     — le calcul du tag :
+                                       T = AESK (J0 ) ⊕ GHASHH (C).
+
+
+
+
+                                                   11
+5.7     Données additionnelles authentifiées
+
+GCM peut aussi authentifier des données qui restent en clair, appelées AAD (Additional Authenti-
+cated Data).
+Si ces données sont notées A, GHASH prend en compte à la fois A, le texte chiffré C et leurs
+longueurs en bits. La formule du tag devient
+
+                                   T = AESK (J0 ) ⊕ GHASHH (A, C).
+
+Par exemple, certains champs d’un en-tête réseau doivent rester lisibles pour permettre l’achemi-
+nement du paquet, mais toute modification de ces champs doit être détectée. Ces champs peuvent
+être placés dans les données additionnelles authentifiées.
+
+
+6      Exercice
+
+Un protocole pédagogique utilise ECDHE puis AES-GCM. Les calculs sur la courbe donnent :
+
+                                         A = 7G,         B = 11G,
+
+et le point commun est dérivé en une clé AES K par une KDF.
+Pour un message d’un bloc, on fournit les valeurs suivantes :
+
+                          P = 0011 2233 4455 6677 8899 aabb ccdd eeff,
+
+                  S1 = AESK (J1 ) = ffff 0000 ffff 0000 ffff 0000 ffff 0000.
+                     AESK (J0 ) = 1111 2222 3333 4444 5555 6666 7777 8888,
+                   GHASHH (C) = 0102 0304 0506 0708 090a 0b0c 0d0e 0f10.
+
+      1. Écrire le point secret calculé par Alix et celui calculé par Billie. Vérifier qu’ils sont égaux.
+      2. Calculer le bloc chiffré C.
+      3. Calculer le tag T .
+      4. Un bit de C est modifié pendant le transport. Le déchiffrement doit-il rendre le texte clair à
+         l’application ?
+      5. Expliquer en une phrase pourquoi les secrets 7 et 11 ne seraient pas acceptables dans une
+         vraie mise en œuvre.
+
+
+
+
+                                                    12
+7    Corrigé
+
+    1. Alix calcule
+                                             7B = 7(11G) = 77G.
+         Billie calcule
+                                            11A = 11(7G) = 77G.
+       Les deux points sont donc égaux. Dans un vrai groupe, on raisonne modulo l’ordre q du point
+       G.
+    2. XOR octet par octet :
+
+                           C = 0011 2233 4455 6677 8899 aabb ccdd eeff
+                                ⊕ ffff 0000 ffff 0000 ffff 0000 ffff 0000
+                              = ffee 2233 bbaa 6677 7766 aabb 3322 eeff .
+
+    3.
+                           T = 1111 2222 3333 4444 5555 6666 7777 8888
+                                ⊕ 0102 0304 0506 0708 090a 0b0c 0d0e 0f10
+                              = 1013 2126 3635 434c 5c5f 6d6a 7a79 8798 .
+    4. Non. La modification change normalement GHASH, donc le tag recalculé ne correspond plus
+       au tag reçu. Le récepteur doit rejeter le message sans fournir le texte clair à l’application.
+    5. Les valeurs 7 et 11 sont minuscules et peuvent être essayées immédiatement. Dans une mise en
+       œuvre réelle, les secrets a et b sont tirés uniformément dans {1, . . . , q − 1} avec un générateur
+       aléatoire cryptographiquement sûr. Pour une courbe telle que L(q) ≃ 256, il existe ainsi
+       q − 1, soit environ 2256 , valeurs possibles. Un nouveau secret doit être tiré pour chaque
+       session ECDHE.
+
+
+À retenir
+
+    — ECDHE établit une clé de session et apporte la confidentialité persistente si les secrets éphé-
+      mères sont ensuite effacés.
+    — AES chiffre exactement 16 octets à la fois ; AES-128 effectue 10 tours et utilise 11 clés de
+      tour calculées à partir de la clé initiale.
+    — ECB révèle l’égalité des blocs et ne protège pas l’intégrité.
+    — AES-GCM chiffre par une séquence brouillante produite en chiffrant des compteurs et au-
+      thentifie avec GHASH.
+    — Avec une clé GCM donnée, un nonce ne doit jamais être réutilisé.
+    — Les AAD restent lisibles mais sont couvertes par le tag.
+
+
+
+
+                                                   13
+

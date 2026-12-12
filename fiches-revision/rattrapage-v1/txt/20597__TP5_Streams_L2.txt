@@ -1,0 +1,213 @@
+                                     Programmation JAVA : 3 – L2                         JAVA3 – 2026-2027
+
+
+               TP 5 – Streams : interroger un catalogue de médiathèque
+                        Année universitaire 2026–2027 – Java 25+ – Durée : 3 heures
+
+Vous travaillez sur le catalogue d’une médiathèque. À partir d’une liste de livres, vous allez produire des
+sélections, répondre à des recherches et calculer des statistiques. Chaque méthode de traitement
+retourne son résultat. Les affichages se font dans le programme principal.
+Consacrez environ deux heures aux exercices 1 à 3 et une heure à l’exercice 4.
+
+
+Mise en place
+Dans VS Code, ouvrez un dossier de travail avec Java 25 ou ultérieur. Créez les deux fichiers ci-dessous
+dans le même dossier. Lancez EssaiCatalogue.java avec le bouton Run au-dessus de void main().
+Livre.java
+                                                                                                                
+1    public record Livre(String titre, String genre,
+2                        int pages, boolean disponible) {}
+
+
+EssaiCatalogue.java
+                                                                                                                
+1    import java.util.List;
+2
+3    void main() {
+4        var livres = List.of(
+5            new Livre("Dune", "SF", 412, true),
+6            new Livre("Fondation", "SF", 255, false),
+7            new Livre("Solaris", "SF", 220, true),
+8            new Livre("Le Hobbit", "Fantasy", 310, true),
+9            new Livre("Le Nom du vent", "Fantasy", 662, false),
+10           new Livre("Coraline", "Fantasy", 192, true),
+11           new Livre("1984", "Dystopie", 328, true),
+12           new Livre("Fahrenheit 451", "Dystopie", 192, true)
+13       );
+14       IO.println(livres.size());
+15   }
+
+
+Le premier lancement doit afficher 8. Ajoutez les méthodes demandées dans EssaiCatalogue.java, au
+même niveau que main, puis appelez-les depuis main pour vérifier vos résultats. Le record fournit les
+méthodes titre(), genre(), pages() et disponible().
+
+
+1. Sélectionner, transformer et trier
+     1. Écrivez List<String> titresDisponiblesBoucle(List<Livre> livres). Parcourez le
+        catalogue avec une boucle et ajoutez les titres des livres disponibles à une ArrayList<String>
+        (importez java.util.ArrayList). Renvoyez les titres dans l’ordre du catalogue.
+     2. Écrivez List<String> titresDisponibles(List<Livre> livres) avec un pipeline. Sélectionnez
+        les livres disponibles avec filter, transformez chaque livre en son titre avec map, puis construisez
+        la liste avec toList. Dans main, comparez les deux listes avec equals. La comparaison doit
+        afficher true.
+                                                                                                                
+          [Dune, Solaris, Le Hobbit, Coraline, 1984, Fahrenheit 451]
+
+
+     3. Écrivez List<String> titresParTaille(List<Livre> livres). Gardez les livres disponibles,
+        triez-les par nombre de pages croissant, puis par titre en cas d’égalité. Renvoyez leurs titres. Pour
+        construire le comparateur, importez java.util.Comparator et combinez comparingInt et
+        thenComparing. Triez les livres avant d’en extraire les titres.
+
+
+
+
+                                                       1
+                                  Programmation JAVA : 3 – L2                        JAVA3 – 2026-2027
+
+
+                                                                                                           
+        [Coraline, Fahrenheit 451, Solaris, Le Hobbit, 1984, Dune]
+
+
+
+
+2. Compter et rechercher
+ 1. Écrivez long compterDisponibles(List<Livre> livres, String genre). Comptez les livres
+    disponibles du genre demandé avec count. Vérifiez que l’appel avec "SF" donne 2 et celui avec
+    "Polar" donne 0. Comparez les chaînes avec equals.
+ 2. Écrivez boolean existeLivreCourt(List<Livre> livres, int maximum). Utilisez anyMatch
+    pour savoir s’il existe un livre disponible d’au plus maximum pages. Vérifiez avec 192, puis avec
+    191. Les résultats attendus sont true et false.
+ 3. Écrivez Optional<String> premierTitreDisponible(List<Livre> livres, String genre).
+    Cherchez le premier titre disponible du genre demandé dans l’ordre du catalogue avec findFirst.
+    Importez java.util.Optional. Dans main, utilisez orElse("Aucun livre") pour afficher le
+    résultat pour "SF", puis pour "Polar".
+                                                                                                           
+        Dune
+        Aucun livre
+
+
+
+
+3. Calculer des statistiques
+ 1. Écrivez int totalPagesDisponibles(List<Livre> livres). Calculez le total des pages des
+    livres disponibles à l’aide de mapToInt et sum. Vérifiez le résultat sur le catalogue, puis avec une
+    liste vide.
+                                                                                                           
+        1654
+        0
+
+
+ 2. Écrivez Map<String, List<Livre>> disponiblesParGenre(List<Livre> livres). Sélectionnez
+    les livres disponibles, puis regroupez-les par genre avec collect et Collectors.groupingBy.
+    Importez java.util.Map et java.util.stream.Collectors. La fonction passée à groupingBy
+    donne la clé à partir d’un livre.
+    Dans main, récupérez le groupe "Fantasy" et affichez ses titres. Vérifiez ensuite que
+    containsKey("Polar") donne false. L’ordre des clés de la map n’intervient pas dans ces
+    vérifications.
+                                                                                                           
+        [Le Hobbit, Coraline]
+        false
+
+
+ 3. Écrivez List<String> recommandations(List<Livre> livres, String genre, int
+    maximum). Sélectionnez les livres disponibles du genre demandé qui ont au plus maximum pages.
+    Triez-les du plus court au plus long, puis par titre en cas d’égalité. Renvoyez les titres des deux
+    premiers livres au maximum.
+    Vérifiez les trois appels suivants. Réutilisez le comparateur du premier exercice si vous l’avez
+    extrait dans une méthode.
+                                                                                                           
+    1   IO.println(recommandations(livres, "SF", 500));
+    2   IO.println(recommandations(livres, "Fantasy", 200));
+    3   IO.println(recommandations(livres, "Polar", 500));
+
+                                                                                                           
+        [Solaris, Dune]
+        [Coraline]
+        []
+
+    Pour vérifier que votre limite est appliquée après le tri, créez un second catalogue modifiable avec
+    new ArrayList<>(livres) et ajoutez-y un livre de SF disponible de 100 pages, intitulé "Ubik",
+    en dernière position. La recommandation SF à 500 pages doit alors donner [Ubik, Solaris].
+
+
+                                                    2
+                                    Programmation JAVA : 3 – L2                        JAVA3 – 2026-2027
+
+
+Rappels du CM7. Chaque méthode démarre un nouveau pipeline à partir de la liste. Un stream est
+consommé une seule fois par son opération terminale. Les lambdas de sélection et de transformation
+renvoient une valeur, et les résultats sont affichés dans main.
+
+
+4. Construire une API locale de recherche (environ 1 heure)
+Les méthodes précédentes répondent chacune à une question précise. On veut désormais traiter des
+demandes construites par le programme appelant, par exemple « afficher deux livres courts
+disponibles » ou « compter les livres de SF, qu’ils soient disponibles ou non ». L’API est une méthode
+Java appelée directement par le programme de démonstration.
+Décompressez TP5_Streams_Squelette.zip et ouvrez son dossier dans une nouvelle fenêtre VS Code.
+Il contient son propre Livre.java et reprend les huit livres de l’exercice 1. Complétez seulement
+Catalogue.java et la méthode formater de EssaiAPI.java. Les versions de départ compilent. Les
+méthodes à compléter déclenchent une UnsupportedOperationException lorsqu’elles sont appelées.
+
+
+Les types fournis
+Le fichier Critere.java fournit une interface scellée et des records imbriqués. Un critère peut être
+simple ou réunir deux autres critères, eux-mêmes éventuellement composés.
+                                                                                                               
+1   var sfDisponible = new Critere.Et(
+2       new Critere.Genre("SF"), new Critere.Disponible());
+3   var demande = new Demande.Lister(sfDisponible, 2);
+
+
+Les formes possibles de Critere sont Genre(nom), Disponible(), PagesAuPlus(maximum) et
+Et(gauche, droite). Les formes possibles de Demande sont Lister(critere, limite),
+Compter(critere) et Bilan(critere). Chaque demande a une réponse correspondante dans Reponse :
+Titres(titres), Nombre(valeur) ou Statistiques(nombre, totalPages).
+
+
+Travail demandé
+    1. Interpréter un critère. Complétez correspond(Livre livre, Critere critere) par un
+       switch exhaustif sur le critère. Utilisez des motifs de record pour extraire les paramètres. Le genre
+       doit être égal au nom demandé. Disponible() sélectionne les livres disponibles. Le maximum de
+       pages est inclus. Pour Et, le même livre doit vérifier les deux sous-critères : appelez récursivement
+       correspond et combinez les résultats avec &&. Le premier cas est amorcé dans le squelette.
+    2. Sélectionner et lister. Complétez selection(Critere critere). Cette méthode fournit un
+       nouveau Stream<Livre> filtré par correspond. Complétez ensuite le cas Lister dans
+       traiter(Demande demande). Sur la sélection, triez par pages croissantes puis par titre, appliquez
+       la limite demandée et récupérez les titres. Renvoyez un Reponse.Titres. Une limite nulle donne
+       une liste vide. Le record fourni refuse les limites négatives à la construction.
+    3. Compter et agréger. Complétez les deux autres cas de traiter. Compter renvoie le nombre
+       d’éléments de la sélection. Pour Bilan, calculez en un seul parcours le nombre de livres et le total
+       de leurs pages. Après mapToInt, utilisez summaryStatistics() et lisez getCount() et getSum().
+       Une sélection vide donne zéro pour les deux champs. Les trois branches de traiter doivent
+       couvrir toutes les variantes de Demande sans branche default.
+    4. Présenter et vérifier. Dans EssaiAPI.java, complétez formater(Reponse reponse) avec un
+       second switch à motifs de record. Retournez la chaîne correspondant à la réponse. Lancez le main
+       et comparez avec la sortie ci-dessous. Les trois dernières lignes vérifient la limite zéro, une
+       sélection vide et le départage de livres de même taille.
+                                                                                                               
+    Titres : [Solaris, Dune]
+    Nombre : 3
+    Bilan : 4 livre(s), 914 pages
+    Titres : []
+    Bilan : 0 livre(s), 0 pages
+    Titres : [Coraline, Fahrenheit 451]
+
+
+
+                                                      3
+                                  Programmation JAVA : 3 – L2                       JAVA3 – 2026-2027
+
+
+Le bilan de 914 pages porte sur les livres disponibles d’au plus 310 pages. La dernière demande porte
+sur les livres disponibles d’au plus 192 pages. Dans le service, les méthodes retournent des objets
+Reponse. L’affichage se fait dans le programme de démonstration.
+
+
+
+
+                                                   4
+

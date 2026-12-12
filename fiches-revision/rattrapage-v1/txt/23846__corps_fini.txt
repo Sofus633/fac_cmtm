@@ -1,0 +1,400 @@
+        Calculer dans un corps fini
+                                   De Fp à F256
+
+
+
+
+                                L2 informatique
+
+                 Arithmétique modulaire et polynômes binaires
+
+
+
+
+Inverses et puissances dans Fp , puis représentation de F256 par des polynômes binaires
+et calcul effectif par XOR, décalages et réduction modulo un polynôme.
+
+
+
+
+                           Version du 18 novembre 2026
+Codage correcteur et cryptographie – L2 informatique                                          Corps finis
+
+
+1     Des codes correcteurs aux corps finis
+
+Dans un code correcteur, on ajoute des bits de contrôle. À la réception, un calcul produit un
+syndrome :
+   — syndrome non nul : une erreur est détectée ;
+   — syndrome nul : le mot est valide, ou bien une erreur non détectée s’est produite ;
+   — pour un code correcteur, un algorithme permet aussi de reconstruire le message lorsque le
+       nombre d’erreurs ne dépasse pas la capacité de correction du code.
+Les corps finis fournissent des opérations algébriques particulièrement adaptées à ces constructions.
+On les retrouve aussi en cryptographie, par exemple dans AES, GHASH et les courbes elliptiques,
+ainsi que dans les codes QR.
+
+
+2     Le corps premier Fp
+
+Lorsque p est premier, les entiers 0, 1, . . . , p − 1, munis de l’addition et de la multiplication modulo
+p, forment le corps Fp . Chaque élément non nul possède un inverse.
+
+
+    Exemple
+    Dans F17 , 3−1 = 6 car 3 × 6 = 18 ≡ 1 (mod 17). Toutes les opérations sont effectuées modulo
+    17 ; une division par un élément non nul revient à multiplier par son inverse.
+
+
+
+2.1    Calculer un inverse : Euclide étendu
+
+L’algorithme d’Euclide étendu calcule des entiers u, v tels que
+                                          au + pv = gcd(a, p).
+Pour a ̸= 0 et p premier, le PGCD vaut 1, donc au ≡ 1 (mod p) : u est l’inverse de a dans Fp .
+
+
+    Exemple
+    Pour inverser 5 modulo 17 :
+
+                                  17 = 3 × 5 + 2,        5 = 2 × 2 + 1.
+
+    En remontant, 1 = 5 − 2(17 − 3 × 5) = 7 × 5 − 2 × 17. Ainsi 5−1 ≡ 7 (mod 17).
+
+
+
+    Attention
+    L’algorithme d’Euclide usuel n’a pas un temps d’exécution constant. En cryptographie, les
+    variations de temps peuvent révéler des informations sur une valeur secrète. On emploie donc
+    des implantations à temps constantou des contre-mesures appropriées.
+
+
+
+2.2    Inverser par une puissance
+
+Le petit théorème de Fermat donne, pour a ̸= 0 dans Fp ,
+                            ap−1 = 1    dans Fp ,       donc     a−1 = ap−2 .
+Il reste à calculer efficacement une grande puissance.
+
+                                                    1
+Codage correcteur et cryptographie – L2 informatique                                           Corps finis
+
+
+3     Exponentiation rapide
+
+Élever successivement au carré permet de calculer xn avec un nombre de multiplication proportionnel
+au nombre de bits de n ; l’algorithme naïf en utiliserait n − 1.
+
+
+    Méthode
+    Écrire n en binaire. Calculer x, x2 , x4 , x8 , . . . par carrés successifs, toujours modulo p, puis
+    multiplier les puissances correspondant aux bits de n égaux à 1.
+
+
+
+    Exemple
+    Calculons l’inverse de 5 dans F17 . Le petit théorème de Fermat donne
+
+                                     5−1 = 517−2 = 515      (mod 17).
+
+    Comme 15 = 8 + 4 + 2 + 1, on calcule par carrés successifs :
+
+                       52 ≡ 8,      54 ≡ 82 ≡ 13,         58 ≡ 132 ≡ 16    (mod 17).
+
+    On ne multiplie ensuite que les puissances correspondant aux bits à 1 de 15 = 11112 :
+
+                           515 = 58 54 52 5 ≡ 16 × 13 × 8 × 5 ≡ 7      (mod 17).
+
+    On retrouve bien 5−1 = 7, puisque 5 × 7 = 35 ≡ 1 (mod 17).
+
+
+
+4     Pourquoi F256 ?
+
+Les corps Fp sont naturels en mathématiques et utilisés notamment dans Diffie–Hellman ou DSA. En
+informatique, on veut aussi calculer directement sur des octets. Comme 256 = 28 n’est pas premier,
+les entiers modulo 256 ne forment pas un corps : certains éléments non nuls n’ont pas d’inverse.
+On construit donc un autre corps à 256 éléments, noté
+                                                 F256 = F28 .
+Ses éléments sont représentés par huit bits, mais les opérations ne sont pas celles des entiers modulo
+256.
+
+
+5     Polynômes binaires
+
+Un octet b7 b6 . . . b0 représente le polynôme
+                                     b7 X 7 + b6 X 6 + · · · + b1 X + b0
+à coefficients dans F2 = {0, 1}.
+
+
+    Exemple
+
+                                   10001101 ←→ X 7 + X 3 + X 2 + 1.
+    Le même mot peut aussi être noté 0x8D. Le bit de poids i est le coefficient de X i . On commence
+    au bit 0 pour le terme constant : il faut donc au moins d+1 bits pour représenter un polynôme
+    de degré d.
+
+                                                      2
+Codage correcteur et cryptographie – L2 informatique                                      Corps finis
+
+
+5.1    Addition : le XOR
+
+Dans F2 , 1 + 1 = 0. L’addition de polynômes consiste donc à additionner les coefficients modulo 2,
+c’est-à-dire à effectuer un XOR bit à bit. Si les écritures n’ont pas la même longueur, on complète
+la plus courte à gauche par des zéros afin d’aligner les coefficients de même puissance de X.
+                       (X 4 + X 2 + 1) + (X 3 + X 2 + X) = X 4 + X 3 + X + 1.
+                                       10101 ⊕ 01110 = 11011.
+Il n’y a jamais de retenue. De plus, additionner et soustraire sont la même opération.
+
+
+5.2    Multiplication par un monôme
+
+Multiplier par X k décale les coefficients de k positions vers les degrés supérieurs :
+                   (X 4 + X 2 + 1)X 2 = X 6 + X 4 + X 2 ,    10101 ≪ 2 = 1010100.
+
+
+5.3    Multiplication de deux polynômes
+
+On distribue comme pour des polynômes ordinaires, mais les termes apparaissant deux fois s’an-
+nulent.
+
+    Exemple
+
+          (X 2 + X + 1)(X 2 + 1) = (X 2 + X + 1)X 2 + (X 2 + X + 1) = X 4 + X 3 + X + 1.
+    En binaire, la multiplication posée utilise des décalages et des XOR, sans retenue.
+
+
+
+6     Rester sur huit bits : réduction modulo un polynôme
+
+Le produit de deux polynômes de degré inférieur à 8 peut atteindre le degré 14. Pour obtenir de
+nouveau un octet, on prend l’unique reste de la division par un polynôme irréductible P de degré 8.
+Deux polynômes qui diffèrent d’un multiple de P représentent alors le même élément de F256 .
+Comme les coefficients sont dans F2 , retirer un multiple de P revient encore à effectuer un XOR.
+Le polynôme dépend de l’application. AES utilise
+                            PAES (X) = X 8 + X 4 + X 3 + X + 1 = 0x11B,
+tandis que les codes de Reed–Solomon des QR codes emploient couramment
+                            PQR (X) = X 8 + X 4 + X 3 + X 2 + 1 = 0x11D.
+
+
+    Méthode
+    Pour réduire un polynôme A modulo P :
+        1. repérer le terme de plus haut degré de A ;
+        2. décaler P pour aligner ses termes de plus haut degré ;
+        3. effectuer le XOR ;
+        4. recommencer jusqu’à obtenir un degré strictement inférieur à 8.
+    Le résultat est le reste de la division polynomiale.
+
+
+
+                                                   3
+Codage correcteur et cryptographie – L2 informatique                                        Corps finis
+
+
+6.1     Exemple de réduction
+
+Prenons P (X) = X 8 + X 4 + X 3 + X 2 + 1 = 0x11D et
+
+                                     A(X) = X 10 + X 9 + X 3 + 1.
+
+Le terme dominant de A est X 10 . On ajoute donc X 2 P , ce qui revient à le soustraire puisque
+l’addition et la soustraction coïncident dans F2 :
+
+                           A + X 2 P = X 9 + X 6 + X 5 + X 4 + X 3 + X 2 + 1.
+
+Le degré vaut encore 9. On ajoute alors XP :
+
+                  (X 9 + X 6 + X 5 + X 4 + X 3 + X 2 + 1) + XP = X 6 + X 2 + X + 1.
+
+Le degré est maintenant strictement inférieur à 8. Ainsi,
+
+                                    A mod P = X 6 + X 2 + X + 1.
+
+En binaire, le polynôme utilisé pour la réduction est
+
+                                       P = 100011101 = 0x11D.
+
+Le même calcul s’écrit en alignant les bits de poids fort. La mention placée à gauche de chaque ligne
+indique par quel multiple de P est effectué le XOR :
+
+                                                  11000001001
+                                       ⊕ P ≪ 2 10001110100
+                                               01001111101
+                                       ⊕ P ≪ 1 01000111010
+                                               00001000111
+
+Dans la première étape, le terme de degré 10 est annulé en effectuant un XOR avec P ≪ 2, c’est-à-
+dire X 2 P . Le résultat est encore de degré 9 : on annule donc son terme dominant en effectuant un
+XOR avec P ≪ 1, c’est-à-dire XP .
+Le résultat final est de degré strictement inférieur à 8. Le reste vaut donc
+
+                                           01000111 = 0x47.
+
+
+7      Multiplication de deux éléments de F256
+
+Pour multiplier deux éléments de F256 , on sépare clairement deux opérations :
+
+      1. on calcule le produit des deux polynômes binaires, sans effectuer de réduction intermédiaire ;
+      2. on réduit ensuite le produit obtenu modulo le polynôme irréductible P .
+
+
+7.1     Première étape : multiplication sans retenue
+
+La première étape est une multiplication posée analogue à celle enseignée à l’école primaire pour
+les entiers en base 10. Chaque bit à 1 du multiplicateur produit une copie décalée du multiplicande.
+Toutefois, comme les coefficients appartiennent à F2 , les produits partiels sont additionnés par XOR,
+sans retenue.
+
+
+
+                                                   4
+Codage correcteur et cryptographie – L2 informatique                                      Corps finis
+
+
+   Méthode
+   Pour multiplier les mots binaires a et b sans réduction :
+       1. initialiser le produit r à 0 ;
+       2. pour chaque bit de poids i de b qui vaut 1, remplacer
+
+                                               r   par       r ⊕ (a ≪ i);
+
+       3. conserver le produit complet, qui peut comporter jusqu’à 15 bits lorsque a et b sont
+          des octets, puisque son degré peut atteindre 14.
+   Aucune réduction modulo P n’est effectuée pendant cette étape.
+
+
+Sur les processeurs ARM disposant de l’extension cryptographique, l’instruction assembleur PMULL
+effectue directement cette multiplication polynomiale, aussi appelée multiplication sans retenue. Sur
+x86-64, l’instruction analogue est PCLMULQDQ, lorsqu’elle est prise en charge par le processeur.
+
+
+7.2   Exemple de multiplication sans réduction
+
+Multiplions
+                           a = 0x57 = 01010111 = X 6 + X 4 + X 2 + X + 1
+par
+                                 b = 0x13 = 00010011 = X 4 + X + 1.
+
+En notation polynomiale :
+
+                                a(X)b(X) = a(X)X 4 + a(X)X + a(X)
+                                             = X 10 + X 8 + X 7 + X 3 + 1.
+
+En binaire, les bits à 1 de b sont ceux de poids 4, 1 et 0. La multiplication posée donne donc :
+
+                                             10101110000 a ≪ 4
+                                           ⊕ 00010101110 a ≪ 1
+                                           ⊕ 00001010111 a
+                                             10110001001
+
+Le produit avant réduction est ainsi
+
+                         10110001001 = X 10 + X 8 + X 7 + X 3 + 1 = 0x589.
+
+
+7.3   Deuxième étape : réduction modulo P
+
+On applique maintenant au produit la méthode de réduction décrite dans la section précédente.
+Dans le corps défini par
+                           P = 0x11D = X 8 + X 4 + X 3 + X 2 + 1,
+on obtient
+                                       0x589 mod 0x11D = 0xE0.
+
+En notation polynomiale :
+
+                         X 10 + X 8 + X 7 + X 3 + 1 mod P = X 7 + X 6 + X 5 .
+                                                         
+
+
+
+
+                                                     5
+Codage correcteur et cryptographie – L2 informatique                                         Corps finis
+
+
+En notation binaire :
+
+                         10110001001 mod 100011101 = 11100000 = 0xE0.
+
+Ainsi,
+                        0x57 × 0x13 = 0xE0       dans le corps défini par 0x11D.
+
+Le résultat dépend du polynôme irréductible choisi. Avec P = 0x11B, les mêmes octets donnent
+
+                                         0x57 × 0x13 = 0xFE.
+
+Sur les architectures disposant de PMULL, cette instruction réalise directement la première étape,
+c’est-à-dire la multiplication polynomiale sans retenue.
+Pour les polynômes fixes 0x11B et 0x11D, la réduction peut être mise en œuvre sans division longue
+au moyen de deux multiplications polynomiales PMULL, accompagnées de quelques décalages et XOR.
+Le détail de cette réduction rapide dépasse le cadre de ce cours.
+
+
+8     Tables exponentielle et logarithme
+
+Le groupe multiplicatif F×256 = F256 \ {0} contient 255 éléments. Il contient donc tous les éléments
+du corps sauf 0, mais son opération de groupe est le produit au lieu de l’addition. Il s’agit bien
+d’un groupe : le produit est associatif, 1 est l’élément neutre et chaque élément non nul possède un
+inverse multiplicatif.
+On admet que ce groupe multiplicatif est cyclique : il existe un élément g, appelé générateur ou
+élément primitif, tel que tout élément non nul s’écrive g i . Pour le corps défini par 0x11D, on peut
+prendre g = 0x02 ; pour celui défini par 0x11B, 0x02 n’engendre pas les 255 éléments, mais g = 0x03
+convient.
+On peut alors préparer :
+    — une table exponentielle donnant g i ;
+    — une table logarithme donnant i à partir de g i .
+Dans F256 , ces tables sont petites : la table des logarithmes comporte 256 entrées, en incluant une
+valeur réservée pour 0, et la table exponentielle 255 entrées. Si chaque entrée tient sur un octet, elles
+occupent ensemble 511 octets. En pratique, on peut dupliquer la table exponentielle afin d’éviter
+une réduction modulo 255 ; l’ensemble occupe alors environ 766 octets.
+Pour a, b ̸= 0,
+                                        a × b = g logg (a)+logg (b) ,
+avec les exposants calculés modulo 255. La multiplication devient deux consultations de la table des
+logarithmes, une addition modulo 255 puis une consultation dans la table exponentielle.
+
+
+    Attention
+    Le cas zéro doit être traité séparément, car logg (0) n’existe pas. Les tables dépendent du
+    polynôme irréductible et du générateur choisis.
+
+
+Cette optimisation ne se généralise pas à F2128 : une seule table complète demanderait de l’ordre
+de 2132 octets. Cela justifie l’ajout d’instructions de multiplication polynomiale comme PMULL sur
+ARM et PCLMULQDQ sur x86-64.
+
+
+
+
+                                                     6
+Codage correcteur et cryptographie – L2 informatique                                         Corps finis
+
+
+9    Où ces calculs sont-ils utilisés ?
+
+    — AES calcule sur des octets dans F256 , notamment dans l’inversion de la S-box et la trans-
+      formation MixColumns ;
+    — les codes QR utilisent un code de Reed–Solomon sur F256 pour corriger des symboles erro-
+      nés ;
+    — GHASH reprend les mêmes idées à plus grande taille, dans F2128 ;
+    — de nombreux codes correcteurs emploient des corps finis afin de construire les syndromes
+      et de localiser les erreurs efficacement, grâce à des algorithmes algébriques efficaces travaillant
+      sur ces corps.
+
+
+À retenir
+
+    — dans Fp , l’inverse peut être obtenu par Euclide étendu ou par ap−2 ;
+    — l’exponentiation rapide utilise l’écriture binaire de l’exposant ;
+    — un octet de F256 représente un polynôme binaire de degré inférieur à 8 ;
+    — l’addition est un XOR et la multiplication utilise une multiplication polynomiale sans retenue
+      suivie d’une réduction modulo le polynôme irréductible ;
+    — la réduction modulo un polynôme irréductible de degré 8 ramène le résultat sur huit bits ;
+    — AES et les QR codes n’utilisent pas le même polynôme irréductible ;
+    — des tables de logarithmes et d’exponentielles peuvent accélérer les produits non nuls sur F256 .
+
+
+
+
+                                                    7
+

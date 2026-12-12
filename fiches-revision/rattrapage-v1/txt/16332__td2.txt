@@ -1,0 +1,39 @@
+Benoît Barbot & Noé Ensarguet                  Réseau                       Mercredi 29 janvier 2025
+1    Préliminaire
+    Sur votre ordinateur, connectez vous à un réseau (eduroam, téléphone) et cherchez :
+    — l’adresse MAC de votre interface,
+    — son adresse IP,
+    — son masque de sous-réseau,
+    — l’adresse IP de son routeur.
+
+
+2    Capture de l’activité réseau avec Wireshark
+   Vous allez utiliser le logiciel Wireshark afin d’enregistrer toute l’activité de votre carte réseau
+puis vous l’analyserez.
+   — Installez Wireshark : https://www.wireshark.org/.
+   — Déconnectez vous du réseau en laissant l’interface active.
+   — Lancez Wireshark et sélectionnez l’interface appropriée.
+   — Lancez une capture (premier bouton avec le logo).
+   — Connectez votre interface au réseau.
+   — Lancez la commande : wget http://www.example.com
+   — Stoppez la capture (second bouton avec un carré rouge).
+
+
+3    Analyse des couches du trafic
+    — Chercher l’adresse MAC du routeur.
+    — Cliquez sur le menu "Statistiques / Hiérarchie des protocoles".
+    — Dessinez cette hiérarchie sous la forme d’un diagramme de couches.
+    — Déterminez la couche réseau d’autant de protocoles que possible.
+
+
+4    Analyse des échanges HTTP
+    — Faites ce qu’il faut pour n’afficher que les trames concernant les communications liées à la
+      commande "wget" exécutée précédemment.
+    — Essayez de comprendre et de structurer ces échanges autant que possible pour expliquer ce
+      qui se passe et pourquoi.
+
+
+
+
+                                                  1
+

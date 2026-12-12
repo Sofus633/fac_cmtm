@@ -1,0 +1,433 @@
+Chapitre 3
+
+Couples Discrets, Indépendance et Somme
+
+3.1     Couples de Variables Aléatoires Discrètes
+Définition 3.1. Un couple aléatoire discret est un couple (X,Y ) de variables aléatoires discrètes
+définies sur le même univers Ω et à valeurs dans
+                                       
+                         X(Ω) × Y (Ω) = (x,y) : x ∈ X(Ω), y ∈ Y (Ω) .
+
+On notera {X = x, Y = y} l’événement {X = x} ∩ {Y = y}.
+
+
+3.1.1     Loi du couple ou loi jointe
+Définition 3.2. On appelle loi de probabilité ou loi jointe du couple (X,Y ) l’application
+
+                 PX,Y    : X(Ω) × Y (Ω) −→ [0 ; 1]
+                              (x,y)     7−→ PX,Y (x,y) = P(X = x, Y = y).
+
+En pratique, ces probabilités jointes sont données à l’aide d’un tableau à double entrée dont
+les lignes correspondent aux valeurs possibles xi ∈ X(Ω) prises par X, les colonnes à celles
+yj ∈ Y (Ω) et l’élément de la ligne i et de la colonne j à la probabilité jointe P(X = xi , Y = yj ).
+Le calcul de ces valeurs est réalisé selon les hypothèses sur les événements élémentaires de Ω.
+
+Remarque 3.1. La somme de toutes les probabilités du tableau (donc de la loi jointe) doit
+être égal à 1 puisque c’est une probabilité,
+                                   X X
+                                             PX,Y (x,y) = 1.
+                                    x∈X(Ω) y∈Y (Ω)
+
+
+Exemple 3.1. Soit une urne contenant 3 boules indiscernables numérotées {1,2,3}. On tire
+successivement, sans remise, deux boules de l’urne. Soit X et Y les numéros obtenus aux 1er
+et 2nd tirages respectivement. Les résultats du second tirage dépendent de ceux du premier : si
+une boule est tirée au premier tirage, elle ne peut l’être au second ; on a donc P(X = 1, Y =
+1) = P(X = 2, Y = 2) = P(X = 3, Y = 3) = 0. À part ces cas, on trouve une probabilité
+positive et identique à toute autre combinaison possible de sorte que la loi du couple est donnée
+par le tableau suivant :
+
+                                                     1
+3.1. Couples de Variables Aléatoires Discrètes
+
+                                           y
+                                                1         2        3
+                                     x
+                                           1    0        1/6   1/6
+                                           2   1/6        0    1/6
+                                           3   1/6       1/6    0
+La somme des probabilités des cas où les numéros des 2 tirages sont différents est égale à 1.
+Comme les probabilités sont les mêmes, chacune de ces combinaisons a une probabilité de 1/6.
+
+3.1.2    Lois marginales
+   Il se peut que, connaissant la loi du couple, on ne veuille s’intéresser qu’à une seule de ses
+coordonnées/variables : on parlera alors de loi marginale.
+
+Définition 3.3. Soit (X,Y ) un couple aléatoire discret. On appelle loi marginale de X l’appli-
+cation PX de X(Ω) dans [0 ; 1] définie pour tout x ∈ X(Ω) par
+                                                   X
+                           PX (x) = P(X = x) =           PX,Y (x,y).
+                                                         y∈Y (Ω)
+
+
+On définit de manière analogue la loi marginale de Y , définie pour tout y ∈ Y (Ω) par
+                                                  X
+                           PY (y) = P(Y = y) =          PX,Y (x,y).
+                                                         x∈X(Ω)
+
+   Les lois marginales sont des probabilités qui reviennent à ne se concentrer que sur une seule
+des v.a. du couple.
+
+Exemple 3.2. Dans l’exemple précédent, la loi marginale de X est ainsi obtenue en sommant
+les lignes du tableau de la loi jointe, et est donnée par le tableau suivant :
+                                        x       1         2     3
+                                                                   ,
+                                   PX (x)      1/3       1/3   1/3
+tandis que l’on obtient la loi marginale de Y en sommant les colonnes :
+                                         y      1         2     3
+                                                                   .
+                                    PY (y)     1/3       1/3   1/3
+
+3.1.3    Lois conditionnelles
+Définition 3.4. Soit (X,Y ) un couple aléatoire discret. On appelle loi conditionnelle de X
+sachant Y , l’application PX|Y de X(Ω) dans [0 ; 1] définie pour tout couple (x,y) ∈ X(Ω)×Y (Ω)
+par
+                                                              PX,Y (x,y)
+                          PX|Y (x | y) = P(X = x | Y = y) =              .
+                                                                PY (y)
+On définit de manière analogue la loi conditionnelle de Y sachant X, notée PY |X , par
+
+                                                                              PX,Y (x,y)
+           ∀(x,y) ∈ X(Ω) × Y (Ω),        PY |X (y | x) = P(Y = y | X = x) =              .
+                                                                               PX (x)
+
+                                                     2
+                                                Chapitre 3. Couples Discrets, Indépendance et Somme
+
+
+Remarque 3.2. Il y a autant de lois conditionnelles de X (sachant Y ) qu’il y a de valeurs de
+Y.
+
+Exemple 3.3. Dans l’exemple précédent, la loi conditionnelle de Y sachant que le chiffre 1 a
+été tiré au premier tirage (soit sachant que {X = 1}) est donnée par le tableau :
+
+                                                   y     1        2     3
+                                       PY |X (y | 1)     0       1/2   1/2
+
+
+    On peut également calculer la loi du couple (soit la loi jointe) à partir des lois conditionnelles
+et des lois marginales en toutes circonstances grâce au théorème suivant :
+
+Théorème 3.1. Soit (X,Y ) un couple aléatoire discret. La formule des probabilités composées
+permet d’écrire la loi jointe de la façon suivante
+                                   
+                                    PX (x) · PY |X (y | x) si PX (x) ̸= 0
+                      PX,Y (x,y) =     PY (y) · PX|Y (x | y) si PY (y) ̸= 0 .
+                                                 0           sinon
+                                   
+
+
+3.1.4     Formule de transfert
+    D’une manière générale, on peut calculer l’espérance d’une fonction des deux variables X
+et Y grâce à la loi du couple comme suit
+
+Proposition 3.1. Soit g une fonction définie sur X(Ω) × Y (Ω). Alors g(X,Y ) est une variable
+aléatoire dont la loi est donnée par
+                                        X X
+                       P(g(X,Y ) = z) =           PX,Y (x,y) · 1{g(x,y)=z}
+                                               x∈X(Ω) y∈Y (Ω)
+
+
+et son espérance s’écrit
+                                               X        X
+                            E[g(X,Y )] =                         g(x,y) · PX,Y (x,y).
+                                              x∈X(Ω) y∈Y (Ω)
+
+
+Exemple 3.4. Si g(X,Y ) = aX + bY , avec a,b deux réels, alors :
+                      X X
+      E[aX + bY ] =             (ax + by) · PX,Y (x,y)
+                           x∈X(Ω) y∈Y (Ω)
+                            X        X                               X        X
+                       =                    ax · PX,Y (x,y) +                       by · PX,Y (x,y)
+                           x∈X(Ω) y∈Y (Ω)                          x∈X(Ω) y∈Y (Ω)
+                                                                                                    
+                              X             X                            X              X
+                       =a            x             PX,Y (x,y) + b               y          PX,Y (x,y)
+                            x∈X(Ω)        y∈Y (Ω)                       y∈Y (Ω)      x∈X(Ω)
+                              X                         X
+                       =a            x · PX (x) + b              y · PY (y)
+                            x∈X(Ω)                     y∈Y (Ω)
+
+                       = aE[X] + bE[Y ].
+
+                                                        3
+3.2. Indépendance, covariance et corrélation
+
+
+Remarque 3.3. La propriété de linéarité de l’espérance est bien vérifiée avec deux v.a., car on
+trouve à partir de l’exemple précédent :
+                                  E[aX + bY ] = aE[X] + bE[Y ].
+Proposition 3.2. Soient X et Y deux variables aléatoires d’espérances et variances finies.
+Alors
+               X X
+   1. E[XY ] =           x · y · PX,Y (x,y) < +∞.
+                 x∈X(Ω) y∈Y (Ω)
+
+    2. E[X + Y ] = E[X] + E[Y ].
+                   1
+                     E[X 2 ] + E[Y 2 ] .
+                                      
+    3. E [|XY |] ≤
+                   2
+
+3.2     Indépendance, covariance et corrélation
+3.2.1    Indépendance de variables aléatoires discrètes
+Définition 3.5. Si X et Y sont deux variables aléatoires discrètes à valeurs respectivement
+dans X(Ω) et Y (Ω) (où leurs cardinaux peuvent éventuellement être infinis), on dit que X et
+Y sont indépendantes si pour tout x ∈ X(Ω) et tout y ∈ Y (Ω), on a
+                            P(X = x, Y = y) = P(X = x) · P(Y = y).
+Remarque 3.4. Cette formule se généralise aux cas de n variables aléatoires discrètes X1 , . . . ,
+Xn à valeurs dans X1 (Ω), . . . ,Xn (Ω) respectivement, de la façon suivante
+                                                    n
+                                                                 !    n
+                                                   \                 Y
+             ∀x1 ∈ X1 (Ω), . . . ,xn ∈ Xn (Ω), P      {Xi = xi } =       P(Xi = xi ).
+                                                      i=1                  i=1
+
+Relativement aux fonctions de répartitions de X et Y , lorsque X et Y sont indépendantes, on
+a:
+    P(X ≤ x, Y ≤ y) := P({X ≤ x} ∩ {Y ≤ y}) = P(X ≤ x) · P(Y ≤ y) = FX (x) · FY (y).
+Intuitivement, cela signifie que la connaissance de l’une de ces variables n’influence pas la loi
+de l’autre.
+Remarque 3.5. Plus généralement, n v.a. X1 ,X2 , . . . , Xn sont indépendantes si pour tous réels
+x1 , . . . ,xn ,
+                                                          n
+                                                          Y                     n
+                                                                                Y
+               P(X1 ≤ x1 , X2 ≤ x2 , . . . ,Xn ≤ xn ) =         P(Xi ≤ xi ) =         FXi (xi ).
+                                                          i=1                   i=1
+
+Propriétés 3.1. Si X et Y sont deux variables aléatoires indépendantes définies sur le même
+univers Ω, alors
+    1. E[X · Y ] = E[X] · E[Y ].
+    2. V(X + Y ) = V(X − Y ) = V(X) + V(Y ).
+    3. Si Φ,Ψ sont deux fonctions définies respectivement sur X(Ω) et Y (Ω), alors Φ(X) et
+       Ψ(Y ) sont indépendantes, et en particulier, on a E [Φ(X)Ψ(Y )] = E [Φ(X)] E [Ψ(Y )].
+
+                                                  4
+                                        Chapitre 3. Couples Discrets, Indépendance et Somme
+
+
+3.2.2    Covariance et corrélation
+    La variance d’une somme de v.a. n’est en général pas égale à la somme des variances. Pour
+calculer la variance d’une somme de deux v.a., on introduit la covariance de deux variables
+aléatoires.
+Définition 3.6. Soient X et Y deux v.a. de variances finies. On appelle covariance de X et
+de Y , notée Cov(X,Y ), la valeur réelle définie par
+                                                    
+            Cov(X,Y ) = E (X − E(X))(Y − E[Y ]) = E[X · Y ] − E[X] · E[Y ] ∈ R.
+
+Propriétés 3.2. Soient X, Y et Z trois variables aléatoires définies sur un même univers Ω.
+   1. Cov(X,X) = Var(X).
+
+   2. Var(X + Y ) = Var(X) + Var(Y ) + 2 Cov(X,Y ).
+
+   3. Symétrie : Cov(X,Y ) = Cov(Y,X).
+
+   4. Soient a,b,c,d ∈ R. Alors Cov(aX + b,cY + d) = a c Cov(X,Y ).
+
+   5. Bilinéarité : Soient a,b,c,d ∈ R. Alors
+
+                           Cov(aX + bY,Z) = a Cov(X,Z) + b Cov(Y,Z),
+
+                           Cov(X,cY + dZ) = c Cov(X,Y ) + d Cov(X,Z).
+
+   6. Indépendance : Si X ⊥
+                          ⊥ Y , alors Cov(X,Y ) = 0. △
+                                                     ! La réciproque est fausse ! ! !
+
+
+                                                          p              p
+   7. Inégalité de Cauchy-Schwarz : |Cov(X,Y )| ≤             Var(X) ·    Var(Y ).
+Démonstration. 2.
+
+     Var(X + Y ) = E (X + Y − E[X + Y ])2 = E (X − E[X] + Y − E[Y ])2
+                                                                   
+
+                 = E (X − E[X])2 + E (Y − E[Y ])2 + 2E [(X − E[X]) (Y − E[Y ])]
+                                                
+
+                 = Var(X) + Var(Y ) + 2 Cov(X,Y ).
+
+
+
+Remarque 3.6.        1. En particulier, Var(X − Y ) = Var(X) + Var(Y ) − 2 Cov(X,Y ).
+   2. Cette formule se généralise à la somme de n v.a. X1 , . . . ,Xn de la façon suivante :
+                                n
+                                      !    n
+                               X          X               X
+                         Var       Xi =      Var(Xi ) + 2        Cov(Xi ,Xj ).
+                                i=1            i=1            i<j
+
+
+
+Exemple 3.5. On a deux boîtes A et B et deux billes numérotées 1 et 2. Chaque bille est
+placée au hasard dans l’une des deux boîtes. On a alors 4 cas possibles équiprobables :
+   1. les deux billes sont dans la boîte A ;
+   2. les deux billes sont dans la boîte B ;
+
+                                                     5
+3.3. Somme de variables aléatoires discrètes
+
+
+    3. la bille no 1 est dans la boîte A et la bille no 2 est dans la boîte B ;
+    4. la bille no 1 est dans la boîte B et la bille no 2 est dans la boîte A.
+Soient X la v.a. représentant le nombre de billes dans la boîte A et Y la v.a. représentant le
+nombre de boîtes vides. Alors X(Ω) = {0,1,2} et Y (Ω) = {0,1}. De plus,
+                                           1      1     1     1
+                             E[X] = 2 ·      + 0 · + 1 · + 1 · = 1,
+                                           4      4     4     4
+                                           1    1   1   1 1
+                             E[Y ] = 1 ·     +1· +0· +0· = .
+                                           4    4   4   4 2
+Pour le produit, on a
+    1. XY = 2 si les deux billes sont dans la boîte A ;
+    2. XY = 0 si les deux billes sont dans la boîte B ;
+    3. XY = 0 si la bille no 1 est dans la boîte A et la bille no 2 est dans la boîte B ;
+    4. XY = 0 si la bille no 1 est dans la boîte B et la bille no 2 est dans la boîte A.
+Donc P(XY = 2) = 1/4 et P(XY = 0) = 3/4, d’où
+                                                   1    3 1
+                                    E[XY ] = 2 ·     +0· = ,
+                                                   4    4 2
+                 1       1
+et Cov(X,Y ) =     − 1 · = 0. Or P(X = 1,Y = 1) = 0 car cet événement est impossible et
+                 2       2
+                        1 1   1
+P(X = 1)P(Y = 1) = · = , donc les v.a. X et Y ne sont pas indépendantes mais leur
+                        2 2   4
+covariance est nulle.
+
+    La covariance est à valeurs réelles et en la normalisant par le produit des écart-types des va-
+riables aléatoires, on obtient la corrélation qui est à valeurs dans [−1 ; 1] et mesure la dépendance
+linéaire entre X et Y .
+Définition 3.7. On appelle coefficient de corrélation linéaire (ou simplement corrélation) le
+nombre noté ρ(X,Y ) et défini par
+                                              Cov(X,Y )
+                                 ρ(X,Y ) =              ∈ [−1; 1].
+                                                σX σY
+Remarque 3.7. Si X ⊥  ⊥ Y , alors ρ(X,Y ) = 0 (mais la réciproque est fausse en général,
+comme pour la covariance).
+
+
+3.3     Somme de variables aléatoires discrètes
+    On a vu que l’on peut calculer l’espérance et la variance de la somme de deux variables
+aléatoires à partir des espérances et variances de chacune. On va voir dans cette section que
+dans certains cas, on peut calculer la loi de la somme à partir des lois marginales des deux
+variables.
+
+   Soient X et Y deux variables aléatoires discrètes à valeurs respectivement dans X(Ω) et
+Y (Ω).
+
+                                                   6
+                                                Chapitre 3. Couples Discrets, Indépendance et Somme
+
+
+Définition 3.8. Soit Z = X + Y . Alors Z est une variable aléatoire discrète à valeurs dans
+                            Z(Ω) = {(x + y) : x ∈ X(Ω), y ∈ Y (Ω)} ,
+et sa loi est donnée à partir de la loi jointe de la façon suivante
+                                             X
+             ∀z ∈ Z(Ω), P(Z = z) =                1Y (Ω) (z − x) · P(X = x, Y = z − x)
+                                                    x∈X(Ω)
+                                                     X
+                                            =                 1X(Ω) (z − y) · P(X = z − y, Y = y).
+                                                    y∈Y (Ω)
+
+Proposition 3.3. Si X et Y sont indépendantes, alors la loi de Z = X + Y est le produit de
+convolution des lois marginales de X et Y , c’est-à-dire
+                                        X
+           ∀z ∈ Z(Ω), P(Z = z) =              1Y (Ω) (z − x) · P(X = x)P(Y = z − x)
+                                                x∈X(Ω)
+                                                    X
+                                           =              1X(Ω) (z − y) · P(X = z − y)P(Y = y).
+                                                y∈Y (Ω)
+
+Exemple 3.6. Soient X1 ∼ Poisson(λ1 ) et X2 ∼ Poisson(λ2 ) indépendantes. Alors, Z =
+X1 + X2 est à valeurs dans N et, pour tout n ∈ N,
+                                               n
+                                               X
+   P(Z = n) = P(X1 + X2 = n) =                       P(X1 + X2 = n, X1 = k) probabilités totales
+                                               k=0
+                   n
+                   X                                              n
+                                                                  X
+               =         P(X2 = n − k,X1 = k) =                         P(X2 = n − k)P(X1 = k) car X1 ⊥
+                                                                                                      ⊥ X2
+                   k=0                                            k=0
+                   n
+                   X (λ2 )n−k                   k
+                                           (λ1 ) −λ1                      L                  L
+               =                    e−λ2         e            car X1 ∼ Poisson(λ1 ) et X2 ∼ Poisson(λ2 )
+                   k=0
+                         (n − k)!            k!
+                             n
+                 eλ1 +λ2 X    n!                         eλ1 +λ2
+               =                     (λ1 )k · (λ2 )n−k =         (λ1 + λ2 )n .
+                   n! k=0 k!(n − k)!                       n!
+
+Donc Z ∼ Poisson(λ1 + λ2 ).
+    On peut également caractériser la loi d’une variable aléatoire définie à partir de deux va-
+riables aléatoires indépendantes, comme le montre l’exemple suivant.
+Exemple 3.7. Soient X et Y deux variables aléatoires indépendantes telles que X ∼ Bernoulli(p),
+p ∈]0; 1[, et Y ∼ Poisson(λ), λ > 0. On définit la variable aléatoire Z de la façon suivante
+                                        
+                                            0 si X = 0
+                                    Z=                      .
+                                           Y si X = 1
+    1. Calculer la loi de Z. On a Z(Ω) = N. Si k = 0 on a
+          P(Z = 0) = P ((X = 0) ∪ (X = 1, Y = 0))
+                   = P ((X = 0)) + P ((X = 1, Y = 0)) , car les événements sont disjoints
+                   = P(X = 0) + P(X = 1)P(Y = 0), car (X = 1) et (Y = 0) sont indép.
+                     = 1 − p + pe−λ .
+
+                                                              7
+3.3. Somme de variables aléatoires discrètes
+
+
+      Pour tout k ≥ 1 on a
+
+                                                                                                λk
+                         P(Z = k) = P(X = 1, Y = k) = P(X = 1)P(Y = k) = pe−λ                      .
+                                                                                                k!
+   2. Calculer son espérance et sa variance. On a
+                   X                      X                λk    X           λk
+        E[Z] =           k · P(Z = k) =         k · pe−λ      =p     k · e−λ    = p · E[Y ] = pλ,
+                   k≥0                    k≥1
+                                                           k!    k≥1
+                                                                             k!
+                   X                        X                  λk    X             λk
+       E[Z 2 ] =         k 2 · P(Z = k) =         k 2 · pe−λ      =p     k 2 · e−λ    = p · E[Y 2 ] = p(λ + λ2 ),
+                   k≥0                      k≥1
+                                                               k!    k≥1
+                                                                                   k!
+
+      d’où
+                                  Var(Z) = E[Z 2 ] − E[Z]2 = λp + λ2 p − λ2 p2 .
+           Une autre solution consiste à noter que Z = X · Y , donc
+
+                                       E[Z] = E[X · Y ] = E[X]E[Y ] = pλ,
+                                      E[Z 2 ] = E[X 2 · Y 2 ] = E[X 2 ]E[Y 2 ].
+
+      Notons que X 2 = X car X(Ω) = {0,1}, donc E[X 2 ] = E[X] = p. La v.a. Y suit une loi
+      Poisson(λ), donc E[Y ] = Var(Y ) = λ. Alors,
+
+                                      E[Y 2 ] = Var(Y ) + (E[Y ])2 = λ + λ2 .
+
+      Enfin,
+                                Var(Z) = E[Z 2 ] − (E[Z])2 = p(λ + λ2 ) − (pλ)2 .
+   3. Que vaut la probabilité conditionnelle de {X = 0}, respectivement, {X = 1}, sachant
+      que {Z = 0} ? On a
+
+                                             P(X = 0, Z = 0)   P(X = 0)      1−p
+                    P(X = 0 | Z = 0) =                       =          =
+                                                P(Z = 0)       P(Z = 0)   1 − p + pe−λ
+      et
+                                                                                       pe−λ
+                          P(X = 1 | Z = 0) = 1 − P(X = 0 | Z = 0) =                             .
+                                                                                   1 − p + pe−λ
+
+
+
+
+                                                           8
+

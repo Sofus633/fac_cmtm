@@ -1,0 +1,1048 @@
+               Théorie des Graphes
+4. Chaînes et cycles.
+4.1. Chaînes.
+Une chaîne d'un graphe G=(X,E) est une suite de la forme:
+
+
+où
+     les   sont les sommets de G
+     les   sont les arêtes de G
+tq les sommets      et      sont les extrémités de l'arête
+
+
+
+Graphes                                             1
+            Théorie des Graphes
+4. Chaînes et cycles.
+4.1. Chaînes.
+Exemple. Quelques chaînes dans le graphe G:
+                                     x
+                                              c
+                                  a                      e
+                                          b
+                                                         y
+                                              d
+                                      z
+                                      Graphe G = (X,E)
+
+
+Graphes                                       2
+             Théorie des Graphes
+4. Chaînes et cycles.
+4.1. Chaînes.
+Dans la chaîne
+ k désigne le nombre d'arêtes et on l'appelle la longueur de la
+  chaîne
+      et      sont les extrémités de la chaîne.
+
+
+
+
+Graphes                                           3
+             Théorie des Graphes
+4. Chaînes et cycles.
+4.1. Chaînes.
+Dans la chaîne
+ k désigne le nombre d'arêtes et on l'appelle la longueur de la
+  chaîne
+      et      sont les extrémités de la chaîne.
+Lorsque le graphe est simple, chaque arête est représentée par
+  ses extrémités et par conséquent, une chaîne est définie
+  simplement par la suite de ses sommets
+
+
+
+
+Graphes                                           4
+             Théorie des Graphes
+4. Chaînes et cycles.
+4.1. Chaînes.
+Dans la chaîne
+ k désigne le nombre d'arêtes et on l'appelle la longueur de la
+  chaîne
+      et      sont les extrémités de la chaîne.
+Lorsque le graphe est simple, chaque arête est représentée par
+  ses extrémités et par conséquent, une chaîne est définie
+  simplement par la suite de ses sommets
+Une sous-chaîne d'une chaîne est une chaîne définie comme
+  sous-suite, entre deux sommets, de la chaîne définissant la
+  chaîne considérée.
+Graphes                                           5
+            Théorie des Graphes
+4. Chaînes et cycles.
+4.1. Chaînes.
+Exemple. Quelques chaînes dans le graphe G:
+                                      x
+                                                   c
+                                     a     b                 e
+
+                                                   d         y
+                                         z
+                                          Graphe G = (X,E)
+ Les longueurs sont respectivement 2, 3 et 5
+     est une sous-chaîne de
+
+Graphes                                        6
+             Théorie des Graphes
+4. Chaînes et cycles.
+4.1. Chaînes.
+Une chaîne est dite simple si ses arêtes sont deux à deux
+  distinctes. On dit que la chaîne ne passe pas deux fois par
+  une même arête.
+
+
+
+
+Graphes                                           7
+             Théorie des Graphes
+4. Chaînes et cycles.
+4.1. Chaînes.
+Une chaîne est dite simple si ses arêtes sont deux à deux
+  distinctes. On dit que la chaîne ne passe pas deux fois par
+  une même arête.
+Une chaîne est dite élémentaire si ses sommets sont deux à
+  deux distincts. On dit que la chaîne ne passe pas deux fois
+  par un même sommet.
+Rmq. Élémentaire entraîne simple.
+
+
+
+
+Graphes                                           8
+             Théorie des Graphes
+4. Chaînes et cycles.
+4.1. Chaînes.
+Une chaîne est dite simple si ses arêtes sont deux à deux
+  distinctes. On dit que la chaîne ne passe pas deux fois par
+  une même arête.
+Une chaîne est dite élémentaire si ses sommets sont deux à
+  deux distincts. On dit que la chaîne ne passe pas deux fois
+  par un même sommet.
+Rmq. Élémentaire entraîne simple.
+Une chaîne est dite fermée si ses extrémités   et       coïncident.
+
+
+Graphes                                             9
+            Théorie des Graphes
+4. Chaînes et cycles.
+4.1. Chaînes.
+Exemple. Quelques chaînes dans le graphe G:
+                                      x
+                                                       c
+                                      a      b               e
+
+                                                       d     y
+                                          z
+                                          Graphe G = (X,E)
+     est simple et élémentaire
+     est simple, fermée
+     est simple mais elle n'est pas élémentaire
+Graphes                                           10
+              Théorie des Graphes
+4.2. Cycles.
+Un cycle est une chaîne
+• de longueur plus grande ou égale à 1
+• simple
+• et fermée
+
+c.à.d., une chaîne
+où         et les arêtes   sont deux à deux distinctes.
+
+
+
+
+Graphes                                           11
+              Théorie des Graphes
+4.2. Cycles.
+Un cycle est une chaîne
+• de longueur plus grande ou égale à 1
+• simple
+• et fermée
+
+c.à.d., une chaîne
+où         et les arêtes   sont deux à deux distinctes.
+
+Exemple. La chaîne
+
+
+est un cycle de longueur 3.
+
+Graphes                                           12
+             Théorie des Graphes
+4.2. Cycles.
+L'entier k est la longueur du cycle.
+Notons que k>0. Lorsque k=1, le cycle est constitué d'un sommet
+avec une boucle.
+
+
+
+
+Graphes                                         13
+              Théorie des Graphes
+4.2. Cycles.
+L'entier k est la longueur du cycle.
+Notons que k>0. Lorsque k=1, le cycle est constitué d'un sommet
+avec une boucle.
+Lorsque le graphe est simple, un cycle peut être défini par la suite
+                        de ses sommets.
+
+
+
+
+Graphes                                             14
+              Théorie des Graphes
+4.2. Cycles.
+L'entier k est la longueur du cycle.
+Notons que k>0. Lorsque k=1, le cycle est constitué d'un sommet
+avec une boucle.
+Lorsque le graphe est simple, un cycle peut être défini par la suite
+                        de ses sommets.
+Un cycle est élémentaire si ses sommets                       sont
+deux à deux distincts.
+
+
+
+
+Graphes                                             15
+              Théorie des Graphes
+4.2. Cycles.
+L'entier k est la longueur du cycle.
+Notons que k>0. Lorsque k=1, le cycle est constitué d'un sommet
+avec une boucle.
+Lorsque le graphe est simple, un cycle peut être défini par la suite
+                        de ses sommets.
+Un cycle est élémentaire si ses sommets                       sont
+deux à deux distincts.
+Un cycle est dit pair ou impair suivant que sa longueur est un
+nombre pair ou impair.
+
+
+Graphes                                             16
+              Théorie des Graphes
+4.2. Cycles.
+                                     x
+Exemple. La chaîne                                    c
+                                 a                        e
+                                             b
+est un cycle de longueur 3.                               y
+                                                      d
+Elle est élémentaire, impaire.           z
+
+
+
+
+Graphes                                          17
+              Théorie des Graphes
+4.2. Cycles.
+                                            x
+Exemple. La chaîne                                           c
+                                        a                         e
+                                                    b
+est un cycle de longueur 3.                                       y
+                                                             d
+Elle est élémentaire, impaire.                  z
+
+Rmq. On ne distingue pas des cycles qui ne diffèrent que par
+leurs paramétrages, c.à.d., par les suites qui les définissent.
+Exemple.
+
+
+
+Graphes                                                 18
+              Théorie des Graphes
+4.2. Cycles.
+                                            x
+Exemple. La chaîne                                           c
+                                        a                         e
+                                                    b
+est un cycle de longueur 3.                                       y
+                                                             d
+Elle est élémentaire, impaire.                  z
+
+Rmq. On ne distingue pas des cycles qui ne diffèrent que par
+leurs paramétrages, c.à.d., par les suites qui les définissent.
+Exemple.
+
+
+
+Graphes                                                 19
+               Théorie des Graphes
+ 4.3. Chaîne et cycle eulérien
+Une chaîne eulérienne est une chaîne simple qui contient toutes
+les arêtes de G
+
+Un cycle eulérien est un cycle simple qui contient toutes les
+arêtes de G
+
+
+
+
+ Graphes                                            20
+            Théorie des Graphes
+4.3. Chaîne et cycle eulérien
+
+
+
+
+  Premier graphe : Cycle eulérien : a b e c d e a
+
+  Troisième graphe : Chaîne eulérienne : a d c a b d e b
+
+  Deuxième graphe : ni cycle, ni chaîne eulérien
+Graphes                                             21
+             Théorie des Graphes
+4.3. Chaîne et cycle hamiltonien
+Une chaîne hamiltonienne est une chaîne simple qui contient
+tous les sommets de G
+
+Un cycle hamiltonien est un cycle simple qui contient les
+sommets de G
+
+
+
+
+Graphes                                           22
+            Théorie des Graphes
+4.3. Chaîne et cycle hamiltonien
+
+
+
+
+  Premier graphe : Cycle hamiltonien : a b d e c a
+  Premier graphe : Chaîne hamiltonienne : a b d c e
+
+  Deuxième graphe : Chaîne hamiltonienne : a b c d, a b d c...
+  Troisième graphe ni chaîne, ni cycle hamiltonien
+Graphes                                         23
+             Théorie des Graphes
+5. Degré.
+On appelle degré d'un sommet x d'un graphe G le nombre
+d'arêtes de G incidentes à x, c.à.d., admettant x comme extrémité.
+Précisons que chaque boucle compte deux fois.
+
+On note       ou         cet entier.
+
+
+
+
+Graphes                                           24
+             Théorie des Graphes
+5. Degré.
+On appelle degré d'un sommet x d'un graphe G le nombre
+d'arêtes de G incidentes à x, c.à.d., admettant x comme extrémité.
+Précisons que chaque boucle compte deux fois.
+
+On note       ou               cet entier.
+
+Exemple.               x
+                                      c
+                   a                         e
+                               b
+                                             y
+                                      d
+                           z
+Graphes                                           25
+              Théorie des Graphes
+5. Degré.
+Un sommet est dit isolé si son degré est nul.
+
+
+
+
+Graphes                                         26
+              Théorie des Graphes
+5. Degré.
+Un sommet est dit isolé si son degré est nul.
+
+Exemple. Corse est isolé (au point de vue ferré)
+
+               Rouen                    Strasbourg
+                             Paris
+
+                                         Lyon
+          Bordeaux
+
+                       Toulouse                    Corse
+
+Graphes                                             27
+            Théorie des Graphes
+5. Degré.
+Proposition. Dans un graphe quelconque G=(X,E), on a
+
+
+
+
+Graphes                                        28
+            Théorie des Graphes
+5. Degré.
+Proposition. Dans un graphe quelconque G=(X,E), on a
+
+
+
+
+Exemple.                               x
+                                                   c
+                                   a                    e
+                                               b
+                                                        y
+                                                   d
+                                           z
+Graphes                                            29
+              Théorie des Graphes
+5. Degré.
+Proposition. Dans un graphe quelconque G=(X,E), on a
+
+
+
+
+Corollaire. Dans un graphe quelconque,
+●
+    la somme des degrés est un nombre pair
+●
+    le nombre de sommets de degré impair est un nombre pair
+
+
+
+Graphes                                         30
+            Théorie des Graphes
+5. Degré.
+
+Exercice. Considérons un groupe de 5 amis qui s'embrassent
+pour se dire bonjour. Est-il possible que chacun d'entre eux
+embrasse exactement 3 de ses amis ?
+
+
+
+
+Graphes                                      31
+              Théorie des Graphes
+5. Degré.
+On appelle
+●
+    degré minimum d'un graphe G le minimum des degrés,
+    notée      ou
+●
+    degré maximum de G le maximum des degrés,
+    notée      ou
+
+
+
+
+Graphes                                         32
+              Théorie des Graphes
+5. Degré.
+On appelle
+●
+    degré minimum d'un graphe G le minimum des degrés,
+    notée      ou
+●
+    degré maximum de G le maximum des degrés,
+    notée      ou
+
+Rmq. Il résulte de la proposition précédente les inégalités:
+
+
+
+
+Graphes                                             33
+             Théorie des Graphes
+5. Degré.
+Graphes réguliers
+
+Un graphe G est dit régulier si les degrés de ses sommets sont
+tous égaux.
+
+On peut préciser le degré commun k des sommets en disant k-
+régulier.
+En particulier, les graphes 3-réguliers sont dits cubiques.
+
+
+
+
+Graphes                                         34
+             Théorie des Graphes
+5. Degré.
+Graphes réguliers
+
+Un graphe G est dit régulier si les degrés de ses sommets sont
+tous égaux.
+
+On peut préciser le degré commun k des sommets en disant k-
+régulier.
+En particulier, les graphes 3-réguliers sont dits cubiques.
+
+Rmq. Pour un graphe G k-régulier, on a
+                          nk = 2m
+
+
+Graphes                                         35
+            Théorie des Graphes
+6. Connexité.
+Un graphe G est dit connexe si deux sommets quelconques sont
+reliés par une chaîne.
+
+
+
+
+Graphes                                       36
+            Théorie des Graphes
+6. Connexité.
+Un graphe G est dit connexe si deux sommets quelconques sont
+reliés par une chaîne.
+
+Exemple. Un graphe connexe
+               x
+                          c
+              a                      e
+                      b
+                                     y
+                          d
+                  z
+
+
+Graphes                                       37
+            Théorie des Graphes
+6. Connexité.
+Un graphe G est dit connexe si deux sommets quelconques sont
+reliés par une chaîne.
+
+Exemple. Un graphe non connexe
+               x                            u
+                          c
+              a                      e
+                      b                          f
+                                     y
+                          d
+                  z
+                                             v
+
+Graphes                                          38
+            Théorie des Graphes
+6. Connexité.
+Les composantes connexes d'un graphe G sont les sous-graphes
+engendrés connexes maximaux de G.
+
+
+
+
+Graphes                                       39
+              Théorie des Graphes
+6. Connexité.
+Les composantes connexes d'un graphe G sont les sous-graphes
+engendrés connexes maximaux de G.
+
+Maximal veut dire ici que le sous-graphe en question n'est pas lui-
+même sous-graphe propre, c.à.d., ayant strictement moins de
+sommets, d'un sous-graphe connexe de G.
+
+
+
+
+Graphes                                            40
+              Théorie des Graphes
+6. Connexité.
+Les composantes connexes d'un graphe G sont les sous-graphes
+engendrés connexes maximaux de G.
+
+Maximal veut dire ici que le sous-graphe en question n'est pas lui-
+même sous-graphe propre, c.à.d., ayant strictement moins de
+sommets, d'un sous-graphe connexe de G.
+
+Rappel. Pour chaque sous-ensemble de sommets X', le sous-
+graphe engendré par X' est G'=(X',E') t.q.
+E' est l'ensemble des arêtes de E qui ont leurs extrémités dans X'
+
+
+
+Graphes                                            41
+            Théorie des Graphes
+6. Connexité.
+Les composantes connexes d'un graphe G sont les sous-graphes
+engendrés connexes maximaux de G.
+
+Exemple.
+                  x
+                              c
+              a                      e
+                          b
+                                     y
+                              d
+                      z
+
+
+Graphes                                       42
+            Théorie des Graphes
+6. Connexité.
+Les composantes connexes d'un graphe G sont les sous-graphes
+engendrés connexes maximaux de G.
+
+Exemple.
+                  x
+                              c
+              a                      e
+                          b
+                                     y
+                              d
+                      z
+
+
+Graphes                                       43
+            Théorie des Graphes
+6. Connexité.
+Les composantes connexes d'un graphe G sont les sous-graphes
+engendrés connexes maximaux de G.
+
+Exemple.
+                  x                         u
+                              c
+              a                      e
+                          b                     f
+                                     y
+                              d
+                      z
+                                            v
+
+Graphes                                         44
+            Théorie des Graphes
+6. Connexité.
+Les composantes connexes d'un graphe G sont les sous-graphes
+engendrés connexes maximaux de G.
+
+Exemple.
+                  x                         u
+                              c
+              a                      e
+                          b                     f
+                                     y
+                              d
+                      z
+                                            v
+
+Graphes                                         45
+           Théorie des Graphes
+6. Connexité.
+Les composantes connexes d'un graphe G sont les sous-graphes
+engendrés connexes maximaux de G.
+ Il n'est pas possible de mettre le sommet y dans une autre
+composante que x, y car le sous-graphe ne sera pas maximal
+
+
+                  x                        u
+                              c
+              a           b          e
+                                                f
+                              d      y
+                      z
+                                            v
+Graphes                                     46
+              Théorie des Graphes
+6. Connexité.
+Propriétés.
+
+Un graphe est connexe si et seulement s'il n'a qu'une seule
+composante connexe.
+
+
+
+
+Graphes                                     47
+              Théorie des Graphes
+6. Connexité.
+Propriétés.
+
+Un graphe est connexe si et seulement s'il n'a qu'une seule
+composante connexe.
+
+Les composantes connexes d'un graphe sont des sous-graphes
+deux à deux disjoints, c.à.d., n'ayant deux à deux ni de sommets
+ni d'arêtes en commun.
+
+
+
+
+Graphes                                         48
+              Théorie des Graphes
+6. Connexité.
+Propriétés.
+
+Un graphe est connexe si et seulement s'il n'a qu'une seule
+composante connexe.
+
+Les composantes connexes d'un graphe sont des sous-graphes
+deux à deux disjoints, c.à.d., n'ayant deux à deux ni de sommets
+ni d'arêtes en commun.
+
+Si un graphe possède un graphe partiel connexe, il est lui-même
+connexe.
+(Rappel. Un sous-graphe est partiel s'il contient tous les sommets
+du graphe original.)
+Graphes                                          49
+               Théorie des Graphes
+6.1 Degré et Chaîne Cycle Eulérien
+    Soit G un graphe simple, connexe
+●
+    G a 2 sommets de degré impair, alors G contient une chaîne
+      eulérienne qui commence par un de sommets de degré
+      impair et termine dans l'autre (Graphe 3)
+●
+    G n'a pas de sommet de degré impair, alors G contient un
+      cycle eulérien(Graphe 1)
+●
+    G a plus de 2 sommets de degré impair, alors G contient pas
+      de chaîne eulérienne (Graphe 2)
+
+
+
+
+Graphes                                           50
+              Théorie des Graphes
+Arbre
+●
+ Un arbre est un graphe non orienté, simple,
+  connexe et sans cycle
+●
+                                  Il possible de désigner
+                  a               un sommet quelconque
+                                  comme racine
+          b               d   g
+                      e
+              c
+Thm : Un graphe non orienté, simple est un arbre
+ssi il existe une chaîne unique entre chaque
+couple de sommets
+Graphes                                    51
+             Théorie des Graphes
+ Caractérisation des arbres
+   Soit G un graphe simple à n sommets,
+  les propositions suivantes sont équivalentes :
+  ● G est un arbre
+
+  ●   G est connexe sans cycle
+  ●   G est connexe avec n-1 arêtes
+  ●   G est sans cycle avec n-1 arêtes
+  ●   G est connexe avec un nombre minimal d’arêtes
+  ●   G est sans cycle avec un nombre maximal d’arêtes
+  ●   Pour toute paire de sommets distincts, il existe une
+      unique chaîne simple qui les relie.
+Graphes                                        52
+             Théorie des Graphes
+7. Graphes bipartis.
+Un graphe G=(X,E) est biparti si
+ X peut être divisé en deux parties X1 et X2, appelées classes :
+    disjointes: X1 ∩ X2 = Ø
+    recouvrant l'ensemble: X1 U X2 = X
+    et toute arête a une extrémité dans chaque classe.
+
+
+
+
+Graphes                                           53
+             Théorie des Graphes
+7. Graphes bipartis.
+Un graphe G=(X,E) est biparti si
+ X peut être divisé en deux parties X1 et X2, appelées classes :
+    disjointes: X1 ∩ X2 = Ø
+    recouvrant l'ensemble: X1 U X2 = X
+    et toute arête a une extrémité dans chaque classe.
+
+Exemple.
+
+
+
+
+Graphes                                           54
+             Théorie des Graphes
+7. Graphes bipartis.
+Un graphe G=(X,E) est biparti si
+ X peut être divisé en deux parties X1 et X2, appelées classes :
+    disjointes: X1 ∩ X2 = Ø
+    recouvrant l'ensemble: X1 U X2 = X
+    et toute arête a une extrémité dans chaque classe.
+
+Exemple.
+
+
+
+
+                  X1                              X2
+Graphes                                           55
+            Théorie des Graphes
+7. Graphes bipartis.
+On note un graphe biparti G=(X,Y,E) où X et Y sont les deux
+classes et E est l'ensemble des arêtes.
+(Par conséquent, X U Y est l'ensemble de sommets)
+
+
+
+
+Graphes                                     56
+            Théorie des Graphes
+7. Graphes bipartis.
+On note un graphe biparti G=(X,Y,E) où X et Y sont les deux
+classes et E est l'ensemble des arêtes.
+(Par conséquent, X U Y est l'ensemble de sommets)
+Rmq.
+ L'un des ensembles X et Y peuvent être vide.
+
+
+
+
+Graphes                                         57
+            Théorie des Graphes
+7. Graphes bipartis.
+On note un graphe biparti G=(X,Y,E) où X et Y sont les deux
+classes et E est l'ensemble des arêtes.
+(Par conséquent, X U Y est l'ensemble de sommets)
+Rmq.
+ L'un des ensembles X et Y peuvent être vide.
+ Dans ce cas, le graphe n'a pas d'arête.
+
+
+
+
+               X                  Y
+Graphes                                         58
+             Théorie des Graphes
+7. Graphes bipartis.
+On note un graphe biparti G=(X,Y,E) où X et Y sont les deux
+classes et E est l'ensemble des arêtes.
+(Par conséquent, X U Y est l'ensemble de sommets)
+Rmq.
+ L'un des ensembles X et Y peuvent être vide.
+ Dans ce cas, le graphe n'a pas d'arête.
+ Une bipartition qui définit un graphe comme biparti n'est pas
+unique en général.
+
+
+
+
+Graphes                                           59
+             Théorie des Graphes
+7. Graphes bipartis.
+On note un graphe biparti G=(X,Y,E) où X et Y sont les deux
+classes et E est l'ensemble des arêtes.
+(Par conséquent, X U Y est l'ensemble de sommets)
+Rmq.
+ L'un des ensembles X et Y peuvent être vide.
+ Dans ce cas, le graphe n'a pas d'arête.
+ Une bipartition qui définit un graphe comme biparti n'est pas
+unique en général.
+
+
+
+                     X                Y    X               Y
+Graphes                                           60
+             Théorie des Graphes
+7. Graphes bipartis.
+On note un graphe biparti G=(X,Y,E) où X et Y sont les deux
+classes et E est l'ensemble des arêtes.
+(Par conséquent, X U Y est l'ensemble de sommets)
+Rmq.
+ L'un des ensembles X et Y peuvent être vide.
+ Dans ce cas, le graphe n'a pas d'arête.
+ Une bipartition qui définit un graphe comme biparti n'est pas
+unique en général.
+ Un graphe biparti n'a pas de boucle.
+ Par contre, un graphe biparti peut avoir des arêtes multiples.
+
+Graphes                                           61
+           Théorie des Graphes
+7. Graphes bipartis.
+Exemple.
+
+
+
+
+           X               Y
+
+
+
+
+Graphes                        62
+              Théorie des Graphes
+7. Graphes bipartis.
+Un graphe biparti G=(X,Y,E) est complet si
+  toute paire d'un sommet de X et d'un sommet de Y est une arête
+  c.à.d.,
+
+
+
+
+Graphes                                         63
+              Théorie des Graphes
+7. Graphes bipartis.
+Un graphe biparti G=(X,Y,E) est complet si
+  toute paire d'un sommet de X et d'un sommet de Y est une arête
+  c.à.d.,
+Exemple.
+
+
+
+
+            X                                Y
+
+Graphes                                          64
+              Théorie des Graphes
+7. Graphes bipartis.
+Un graphe biparti G=(X,Y,E) est complet si
+  toute paire d'un sommet de X et d'un sommet de Y est une arête
+  c.à.d.,
+Exemple.
+
+
+
+
+            X                                Y        représentation
+                                                         planaire
+Graphes                                          65
+               Théorie des Graphes
+8. Représentation en machine des graphes simples
+Exemple.        z
+
+       y                    u
+
+
+           x            v
+               Graphe
+
+
+
+
+Graphes                            66
+               Théorie des Graphes
+8. Représentation en machine des graphes simples
+Exemple.                            u    v    x     y     z
+                z
+                                u   0   0     0     0     0
+
+       y                    u   v   0   0     1     1     1
+                                x   0   1     0     1     0
+                                y   0   1     1     0     1
+           x            v       z   0   1     0     1     0
+               Graphe                   Matrice d'adjacence
+
+
+
+
+Graphes                                        67
+                Théorie des Graphes
+8. Représentation en machine des graphes simples
+Exemple.                             u     v     x     y     z
+                 z
+                                 u   0     0     0     0     0
+
+        y                    u   v   0     0     1     1     1
+                                 x   0     1     0     1     0
+                                 y   0     1     1     0     1
+            x            v       z   0     1     0     1     0
+                Graphe                    Matrice d'adjacence
+Principe.
+• Les lignes et colonnes sont indexés par les sommets u,v,x,y,z
+• Si les sommets x,y sont reliés par une arête,
+    mettre 1 dans les cases m(x,y) et m(y,x)
+• Sinon, mettre 0 dans ces cases.
+Graphes                                          68
+                Théorie des Graphes
+8. Représentation en machine des graphes simples
+Exemple.                           u   v   x    y   z
+                z
+                               u   0   0   0    0   0
+
+        y                 u    v   0   0   1    1   1
+                               x   0   1   0    1   0
+                               y   0   1   1    0   1
+            x         v        z   0   1   0    1   0
+                                   x   y   z    u   v
+Rmq. En changeant l'ordre de x     0   1   0    0   1
+lignes et colonnes, on obtient y   1   0   1    0   1
+une autre matrice d'adjacence z    0   1   0    0   1
+                               u   0   0   0    0   0
+                               v   1   1   1    0   0
+Graphes                                    69
+                Théorie des Graphes
+9. Graphes simples valués
+Exemple.            z               v (vx) = 0,5
+                0                   v (vy) = 1
+        y                       u   v (vz) = 0,1
+                    1     0.1
+            2                       v (xy) = 2
+                                    v (yz) = 0
+            x       0.5    v
+Définition. C'est un graphe simple dont chaque arête est associée
+à une valeur réelle, par l'application
+                               v:E→R
+
+
+
+Graphes                                            71
+                Théorie des Graphes
+9. Graphes simples valués
+Exemple.            z               v (vx) = 0,5   v (uv) =
+                0                   v (vy) = 1     v (ux) =
+        y                       u   v (vz) = 0,1   v (uy) =
+                    1     0.1                      v (uz) =
+            2                       v (xy) = 2
+                                    v (yz) = 0     v (xz) =
+            x       0.5    v
+Définition. C'est un graphe simple dont chaque arête est associée
+à une valeur réelle, par l'application
+                               v:E→R
+
+
+
+Graphes                                             72
+             Théorie des Graphes
+9. Graphes simples valués
+À quoi servent les graphes valués ?
+Exemple. Les valeurs intéressantes: longueur, temps, coût ...
+
+
+               Rouen                    Strasbourg
+                            Paris
+
+                                        Lyon
+          Bordeaux
+
+                       Toulouse                 Corse
+
+Graphes                                           73
+                Théorie des Graphes
+9. Graphes simples valués
+Exemple.                                u   v     x     y    z
+                    z
+                0                   u
+
+        y                       u   v             0.5   1    0.1
+                    1     0.1
+            2                       x       0.5         2
+                                    y       1     2          0
+            x       0.5    v
+                                    z       0.1         0
+
+Représentation en machine. (matrice d'adjacence)
+• Les lignes et colonnes sont indexés par les sommets u,v,x,y,z
+• Si les sommets x,y sont reliés par une arête de valeur v,
+    mettre v dans les cases m(x,y) et m(y,x)
+
+Graphes                                            74
+                Théorie des Graphes
+9. Graphes simples valués
+Exemple.                                u   v     x     y    z
+                    z
+                0                   u
+
+        y                       u   v             0.5   1    0.1
+                    1     0.1       x       0.5         2
+            2                       y       1     2          0
+
+            x       0.5    v        z       0.1         0
+
+
+
+Principe. (matrice d'adjacence)
+• Les lignes et colonnes sont indexés par les sommets u,v,x,y,z
+• Si les sommets x,y sont reliés par une arête de valeur v,
+    mettre v dans les cases m(x,y) et m(y,x)
+• Sinon, mettre dans ces cases.
+Graphes                                            75
+

@@ -1,0 +1,476 @@
+                     Réseaux
+
+   Benoît Barbot (benoit.barbot@u-pec.fr)
+
+Département informatique, Université Paris-Est Créteil, L2
+
+
+                  Couche de Liens
+
+
+
+
+                                                             1 / 17
+Outline
+
+
+
+
+1   Couche de liens
+      Propriétés et services
+      Ethernet
+      Wifi
+
+
+
+2   Couche Réseau IPv4/v6
+
+
+
+
+                               2 / 17
+HTTP, DNS, FTP, NTP, . . .     5 – Couche Application
+
+     TCP, UDP, (· · · )        4 – Couche Transport
+
+         IP v4/v6              3 – Couche Réseaux
+      Ethernet,ppp,
+                               2 – Couche Liens
+    GSM, ADSL,· · ·
+ Cables, Radios, Fibres, ...   1 – Couche Physique
+
+
+
+
+                                                        3 / 17
+Rappel Checksum/CRC
+Checksum
+• Fonction qui, à partir d’un tableau de bits de taille variable, construit un
+  tableau fixe de bit de petite taille.
+• On souhaite que deux applications sur des tableaux différents renvoient
+  un résultat différent.
+• En pratique, on recherche un nombre de bits échangés.
+
+
+
+
+                                                                            4 / 17
+Rappel Checksum/CRC
+Checksum
+• Fonction qui, à partir d’un tableau de bits de taille variable, construit un
+  tableau fixe de bit de petite taille.
+• On souhaite que deux applications sur des tableaux différents renvoient
+  un résultat différent.
+• En pratique, on recherche un nombre de bits échangés.
+
+Bit de parité
+On calcule le nombre de bits à vrai modulo 2.
+
+
+
+
+                                                                            4 / 17
+Rappel Checksum/CRC
+Checksum
+• Fonction qui, à partir d’un tableau de bits de taille variable, construit un
+  tableau fixe de bit de petite taille.
+• On souhaite que deux applications sur des tableaux différents renvoient
+  un résultat différent.
+• En pratique, on recherche un nombre de bits échangés.
+
+Bit de parité
+On calcule le nombre de bits à vrai modulo 2.
+
+CRC (Cyclic Redundancy Check)
+• Calcule le checksum comme le reste d’une division de polynômes.
+• Selon le polynôme, permet de détecter un grand nombre d’erreurs,
+  polynomes choisi pour les types d’erreur courant.
+• Facile à implémenter en matériel (hardware).
+                                                                            4 / 17
+La couche de Liens[2] ou couche de liaison
+Les messages de la couche de liaison sont appelés des trames ou frames.
+
+
+
+
+                                                                          5 / 17
+La couche de Liens[2] ou couche de liaison
+Les messages de la couche de liaison sont appelés des trames ou frames.
+
+Étendu physique
+Tout le monde peut envoyer un message à tout le monde directement.
+Réseau LAN (Local Area Network) Taille d’une maison à un groupe de
+bâtiment.
+
+
+
+
+                                                                          5 / 17
+La couche de Liens[2] ou couche de liaison
+Les messages de la couche de liaison sont appelés des trames ou frames.
+
+Étendu physique
+Tout le monde peut envoyer un message à tout le monde directement.
+Réseau LAN (Local Area Network) Taille d’une maison à un groupe de
+bâtiment.
+
+Service fourni aux couches supérieures
+Acheminement local.
+Contrôle d’accès au médium Medium Access Control (MAC).
+Sur un médium partagé (plus d’une machine peut envoyer à la fois) régule
+qui peut envoyer.
+
+
+
+
+                                                                          5 / 17
+La couche de Liens[2] ou couche de liaison
+Les messages de la couche de liaison sont appelés des trames ou frames.
+
+Étendu physique
+Tout le monde peut envoyer un message à tout le monde directement.
+Réseau LAN (Local Area Network) Taille d’une maison à un groupe de
+bâtiment.
+
+Service fourni aux couches supérieures
+Acheminement local.
+Contrôle d’accès au médium Medium Access Control (MAC).
+Sur un médium partagé (plus d’une machine peut envoyer à la fois) régule
+qui peut envoyer.
+
+Exemple
+Wifi, liens cuivre partagé,
+mais aussi liens cuivre exclusif, fibre . . .
+                                                                          5 / 17
+Services optionnels
+
+Certains services sont fournis mais pas garantis
+Une couche peut aider les couches supérieures à rendre un service sans les
+garanties.
+
+
+
+
+                                                                        6 / 17
+Services optionnels
+
+Certains services sont fournis mais pas garantis
+Une couche peut aider les couches supérieures à rendre un service sans les
+garanties.
+
+Détection et correction d’erreur
+Détection et correction d’erreur en hardware (très rapide), mais sans
+garantie.
+
+
+
+
+                                                                        6 / 17
+Services optionnels
+
+Certains services sont fournis mais pas garantis
+Une couche peut aider les couches supérieures à rendre un service sans les
+garanties.
+
+Détection et correction d’erreur
+Détection et correction d’erreur en hardware (très rapide), mais sans
+garantie.
+
+Réenvoi en cas de perte
+Renvoi de trame en cas de détection de perte
+
+
+
+
+                                                                        6 / 17
+Services optionnels
+
+Certains services sont fournis mais pas garantis
+Une couche peut aider les couches supérieures à rendre un service sans les
+garanties.
+
+Détection et correction d’erreur
+Détection et correction d’erreur en hardware (très rapide), mais sans
+garantie.
+
+Réenvoi en cas de perte
+Renvoi de trame en cas de détection de perte
+
+Contrôle de flux
+Contrôle de la vitesse d’envoi de données.
+
+
+                                                                        6 / 17
+Ethernet
+Historique
+Conçu en 1970, évolue régulièrement pour de plus grande capacité et type
+de câbles.
+     Coaxiaux           Twisted Pairs               Fibre optique
+
+
+
+
+10Mbits/s               5Gbits/s               400 Gbit/s
+                                                                      7 / 17
+Trame Ethernet
+Adresse MAC
+• Adresse unique pour chaque interface dans le monde ; Adresse "plate"
+• 48bits (6 octet) ≈ 3 · 1014 adresses ;
+• Adresse par défaut choisie par le constructeur, souvent modifiable.
+   44 31 92 6a 34 e1
+
+
+
+
+                                                                         8 / 17
+Trame Ethernet
+Adresse MAC
+• Adresse unique pour chaque interface dans le monde ; Adresse "plate"
+• 48bits (6 octet) ≈ 3 · 1014 adresses ;
+• Adresse par défaut choisie par le constructeur, souvent modifiable.
+    44 31 92 6a 34 e1
+
+Trames
+    Destination MAC (6) Source MAC (6) Type (2)       data   CRC (4)
+•
+• Data de 46 à 1500 octets
+• Contrôle de redondance cyclique (CRC)
+• Type : IPv4(0800) ; IPv6(86DD) ; ARP(0806) ; ...
+
+
+
+
+                                                                         8 / 17
+Trame Ethernet
+Adresse MAC
+• Adresse unique pour chaque interface dans le monde ; Adresse "plate"
+• 48bits (6 octet) ≈ 3 · 1014 adresses ;
+• Adresse par défaut choisie par le constructeur, souvent modifiable.
+    44 31 92 6a 34 e1
+
+Trames
+    Destination MAC (6) Source MAC (6) Type (2)       data   CRC (4)
+•
+• Data de 46 à 1500 octets
+• Contrôle de redondance cyclique (CRC)
+• Type : IPv4(0800) ; IPv6(86DD) ; ARP(0806) ; ...
+
+Detection d’erreur
+Les données de CRC permettent la détection d’erreur. Très rapide car géré
+dans le hardware.                                                      8 / 17
+Matériel et Topologie
+Topologie arborescente
+• Un seul chemin d’une machine à une autre ;
+• Absence de boucle
+
+
+
+
+                                               9 / 17
+Matériel et Topologie
+Topologie arborescente
+• Un seul chemin d’une machine à une autre ;
+• Absence de boucle
+
+Matériel
+• Hub (Couche physique [1]), obsolète ne fait qu’amplifier les signaux.
+• Switch (Couche Liens) Concentrateur avec un grand nombre de
+  connexions. À la réception des trames, les stocke dans un buffer et
+  envoie sur le bon port (Store and forward). détection d’erreur.
+  Nécessite une table numéro de port <-> adresse MAC.
+  Spanning tree protocole (STP) protocole de détection et suppression de
+  boucle.
+
+
+
+
+                                                                          9 / 17
+Wifi : 802.11
+Principe
+• Très similaire à Ethernet
+• même format d’adresse MAC 48bits (6 octets)
+• Plus de contrôle sur le flux de données.
+• Très souvent chiffré
+
+Sécurité
+• WEP(à ne plus utiliser), WPA2, WPA3 ;
+• Chiffrement d’une partie ou de la trame entière ;
+• Seul le destinataire peut déchiffrer la trame.
+• Protocole complexe pour établir la connexion sécurisée
+
+Trames
+• Dépend du protocole de chiffrement utilisé (ou non) ;
+• Contient au moins la même chose que la trame Ethernet.
+• Champ supplémentaire, 2 adresses MAC supplémentaire, ...   10 / 17
+HTTP, DNS, FTP, NTP, . . .     5 – Couche Application
+
+     TCP, UDP, (· · · )        4 – Couche Transport
+
+         IP v4/v6              3 – Couche Réseaux
+      Ethernet,ppp,
+                               2 – Couche Liens
+    GSM, ADSL,· · ·
+ Cables, Radios, Fibres, ...   1 – Couche Physique
+
+
+
+
+                                                        11 / 17
+Adresse IP
+Propriété
+Adresse dynamique attribuée par le réseau. Adresse hiérarchique.
+
+
+
+
+                                                                   12 / 17
+Adresse IP
+Propriété
+Adresse dynamique attribuée par le réseau. Adresse hiérarchique.
+
+Adresse IPv4
+• Adresse 32 bits, 4 octets ≈ 4 milliards.
+• représenté par quatre octets ex 194.214.24.150
+
+• 194 214 24 150
+
+
+
+
+                                                                   12 / 17
+Adresse IP
+Propriété
+Adresse dynamique attribuée par le réseau. Adresse hiérarchique.
+
+Adresse IPv4
+• Adresse 32 bits, 4 octets ≈ 4 milliards.
+• représenté par quatre octets ex 194.214.24.150
+
+• 194 214 24 150
+
+Addresse IPv6
+• Adresse 128 bits, 16 octets ≈ 3 · 1038 .
+• représenté par 8 groupes de 2 octets écris comme 4 chiffres
+  hexadécimaux ex 2a00:1450:4007:8080:0000:0000:0000:2003 ou
+  2a00:1450:4007:808::2003
+
+•   2a00      1450      4007     8080        0000   0000   0000    2003
+                                                                      12 / 17
+Carte d’internet IPv4
+
+
+
+
+                        13 / 17
+Adresse IP II
+Masque de sous réseau
+• Un entier qui représente le nombre de bits locaux/nombre de bits global.
+  (ex IPv4 /24 → 11111111111111111111111100000000 = 255.255.255.0)
+• Les adresses égales dans le masque sont dans le même sous réseau.
+• L’adresse la plus basse d’un sous réseau représente le réseau en entier
+• l’adresse la plus haute est une adresse broadcast.
+
+
+
+
+                                                                            14 / 17
+Adresse IP II
+Masque de sous réseau
+• Un entier qui représente le nombre de bits locaux/nombre de bits global.
+  (ex IPv4 /24 → 11111111111111111111111100000000 = 255.255.255.0)
+• Les adresses égales dans le masque sont dans le même sous réseau.
+• L’adresse la plus basse d’un sous réseau représente le réseau en entier
+• l’adresse la plus haute est une adresse broadcast.
+
+Exemple IPv4
+192.168.1.63/24
+Adresse du sous réseaux : 192.168.1.0
+Adresse local : 192.168.1.1 - 192.168.1.254
+
+
+
+
+                                                                            14 / 17
+Adresse IP II
+Masque de sous réseau
+• Un entier qui représente le nombre de bits locaux/nombre de bits global.
+  (ex IPv4 /24 → 11111111111111111111111100000000 = 255.255.255.0)
+• Les adresses égales dans le masque sont dans le même sous réseau.
+• L’adresse la plus basse d’un sous réseau représente le réseau en entier
+• l’adresse la plus haute est une adresse broadcast.
+
+Exemple IPv4
+192.168.1.63/24
+Adresse du sous réseaux : 192.168.1.0
+Adresse local : 192.168.1.1 - 192.168.1.254
+
+Exemple IPv6
+fe80::8218:44ff:fef0:4d5c/64
+Adresse du sous réseaux : fe8::
+Adresse local : fe8:: - fe8::ffff:ffff:ffff:ffff
+                                                                            14 / 17
+Address Resolution Protocol (ARP) pour IPv4
+Problème
+Comment envoyer un paquet à une machine dans le même sous réseau
+quand on connait son IP.
+
+
+
+
+                                                                   15 / 17
+Address Resolution Protocol (ARP) pour IPv4
+Problème
+Comment envoyer un paquet à une machine dans le même sous réseau
+quand on connait son IP.
+
+Pour IPv4 : Paquet ARP/ EtherType (0x0806)
+Paquet de la couche réseau [3] qui est broadcasté sur la couche de liaison
+et qui demande à qui appartient une IPv4.
+ 0          4       8         12       16     20        24       28        32
+             Type Hardware(1)             Type Protocol(IPv4 :0x0800)
+    taille liens(6)   taille reseaux(4) Operation (demande :1,réponse :2)
+                        Source addresse MAC
+                                               Source addresse IP
+
+                         Destination addresse MAC (0 pour demande)
+                          Destination addresse IP
+
+                                                                        15 / 17
+IPv6
+Utilisation du protocole Neighbor Discovery Protocol (NDP) qui regroupe
+plusieurs protocoles distincts d’IPv4. Même principe qu’ARP.
+
+
+
+
+                                                                     16 / 17
+Envoi d’un paquet IP
+
+Information nécéssaire
+• Adresse MAC de la source
+• Adresse IP de la source + Masque de sous réseaux.
+• Adresse IP du routeur.
+
+
+
+
+                                                      17 / 17
+Envoi d’un paquet IP
+
+Information nécéssaire
+• Adresse MAC de la source
+• Adresse IP de la source + Masque de sous réseaux.
+• Adresse IP du routeur.
+
+Réseaux local
+L’adresse IP appartient au même sous réseau. On cherche l’adresse MAC
+de destination, on fabrique la trame puis on envoie
+
+Machine distante
+L’adresse IP n’appartient pas au même sous réseau. On cherche l’adresse
+MAC du routeur, on fabrique la trame puis on envoie au routeur.
+
+
+
+                                                                      17 / 17
+

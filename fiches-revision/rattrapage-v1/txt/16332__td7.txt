@@ -1,0 +1,74 @@
+Benoît Barbot & Noé Ensarguet                 Réseau                      Lundi 23 Novembre 2026
+1     TD : Transport I
+Question 1 On souhaite envoyer 2000 octets sur le serveur 64.190.63.222 port 35 en UDP. Com-
+bien de séquences UDP sont envoyées, combien de paquet IP décrivez le contenu de chaque paquet ?
+Que se passe-t-il si un paquet IP est perdu ?
+
+Question 2 On souhaite envoyer 2000 octets sur le serveur 64.190.63.222 port 35 en TCP puis
+on ferme la connexion. Combien de séquences TCP, combien de paquets IP si aucun paquet n’est
+perdu ? On suppose qu’un paquet sur deux est perdu dans les deux sens, même question ?
+
+Question 3 Écrire la trame Ethernet complète d’un message de la question précédente.
+
+Question 4 Tester avec wireshark : la commande suivante envoie 2000 octets sur le serveur web
+de www.example.com.
+
+    head -c 2000 /dev/random | nc www.example.com 80
+
+
+
+2     TD : Transport II
+    On se place dans la situation ou un ordinateur (le client) avec l’IP (52.46.74.3) et MAC
+(01 :00 :5E :7F :FF :FA) dont le routeur possède l’adresse IP (93.184.216.34) et
+MAC (81 :FA :5E :FA :65 :12) établit une connexion TCP avec un autre ordinateur (le serveur)
+d’ip (65.78.1.69) et MAC (D8 :3B :8D :C1 :BF :C9). Les ports de la connexion sont 80 pour le
+serveur et 8521 pour le client. Les numéro de séquences ont été initialisé à 10000 pour les messages
+en provenance du client et 3030 pour les séquences en provenance du serveur.
+
+Question 5 Une fois la connexion établis le client envoie le message :
+"GET / HTTP/1.1\nHost: www.example.com\n\n" sur la connexion. Décrire entièrement la trame
+Ethernet de ce message.
+
+Question 6 Vérifiez avec wireshark en vous connectant à www.example.com avec un navigateur
+web.
+
+Question 7 Toujour avec wireshark la commande suivante envoie 2000 octets sur le serveur web
+www.example.com en TCP.
+
+head -c 2000 /dev/zero | nc www.example.com 80
+
+Observez les trames Ethernet.
+
+Question 8 Toujours avec wireshark la commande suivante envoie 2000 octets sur le serveur web
+de www.example.com en UDP
+
+     head -c 2000 /dev/zero | nc -4u -q1 www.example.com 80
+
+
+Observez les trames Ethernet, comparez avec ce qu’il se passe en UDP.
+
+                                                 1
+Benoît Barbot & Noé Ensarguet          Réseau               Lundi 23 Novembre 2026
+                                0       4     8       12    16       20    24      28               32
+                                           MAC source
+                                                       MAC Destination
+                                                                          type
+                                0        4         8       12      16        20        24       28   32
+                                  Version IHL          DSCP      ECN        Taille Total du paquet
+                                       Identification fragment       Flags         Fragment offset
+                                   Durée de vie         Protocole     Somme de controle de l’en tête
+                                                        Addresse IPv4 de la source
+                                                     Addresse IPv4 de la destination
+                                0        4         8       12      16        20        24       28   32
+                                             Port source                       Port destination
+                                                           Numéro de séquence
+                                                     Numéro d’aquiessement (ACK)
+                                Décalage 0 0 0 0        Drapeaux              Taille de la fenetre
+                                         Somme de contrôle                   Pointeur   d’urgence
+                                                                Options ...
+
+
+
+
+                                          2
+
