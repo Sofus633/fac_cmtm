@@ -1,0 +1,9 @@
+# Fichiers système / temporaires
+.DS_Store
+._*
+__MACOSX/
+Thumbs.db
+desktop.ini
+*.tmp
+*.crdownload
+*.part
