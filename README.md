@@ -33,7 +33,9 @@ Chaque matière est découpée, quand c'est utile, en sous-dossiers :
 
 ## Fiches de révision
 
-`fiches-revision/` regroupe les fiches de révision :
-- `anglais/` : fiche de l'oral d'anglais ;
-- `rattrapage/` : fiches de rattrapage (version actuelle) + sources HTML ;
-- `rattrapage-v1/` : première version des fiches + sources LaTeX et extraits texte.
+`cheat_sheet/` regroupe les fiches de révision L2 (PDF), un dossier par matière. Voir `cheat_sheet/README.md`.
+
+`fiches-revision/` garde les sources des fiches :
+- `anglais/` : source HTML de la fiche de l'oral d'anglais ;
+- `rattrapage/` : sources HTML des fiches de rattrapage ;
+- `rattrapage-v1/` : sources LaTeX des fiches de formules et extraits texte.
